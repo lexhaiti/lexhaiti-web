@@ -163,6 +163,26 @@ function clearApiCache(): void {
   inflight.clear()
 }
 
+// Server-side only: read the incoming request's cookies (via next/headers)
+// so an SSR fetch reaches the backend AS the logged-in user. On the server
+// ``credentials: 'include'`` is a no-op — there is no browser cookie jar — so
+// without this every RSC fetch hits the API anonymously and editor-gated
+// reads (unpublished drafts) 404 even for a logged-in admin. Returns ``{}``
+// in the browser or outside a request scope (e.g. build-time static
+// generation, where ``cookies()`` throws), leaving the fetch anonymous.
+async function serverCookieHeader(): Promise<Record<string, string>> {
+  if (typeof window !== 'undefined') return {}
+  try {
+    const { cookies } = await import('next/headers')
+    const store = await cookies()
+    const all = store.getAll()
+    if (!all.length) return {}
+    return { cookie: all.map((c) => `${c.name}=${c.value}`).join('; ') }
+  } catch {
+    return {}
+  }
+}
+
 export async function apiGet<T>(
   path: string,
   opts?: {
@@ -177,6 +197,15 @@ export async function apiGet<T>(
      * a guaranteed fresh read.
      */
     cacheTtlMs?: number
+    /**
+     * Server-side only: forward the incoming request's cookies to the
+     * backend so the SSR fetch is authenticated as the logged-in user.
+     * Needed for editor-gated reads (unpublished drafts) that would
+     * otherwise 404 because RSC fetches are anonymous. Implies
+     * ``no-store`` — a per-user response must never enter the shared
+     * Next data cache.
+     */
+    forwardCookies?: boolean
   },
 ): Promise<T> {
   const query = buildQuery(opts?.params)
@@ -184,6 +213,8 @@ export async function apiGet<T>(
   const key = cacheKey('GET', url)
   const ttl = opts?.cacheTtlMs ?? DEFAULT_TTL_MS
   const isServer = typeof window === 'undefined'
+  // Authenticated SSR fetch: forward cookies + never share the response.
+  const forwardCookies = !!opts?.forwardCookies && isServer
   const useCache = !isServer && ttl > 0 && opts?.cache !== 'no-store'
 
   if (useCache) {
@@ -206,7 +237,10 @@ export async function apiGet<T>(
   // override with ``cache: 'no-store'``; that branch wins below and
   // disables the Next data cache for that call.
   const useNextRevalidate =
-    isServer && opts?.cache !== 'no-store' && opts?.next === undefined
+    isServer &&
+    !forwardCookies &&
+    opts?.cache !== 'no-store' &&
+    opts?.next === undefined
   const effectiveNext: RequestInit['next'] | undefined = useNextRevalidate
     ? { revalidate: 60 }
     : opts?.next
@@ -218,11 +252,13 @@ export async function apiGet<T>(
     : (opts?.cache ?? 'no-store')
 
   const fetchPromise = (async () => {
+    const authHeaders = forwardCookies ? await serverCookieHeader() : {}
     const res = await fetch(url, {
       method: 'GET',
       credentials: 'include',
       headers: {
         Accept: 'application/json',
+        ...authHeaders,
         ...(opts?.headers ?? {}),
       },
       signal: opts?.signal,

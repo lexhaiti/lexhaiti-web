@@ -181,11 +181,18 @@ export async function globalSearch(params: {
 }
 
 /** Detail by slug. `include` controls how much of the related graph loads. */
-export async function getTextBySlug(slug: string, include?: 'toc' | 'all') {
-  return apiGet<LegalTextRead>(
-    `/legal-texts/${encodeURIComponent(slug)}`,
-    { params: { include } },
-  )
+export async function getTextBySlug(
+  slug: string,
+  include?: 'toc' | 'all',
+  opts?: { forwardCookies?: boolean },
+) {
+  // ``forwardCookies`` authenticates the SSR fetch so an editor can open an
+  // unpublished text (draft codes/lois). The detail route reads anonymously
+  // first (cached) and retries with forwardCookies on a 404.
+  return apiGet<LegalTextRead>(`/legal-texts/${encodeURIComponent(slug)}`, {
+    params: { include },
+    forwardCookies: opts?.forwardCookies,
+  })
 }
 
 /** Headings tree (sidebar TOC). */
@@ -915,8 +922,17 @@ export async function assignMoniteurYear(
   )
 }
 
-export async function getMoniteurIssue(id: number) {
-  return apiGet<MoniteurIssueWithEntries>(`/moniteur/issues/${id}`)
+export async function getMoniteurIssue(
+  id: number,
+  opts?: { forwardCookies?: boolean },
+) {
+  // ``forwardCookies`` authenticates the SSR fetch so an editor can open an
+  // unpublished issue. Callers use the anonymous (cached) read first and
+  // only retry with forwardCookies on a 404 — see the detail route — so
+  // published pages keep the shared data cache.
+  return apiGet<MoniteurIssueWithEntries>(`/moniteur/issues/${id}`, {
+    forwardCookies: opts?.forwardCookies,
+  })
 }
 
 /** Editable issue-level metadata (mirrors the backend ``MoniteurIssueUpdate``
@@ -941,9 +957,14 @@ export async function updateMoniteurIssue(
 
 /** Resolve a date-based slug (``28-avril-1987``) to the full issue
  *  payload. Used by the public ``/moniteur/{slug}`` route. */
-export async function getMoniteurIssueBySlug(slug: string) {
+export async function getMoniteurIssueBySlug(
+  slug: string,
+  opts?: { forwardCookies?: boolean },
+) {
+  // See getMoniteurIssue for the forwardCookies contract.
   return apiGet<MoniteurIssueWithEntries>(
     `/moniteur/issues/by-slug/${encodeURIComponent(slug)}`,
+    { forwardCookies: opts?.forwardCookies },
   )
 }
 

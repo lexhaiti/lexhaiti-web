@@ -94,14 +94,25 @@ export default async function Page({ params }: PageProps) {
   // title/metadata — and removes the skeleton flash. (ADR-004 Stage 1.)
   let text: LegalTextRead
   try {
+    // Anonymous first — keeps the shared data cache for published texts.
     text = await getTextBySlug(slug, 'all')
   } catch (err) {
-    // A genuine 404 → return a real Next 404 instead of a soft-404 (HTTP 200
-    // with "Page introuvable" content, which Google flags and keeps crawling).
-    // A transient/backend error must NOT 404 — rethrow so Next renders the
-    // error boundary and Google doesn't de-index a real page over a hiccup.
-    if (err instanceof ApiError && err.status === 404) notFound()
-    throw err
+    if (err instanceof ApiError && err.status === 404) {
+      // The anonymous SSR fetch cannot see unpublished texts (draft
+      // codes/lois). Retry authenticated so a logged-in editor sees the
+      // draft; only a real 404 falls through to a hard Next 404 (never a
+      // soft-404, which Google flags and keeps crawling).
+      try {
+        text = await getTextBySlug(slug, 'all', { forwardCookies: true })
+      } catch (err2) {
+        if (err2 instanceof ApiError && err2.status === 404) notFound()
+        throw err2
+      }
+    } else {
+      // A transient/backend error must NOT 404 — rethrow so Next renders
+      // the error boundary and Google doesn't de-index a real page.
+      throw err
+    }
   }
   const jsonLd = legislationJsonLd(text)
   const crumbs = breadcrumbJsonLd([

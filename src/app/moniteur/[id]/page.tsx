@@ -69,17 +69,31 @@ export default async function Page({ params }: PageProps) {
   // client. (ADR-004 Stage 1.)
   const raw = decodeURIComponent(id)
   const isNumeric = /^\d+$/.test(raw)
+  const load = (forwardCookies: boolean) =>
+    isNumeric
+      ? getMoniteurIssue(Number(raw), { forwardCookies })
+      : getMoniteurIssueBySlug(raw, { forwardCookies })
   let issue: MoniteurIssueWithEntries
   try {
-    issue = isNumeric
-      ? await getMoniteurIssue(Number(raw))
-      : await getMoniteurIssueBySlug(raw)
+    // Anonymous first — keeps the shared data cache for published issues.
+    issue = await load(false)
   } catch (err) {
-    // Genuine 404 → real Next 404 instead of a soft-404 (HTTP 200 with a
-    // not-found body). A transient/backend error must NOT 404 — rethrow so a
-    // healthy issue isn't de-indexed over a hiccup.
-    if (err instanceof ApiError && err.status === 404) notFound()
-    throw err
+    if (err instanceof ApiError && err.status === 404) {
+      // The anonymous SSR fetch cannot see unpublished issues. Retry
+      // authenticated (forwards the logged-in editor's cookie) so a
+      // reviewer sees the draft; only a real 404 falls through to a hard
+      // Next 404 (never a soft-404, which Google would keep crawling).
+      try {
+        issue = await load(true)
+      } catch (err2) {
+        if (err2 instanceof ApiError && err2.status === 404) notFound()
+        throw err2
+      }
+    } else {
+      // A transient/backend error must NOT 404 — rethrow so a healthy
+      // issue isn't de-indexed over a hiccup.
+      throw err
+    }
   }
   const jsonLd = moniteurIssueJsonLd(issue)
   const crumbs = breadcrumbJsonLd([
