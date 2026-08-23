@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { maintenanceHtml, RETRY_AFTER_SECONDS } from '@/lib/maintenance'
 
 /**
  * Per-request nonce + Content-Security-Policy.
@@ -17,7 +18,40 @@ import { NextRequest, NextResponse } from 'next/server'
 // Flip to 'content-security-policy' to ENFORCE once live reports are clean.
 const CSP_RESPONSE_HEADER = 'content-security-policy-report-only'
 
+/** Asset requests must bypass maintenance, or the notice loses its logo. */
+function isStaticAsset(request: NextRequest): boolean {
+  return /\.(?:svg|png|jpe?g|webp|avif|gif|ico|css|js|mjs|map|woff2?|ttf|otf|txt|xml|json)$/i.test(
+    request.nextUrl.pathname,
+  )
+}
+
 export function middleware(request: NextRequest) {
+  // ---- Maintenance mode -------------------------------------------------
+  // Set MAINTENANCE_MODE=1 in the Vercel env to take the site offline; unset
+  // (or any other value) restores normal serving. No redeploy needed beyond
+  // the env change. Static assets are exempt so the notice keeps its logo.
+  if (process.env.MAINTENANCE_MODE === '1' && !isStaticAsset(request)) {
+    return new NextResponse(maintenanceHtml(), {
+      status: 503,
+      headers: {
+        'content-type': 'text/html; charset=utf-8',
+        // Tells crawlers this is temporary — keeps the existing index intact.
+        'retry-after': String(RETRY_AFTER_SECONDS),
+        'cache-control': 'no-store',
+        // The page is inert HTML: no scripts at all, inline styles only.
+        'content-security-policy': [
+          "default-src 'self'",
+          "script-src 'none'",
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data:",
+          "base-uri 'self'",
+          "form-action 'none'",
+          "frame-ancestors 'self'",
+        ].join('; '),
+      },
+    })
+  }
+
   const nonce = crypto.randomUUID().replace(/-/g, '')
   const isDev = process.env.NODE_ENV === 'development'
 
