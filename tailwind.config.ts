@@ -100,6 +100,7 @@ export default {
         },
         // Ayiti Dijital surface used for status and annotation. Replaces the
         // traffic-light green most legal sites reach for.
+        band: 'hsl(var(--band))',
         lavender: {
           DEFAULT: 'hsl(var(--lavender))',
           foreground: 'hsl(var(--lavender-foreground))',

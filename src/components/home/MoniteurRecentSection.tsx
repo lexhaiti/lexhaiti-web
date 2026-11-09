@@ -35,7 +35,7 @@ export default async function MoniteurRecentSection() {
   const hasIssues = issues.length > 0
 
   return (
-    <section className="relative w-full bg-muted py-16 lg:py-20 border-t border-border">
+    <section className="relative w-full bg-band pb-16 lg:pb-20">
       <div className="container">
         {/* The comp's heading: mark, then the corpus stated in its own
             numbers, with the only route to /moniteur sitting on that same

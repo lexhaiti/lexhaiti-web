@@ -92,7 +92,7 @@ export function MoniteurIssueCard({
       >
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-national mb-0.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-national dark:text-national-ondark mb-0.5">
               Le Moniteur
             </p>
             <p

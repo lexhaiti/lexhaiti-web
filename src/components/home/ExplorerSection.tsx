@@ -39,7 +39,7 @@ export default async function ExplorerSection() {
   const t = await getT()
 
   return (
-    <section className="relative w-full bg-background py-16 lg:py-20 border-t border-border">
+    <section className="relative w-full bg-band py-16 lg:py-20">
       <div className="container">
         <SectionHeading title={t('home.explorer.eyebrow')} />
 
