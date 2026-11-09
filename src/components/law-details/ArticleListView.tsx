@@ -755,8 +755,10 @@ const ArticleCard = memo(function ArticleCard({
         // not the list wrapper — so a collapsed heading (card not
         // rendered) reserves zero space instead of an intrinsic-size
         // placeholder, which was leaving big gaps between headings.
-        'article-cv group rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6',
-        'transition-shadow hover:shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]',
+        // Hairline rule, zero radius, no shadow — the reading unit is a
+        // record, not a card. Hover darkens the rule instead of lifting.
+        'article-cv group border border-border bg-card p-5 sm:p-6',
+        'transition-colors hover:border-foreground/40',
         // Scroll-margin keeps the article title clear of the sticky
         // header + toolbar (~80px header + ~50px tools row = ~130px)
         // when we ``scrollIntoView(block:'start')`` from the URL

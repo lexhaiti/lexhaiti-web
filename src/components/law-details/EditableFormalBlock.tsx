@@ -477,18 +477,18 @@ export function EditableFormalBlock({
           <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 flex-shrink-0">
             <span>v1</span>
             <span className="text-amber-300">·</span>
-            <span className="font-medium normal-case tracking-normal text-amber-700/80">
+            <span className="font-medium normal-case tracking-normal text-muted-foreground">
               {isFr ? 'initiale' : 'inisyal'}
             </span>
           </span>
         ) : (
           currentVersionPill && (
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 flex-shrink-0">
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
               <span>v{currentVersionPill.number}</span>
               {currentVersionPill.from && (
                 <>
-                  <span className="text-emerald-300">·</span>
-                  <span className="font-medium normal-case tracking-normal text-emerald-700/80">
+                  <span className="text-primary/40">·</span>
+                  <span className="font-medium normal-case tracking-normal text-primary">
                     {currentVersionPill.from}
                   </span>
                 </>

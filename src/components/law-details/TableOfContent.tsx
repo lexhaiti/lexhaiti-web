@@ -738,22 +738,25 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             onArticleSelect(article)
           }
         }}
-        className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors group/item cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 rounded-sm ${
+        // Active entry = a 2px Electric left rule on the Lavender
+        // annotation surface. Rule weight carries the state, not colour
+        // alone — and Drapo Red stays reserved for eyebrows.
+        className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors group/item cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring border-l-2 ${
           isSelected
-            ? 'text-red-600 dark:text-red-400 font-semibold'
-            : 'text-gray-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400'
+            ? 'border-primary bg-lavender text-primary font-semibold'
+            : 'border-transparent text-muted-foreground hover:text-primary hover:border-border'
         }`}
       >
         <FileText
           className={`w-3.5 h-3.5 flex-shrink-0 ${
             isSelected
-              ? 'text-red-600 dark:text-red-400'
-              : 'text-gray-400 dark:text-slate-500 group-hover/item:text-red-600 dark:group-hover/item:text-red-400 transition-colors'
+              ? 'text-primary'
+              : 'text-muted-foreground group-hover/item:text-primary transition-colors'
           }`}
         />
         <span
           className={`flex-shrink-0 tabular-nums ${
-            isSelected ? '' : 'text-gray-900 dark:text-slate-200'
+            isSelected ? '' : 'text-foreground'
           }`}
         >
           {formatArticleNumber(article.number, currentLang)}
