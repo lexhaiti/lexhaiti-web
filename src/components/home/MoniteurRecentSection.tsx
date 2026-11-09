@@ -81,7 +81,10 @@ export default async function MoniteurRecentSection() {
           <div className="mt-8 text-center">
             <Link
               href="/moniteur"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-5 py-2.5 text-sm font-semibold text-primary hover:border-primary/40 hover:shadow-sm dark:hover:bg-slate-800 transition-all"
+              // Square, bordered, paper — the only pill left on the page.
+              // --radius is 0 across this design, and a shadow on hover was
+              // the last trace of the card system the bands replaced.
+              className="inline-flex items-center gap-2 border border-border bg-card px-6 py-3 text-sm font-bold uppercase tracking-[0.08em] text-primary transition-colors hover:border-primary hover:bg-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {t('home.moniteurRecent.cta')}
               <ArrowRight className="w-4 h-4" />
