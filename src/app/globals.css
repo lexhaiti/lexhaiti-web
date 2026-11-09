@@ -100,6 +100,10 @@ button:focus-visible {
         --input: 240 6% 80%;
         --ring: 241 100% 45%;
         --lavender: 242 100% 93%;
+        /* Outline colour for the hero motto. It is drawn with
+           -webkit-text-stroke, which takes a colour rather than a fill, so
+           it needs its own token to follow the theme. */
+        --motto-stroke: 10 10 11 / 0.16;
         /* Ink for text sitting on the Lavender surface. Electric in light
            mode; in dark mode Lavender is a deep violet, so the ink lifts to a
            pale tint — Electric-on-dark would only reach 3.4:1 there. */
@@ -177,6 +181,7 @@ button:focus-visible {
         --input: 240 10% 18%;
         --ring: 243 100% 69%;
         --lavender: 243 40% 22%;
+        --motto-stroke: 255 255 255 / 0.17;
         --lavender-foreground: 243 100% 88%;
         --ground: 240 22% 4%;
 

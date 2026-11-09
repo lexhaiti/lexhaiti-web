@@ -25,7 +25,9 @@ export function smoothScrollToTop() {
   if (window.scrollY <= 0) return
 
   // Respect reduced-motion: jump instantly.
-  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+  const reduce = window.matchMedia?.(
+    '(prefers-reduced-motion: reduce)',
+  )?.matches
   if (reduce) {
     window.scrollTo({ top: 0, behavior: 'instant' })
     return

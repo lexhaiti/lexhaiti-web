@@ -9,9 +9,13 @@ import { useT } from '@/i18n/useT'
 /**
  * Landing hero.
  *
- * Ground-dark field carrying the Lady-Justice backdrop (`/hero-bg.webp`)
- * at low opacity behind a darkening wash, so the photograph reads as
- * atmosphere rather than as an illustration competing with the type.
+ * Paper field carrying the Lady-Justice backdrop (`/hero-bg.webp`) as a
+ * faint watermark, so the photograph reads as atmosphere rather than as
+ * an illustration competing with the type. The hero was a Ground-dark
+ * band; on a corpus whose every other surface is paper that read as a
+ * lid rather than an opening, and it put the one saturated element on
+ * the page — the Electric submit — against a field it could not carry.
+ * On paper the submit is the only saturated thing in the viewport.
  *
  * Composition is centred: one-line headline with the Drapo-red full
  * stop, one-line subline, then the search block — label, white field,
@@ -50,27 +54,27 @@ export default function HeroSection() {
   const taglineBody = endsWithStop ? tagline.slice(0, -1) : tagline
 
   return (
-    <section className="relative w-full overflow-hidden bg-ground pt-20 text-white">
-      {/* Backdrop. The image is a light composite, so it sits at low
-          opacity under a wash — at full strength it competes with the
-          headline for the same tonal range. */}
+    <section className="relative w-full overflow-hidden border-b border-border bg-background pt-20">
+      {/* Backdrop. Held at a watermark's strength: the darkest pixel of
+          the photograph lands around 8% of its own value over paper, so
+          the image gives the band a subject without entering the tonal
+          range the headline occupies. */}
       <div aria-hidden className="absolute inset-0 z-0">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-[0.18]"
+          className="absolute inset-0 bg-cover bg-center opacity-[0.09] dark:opacity-[0.14]"
           style={{ backgroundImage: 'url(/hero-bg.webp)' }}
         />
-        <div className="absolute inset-0 bg-ground/70" />
-        {/* Feather the lower edge into the next section. */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ground to-transparent" />
+        {/* Settle the lower edge into the next section. */}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
       <div className="container relative z-10 mx-auto flex flex-col items-center px-4 py-24 sm:px-6 lg:px-8 lg:py-28">
-        <h1 className="max-w-[20ch] text-center text-4xl font-black leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl lg:max-w-none lg:text-[4.25rem]">
+        <h1 className="max-w-[20ch] text-balance text-center text-4xl font-black leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:max-w-none lg:text-[4.25rem]">
           {taglineBody}
           {endsWithStop && <span className="text-national">.</span>}
         </h1>
 
-        <p className="mt-5 max-w-[68ch] text-center text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p className="mt-5 max-w-[68ch] text-balance text-center text-base leading-relaxed text-muted-foreground sm:text-lg">
           {t('home.hero.heroSubline', {
             fallback:
               'La Constitution, les codes, les lois et Le Moniteur — indexés, citables, et liés à leur source de publication.',
@@ -79,7 +83,7 @@ export default function HeroSection() {
 
         {/* ── Search block ── */}
         <div className="mt-12 w-full max-w-4xl">
-          <h2 className="text-lg font-bold tracking-[-0.01em] text-white sm:text-xl">
+          <h2 className="text-lg font-bold tracking-[-0.01em] text-foreground sm:text-xl">
             {t('home.hero.corpusLabel', {
               fallback: 'Rechercher dans le corpus',
             })}
@@ -99,11 +103,11 @@ export default function HeroSection() {
               placeholder={t('home.hero.corpusPlaceholder', {
                 fallback: 'Article 1382 · Code civil · CL-007-09-09',
               })}
-              className="h-14 w-full flex-1 bg-white px-5 text-base text-slate-900 outline-none placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-[60px] sm:text-[17px]"
+              className="h-14 w-full flex-1 border border-border bg-card px-5 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-[60px] sm:text-[17px] sm:border-r-0"
             />
             <button
               type="submit"
-              className="inline-flex h-14 shrink-0 items-center justify-center gap-3 bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-white transition-colors hover:bg-[hsl(241_100%_50%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ground sm:h-[60px]"
+              className="inline-flex h-14 shrink-0 items-center justify-center gap-3 bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-[hsl(241_100%_50%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-[60px]"
             >
               {t('home.hero.searchButton', { fallback: 'Rechercher' })}
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -114,7 +118,7 @@ export default function HeroSection() {
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/recherche/avancee"
-              className="inline-flex items-center gap-2.5 self-start border border-white/50 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-2.5 self-start border border-border px-4 py-2.5 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-lavender hover:text-lavender-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowRight className="h-4 w-4" aria-hidden />
               {t('home.hero.advancedSwitch', {
@@ -123,13 +127,13 @@ export default function HeroSection() {
             </Link>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <span className="inline-flex items-center gap-2 text-[13px] font-medium text-slate-400">
+              <span className="inline-flex items-center gap-2 text-[13px] font-medium text-muted-foreground">
                 <BadgeCheck className="h-4 w-4" aria-hidden />
                 {t('home.hero.badgeVerified', {
                   fallback: 'Sources publiques vérifiées',
                 })}
               </span>
-              <span className="inline-flex items-center gap-2 text-[13px] font-medium text-slate-400">
+              <span className="inline-flex items-center gap-2 text-[13px] font-medium text-muted-foreground">
                 <Unlock className="h-4 w-4" aria-hidden />
                 {t('home.hero.badgeOpen', { fallback: 'Accès libre à tous' })}
               </span>
@@ -141,7 +145,7 @@ export default function HeroSection() {
         <p
           aria-hidden
           className="pointer-events-none mt-16 w-full select-none overflow-hidden whitespace-nowrap text-center text-[clamp(0.85rem,3.55vw,3.1rem)] font-black italic uppercase leading-none tracking-[-0.025em] text-transparent"
-          style={{ WebkitTextStroke: '1.5px rgba(255,255,255,0.17)' }}
+          style={{ WebkitTextStroke: '1.5px rgb(var(--motto-stroke))' }}
         >
           Publicitas iuris fundamentum libertatis
         </p>
