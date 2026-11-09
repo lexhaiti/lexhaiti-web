@@ -83,14 +83,13 @@ export function MoniteurIssueCard({
           diagonal sheen so the band still reads as a distinct frame. */}
       <div
         className={cn(
-          'relative bg-primary dark:bg-slate-800/80 text-white overflow-hidden border-b border-transparent dark:border-slate-700/60',
+          'relative bg-card text-foreground overflow-hidden border-b border-border',
           isCompact ? 'px-5 py-4' : 'px-6 py-5',
         )}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_40%,rgba(255,255,255,0.05)_100%)]" />
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55 mb-0.5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-national mb-0.5">
               Le Moniteur
             </p>
             <p
@@ -101,14 +100,14 @@ export function MoniteurIssueCard({
             >
               <HighlightText text={numberDisplay} query={query} />
             </p>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-white/60 text-xs">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-muted-foreground text-xs">
               <span className="inline-flex items-center gap-1">
                 <Calendar className="w-3 h-3" />
                 {formatLongDate(issue.publication_date, lang, '—')}
               </span>
               {issue.edition_label && (
                 <>
-                  <span className="text-white/30">·</span>
+                  <span className="text-muted-foreground/50">·</span>
                   <span>
                     <HighlightText text={issue.edition_label} query={query} />
                   </span>
@@ -117,7 +116,7 @@ export function MoniteurIssueCard({
             </div>
           </div>
           <div className="p-2 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors flex-shrink-0">
-            <ArrowRight className="w-4 h-4 text-white/70 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
           </div>
         </div>
       </div>
@@ -131,7 +130,7 @@ export function MoniteurIssueCard({
           isCompact ? 'px-5 py-3' : 'px-6 py-4',
         )}
       >
-        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 mb-2">
+        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-2">
           {lang === 'fr' ? 'Sommaire' : 'Somè'}
         </p>
         {visible.length > 0 ? (
