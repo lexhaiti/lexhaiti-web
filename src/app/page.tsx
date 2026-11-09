@@ -4,6 +4,7 @@ import HeroSection from '@/components/home/HeroSection'
 import ExplorerSection from '@/components/home/ExplorerSection'
 import MoniteurRecentSection from '@/components/home/MoniteurRecentSection'
 import ActualitesSection from '@/components/home/ActualitesSection'
+import UnderstandingSection from '@/components/home/UnderstandingSection'
 import AppelContribution from '@/components/home/AppelContribution'
 import PartenairesSection from '@/components/home/PartenairesSection'
 import { HomePrefetch } from '@/components/home/HomePrefetch'
@@ -22,6 +23,7 @@ export default function Page() {
       <ExplorerSection />
       <MoniteurRecentSection />
       <ActualitesSection />
+      <UnderstandingSection />
       <AppelContribution />
       <PartenairesSection />
       {/* Invisible — warms the API cache with high-traffic content
