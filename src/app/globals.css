@@ -156,7 +156,9 @@ button:focus-visible {
         --secondary-foreground: 0 0% 100%;
 
         --muted: 240 12% 14%;
-        --muted-foreground: 240 8% 70%;
+        /* 78%: 70% measured 4.15:1 against Ground, just under the 4.5:1
+           small text needs. */
+        --muted-foreground: 240 8% 78%;
 
         --accent: 240 15% 16%;
         --accent-foreground: 0 0% 100%;

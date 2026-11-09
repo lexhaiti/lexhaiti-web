@@ -85,17 +85,17 @@ export function LawHero({
   const { t } = useT()
 
   return (
-    <div className="relative bg-ground text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
+    <div className="relative bg-background text-foreground overflow-hidden border-b border-border">
       {/* Background Decorative Elements */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-national/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-national/5 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a0a0b08_1px,transparent_1px),linear-gradient(to_bottom,#0a0a0b08_1px,transparent_1px)] bg-[size:32px_32px]" />
       </div>
 
       <div aria-hidden className="h-20" />
       <div className="relative z-10 container py-12 lg:py-20">
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[300px] bg-white/5 blur-[100px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[300px] bg-transparent rounded-full pointer-events-none" />
 
         <Breadcrumb
           className="mb-8"
@@ -104,6 +104,7 @@ export function LawHero({
             { label: t('lawDetail.breadcrumb.laws'), href: '/lois' },
             { label: category[currentLang] },
           ]}
+          variant="light"
         />
 
         <div className="flex flex-col gap-8 lg:gap-10">
@@ -150,7 +151,7 @@ export function LawHero({
                     lang={currentLang}
                   />
                 ) : (
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/50 italic">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground italic">
                     {currentLang === 'fr'
                       ? '+ Ajouter un numéro'
                       : '+ Ajoute yon nimewo'}
@@ -162,7 +163,7 @@ export function LawHero({
 
           {/* 2. Title + description */}
           <div className="flex flex-col gap-6 lg:gap-8">
-            <h1 className="animate-in fade-in slide-in-from-top-3 duration-500 delay-100 fill-mode-both text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-white drop-shadow-sm break-words">
+            <h1 className="animate-in fade-in slide-in-from-top-3 duration-500 delay-100 fill-mode-both text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-foreground  break-words">
               <EditableHeroField
                 value={title}
                 isEditor={isEditor}
@@ -183,7 +184,7 @@ export function LawHero({
               </EditableHeroField>
             </h1>
 
-            <p className="animate-in fade-in duration-500 delay-200 fill-mode-both text-slate-300 text-lg lg:text-xl leading-relaxed">
+            <p className="animate-in fade-in duration-500 delay-200 fill-mode-both text-muted-foreground text-lg lg:text-xl leading-relaxed">
               {description}
             </p>
           </div>
@@ -193,14 +194,14 @@ export function LawHero({
             <div className="contents">
               {/* Year */}
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-white/5 rounded-full border border-white/10">
-                  <Calendar className="w-5 h-5 text-slate-400" />
+                <div className="p-3 bg-muted rounded-full border border-border">
+                  <Calendar className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
                     {t('lawDetail.meta.year')}
                   </p>
-                  <p className="text-white font-bold">
+                  <p className="text-foreground font-bold">
                     {(() => {
                       const ownDate = law.publication_date ?? ''
                       const shownYear =
@@ -237,14 +238,14 @@ export function LawHero({
               {/* Article count chip */}
               {!isDocumentMode && (
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-white/5 rounded-full border border-white/10">
-                  <FileText className="w-5 h-5 text-slate-400" />
+                <div className="p-3 bg-muted rounded-full border border-border">
+                  <FileText className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
                     {t('lawDetail.meta.content')}
                   </p>
-                  <p className="text-white font-bold inline-flex items-center gap-1.5">
+                  <p className="text-foreground font-bold inline-flex items-center gap-1.5">
                     <span>
                       {articleCounts.total}{' '}
                       {t('lawDetail.meta.articles')}
@@ -278,7 +279,7 @@ export function LawHero({
                     </p>
                     <Link
                       href={`/loi/${law.abrogated_by.slug}`}
-                      className="text-white font-bold hover:underline underline-offset-4 decoration-white/30 hover:decoration-white/60 line-clamp-2 text-sm sm:text-base"
+                      className="text-foreground font-bold hover:underline underline-offset-4 decoration-primary/40 hover:decoration-primary line-clamp-2 text-sm sm:text-base"
                     >
                       {(currentLang === 'ht' &&
                         law.abrogated_by.title_ht) ||
@@ -294,7 +295,7 @@ export function LawHero({
             {law.amended_by && law.amended_by.length > 0 && (
               <Link
                 href={`/loi/${slug}/amendements`}
-                className="group flex items-center gap-4 text-left rounded-lg -m-2 p-2 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="group flex items-center gap-4 text-left rounded-lg -m-2 p-2 hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={
                   currentLang === 'fr'
                     ? 'Voir les amendements'
@@ -305,10 +306,10 @@ export function LawHero({
                   <PenLine className="w-5 h-5 text-amber-300" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300/80 mb-0.5">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-national mb-0.5">
                     {currentLang === 'fr' ? 'Amendements' : 'Amandman yo'}
                   </p>
-                  <p className="text-white font-bold inline-flex items-center gap-1.5 group-hover:underline">
+                  <p className="text-foreground font-bold inline-flex items-center gap-1.5 group-hover:underline">
                     <span>
                       {law.amended_by.length}{' '}
                       {currentLang === 'fr'
@@ -346,10 +347,12 @@ export function LawHero({
                     key={tag.theme}
                     href={`/lois?theme=${tag.theme}`}
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all',
+                      'inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold transition-all',
                       isEditorTag
-                        ? 'bg-white text-slate-900 hover:bg-amber-100 ring-1 ring-amber-300/50'
-                        : 'bg-white/10 text-slate-200 hover:bg-white/15 ring-1 ring-white/10',
+                        // Editor-curated: the Lavender annotation surface.
+                        ? 'bg-lavender text-primary ring-1 ring-primary/30 hover:bg-lavender/70'
+                        // Derived automatically: paper with an ink hairline.
+                        : 'bg-background text-muted-foreground ring-1 ring-border hover:text-foreground',
                     )}
                   >
                     {label}
@@ -394,7 +397,7 @@ function ArticleCountBreakdown({
               ? 'Détails du décompte'
               : 'Detay konte a'
           }
-          className="ml-0.5 text-slate-400 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-full"
+          className="ml-0.5 text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
         >
           <Info className="w-3.5 h-3.5" />
         </button>
@@ -564,20 +567,20 @@ function MoniteurReference({
       : null
     return (
       <div className="flex items-center gap-4 min-w-0 max-w-full">
-        <div className="p-3 bg-white/5 rounded-full border border-white/10">
-          <Newspaper className="w-5 h-5 text-slate-400" />
+        <div className="p-3 bg-muted rounded-full border border-border">
+          <Newspaper className="w-5 h-5 text-muted-foreground" />
         </div>
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
             {currentLang === 'fr' ? 'Publié dans' : 'Pibliye nan'}
           </p>
-          <p className="text-white font-medium truncate max-w-[24rem]">
+          <p className="text-foreground font-medium truncate max-w-[24rem]">
             <Link
               href={`/moniteur/${slugFr}`}
               className="hover:underline"
             >
               <em className="italic font-semibold">Le Moniteur</em>{' '}
-              <span className="font-normal text-slate-200">
+              <span className="font-normal text-muted-foreground">
                 {prettyNum(law.moniteur_issue_number)} {dateStr}
               </span>
             </Link>
@@ -585,7 +588,7 @@ function MoniteurReference({
           {slugHt && (
             <Link
               href={`/moniteur/${slugHt}`}
-              className="block mt-0.5 text-[11px] text-slate-400 hover:text-slate-200 hover:underline"
+              className="block mt-0.5 text-[11px] text-muted-foreground hover:text-foreground hover:underline"
             >
               {prettyNum(law.moniteur_issue_number_ht)}{' '}
               <span className="text-slate-500">
@@ -612,16 +615,16 @@ function MoniteurReference({
     : raw
   return (
     <div className="flex items-center gap-4 min-w-0 max-w-full">
-      <div className="p-3 bg-white/5 rounded-full border border-white/10">
-        <Newspaper className="w-5 h-5 text-slate-400" />
+      <div className="p-3 bg-muted rounded-full border border-border">
+        <Newspaper className="w-5 h-5 text-muted-foreground" />
       </div>
       <div className="min-w-0">
         <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
           {currentLang === 'fr' ? 'Référence' : 'Referans'}
         </p>
-        <p className="text-white font-medium truncate max-w-[24rem]">
+        <p className="text-foreground font-medium truncate max-w-[24rem]">
           <em className="italic font-semibold">Le Moniteur</em>{' '}
-          <span className="font-normal text-slate-200">
+          <span className="font-normal text-muted-foreground">
             {body}
           </span>
         </p>
@@ -640,8 +643,8 @@ function AmendedByChip({
 }) {
   return (
     <div className="flex items-center gap-4 min-w-0 max-w-full">
-      <div className="p-3 bg-white/5 rounded-full border border-white/10">
-        <PenLine className="w-5 h-5 text-slate-400" />
+      <div className="p-3 bg-muted rounded-full border border-border">
+        <PenLine className="w-5 h-5 text-muted-foreground" />
       </div>
       <div className="min-w-0">
         <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
@@ -651,7 +654,7 @@ function AmendedByChip({
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className="text-white font-bold inline-flex items-center gap-1.5 hover:underline focus:outline-none"
+              className="text-foreground font-bold inline-flex items-center gap-1.5 hover:underline focus:outline-none"
             >
               <span>
                 {law.amended_by.length}{' '}

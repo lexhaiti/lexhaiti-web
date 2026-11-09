@@ -43,11 +43,11 @@ export function Breadcrumb({ items, variant = 'dark', className }: Props) {
 
   const linkCls = isDark
     ? 'text-white/50 hover:text-white'
-    : 'text-slate-500 hover:text-slate-900'
+    : 'text-muted-foreground hover:text-foreground'
 
-  const currentCls = isDark ? 'text-white/85' : 'text-slate-900'
+  const currentCls = isDark ? 'text-white/85' : 'text-foreground'
 
-  const sepCls = isDark ? 'text-white/25' : 'text-slate-300'
+  const sepCls = isDark ? 'text-white/25' : 'text-muted-foreground/60'
 
   return (
     <nav
