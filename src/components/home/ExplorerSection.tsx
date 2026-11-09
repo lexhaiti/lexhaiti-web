@@ -1,96 +1,76 @@
 // Server Component — no client state.
+//
+// Rebuilt as a typographic index rather than a grid of icon tiles.
+//
+// The previous version gave each entry a ~176px gradient block with a
+// centred line icon and a number badge. Four of them stacked roughly
+// 700px of decoration directly above the only parts of this page that
+// carry evidence — the Moniteur issues and the recent texts. A landing
+// page for a legal corpus is persuasive in proportion to how much
+// corpus it shows, and an icon of a bank is not corpus.
+//
+// So: hairline-ruled rows, numbers in tabular figures instead of icons,
+// and a hover state that reuses the reader's own active-row language
+// (Lavender surface + 2px Electric left rule) so the homepage and the
+// law reader read as one system.
 
 import Link from 'next/link'
-import { ArrowRight, BookOpen, Landmark, Scale, HelpCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { getT } from '@/i18n/server'
 
-const CARDS = [
+const ENTRIES = [
   {
     key: 'constitutions' as const,
     href: '/lois?category=constitution',
-    Icon: Landmark,
-    accent: 'from-primary to-blue-900',
     number: '01',
   },
-  {
-    key: 'codes' as const,
-    href: '/lois?category=code',
-    Icon: BookOpen,
-    accent: 'from-primary to-slate-800',
-    number: '02',
-  },
-  {
-    key: 'lois' as const,
-    href: '/lois?category=loi',
-    Icon: Scale,
-    accent: 'from-slate-800 to-primary',
-    number: '03',
-  },
-  {
-    key: 'aide' as const,
-    href: '/a-propos',
-    Icon: HelpCircle,
-    accent: 'from-slate-700 to-slate-900',
-    number: '04',
-  },
+  { key: 'codes' as const, href: '/lois?category=code', number: '02' },
+  { key: 'lois' as const, href: '/lois?category=loi', number: '03' },
+  { key: 'aide' as const, href: '/a-propos', number: '04' },
 ]
 
 export default async function ExplorerSection() {
   const t = await getT()
 
   return (
-    <section className="relative w-full bg-white dark:bg-slate-950 py-16 lg:py-24 border-t border-slate-100 dark:border-slate-800">
+    <section className="relative w-full bg-background py-16 lg:py-20 border-t border-border">
       <div className="container">
         <SectionHeading title={t('home.explorer.eyebrow')} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
-          {CARDS.map((card) => (
+        {/* One rule above the first row, then one under each: the list
+            reads as a table of contents, not a set of cards. */}
+        <div className="border-t border-border">
+          {ENTRIES.map((entry) => (
             <Link
-              key={card.key}
-              href={card.href}
+              key={entry.key}
+              href={entry.href}
               className={cn(
-                'group relative flex flex-col rounded-lg overflow-hidden',
-                'border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900',
-                'hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg',
-                'hover:-translate-y-1 transition-all duration-300',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2',
+                'group relative flex items-baseline gap-5 sm:gap-8',
+                'border-b border-border border-l-2 border-l-transparent',
+                'py-5 sm:py-6 pl-4 pr-3 sm:pr-4',
+                'transition-colors hover:bg-lavender hover:border-l-primary',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               )}
             >
-              {/* Icon header — gradient background with centered icon */}
-              <div
-                className={cn(
-                  'relative flex items-center justify-center h-40 sm:h-44',
-                  'bg-gradient-to-br',
-                  card.accent,
-                )}
-              >
-                {/* Subtle grid texture */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:20px_20px]" />
-                <card.Icon className="relative w-10 h-10 text-white/90 group-hover:scale-110 transition-transform duration-300" />
-                {/* Number badge */}
-                <span className="absolute top-4 right-4 text-[10px] font-bold tracking-widest text-white/40 uppercase">
-                  {card.number}
-                </span>
-              </div>
+              <span className="shrink-0 tabular-nums text-sm font-bold tracking-widest text-muted-foreground group-hover:text-primary transition-colors">
+                {entry.number}
+              </span>
 
-              {/* Amber accent line */}
-              <div className="h-[2px] w-full bg-amber-400" />
-
-              {/* Text content */}
-              <div className="flex flex-col flex-1 p-6">
-                <h3 className="text-base lg:text-lg font-bold text-slate-900 dark:text-slate-100 leading-tight">
-                  {t(`home.explorer.cards.${card.key}.title`)}
-                </h3>
-                <p className="mt-2.5 text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
-                  {t(`home.explorer.cards.${card.key}.description`)}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  Explorer
-                  <ArrowRight className="w-3 h-3" />
+              <span className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
+                <span className="sm:w-[15rem] sm:shrink-0 text-base lg:text-lg font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
+                  {t(`home.explorer.cards.${entry.key}.title`)}
                 </span>
-              </div>
+                <span className="flex-1 text-sm leading-6 text-muted-foreground">
+                  {t(`home.explorer.cards.${entry.key}.description`)}
+                </span>
+              </span>
+
+              <ArrowRight
+                aria-hidden
+                className="shrink-0 self-center w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all"
+              />
             </Link>
           ))}
         </div>
