@@ -54,21 +54,37 @@ export default function HeroSection() {
   const taglineBody = endsWithStop ? tagline.slice(0, -1) : tagline
 
   return (
-    <section className="relative w-full overflow-hidden border-b border-border bg-background pt-20">
-      {/* Backdrop. Held at a watermark's strength: the darkest pixel of
-          the photograph lands around 8% of its own value over paper, so
-          the image gives the band a subject without entering the tonal
-          range the headline occupies. */}
-      <div aria-hidden className="absolute inset-0 z-0">
+    <section className="relative w-full overflow-hidden border-b border-border bg-background pt-20 md:min-h-screen">
+      {/* Backdrop, as on the production hero: the photograph runs at
+          full width and a horizontal wash is laid over it, opaque from
+          24% to 70% and transparent at both edges. The coat of arms on
+          the left and Lady Justice on the right stay visible, while the
+          middle is continuous paper for the headline and the search
+          control. Hidden below md — the centred text column would sit
+          straight on the image, and the file is never fetched there. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-0 hidden select-none overflow-hidden md:block"
+      >
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-[0.16] dark:opacity-[0.20]"
+          className="absolute inset-0 bg-cover bg-center opacity-[0.18]"
           style={{ backgroundImage: 'url(/hero-bg.webp)' }}
         />
+        {/* The wash is painted from --background rather than a literal
+            white so it follows the theme; a hardcoded white would leave
+            a bright slab across the dark hero. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, transparent 0%, transparent 4%, hsl(var(--background)) 16%, hsl(var(--background)) 84%, transparent 96%, transparent 100%)',
+          }}
+        />
         {/* Settle the lower edge into the next section. */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
       </div>
 
-      <div className="container relative z-10 mx-auto flex flex-col items-center px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+      <div className="container relative z-10 mx-auto flex flex-col items-center px-4 py-14 sm:px-6 sm:py-20 md:min-h-[calc(100vh-5rem)] md:justify-center lg:px-8 lg:py-28">
         <h1 className="max-w-[20ch] text-balance text-center text-4xl font-black leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:max-w-none lg:text-[4.25rem]">
           {taglineBody}
           {endsWithStop && <span className="text-national">.</span>}
