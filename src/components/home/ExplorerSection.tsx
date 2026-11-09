@@ -51,7 +51,7 @@ export default async function ExplorerSection() {
               key={entry.key}
               href={entry.href}
               className={cn(
-                'group relative flex items-baseline gap-5 sm:gap-8',
+                'group relative flex min-h-[5.25rem] items-center gap-5 sm:gap-8',
                 'border-b border-border',
                 'py-5 sm:py-6 pl-4 pr-3 sm:pr-4',
                 // Hover is the Lavender surface alone. A coloured
@@ -61,11 +61,11 @@ export default async function ExplorerSection() {
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               )}
             >
-              <span className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
+              <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-8">
                 <span className="sm:w-[15rem] sm:shrink-0 text-base lg:text-lg font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
                   {t(`home.explorer.cards.${entry.key}.title`)}
                 </span>
-                <span className="flex-1 text-sm leading-6 text-muted-foreground">
+                <span className="flex-1 truncate text-sm leading-6 text-muted-foreground">
                   {t(`home.explorer.cards.${entry.key}.description`)}
                 </span>
               </span>

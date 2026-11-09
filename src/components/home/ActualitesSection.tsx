@@ -4,7 +4,7 @@
 // against `/api/v1/legal-texts?sort=recently_updated` is gone.
 
 import Link from 'next/link'
-import { ArrowRight, Calendar, FileText } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { listTexts, type LegalTextListItem } from '@/lib/api/endpoints'
 import { getT } from '@/i18n/server'
@@ -40,7 +40,7 @@ export default async function ActualitesSection() {
   }
 
   return (
-    <section className="relative w-full bg-slate-50/40 dark:bg-slate-950 py-16 lg:py-20 border-t border-slate-100 dark:border-slate-800">
+    <section className="relative w-full bg-background py-16 lg:py-20 border-t border-border">
       <div className="container">
         <SectionHeading
           eyebrow={t('home.actualites.eyebrow')}
@@ -57,48 +57,40 @@ export default async function ActualitesSection() {
           }
         />
 
+        {/* A list, not a grid. These are dated records of what changed
+            in the corpus — a reader scans them top-to-bottom for a date
+            and a title, which is exactly what a ruled list is for. */}
         {items.length === 0 ? (
           <p className="text-sm text-slate-500 dark:text-slate-400 italic">{t('home.actualites.empty')}</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
+          <div className="animate-in fade-in slide-in-from-bottom-2 border-t border-border duration-500">
             {items.map((it) => {
               const title =
                 lang === 'ht' && it.title_ht ? it.title_ht : it.title_fr
-              const desc =
-                lang === 'ht' && it.description_ht
-                  ? it.description_ht
-                  : it.description_fr
               return (
                 <Link
                   key={it.slug}
                   href={`/loi/${it.slug}`}
-                  className="group flex flex-col h-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:p-6 transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md hover:-translate-y-0.5"
+                  className="group flex items-center gap-4 border-b border-border py-4 pl-4 pr-3 transition-colors hover:bg-lavender sm:gap-6 sm:pr-4"
                 >
-                  <div className="flex items-center gap-2 mb-3">
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${categoryBadgeClass(it.category)}`}
-                    >
-                      {categoryLabel(it.category, lang)}
-                    </span>
-                    <FileText className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-                  </div>
-                  <h3 className="text-base lg:text-[15px] font-bold text-primary mb-2 leading-snug line-clamp-2">
+                  <span className="inline-flex shrink-0 items-center bg-lavender px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
+                    {categoryLabel(it.category, lang)}
+                  </span>
+
+                  <span className="min-w-0 flex-1 truncate text-[15px] font-medium leading-6 text-foreground transition-colors group-hover:text-primary">
                     {title}
-                  </h3>
-                  {desc && (
-                    <p className="text-xs lg:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3 mb-3">
-                      {desc}
-                    </p>
-                  )}
+                  </span>
+
                   {(it.updated_at || it.publication_date) && (
-                    <div className="mt-auto flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
-                      <Calendar className="w-3 h-3" />
-                      {formatDate(
-                        it.updated_at ?? it.publication_date,
-                        lang,
-                      )}
-                    </div>
+                    <span className="hidden shrink-0 text-right text-[13px] font-medium tabular-nums text-muted-foreground sm:block sm:w-32">
+                      {formatDate(it.updated_at ?? it.publication_date, lang)}
+                    </span>
                   )}
+
+                  <ArrowRight
+                    aria-hidden
+                    className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary"
+                  />
                 </Link>
               )
             })}
