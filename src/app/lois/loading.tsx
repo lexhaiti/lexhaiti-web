@@ -24,7 +24,7 @@ export default function Loading() {
           {Array.from({ length: 9 }).map((_, i) => (
             <div
               key={i}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 p-5 space-y-3"
+              className="rounded-lg border border-slate-200 dark:border-slate-800 p-5 space-y-3"
             >
               <div className="h-4 w-20 bg-slate-100 dark:bg-slate-800/60 rounded animate-pulse" />
               <div className="h-5 w-full bg-slate-200 dark:bg-slate-800 rounded animate-pulse" />

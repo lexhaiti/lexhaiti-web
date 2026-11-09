@@ -195,7 +195,7 @@ export default function EditorialAmendPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-slate-700 dark:text-slate-200">
             {isFr
               ? 'Cette page est réservée aux éditeurs connectés.'
@@ -271,7 +271,7 @@ export default function EditorialAmendPage() {
         </section>
 
         {/* Amendments JSON */}
-        <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+        <section className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
@@ -469,7 +469,7 @@ function LawPicker({
   }, [])
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2">
+    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2">
       <label className="block text-xs font-bold uppercase tracking-widest text-primary/65">
         {label}
       </label>
@@ -574,7 +574,7 @@ function ResultPanel({
   const appliedDup = result.applied.filter((a) => a.already_applied)
 
   return (
-    <div className="rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-500/10 p-5 space-y-3">
+    <div className="rounded-lg border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-500/10 p-5 space-y-3">
       <div className="flex items-center gap-2">
         <Check className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
         <h3 className="text-sm font-bold text-emerald-900 dark:text-emerald-200">

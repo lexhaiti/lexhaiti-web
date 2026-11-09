@@ -142,7 +142,7 @@ const STATUS_PILL: Record<
 > = {
   in_force: {
     label: { fr: 'En vigueur', ht: 'An vigè' },
-    cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    cls: 'bg-lavender text-primary border-primary/30',
   },
   abrogated: {
     label: { fr: 'Abrogé', ht: 'Abwoje' },
@@ -1264,7 +1264,7 @@ export default function ArticleViewer({
             ) : (
               <div
                 className={cn(
-                  'max-w-none text-base lg:text-lg leading-relaxed legal-article',
+                  'max-w-none font-[family-name:var(--font-source-serif-4)] text-[17px] lg:text-lg leading-[1.7] legal-article',
                   strikeThrough
                     ? 'text-slate-400 line-through decoration-slate-400/70'
                     : 'text-gray-800 dark:text-slate-200',
@@ -1586,7 +1586,7 @@ export default function ArticleViewer({
             onClick={onPrevious}
             disabled={!hasPrevious}
             aria-label={currentLang === 'fr' ? 'Article précédent' : 'Atik anvan'}
-            className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-2xl"
+            className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-lg"
           >
             <ChevronLeft className="w-4 h-4 sm:mr-2 group-hover:-translate-x-1 transition-transform" />
             <span className="hidden sm:inline text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-slate-400">
@@ -1611,7 +1611,7 @@ export default function ArticleViewer({
             onClick={onNext}
             disabled={!hasNext}
             aria-label={currentLang === 'fr' ? 'Article suivant' : 'Atik apre'}
-            className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-2xl"
+            className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-lg"
           >
             <span className="hidden sm:inline text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-slate-400">
               {currentLang === 'fr' ? 'Article suivant' : 'Atik apre'}

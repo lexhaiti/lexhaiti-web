@@ -258,7 +258,7 @@ export default function NewLegalTextPage() {
           errors={errors}
         />
 
-        <div className="mt-6 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
+        <div className="mt-6 rounded-lg bg-white shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
           {activeTab === 'identity' && (
             <IdentitySection
               draft={draft}

@@ -187,7 +187,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
       )}
 
       {rows && rows.length > 0 && (
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <ul className="divide-y divide-slate-100 dark:divide-slate-800 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
           {rows.map((r) => {
             const kindMeta = CHANGE_KIND_LABEL[r.change_kind] ?? {
               fr: r.change_kind,

@@ -153,7 +153,7 @@ export default async function NotFound() {
               <Link
                 key={href}
                 href={href}
-                className="group flex flex-col items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                className="group flex flex-col items-center gap-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white transition-colors">
                   <Icon className="w-4 h-4" />

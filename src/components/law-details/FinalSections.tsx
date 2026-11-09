@@ -227,7 +227,7 @@ function SectionBlock({
   return (
     <div
       className={cn(
-        'group rounded-xl border bg-white dark:bg-slate-900 transition-all duration-200 overflow-hidden',
+        'group rounded-lg border bg-white dark:bg-slate-900 transition-all duration-200 overflow-hidden',
         expanded
           ? 'border-slate-200 dark:border-slate-700 shadow-sm'
           : 'border-slate-200/80 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-sm',

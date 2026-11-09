@@ -52,7 +52,7 @@ export function DecisionListItem({ decision }: Props) {
     >
       <article
         className={cn(
-          'relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900',
+          'relative overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900',
           'transition-all duration-300',
           'hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5',
         )}

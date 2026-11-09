@@ -158,7 +158,7 @@ export function DecisionTOC({ entries }: Props) {
           onClick={() => setMobileOpen((v) => !v)}
           aria-expanded={mobileOpen}
           className={cn(
-            'flex w-full items-center justify-between rounded-xl border bg-white dark:bg-slate-900 px-4 py-3 text-left transition-colors',
+            'flex w-full items-center justify-between rounded-lg border bg-white dark:bg-slate-900 px-4 py-3 text-left transition-colors',
             mobileOpen
               ? 'border-primary/30 bg-primary/[0.03] dark:bg-primary/10'
               : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800',
@@ -187,7 +187,7 @@ export function DecisionTOC({ entries }: Props) {
               }}
               style={{ overflow: 'hidden' }}
             >
-              <div className="mt-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2">
+              <div className="mt-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2">
                 {list}
               </div>
             </motion.nav>

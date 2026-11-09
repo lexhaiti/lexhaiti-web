@@ -687,7 +687,7 @@ export function MoniteurIssueEditorPanel({
         )}
 
         {issue && issue.entries.length === 0 && !parsing && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50/50 px-6 py-10 text-center text-sm text-slate-600">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/50 px-6 py-10 text-center text-sm text-slate-600">
             {t('editorial.moniteur.review.subtitleNoCandidates')}
           </div>
         )}
@@ -704,7 +704,7 @@ export function MoniteurIssueEditorPanel({
               <article
                 key={c.id}
                 className={cn(
-                  'rounded-xl border bg-white p-6 lg:p-7 border-slate-200',
+                  'rounded-lg border bg-white p-6 lg:p-7 border-slate-200',
                   // Subtle visual demotion for accepted/rejected rows
                   // (keeps focus on pending ones) without locking them
                   // out — the Modifier button below still works.

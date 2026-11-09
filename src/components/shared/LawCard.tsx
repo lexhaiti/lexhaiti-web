@@ -151,7 +151,7 @@ export function LawCard(props: Props) {
         <div
           style={activeStyle}
           className={cn(
-            'relative overflow-hidden rounded-xl bg-white dark:bg-slate-900 transition-all duration-300',
+            'relative overflow-hidden rounded-lg bg-white dark:bg-slate-900 transition-all duration-300',
             'border border-gray-100 dark:border-slate-800 hover:border-[var(--card-theme-medium)]',
             'shadow-sm hover:shadow-md hover:shadow-[var(--card-theme-light)]',
             'hover:-translate-y-0.5',
@@ -317,7 +317,7 @@ export function LawCard(props: Props) {
       <div
         style={activeStyle}
         className={cn(
-          'relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-white dark:bg-slate-900 transition-all duration-500',
+          'relative flex h-full flex-col justify-between overflow-hidden rounded-lg bg-white dark:bg-slate-900 transition-all duration-500',
           'border border-gray-100 dark:border-slate-800 hover:border-[var(--card-theme-medium)]',
           'shadow-sm hover:shadow-xl hover:shadow-[var(--card-theme-light)]',
           'hover:-translate-y-1',

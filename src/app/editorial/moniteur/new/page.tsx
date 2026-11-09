@@ -221,7 +221,7 @@ export default function NewMoniteurPage() {
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-8 lg:py-10">
         <TabStrip active={active} onChange={setActive} errors={errors} />
 
-        <div className="mt-6 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
+        <div className="mt-6 rounded-lg bg-white shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
           {active === 'identity' && (
             <IdentitySection
               issue={issue}
@@ -899,7 +899,7 @@ function QuickCreateLegalTextModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl bg-white rounded-xl shadow-2xl my-8"
+        className="relative w-full max-w-xl bg-white rounded-lg shadow-2xl my-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
@@ -991,7 +991,7 @@ function QuickCreateLegalTextModal({
             </div>
           )}
         </div>
-        <div className="flex items-center justify-end gap-2 px-6 py-3 border-t border-slate-200 bg-slate-50 dark:bg-slate-800/60 rounded-b-xl">
+        <div className="flex items-center justify-end gap-2 px-6 py-3 border-t border-slate-200 bg-slate-50 dark:bg-slate-800/60 rounded-b-lg">
           <button
             type="button"
             onClick={onClose}

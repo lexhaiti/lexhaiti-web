@@ -77,7 +77,7 @@ export default function AnalyticsPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-slate-700 dark:text-slate-200">
             {L(
               'Cette page est réservée aux éditeurs connectés.',
@@ -176,7 +176,7 @@ export default function AnalyticsPage() {
         {err && <ErrorBanner>{err}</ErrorBanner>}
 
         {!err && initialLoading && (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-slate-500 dark:text-slate-400 text-center">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-slate-500 dark:text-slate-400 text-center">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {L('Chargement des statistiques…', 'Ap chaje estatistik yo…')}
           </div>
@@ -224,7 +224,7 @@ export default function AnalyticsPage() {
                   )}
                 />
               ) : (
-                <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+                <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
                   <table className="w-full text-sm">
                     <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                       <tr>
@@ -347,7 +347,7 @@ function StatTile({
   icon: React.ComponentType<{ className?: string }>
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
       <div className="flex items-center justify-between">
         <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
           {label}
@@ -448,7 +448,7 @@ function SearchTable({
   }
   return (
     <div
-      className={`overflow-hidden rounded-xl border ${
+      className={`overflow-hidden rounded-lg border ${
         attention
           ? 'border-amber-200 dark:border-amber-500/30'
           : 'border-slate-200 dark:border-slate-800'

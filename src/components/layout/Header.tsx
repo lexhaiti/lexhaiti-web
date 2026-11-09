@@ -316,7 +316,7 @@ export default function Header() {
               aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="xl:hidden h-11 w-11 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400"
+              className="xl:hidden h-11 w-11 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400"
               onClick={() => setMobileOpen(true)}
             >
               <AnimatedHamburger isOpen={mobileOpen} />
@@ -432,7 +432,7 @@ function MobileMenuItem({
         href={item.href}
         onClick={closeMenu}
         className={cn(
-          'group relative block rounded-xl px-4 py-3.5',
+          'group relative block rounded-lg px-4 py-3.5',
           'text-base font-semibold text-slate-800 dark:text-slate-200',
           'border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900',
           'shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
@@ -454,7 +454,7 @@ function MobileMenuItem({
   return (
     <div
       className={cn(
-        'rounded-xl border bg-white dark:bg-slate-900 overflow-hidden',
+        'rounded-lg border bg-white dark:bg-slate-900 overflow-hidden',
         'transition-all duration-200',
         isOpen
           ? 'border-red-200 dark:border-red-900/50 shadow-[0_6px_16px_-8px_rgba(220,38,38,0.18)]'

@@ -63,7 +63,7 @@ export function MoyenAccordion({ moyen, defaultOpen = false }: Props) {
   return (
     <div
       className={cn(
-        'rounded-xl border bg-white dark:bg-slate-900 overflow-hidden transition-all duration-200',
+        'rounded-lg border bg-white dark:bg-slate-900 overflow-hidden transition-all duration-200',
         isOpen
           ? 'border-primary/30 shadow-[0_6px_16px_-8px_rgba(13,27,76,0.12)]'
           : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700',

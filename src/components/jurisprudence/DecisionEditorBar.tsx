@@ -286,7 +286,7 @@ export function DecisionEditorBar({
           </div>
 
           {showCommentBox && (
-            <div className="animate-in fade-in slide-in-from-top-2 duration-300 mt-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="animate-in fade-in slide-in-from-top-2 duration-300 mt-3 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-3">
               <Textarea
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}

@@ -73,7 +73,7 @@ export function MoniteurIssueCard({
     <Link
       href={target}
       className={cn(
-        'group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800',
+        'group flex flex-col rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800',
         'hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)]',
         'transition-all duration-200 overflow-hidden h-full',
         className,

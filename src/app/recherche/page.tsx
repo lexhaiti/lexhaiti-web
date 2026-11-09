@@ -103,9 +103,9 @@ function MoniteurCard({
   return (
     <Link
       href={`/moniteur/${moniteurIssueSlug(issue)}`}
-      className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-slate-700/80 dark:bg-slate-900 dark:hover:border-slate-600"
+      className="group flex items-center gap-4 rounded-lg border border-slate-200/80 bg-white p-5 transition-all hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-slate-700/80 dark:bg-slate-900 dark:hover:border-slate-600"
     >
-      <div className="flex-shrink-0 p-3 rounded-xl bg-primary/5 border border-primary/10 text-primary dark:bg-primary/10">
+      <div className="flex-shrink-0 p-3 rounded-lg bg-primary/5 border border-primary/10 text-primary dark:bg-primary/10">
         <Newspaper className="w-6 h-6" />
       </div>
       <div className="min-w-0 flex-1">
@@ -160,9 +160,9 @@ function ArticleHitCard({
   return (
     <Link
       href={`/loi/${hit.text_slug}?view=article&article=${encodeURIComponent(num)}`}
-      className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-slate-700/80 dark:bg-slate-900 dark:hover:border-slate-600"
+      className="group flex items-center gap-4 rounded-lg border border-slate-200/80 bg-white p-5 transition-all hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-slate-700/80 dark:bg-slate-900 dark:hover:border-slate-600"
     >
-      <div className="flex-shrink-0 p-3 rounded-xl bg-primary/5 border border-primary/10 text-primary dark:bg-primary/10">
+      <div className="flex-shrink-0 p-3 rounded-lg bg-primary/5 border border-primary/10 text-primary dark:bg-primary/10">
         <Hash className="w-6 h-6" />
       </div>
       <div className="min-w-0 flex-1">

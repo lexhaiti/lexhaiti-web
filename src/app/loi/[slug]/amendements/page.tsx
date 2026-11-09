@@ -534,7 +534,7 @@ function StatTile({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'rounded-xl border px-4 py-3 flex items-center gap-3 text-left transition-all',
+        'rounded-lg border px-4 py-3 flex items-center gap-3 text-left transition-all',
         active ? activeColorCls : colorCls,
       )}
     >
@@ -739,7 +739,7 @@ function ModifiedCard({
   const PillIcon = pill.icon
 
   return (
-    <article className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+    <article className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
       <header className="flex items-baseline justify-between gap-4 px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/40">
         <div className="flex items-baseline gap-3 flex-wrap min-w-0">
           <h3 className="text-lg lg:text-xl font-bold text-primary">

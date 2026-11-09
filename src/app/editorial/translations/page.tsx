@@ -60,7 +60,7 @@ export default function TranslationWorklistPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-slate-700 dark:text-slate-200">
             {isFr
               ? 'Cette page est réservée aux éditeurs connectés.'
@@ -128,11 +128,11 @@ export default function TranslationWorklistPage() {
       {err && <ErrorBanner>{err}</ErrorBanner>}
 
       {items === null ? (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center">
           <Loader2 className="inline w-6 h-6 animate-spin text-slate-300 dark:text-slate-600" />
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-600 dark:text-slate-300">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-600 dark:text-slate-300">
           {isFr
             ? 'Aucun texte dans cette catégorie.'
             : 'Pa gen tèks nan kategori sa a.'}
@@ -142,7 +142,7 @@ export default function TranslationWorklistPage() {
           {items.map((it) => (
             <li
               key={it.id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-primary/30 transition-colors"
+              className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-primary/30 transition-colors"
             >
               <div className="flex items-center gap-4">
                 <div className="flex-1 min-w-0">

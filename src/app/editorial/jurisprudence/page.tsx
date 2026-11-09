@@ -187,7 +187,7 @@ export default function EditorialJurisprudencePage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-slate-700 dark:text-slate-200">
             {t('decisionEditor.list.requiresEditor')}
           </p>
@@ -311,13 +311,13 @@ export default function EditorialJurisprudencePage() {
 
         {/* Error / loading / empty */}
         {error && (
-          <div className="rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-300">
+          <div className="rounded-lg border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-300">
             {error}
           </div>
         )}
 
         {items === null && !error && (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {t('decisionEditor.list.loading')}
           </div>
@@ -331,7 +331,7 @@ export default function EditorialJurisprudencePage() {
 
         {/* Rows */}
         {items && items.length > 0 && (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
             {items.map((d) => {
               const status =
                 (d.editorial_status as EditorialStatus | undefined) ?? 'draft'

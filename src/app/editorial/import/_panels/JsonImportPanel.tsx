@@ -384,7 +384,7 @@ export default function JsonImportPanel() {
     <div className="py-2 lg:py-4 w-full">
       <div className="space-y-6">
         {/* Help block — covers BOTH shapes + the detection rule. */}
-        <div className="rounded-xl border border-amber-200 bg-amber-50/40 px-5 py-4 text-sm text-amber-900">
+        <div className="rounded-lg border border-amber-200 bg-amber-50/40 px-5 py-4 text-sm text-amber-900">
           <p className="font-semibold mb-2 flex items-center gap-2">
             <Braces className="w-4 h-4" />
             {isFr ? 'Mode développeur — deux formes acceptées' : 'Mòd devlopè — de fòm aksepte'}
@@ -530,7 +530,7 @@ export default function JsonImportPanel() {
         {/* Success card — branches on the created shape so the
             "go review" link points at the right page. */}
         {phase === 'done' && created && (
-          <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 px-5 py-4">
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50/40 px-5 py-4">
             <p className="text-sm font-bold text-emerald-900 mb-2 flex items-center gap-2">
               <Check className="w-4 h-4" />
               {isFr ? 'Importé avec succès' : 'Enpòte avèk siksè'}

@@ -87,7 +87,7 @@ export function Dropzone({
   return (
     <div className={className}>
       {showSummary ? (
-        <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/40 px-4 py-3">
+        <div className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50/40 px-4 py-3">
           <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             {fileSelectedLabel && (
@@ -127,7 +127,7 @@ export function Dropzone({
             onFiles(e.dataTransfer.files)
           }}
           className={cn(
-            'flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 cursor-pointer transition-colors',
+            'flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-6 py-10 cursor-pointer transition-colors',
             dragOver
               ? 'border-primary bg-primary/5'
               : error

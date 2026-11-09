@@ -77,7 +77,7 @@ export function CitedArticleLink({ citation, className }: Props) {
   )
 
   const baseCls = cn(
-    'group block rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4',
+    'group block rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4',
     'transition-all duration-200',
     isLinked && 'hover:border-primary/30 hover:shadow-sm hover:-translate-y-0.5',
     className,

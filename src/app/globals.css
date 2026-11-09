@@ -57,48 +57,52 @@ button:focus-visible {
 
     :root {
         /* Deep Legal Navy - Primary */
-        --background: 210 20% 98%;
-        --foreground: 222 47% 11%;
+        --background: 0 0% 100%;
+        --foreground: 240 5% 4%;
 
         /* Card surfaces */
         --card: 0 0% 100%;
-        --card-foreground: 222 47% 11%;
+        --card-foreground: 240 5% 4%;
 
         /* Popover */
         --popover: 0 0% 100%;
-        --popover-foreground: 222 47% 11%;
+        --popover-foreground: 240 5% 4%;
 
         /* Primary — Deep navy. Exact match for the brand's #0D1B4C
            (was "229 70% 18%" — visually identical but ~1% off; pinning
            to the canonical hex so `bg-primary` matches `bg-[#0D1B4C]`
            pixel-for-pixel during the migration). */
-        --primary: 229 71% 17%;
-        --primary-foreground: 45 100% 96%;
+        --primary: 241 100% 45%;
+        --primary-foreground: 0 0% 100%;
 
         /* Secondary - Soft Blue Gray */
-        --secondary: 214 32% 91%;
-        --secondary-foreground: 222 47% 11%;
+        --secondary: 242 100% 93%;
+        --secondary-foreground: 240 5% 4%;
 
         /* Muted */
-        --muted: 210 40% 96%;
-        --muted-foreground: 215 16% 47%;
+        --muted: 240 10% 96%;
+        --muted-foreground: 240 6% 38%;
 
         /* Accent - Soft Slate (dropdown hovers, interactive highlights) */
-        --accent: 214 20% 94%;
-        --accent-foreground: 222 47% 11%;
+        --accent: 242 100% 93%;
+        --accent-foreground: 240 5% 4%;
 
         /* Teal for interactive elements */
         --teal: 174 72% 40%;
         --teal-foreground: 0 0% 100%;
 
         /* Destructive */
-        --destructive: 0 84% 60%;
+        --destructive: 349 86% 44%;
         --destructive-foreground: 0 0% 100%;
 
         /* Border & Input */
-        --border: 214 32% 91%;
-        --input: 214 32% 91%;
-        --ring: 229 70% 18%;
+        --border: 240 6% 80%;
+        --input: 240 6% 80%;
+        --ring: 241 100% 45%;
+        --lavender: 242 100% 93%;
+        /* Ayiti Dijital "Ground". Large dark surfaces use this, never
+           --primary: Electric is reserved for actions, links and focus. */
+        --ground: 240 20% 5%;
 
         /* Chart colors */
         --chart-1: 229 70% 18%;
@@ -118,7 +122,8 @@ button:focus-visible {
         --sidebar-ring: 229 70% 18%;
 
         /* Custom tokens */
-        --radius: 0.625rem;
+        /* Zero. The Ayiti Dijital system is square-cornered throughout. */
+        --radius: 0rem;
         --navy-dark: 229 70% 12%;
         --gold-light: 45 100% 96%;
         --gradient-hero: linear-gradient(135deg, hsl(229 70% 18%) 0%, hsl(229 60% 25%) 50%, hsl(174 72% 35%) 100%);
@@ -130,41 +135,43 @@ button:focus-visible {
     }
 
     .dark {
-        --background: 222 47% 8%;
-        --foreground: 210 40% 98%;
+        --background: 240 20% 5%;
+        --foreground: 0 0% 100%;
 
-        --card: 222 47% 11%;
-        --card-foreground: 210 40% 98%;
+        --card: 240 15% 8%;
+        --card-foreground: 0 0% 100%;
 
-        --popover: 222 47% 11%;
-        --popover-foreground: 210 40% 98%;
+        --popover: 240 15% 8%;
+        --popover-foreground: 0 0% 100%;
 
         /* Brighter blue in dark mode: the previous 50% lightness
            (#2647D9) only reached ~2.8:1 on the near-black dark
            background — too low for text-primary headings, links and
            accents. 62% lifts text-primary to a readable contrast while
            bg-primary buttons (white text) stay legible. */
-        --primary: 229 75% 62%;
+        --primary: 243 100% 69%;
         --primary-foreground: 0 0% 100%;
 
-        --secondary: 217 33% 17%;
-        --secondary-foreground: 210 40% 98%;
+        --secondary: 240 15% 14%;
+        --secondary-foreground: 0 0% 100%;
 
-        --muted: 217 33% 17%;
-        --muted-foreground: 215 20% 65%;
+        --muted: 240 12% 14%;
+        --muted-foreground: 240 8% 70%;
 
-        --accent: 217 33% 20%;
-        --accent-foreground: 210 40% 98%;
+        --accent: 240 15% 16%;
+        --accent-foreground: 0 0% 100%;
 
         --teal: 174 72% 50%;
         --teal-foreground: 222 47% 11%;
 
-        --destructive: 0 62% 50%;
+        --destructive: 349 86% 54%;
         --destructive-foreground: 0 0% 100%;
 
-        --border: 217 33% 17%;
-        --input: 217 33% 17%;
-        --ring: 229 70% 50%;
+        --border: 240 10% 18%;
+        --input: 240 10% 18%;
+        --ring: 243 100% 69%;
+        --lavender: 243 40% 22%;
+        --ground: 240 22% 4%;
 
         --sidebar-background: 222 47% 11%;
         --sidebar-foreground: 210 40% 98%;
@@ -190,12 +197,12 @@ button:focus-visible {
 
     body {
         @apply bg-background text-foreground antialiased;
-        font-family: 'DM Sans', system-ui, sans-serif;
+        font-family: 'Albert Sans', system-ui, sans-serif;
         overflow-x: hidden;
     }
 
     h1, h2, h3, h4, h5, h6 {
-        font-family: 'DM Sans', system-ui, sans-serif;
+        font-family: 'Albert Sans', system-ui, sans-serif;
         @apply font-bold tracking-tight;
     }
 

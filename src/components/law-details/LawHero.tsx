@@ -85,11 +85,11 @@ export function LawHero({
   const { t } = useT()
 
   return (
-    <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
+    <div className="relative bg-ground text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
       {/* Background Decorative Elements */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-national/10 blur-[120px] rounded-full pointer-events-none" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
       </div>
 
@@ -115,7 +115,7 @@ export function LawHero({
               const StatusIcon = meta.icon
               return (
                 <Badge
-                  className={`border ${meta.cls} px-4 py-1.5 font-bold uppercase tracking-wider text-[10px] rounded-full`}
+                  className={`border ${meta.cls} px-4 py-1.5 font-bold uppercase tracking-wider text-[10px]`}
                 >
                   <StatusIcon className="w-3 h-3 mr-1.5" />
                   {meta.label[currentLang]}
@@ -294,7 +294,7 @@ export function LawHero({
             {law.amended_by && law.amended_by.length > 0 && (
               <Link
                 href={`/loi/${slug}/amendements`}
-                className="group flex items-center gap-4 text-left rounded-xl -m-2 p-2 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="group flex items-center gap-4 text-left rounded-lg -m-2 p-2 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
                 aria-label={
                   currentLang === 'fr'
                     ? 'Voir les amendements'

@@ -327,7 +327,7 @@ export default function AdvancedSearchPage() {
       <div className="container py-10 lg:py-12">
         <form
           onSubmit={submit}
-          className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-2xl bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6"
+          className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-lg bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6"
         >
           {/* Fonds picker — DropdownMenu with tile grid inside */}
           <div>
@@ -420,7 +420,7 @@ export default function AdvancedSearchPage() {
           </div>
 
           {/* Affiner la recherche — collapsible group */}
-          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
             <button
               type="button"
               onClick={() => setRefineOpen((v) => !v)}
@@ -541,7 +541,7 @@ export default function AdvancedSearchPage() {
       {/* Results — only rendered after the user clicks "Lancer la recherche". */}
       <section className="container pb-12 lg:pb-16">
         {!hasSearched ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 px-6 py-10 text-center">
+          <div className="rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 px-6 py-10 text-center">
             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xl mx-auto">
               {t('searchAdvanced.notSearchedYet')}
             </p>
@@ -800,7 +800,7 @@ function CriteriaRowEditor({
       : 'lg:grid-cols-[minmax(180px,220px)_1fr_minmax(180px,220px)]'
 
   return (
-    <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 sm:p-4">
+    <div className="rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 sm:p-4">
       <div className={cn('grid grid-cols-1 gap-2 items-stretch', gridTemplate)}>
         {/* Operator (link to previous row) — only on rows 2+ */}
         {showOperator && (
@@ -922,7 +922,7 @@ function ResultCard({ text, lang, t, query = '' }: ResultCardProps) {
   // for the title and each individual snippet — clicking a snippet deep-links
   // straight to that article on the detail page via `?article=N`.
   return (
-    <div className="group flex flex-col h-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 transition-all hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md">
+    <div className="group flex flex-col h-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 transition-all hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md">
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         <span
           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${catCls}`}

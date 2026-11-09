@@ -136,7 +136,7 @@ export default function DecisionDetailClient({ decision }: Props) {
                 title={t('jurisprudence.sections.summaryTitle')}
               >
                 {hasHeadnotes && (
-                  <div className="mb-6 rounded-2xl border-l-4 border-amber-400 bg-amber-50/40 dark:bg-amber-500/10 p-5">
+                  <div className="mb-6 rounded-lg border-l-4 border-amber-400 bg-amber-50/40 dark:bg-amber-500/10 p-5">
                     <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
                       {t('jurisprudence.sections.headnotesTitle')}
                     </p>
@@ -201,7 +201,7 @@ export default function DecisionDetailClient({ decision }: Props) {
                 title={t('jurisprudence.sections.dispositifTitle')}
                 intro={t('jurisprudence.sections.dispositifIntro')}
               >
-                <div className="rounded-2xl border border-primary/15 dark:border-primary/30 bg-primary/[0.03] dark:bg-primary/10 p-6">
+                <div className="rounded-lg border border-primary/15 dark:border-primary/30 bg-primary/[0.03] dark:bg-primary/10 p-6">
                   <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-line">
                     {(lang === 'ht' && decision.dispositif_ht) ||
                       decision.dispositif_fr}
@@ -215,7 +215,7 @@ export default function DecisionDetailClient({ decision }: Props) {
                 id="section-magistrates"
                 title={t('jurisprudence.sections.magistratesTitle')}
               >
-                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+                <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
                   <JudgesList judges={decision.judges!} />
                 </div>
               </Section>
@@ -301,7 +301,7 @@ function CollapsibleFullText({ text }: { text: string }) {
   const { t } = useT()
   const [open, setOpen] = useState(false)
   return (
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

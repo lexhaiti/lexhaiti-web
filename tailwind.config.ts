@@ -92,11 +92,17 @@ export default {
         // Never use as a default accent — that's amber-400's job. See
         // docs/DESIGN_SYSTEM.md §2.
         national: '#D21034',
+        // Ayiti Dijital surface used for status and annotation. Replaces the
+        // traffic-light green most legal sites reach for.
+        lavender: 'hsl(var(--lavender))',
+        ground: 'hsl(var(--ground))',
       },
+      // --radius is 0. The old calc(-2px)/calc(-4px) steps would resolve to
+      // negative lengths, so every step now pins to the token itself.
       borderRadius: {
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        md: 'var(--radius)',
+        sm: 'var(--radius)',
       },
       fontFamily: {
         // CSS variables set by next/font in app/layout.tsx — see
@@ -104,7 +110,12 @@ export default {
         // back to the literal family names so the previous
         // ``@import url(...)`` path still works during transition or
         // if a future build skips the next/font wrap.
-        sans: ['var(--font-dm-sans)', 'DM Sans', 'system-ui', 'sans-serif'],
+        sans: [
+          'var(--font-albert-sans)',
+          'Albert Sans',
+          'system-ui',
+          'sans-serif',
+        ],
         serif: [
           'var(--font-source-serif-4)',
           'Source Serif 4',

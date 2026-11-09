@@ -154,7 +154,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
         return (
           <div
             key={y.year}
-            className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
+            className="rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
           >
             {/* Year header */}
             <div className="flex items-center gap-3 px-5 sm:px-6 py-4">

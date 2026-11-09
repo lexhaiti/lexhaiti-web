@@ -777,7 +777,7 @@ function ModifiedByLine({
         // Status pill — mirrors the VersionsPanel green "Version en
         // vigueur depuis le X" chip so the in-force date reads as a
         // status, not a footnote.
-        <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-800 border border-emerald-200">
+        <span className="inline-flex items-center bg-lavender px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary border border-primary/30">
           {isFr
             ? `En vigueur depuis le ${formattedDate}`
             : `An vigè depi ${formattedDate}`}

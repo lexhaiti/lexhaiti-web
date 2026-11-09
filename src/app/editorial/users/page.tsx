@@ -229,7 +229,7 @@ export default function AdminUsersPage() {
   if (!isEditor || !isAdmin) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-2xl">
+        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-2xl">
           <p className="text-sm text-slate-700 dark:text-slate-200 font-semibold mb-1">
             {isFr ? 'Accès restreint' : 'Aksè limite'}
           </p>
@@ -328,7 +328,7 @@ export default function AdminUsersPage() {
         {inviting && (
           <form
             onSubmit={submitInvite}
-            className="animate-in fade-in slide-in-from-top-2 duration-300 rounded-xl border border-amber-300 dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/10 p-5 space-y-3"
+            className="animate-in fade-in slide-in-from-top-2 duration-300 rounded-lg border border-amber-300 dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/10 p-5 space-y-3"
           >
             <p className="text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300">
               {isFr ? 'Nouvel éditeur' : 'Nouvo editè'}
@@ -409,7 +409,7 @@ export default function AdminUsersPage() {
 
         {/* Users table */}
         {filtered === null ? (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-slate-500 dark:text-slate-400 text-center">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-slate-500 dark:text-slate-400 text-center">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {isFr ? 'Chargement…' : 'Chaje…'}
           </div>
@@ -430,7 +430,7 @@ export default function AdminUsersPage() {
             density="compact"
           />
         ) : (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
             <table className="w-full text-sm">
               <thead className="bg-slate-50/60 dark:bg-slate-800/60 text-left text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
                 <tr>

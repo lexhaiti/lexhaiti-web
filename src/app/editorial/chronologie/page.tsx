@@ -318,7 +318,7 @@ export default function ChronologiePage() {
       <Fragment>
         {PageHeader}
         <div className="container py-12">
-          <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+          <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
             <p className="text-sm text-slate-700 dark:text-slate-200">
               {isFr
                 ? 'Cette page est réservée aux éditeurs connectés.'
@@ -336,7 +336,7 @@ export default function ChronologiePage() {
       <div className="container py-8 lg:py-10 space-y-6">
 
       {/* In-force status caveat — central to the editorial brief. */}
-      <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4 flex items-start gap-3">
+      <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4 flex items-start gap-3">
         <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
         <div className="text-sm text-amber-900 dark:text-amber-200">
           <p className="font-semibold mb-1">
@@ -392,7 +392,7 @@ export default function ChronologiePage() {
       )}
 
       {/* Filters */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+      <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
         <div className="flex flex-wrap gap-3 items-end">
           {/* Chapter — the 5 top-level divisions */}
           <div className="flex-1 min-w-[220px]">
@@ -537,11 +537,11 @@ export default function ChronologiePage() {
 
       {/* Result list */}
       {items === null ? (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center">
           <Loader2 className="inline w-6 h-6 animate-spin text-slate-300 dark:text-slate-600" />
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-slate-50/50 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-600 dark:text-slate-300">
+        <div className="rounded-lg border border-slate-200 bg-slate-50/50 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-600 dark:text-slate-300">
           {isFr ? 'Aucune entrée.' : 'Pa gen antre.'}
         </div>
       ) : (
@@ -564,7 +564,7 @@ export default function ChronologiePage() {
             }}
           />
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
             <table className="w-full text-sm">
               <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 <tr>
@@ -730,7 +730,7 @@ function PaginationBar({
   const totalPages = Math.max(1, Math.ceil(total / pageSize))
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5">
       <div className="text-sm text-slate-600 dark:text-slate-300">
         <span className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
           {(offset + 1).toLocaleString()}–

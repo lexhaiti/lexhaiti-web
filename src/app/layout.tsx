@@ -1,6 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from 'next'
-import { DM_Sans, Source_Serif_4 } from 'next/font/google'
+import { Albert_Sans, Source_Serif_4 } from 'next/font/google'
 import NextTopLoader from 'nextjs-toploader'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -15,10 +15,12 @@ import { jsonLdToString } from '@/lib/harvest/jsonld'
 // Google Fonts CSS request. ``swap`` shows a fallback immediately,
 // preventing the FOIT. ``--font-*`` variables are read by the Tailwind
 // fontFamily config (tailwind.config.ts:fontFamily.sans/serif).
-const dmSans = DM_Sans({
+// Albert Sans is the Ayiti Dijital interface face. LexHaïti inherits it
+// unchanged so the two properties read as one family.
+const albertSans = Albert_Sans({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  variable: '--font-dm-sans',
+  variable: '--font-albert-sans',
 })
 const sourceSerif4 = Source_Serif_4({
   subsets: ['latin', 'latin-ext'],
@@ -135,7 +137,7 @@ export default async function RootLayout({
     <html
       lang={language}
       suppressHydrationWarning
-      className={`${dmSans.variable} ${sourceSerif4.variable}`}
+      className={`${albertSans.variable} ${sourceSerif4.variable}`}
     >
       {/* Route-transition progress bar. Pinned EXACTLY on top of the
           red gradient line at the bottom of the fixed nav header

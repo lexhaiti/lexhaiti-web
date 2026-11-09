@@ -291,7 +291,7 @@ export default function LegalTextImportPanel() {
   if (!isEditor) {
     return (
       <div className="py-12">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
             <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
@@ -596,7 +596,7 @@ interface ParsingStateProps {
 
 function ParsingState({ title, help }: ParsingStateProps) {
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-10 text-center">
+    <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 max-w-2xl rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-10 text-center">
       <Loader2 className="w-10 h-10 mx-auto text-primary animate-spin mb-5" />
       <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">{title}</h2>
       <p className="text-sm text-slate-600 dark:text-slate-300 dark:text-slate-600 leading-relaxed max-w-md mx-auto">{help}</p>
@@ -687,7 +687,7 @@ function PreviewState({
   return (
     <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 space-y-6 w-full">
         {/* Header strip */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
           <div className="flex items-start gap-4">
             <CheckCircle2 className="w-6 h-6 text-emerald-600 flex-shrink-0 mt-0.5" />
             <div className="flex-1">
@@ -754,7 +754,7 @@ function PreviewState({
 
         {/* Headings */}
         {result.headings.length > 0 && (
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
             <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 dark:text-slate-500 mb-4">
               {t('editorial.import.legalText.headingsLabel')}
             </h3>
@@ -782,7 +782,7 @@ function PreviewState({
         )}
 
         {/* Articles — editable */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
           <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 dark:text-slate-500 mb-4">
             {t('editorial.import.legalText.articlesLabel')}
             <span className="text-slate-400 dark:text-slate-500 tabular-nums">({result.articles.length})</span>
@@ -912,7 +912,7 @@ function PreviewState({
 
         {/* Warnings */}
         {result.warnings.length > 0 && (
-          <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
+          <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-6">
             <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-800 mb-3">
               <AlertCircle className="w-3.5 h-3.5" />
               {t('editorial.import.legalText.warnings')}

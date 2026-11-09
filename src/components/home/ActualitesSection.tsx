@@ -72,7 +72,7 @@ export default async function ActualitesSection() {
                 <Link
                   key={it.slug}
                   href={`/loi/${it.slug}`}
-                  className="group flex flex-col h-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:p-6 transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md hover:-translate-y-0.5"
+                  className="group flex flex-col h-full rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:p-6 transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md hover:-translate-y-0.5"
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <span

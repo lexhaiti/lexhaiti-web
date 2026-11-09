@@ -154,7 +154,7 @@ function ChooserButton({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'group flex items-start gap-4 rounded-xl border p-5 lg:p-6 text-left',
+        'group flex items-start gap-4 rounded-lg border p-5 lg:p-6 text-left',
         'transition-all duration-200',
         active
           ? 'border-primary bg-primary/[0.04] dark:bg-primary/[0.12] shadow-sm'

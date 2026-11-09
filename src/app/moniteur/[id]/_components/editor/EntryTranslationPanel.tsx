@@ -153,7 +153,7 @@ export function EntryTranslationPanel({
     <section
       className={cn(
         'mt-5 pt-4 border-t border-slate-100',
-        hasPointer && 'bg-emerald-50/30 -mx-6 lg:-mx-7 px-6 lg:px-7 pb-5 rounded-b-xl',
+        hasPointer && 'bg-emerald-50/30 -mx-6 lg:-mx-7 px-6 lg:px-7 pb-5 rounded-b-lg',
       )}
     >
       <header className="flex items-center justify-between gap-3 flex-wrap">

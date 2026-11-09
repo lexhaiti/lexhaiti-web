@@ -183,7 +183,7 @@ export function ThemeToggle({ className }: Props) {
                   onClick={() => handleSelect(opt.value)}
                   onKeyDown={(e) => onRadioKeyDown(e, idx)}
                   className={cn(
-                    'group flex items-center gap-3 rounded-xl border-2 px-4 py-3.5 text-left transition-all',
+                    'group flex items-center gap-3 rounded-lg border-2 px-4 py-3.5 text-left transition-all',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900',
                     isSelected
                       ? 'border-primary bg-primary/5 dark:bg-primary/10 ring-2 ring-primary/20'

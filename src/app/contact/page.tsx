@@ -80,7 +80,7 @@ export default async function Page() {
             <div className="space-y-8">
               {contactInfo.map((info, idx) => (
                 <div key={idx} className="flex items-center gap-6 group">
-                  <div className="p-4 rounded-xl bg-primary/5 border border-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
+                  <div className="p-4 rounded-lg bg-primary/5 border border-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
                     <info.icon className="w-6 h-6" />
                   </div>
                   <div>

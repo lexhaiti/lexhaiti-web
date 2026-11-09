@@ -706,7 +706,7 @@ function SommaireRowEditor({
   // label length — the previous "N° (facultatif)" label wrapped and
   // pushed its input below the others.
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5">
+    <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-5">
       <div className="flex items-center justify-between mb-4">
         <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums">
           #{String(index + 1).padStart(2, '0')}
@@ -1000,7 +1000,7 @@ function StepCard({
   return (
     <section
       className={cn(
-        'rounded-xl border bg-white dark:bg-slate-900 p-6 lg:p-7 transition-colors',
+        'rounded-lg border bg-white dark:bg-slate-900 p-6 lg:p-7 transition-colors',
         done
           ? 'border-emerald-200 bg-emerald-50/30'
           : active

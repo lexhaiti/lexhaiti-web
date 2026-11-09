@@ -170,7 +170,7 @@ export default function HeroSection() {
             so the card lifts off the slate-50 surface but doesn't
             shout. No chip row inside any more; the POPULAIRES row
             below takes that role. */}
-        <div className="mt-6 sm:mt-8 rounded-2xl bg-white dark:bg-slate-900 ring-1 ring-slate-100 dark:ring-slate-800 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18)] px-4 sm:px-6 py-4 sm:py-5">
+        <div className="mt-6 sm:mt-8 rounded-lg bg-white dark:bg-slate-900 ring-1 ring-slate-100 dark:ring-slate-800 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.18)] px-4 sm:px-6 py-4 sm:py-5">
           <label htmlFor="hero-search" className="sr-only">
             {t('home.hero.findLabel')}
           </label>

@@ -351,7 +351,7 @@ export function ChronoTimelinePanel({
       aria-label={
         isFr ? 'Versions dans le temps' : 'Vèsyon yo nan tan'
       }
-      className="mb-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 p-5 scroll-mt-[15rem] sm:scroll-mt-[10rem]"
+      className="mb-6 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 p-5 scroll-mt-[15rem] sm:scroll-mt-[10rem]"
     >
       <header className="flex items-center gap-2 mb-4">
         <CalendarClock className="w-4 h-4 text-primary" aria-hidden />

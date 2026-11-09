@@ -175,7 +175,7 @@ export default function EditorialDashboardPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-slate-700 dark:text-slate-200">
             {isFr
               ? 'Cette page est réservée aux éditeurs connectés.'
@@ -422,7 +422,7 @@ export default function EditorialDashboardPage() {
               {isFr ? 'Dernières modifications' : 'Dènye modifikasyon'}
             </h2>
           </header>
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
             {recentTexts.map((law) => {
               const title =
                 (isFr ? law.title_fr : law.title_ht || law.title_fr) || law.slug
@@ -515,7 +515,7 @@ export default function EditorialDashboardPage() {
             />
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {isFr ? 'Chargement…' : 'Chaje…'}
           </div>
@@ -524,7 +524,7 @@ export default function EditorialDashboardPage() {
 
       {/* Pending pointers callout — only when there are entries to fix */}
       {stats && stats.moniteur_entries_pending_translation > 0 && (
-        <section className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-5">
+        <section className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-5">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300 mb-1">
@@ -591,7 +591,7 @@ export default function EditorialDashboardPage() {
           )}
         </div>
         {lawsByYear === null ? (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {isFr ? 'Chargement…' : 'Chaje…'}
           </div>
@@ -699,7 +699,7 @@ function DashboardCard({
   return (
     <Link
       href={href}
-      className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-primary/30 hover:shadow-md transition-all"
+      className="group rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-primary/30 hover:shadow-md transition-all"
     >
       <div className="flex items-start justify-between mb-3">
         <Icon className="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors" />
@@ -727,7 +727,7 @@ function StatCard({
   return (
     <div
       className={cn(
-        'rounded-xl border bg-white dark:bg-slate-900 p-4',
+        'rounded-lg border bg-white dark:bg-slate-900 p-4',
         accent === 'emerald'
           ? 'border-emerald-100 dark:border-emerald-500/20'
           : accent === 'amber'
@@ -811,7 +811,7 @@ function PipelineCard({
   const bgCls = accent === 'amber' ? 'bg-amber-50/60 dark:bg-amber-500/10' : 'bg-blue-50/60 dark:bg-blue-500/10'
   const countCls = accent === 'amber' ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-500/20' : 'text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-500/20'
   return (
-    <div className={cn('rounded-xl border p-5', borderCls, bgCls)}>
+    <div className={cn('rounded-lg border p-5', borderCls, bgCls)}>
       <div className="flex items-center gap-2 mb-3">
         <Icon className="w-4 h-4 text-slate-500 dark:text-slate-400" />
         <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">{title}</h3>

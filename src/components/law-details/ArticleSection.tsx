@@ -127,7 +127,7 @@ export function ArticleSection({
 
   if (isEditor) {
     return (
-      <div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/40 p-10 text-center">
+      <div className="rounded-lg border border-dashed border-amber-300 bg-amber-50/40 p-10 text-center">
         <FileText className="w-10 h-10 text-amber-500 mx-auto mb-3" />
         <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">
           {currentLang === 'fr'

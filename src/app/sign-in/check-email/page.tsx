@@ -54,7 +54,7 @@ export default async function CheckEmail() {
           </div>
         ) : (
           /* Prod: helpful follow-up info instead of the dev shortcut. */
-          <div className="mt-8 text-left space-y-3 rounded-xl border border-slate-200 bg-white p-5">
+          <div className="mt-8 text-left space-y-3 rounded-lg border border-slate-200 bg-white p-5">
             <div className="flex items-start gap-3">
               <Clock className="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0" />
               <p className="text-xs text-slate-600 leading-relaxed">

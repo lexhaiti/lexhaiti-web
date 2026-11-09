@@ -379,7 +379,7 @@ export function ArticleListView({
   // ─── Empty state ─────────────────────────────────────────────────
   if (filteredArticles.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+      <div className="rounded-lg border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-500 dark:text-slate-400">
         {q
           ? isFr
             ? `Aucun article ne correspond à « ${searchQuery} ».`
@@ -556,7 +556,7 @@ const HeadingBanner = memo(function HeadingBanner({
       className={cn(
         'group/heading w-full text-left flex items-start gap-3 transition-colors',
         'mt-10 mb-4 first:mt-0',
-        'rounded-xl border border-primary/20 dark:border-slate-700 bg-gradient-to-r from-primary/[0.05] to-transparent dark:from-slate-800/60 dark:to-transparent',
+        'rounded-lg border border-primary/20 dark:border-slate-700 bg-gradient-to-r from-primary/[0.05] to-transparent dark:from-slate-800/60 dark:to-transparent',
         'px-4 py-3 hover:border-primary/40 dark:hover:border-slate-600',
       )}
     >
@@ -755,7 +755,7 @@ const ArticleCard = memo(function ArticleCard({
         // not the list wrapper — so a collapsed heading (card not
         // rendered) reserves zero space instead of an intrinsic-size
         // placeholder, which was leaving big gaps between headings.
-        'article-cv group rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6',
+        'article-cv group rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6',
         'transition-shadow hover:shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]',
         // Scroll-margin keeps the article title clear of the sticky
         // header + toolbar (~80px header + ~50px tools row = ~130px)
@@ -851,7 +851,7 @@ const ArticleCard = memo(function ArticleCard({
 
       {body ? (
         <div
-          className="prose prose-sm prose-slate dark:prose-invert max-w-none prose-p:leading-relaxed prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
+          className="prose prose-slate dark:prose-invert max-w-none font-[family-name:var(--font-source-serif-4)] text-[17px] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
           dangerouslySetInnerHTML={{ __html: body }}
         />
       ) : (

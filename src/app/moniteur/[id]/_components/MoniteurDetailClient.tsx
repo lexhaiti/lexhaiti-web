@@ -326,7 +326,7 @@ function SommaireCard({
       style={{ animationDelay: `${index * 40}ms` }}
       className={cn(
         'animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both',
-        'group rounded-2xl border bg-white dark:bg-slate-900 overflow-hidden transition-all duration-300',
+        'group rounded-lg border bg-white dark:bg-slate-900 overflow-hidden transition-all duration-300',
         'hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)]',
         'border-slate-200/80 dark:border-slate-800',
       )}
@@ -465,7 +465,7 @@ function SommaireCard({
       {/* Child candidates (promulgation letters grouped under parent).
           Promulgations don't carry their own structural identity — they
           accompany the law they promulgate. Render as flat rows inside
-          the parent card (no nested rounded-2xl border, no second
+          the parent card (no nested rounded-lg border, no second
           chevron) instead of full SommaireCard chrome. */}
       {childCandidates.length > 0 && (
         <div className="px-5 sm:px-6 pb-5 border-t border-slate-100 dark:border-slate-800 pt-3">
@@ -948,7 +948,7 @@ export default function MoniteurDetailClient({
                   aria-haspopup="dialog"
                   aria-expanded={dlOpen}
                   aria-label="Options de téléchargement"
-                  className="flex items-center gap-4 text-left rounded-xl -m-2 p-2 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 transition-colors"
+                  className="flex items-center gap-4 text-left rounded-lg -m-2 p-2 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 transition-colors"
                 >
                   <div className="p-3 bg-amber-400/15 border border-amber-300/30 rounded-full">
                     <Download className="w-5 h-5 text-amber-200" />
@@ -979,11 +979,11 @@ export default function MoniteurDetailClient({
                     }}
                     className="w-[420px] max-w-[calc(100vw-24px)]"
                   >
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl p-4 animate-in fade-in slide-in-from-top-1 duration-150">
+                    <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xl p-4 animate-in fade-in slide-in-from-top-1 duration-150">
                       <a
                         href={`/api/v1/moniteur/issues/${issue.id}/export`}
                         download
-                        className="flex items-center gap-3.5 rounded-xl border-2 border-blue-500 dark:border-blue-400 bg-blue-50 dark:bg-blue-950/40 p-3 hover:bg-blue-100/60 dark:hover:bg-blue-900/40 transition-colors"
+                        className="flex items-center gap-3.5 rounded-lg border-2 border-blue-500 dark:border-blue-400 bg-blue-50 dark:bg-blue-950/40 p-3 hover:bg-blue-100/60 dark:hover:bg-blue-900/40 transition-colors"
                       >
                         <FileText className="w-7 h-7 text-blue-700 dark:text-blue-300 shrink-0" />
                         <div className="flex-1 min-w-0">
@@ -1010,7 +1010,7 @@ export default function MoniteurDetailClient({
                           href={`/api/v1/moniteur/issues/${issue.id}/scan`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-3.5 rounded-xl border border-slate-200 dark:border-slate-700 p-3 mt-2.5 hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"
+                          className="flex items-center gap-3.5 rounded-lg border border-slate-200 dark:border-slate-700 p-3 mt-2.5 hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"
                         >
                           <Newspaper className="w-7 h-7 text-slate-500 dark:text-slate-400 shrink-0" />
                           <div className="flex-1 min-w-0">
@@ -1070,7 +1070,7 @@ export default function MoniteurDetailClient({
                   setView(view === 'editor' ? 'public' : 'editor')
                 }
                 aria-pressed={view === 'editor'}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 text-slate-900 text-sm font-bold border border-amber-300 hover:bg-amber-300 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-400 text-slate-900 text-sm font-bold border border-amber-300 hover:bg-amber-300 transition-all"
               >
                 <Pencil className="w-4 h-4" />
                 {view === 'editor' ? 'Vue publique' : 'Vue éditeur'}

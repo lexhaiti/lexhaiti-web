@@ -183,7 +183,7 @@ export default function TranslateLegalTextPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
           <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm text-slate-700 dark:text-slate-300">
@@ -300,7 +300,7 @@ export default function TranslateLegalTextPage() {
 
       {/* ── Mode 1: DOCX upload ─────────────────────────────────────── */}
       {mode === 'upload' && !preview && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+        <div className="rounded-lg border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 dark:text-slate-500 mb-2">
               {isFr ? 'Fichier de traduction Kreyòl' : 'Fichye tradiksyon Kreyòl'}
@@ -347,7 +347,7 @@ export default function TranslateLegalTextPage() {
       {/* ── Mode 1 preview (after parse) ─────────────────────────────── */}
       {mode === 'upload' && preview && (
         <div className="space-y-5">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <div className="rounded-lg border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
             <div className="flex items-center gap-3 flex-wrap mb-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
               <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
@@ -425,7 +425,7 @@ export default function TranslateLegalTextPage() {
                 <li
                   key={m.article_id}
                   className={cn(
-                    'rounded-xl border bg-white p-4',
+                    'rounded-lg border bg-white p-4',
                     isApplied
                       ? 'border-emerald-200 bg-emerald-50/30'
                       : !hasHt
@@ -526,7 +526,7 @@ export default function TranslateLegalTextPage() {
             return (
               <li
                 key={a.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
+                className="rounded-lg border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <span className="text-sm font-bold text-primary tabular-nums">

@@ -40,7 +40,7 @@ export function DownloadDropdown({ slug, language }: DownloadDropdownProps) {
       aria-label={`${t('lawDetail.download.label')} — PDF`}
       className={cn(
         'group/dl flex items-center gap-4 text-left',
-        'rounded-xl -m-2 p-2 hover:bg-white/5 transition-colors',
+        'rounded-lg -m-2 p-2 hover:bg-white/5 transition-colors',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
       )}
     >

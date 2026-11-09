@@ -126,7 +126,7 @@ export default async function Page() {
               className="group animate-in fade-in slide-in-from-bottom-2 duration-500"
               style={{ animationDelay: `${idx * 80}ms` }}
             >
-              <div className="mb-5 inline-flex p-3.5 rounded-xl bg-primary/[0.06] border border-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
+              <div className="mb-5 inline-flex p-3.5 rounded-lg bg-primary/[0.06] border border-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
                 <item.icon className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100 leading-tight">
@@ -162,7 +162,7 @@ export default async function Page() {
 
             <div className="space-y-4">
               {/* Bank transfer — the channel that actually works today. */}
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 lg:p-7">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 lg:p-7">
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                     <Landmark className="w-5 h-5" />
@@ -193,7 +193,7 @@ export default async function Page() {
               </div>
 
               {/* Card / Stripe — placeholder. Honest "coming soon". */}
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 lg:p-7">
+              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 lg:p-7">
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
                     <Heart className="w-5 h-5" />

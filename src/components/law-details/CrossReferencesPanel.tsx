@@ -206,7 +206,7 @@ function renderBody({
   return (
     <section
       className={cn(
-        'mt-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 p-4 sm:p-5',
+        'mt-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 p-4 sm:p-5',
         className,
       )}
       aria-label={isFr ? 'Références croisées' : 'Referans kwaze'}

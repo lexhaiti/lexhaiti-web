@@ -58,7 +58,7 @@ export function ConfirmDialog({
         <DialogPrimitive.Content
           className={cn(
             'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2',
-            'w-[calc(100vw-2rem)] max-w-md rounded-xl border border-slate-200 bg-white shadow-2xl',
+            'w-[calc(100vw-2rem)] max-w-md rounded-lg border border-slate-200 bg-white shadow-2xl',
             'dark:border-slate-700 dark:bg-slate-900',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',

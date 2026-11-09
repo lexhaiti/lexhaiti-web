@@ -32,7 +32,7 @@ export function RelatedLaws({ relatedLaws, currentLang }: RelatedLawsProps) {
             href={`/lois/${relatedLaw.slug}`}
             className="group block"
           >
-            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 p-6 hover:border-gray-300 dark:hover:border-slate-700 hover:shadow-lg transition-all duration-200">
+            <div className="bg-white dark:bg-slate-900 rounded-lg border border-gray-100 dark:border-slate-800 p-6 hover:border-gray-300 dark:hover:border-slate-700 hover:shadow-lg transition-all duration-200">
               <div className="flex items-start justify-between mb-3">
                 <Badge className={`${relatedLaw.color} text-white`}>
                   {(categoryLabels[relatedLaw.category] ?? categoryLabels.loi)[currentLang]}

@@ -30,7 +30,7 @@ interface FieldCardProps {
 
 function FieldCard({ icon: Icon, label, children }: FieldCardProps) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/40 p-5 hover:border-slate-300 hover:bg-slate-50/80 transition-colors">
+    <div className="rounded-lg border border-slate-200 bg-slate-50/40 p-5 hover:border-slate-300 hover:bg-slate-50/80 transition-colors">
       <div className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3 py-1.5 mb-3">
         <Icon className="w-3.5 h-3.5 text-red-600" />
         <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">
@@ -113,7 +113,7 @@ export default function ProfilePage() {
           {t('profile.backHome')}
         </Link>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+        <section className="rounded-lg border border-slate-200 bg-white p-6 sm:p-8">
           <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-700 mb-6">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-red-100 text-red-700">
               <IdCard className="w-3.5 h-3.5" />

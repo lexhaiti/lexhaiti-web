@@ -202,7 +202,7 @@ function FilterContent({
                   })
                 }
                 className={cn(
-                  'px-4 py-3 rounded-xl text-sm font-medium transition-all text-left border',
+                  'px-4 py-3 rounded-lg text-sm font-medium transition-all text-left border',
                   (filters.category ?? 'all') === cat.value
                     ? 'bg-primary text-white border-primary shadow-md'
                     : 'bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-100 dark:border-slate-700 hover:border-gray-300 dark:hover:border-slate-600 hover:bg-gray-100 dark:hover:bg-slate-700',
@@ -225,7 +225,7 @@ function FilterContent({
               value={filters.codeSubcategory ?? 'all'}
               onValueChange={(v) => patch({ codeSubcategory: v })}
             >
-              <SelectTrigger className="w-full h-12 rounded-xl bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700">
+              <SelectTrigger className="w-full h-12 rounded-lg bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -248,7 +248,7 @@ function FilterContent({
             value={filters.year ?? 'all'}
             onValueChange={(v) => patch({ year: v })}
           >
-            <SelectTrigger className="w-full h-12 rounded-xl bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-gray-50 border-gray-200">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -297,7 +297,7 @@ function FilterContent({
             value={currentTheme}
             onValueChange={(v) => onThemesChange(v === 'all' ? [] : [v])}
           >
-            <SelectTrigger className="w-full h-12 rounded-xl bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-gray-50 border-gray-200">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -319,7 +319,7 @@ function FilterContent({
             value={filters.sort ?? 'newest'}
             onValueChange={(v) => patch({ sort: v })}
           >
-            <SelectTrigger className="w-full h-12 rounded-xl bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-gray-50 border-gray-200">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -339,14 +339,14 @@ function FilterContent({
           <Button
             variant="outline"
             onClick={onReset}
-            className="flex-1 h-12 rounded-xl border-gray-200 dark:border-slate-700 font-bold"
+            className="flex-1 h-12 rounded-lg border-gray-200 dark:border-slate-700 font-bold"
           >
             <RotateCcw className="w-4 h-4 mr-2" />
             {t('filters.reset')}
           </Button>
         )}
         <SheetTrigger asChild>
-          <Button className="flex-[2] h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold">
+          <Button className="flex-[2] h-12 rounded-lg bg-primary hover:bg-primary/90 text-white font-bold">
             {lang === 'fr' ? 'Appliquer' : 'Aplike'}
           </Button>
         </SheetTrigger>
@@ -571,7 +571,7 @@ export default function LawFilters({
           <Button
             variant="outline"
             className={cn(
-              'lg:hidden w-full justify-between rounded-xl h-11',
+              'lg:hidden w-full justify-between rounded-lg h-11',
               activeFiltersCount > 0
                 ? 'bg-primary text-white border-primary hover:bg-primary/90'
                 : 'border-gray-200 dark:border-slate-700',

@@ -150,7 +150,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-gray-200 dark:border-slate-700 p-4 bg-white dark:bg-slate-900">
+          <div className="rounded-lg border border-gray-200 dark:border-slate-700 p-4 bg-white dark:bg-slate-900">
             <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
               v{fromVersion?.version_number}
               {fromVersion?.effective_from
@@ -161,7 +161,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
               {renderSide(ops, 'old')}
             </p>
           </div>
-          <div className="rounded-xl border border-gray-200 dark:border-slate-700 p-4 bg-white dark:bg-slate-900">
+          <div className="rounded-lg border border-gray-200 dark:border-slate-700 p-4 bg-white dark:bg-slate-900">
             <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
               v{toVersion?.version_number}
               {toVersion?.effective_from

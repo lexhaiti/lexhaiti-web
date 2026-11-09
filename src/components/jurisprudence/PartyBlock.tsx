@@ -22,7 +22,7 @@ export function PartyBlock({ party, compact = false, className }: Props) {
   return (
     <div
       className={cn(
-        'flex items-start gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900',
+        'flex items-start gap-3 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900',
         compact ? 'p-3' : 'p-4',
         className,
       )}

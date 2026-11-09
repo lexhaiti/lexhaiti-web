@@ -50,7 +50,7 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
           {reports.length}
         </span>
       </header>
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+      <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
         {reports.map((r) => (
           <div key={r.id} className="px-4 py-3 flex items-start gap-3">
             <div className="flex-1 min-w-0">

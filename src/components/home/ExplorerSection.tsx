@@ -51,7 +51,7 @@ export default async function ExplorerSection() {
               key={card.key}
               href={card.href}
               className={cn(
-                'group relative flex flex-col rounded-2xl overflow-hidden',
+                'group relative flex flex-col rounded-lg overflow-hidden',
                 'border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900',
                 'hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg',
                 'hover:-translate-y-1 transition-all duration-300',

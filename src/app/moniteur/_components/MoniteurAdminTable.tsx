@@ -163,13 +163,13 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
       {error && <ErrorBanner density="compact">{error}</ErrorBanner>}
 
       {issues && issues.length === 0 && (
-        <div className="rounded-xl border border-slate-200 bg-slate-50/50 px-6 py-10 text-center text-sm text-slate-600">
+        <div className="rounded-lg border border-slate-200 bg-slate-50/50 px-6 py-10 text-center text-sm text-slate-600">
           {t('editorial.moniteur.list.empty')}
         </div>
       )}
 
       {issues && issues.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-slate-200">
+        <div className="overflow-hidden rounded-lg border border-slate-200">
           <table className="w-full text-sm">
             <thead className="bg-slate-50/70 border-b border-slate-200 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500">
               <tr>
