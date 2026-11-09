@@ -37,21 +37,23 @@ export default async function MoniteurRecentSection() {
   return (
     <section className="relative w-full bg-muted py-16 lg:py-20 border-t border-border">
       <div className="container">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <SectionHeading
-            title={t('home.moniteurRecent.eyebrow')}
-            subtitle={t('home.moniteurRecent.subtitle')}
-          />
-          {total > 0 && (
+        {/* The comp's heading: mark, then the corpus stated in its own
+            numbers, with the only route to /moniteur sitting on that same
+            row at the right. The count is live; the period after it is
+            editorial copy in i18n. */}
+        <SectionHeading
+          title={t('home.moniteurRecent.eyebrow')}
+          lead={`${total.toLocaleString(lang === 'ht' ? 'fr-HT' : 'fr-FR')} ${t('home.moniteurRecent.leadSuffix')}`}
+          action={
             <Link
               href="/moniteur"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2 transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-2 text-sm font-bold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {total} {t('home.moniteurRecent.issuesLabel')}
-              <ArrowRight className="w-4 h-4" />
+              {t('home.moniteurRecent.cta')}
+              <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
-          )}
-        </div>
+          }
+        />
 
         {!hasIssues ? (
           <EmptyState
@@ -63,7 +65,7 @@ export default async function MoniteurRecentSection() {
           // Two issues, so the track count is two: the old xl:grid-cols-4
           // left both cards stranded in the left half of the container at
           // desktop width. Each card now takes half the band, edge to edge.
-          <div className="grid grid-cols-1 gap-5 animate-in fade-in slide-in-from-bottom-2 duration-500 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500 md:grid-cols-2">
             {issues.map((issue) => (
               <div key={issue.id} className="h-full">
                 <MoniteurIssueCard
@@ -77,20 +79,6 @@ export default async function MoniteurRecentSection() {
           </div>
         )}
 
-        {hasIssues && (
-          <div className="mt-8 text-center">
-            <Link
-              href="/moniteur"
-              // Square, bordered, paper — the only pill left on the page.
-              // --radius is 0 across this design, and a shadow on hover was
-              // the last trace of the card system the bands replaced.
-              className="inline-flex items-center gap-2 border border-border bg-card px-6 py-3 text-sm font-bold uppercase tracking-[0.08em] text-primary transition-colors hover:border-primary hover:bg-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {t('home.moniteurRecent.cta')}
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        )}
       </div>
     </section>
   )

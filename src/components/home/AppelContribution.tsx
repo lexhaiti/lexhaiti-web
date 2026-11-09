@@ -11,7 +11,7 @@ export default async function AppelContribution() {
   return (
     <section className="relative w-full bg-muted py-16 lg:py-20 border-t border-border">
       <div className="container">
-        <div className="relative rounded-lg bg-primary dark:bg-slate-900 p-8 sm:p-10 lg:p-14 overflow-hidden dark:ring-1 dark:ring-slate-800">
+        <div className="relative bg-primary dark:bg-slate-900 p-8 sm:p-10 lg:p-14 overflow-hidden dark:ring-1 dark:ring-slate-800">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
             <div className="flex-1">
               <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
@@ -30,7 +30,7 @@ export default async function AppelContribution() {
               <Link href="/contact" className="w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="w-full sm:w-auto h-12 rounded-full bg-white dark:bg-slate-800 text-primary dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 px-7 font-semibold transition-colors"
+                  className="w-full sm:w-auto h-12 bg-white dark:bg-slate-800 text-primary dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 px-7 font-semibold transition-colors"
                 >
                   <MailIcon className="mr-2 w-4 h-4" />
                   {t('home.appelContribution.contact')}
@@ -40,7 +40,7 @@ export default async function AppelContribution() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto h-12 rounded-full border-white/30 bg-transparent text-white hover:bg-white/10 hover:border-white/50 hover:text-white px-7 font-medium transition-colors"
+                  className="w-full sm:w-auto h-12 border-white/30 bg-transparent text-white hover:bg-white/10 hover:border-white/50 hover:text-white px-7 font-medium transition-colors"
                 >
                   {t('home.appelContribution.mission')}
                   <ArrowRight className="ml-2 w-4 h-4" />

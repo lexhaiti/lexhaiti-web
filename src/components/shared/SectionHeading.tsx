@@ -18,6 +18,13 @@ type Props = {
   /** Optional descriptive paragraph below the amber accent line. */
   subtitle?: string
   /**
+   * Large headline under the section mark — the comp's treatment: the mark
+   * names the section, the headline states what is in it, in the section's
+   * own numbers. Prefer this over `subtitle` where the sentence is the
+   * section's claim rather than a caption.
+   */
+  lead?: string
+  /**
    * Optional right-aligned slot — typically a "see all" link or button.
    * Sits on the same row as the heading block on wide screens, wraps below
    * on small ones.
@@ -45,6 +52,7 @@ export function SectionHeading({
   eyebrow,
   title,
   subtitle,
+  lead,
   action,
   titleMaxWidth = 'max-w-3xl',
   className,
@@ -52,13 +60,18 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        'mb-10 lg:mb-12 flex items-end justify-between gap-6 flex-wrap',
+        // Column on phones, one row from sm up. `flex-wrap` used to drop
+        // the action onto its own line as soon as the heading block got
+        // wide — in the comp the "see all" link stays on the heading row,
+        // bottom-aligned with the headline.
+        'mb-10 lg:mb-12 flex flex-col gap-4',
+        'sm:flex-row sm:items-end sm:justify-between sm:gap-8',
         // CSS-only entrance animation; runs on mount, no client JS.
         'animate-in fade-in slide-in-from-bottom-2 duration-500',
         className,
       )}
     >
-      <div className="max-w-full">
+      <div className="min-w-0 sm:flex-1">
         {/* Section mark — the Drapo-red square followed by a tracked
             uppercase label. This is the "section eyebrow" component from
             the Ayiti Dijital system, used verbatim so section openings
@@ -82,13 +95,18 @@ export function SectionHeading({
           <span aria-hidden className="h-2.5 w-2.5 shrink-0 bg-national" />
           {title}
         </h2>
+        {lead && (
+          <p className="mt-4 text-[26px] font-black leading-[1.3125] tracking-[-0.02em] text-foreground sm:text-[32px]">
+            {lead}
+          </p>
+        )}
         {subtitle && (
           <p className="mt-5 text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             {subtitle}
           </p>
         )}
       </div>
-      {action}
+      {action && <div className="shrink-0 sm:pb-1">{action}</div>}
     </div>
   )
 }

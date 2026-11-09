@@ -301,7 +301,11 @@ export const fr = {
       eyebrow: 'Le Moniteur — Journal officiel',
       subtitle:
         "Le journal officiel de la République d'Haïti, indexé et recherchable.",
-      cta: 'Voir tous les numéros',
+      cta: 'Tous les numéros',
+      // Follows the live issue count in the section headline. The period it
+      // names is editorial copy, not derived from the data — update it here
+      // when the corpus range changes.
+      leadSuffix: 'numéros, du 19ᵉ siècle à août 2025.',
       empty:
         "Les numéros du Moniteur seront publiés dès qu'ils auront été ingérés.",
       issuesLabel: 'numéro(s) publié(s)',

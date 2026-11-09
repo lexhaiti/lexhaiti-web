@@ -73,9 +73,12 @@ export function MoniteurIssueCard({
     <Link
       href={target}
       className={cn(
-        'group flex flex-col rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800',
-        'hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)]',
-        'transition-all duration-200 overflow-hidden h-full',
+        // Square and hairline-bordered, as in the comp. The drop shadow
+        // was the card system's depth cue; on a flat band the border
+        // carries the edge and the hover lifts the border, not the box.
+        'group flex flex-col border border-border bg-card',
+        'hover:border-primary/40',
+        'transition-colors duration-200 overflow-hidden h-full',
         className,
       )}
     >
@@ -115,7 +118,7 @@ export function MoniteurIssueCard({
               )}
             </div>
           </div>
-          <div className="p-2 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors flex-shrink-0">
+          <div className="p-2 bg-white/10 group-hover:bg-white/20 transition-colors flex-shrink-0">
             <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
           </div>
         </div>

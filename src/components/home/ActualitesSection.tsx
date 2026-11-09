@@ -8,7 +8,7 @@ import { ArrowRight } from 'lucide-react'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { listTexts, type LegalTextListItem } from '@/lib/api/endpoints'
 import { getT } from '@/i18n/server'
-import { categoryLabel, categoryBadgeClass } from '@/lib/legal/labels'
+import { categoryLabel } from '@/lib/legal/labels'
 
 // Copy centralised under `home.actualites.*` in i18n/{fr,ht}.ts.
 

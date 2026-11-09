@@ -294,7 +294,8 @@ export const ht = {
     moniteurRecent: {
       eyebrow: 'Le Moniteur — Jounal ofisyèl',
       subtitle: 'Jounal ofisyèl Repiblik Ayiti a, ki endekse epi rechèche.',
-      cta: 'Wè tout nimewo yo',
+      cta: 'Tout nimewo yo',
+      leadSuffix: 'nimewo, depi 19yèm syèk la rive out 2025.',
       empty: 'Nimewo Moniteur yo ap pibliye depi yo enpòte yo.',
       issuesLabel: 'nimewo pibliye',
     },

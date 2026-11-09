@@ -87,7 +87,7 @@ export default async function PartenairesSection() {
                 // bright rectangles out of the slate-950 page.
                 // Slight inner ring in dark for definition against
                 // the page bg.
-                className="group flex h-24 sm:h-28 w-full max-w-xs items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-100 px-6 py-4 shadow-sm dark:shadow-black/30 dark:ring-1 dark:ring-slate-800 transition-all hover:border-primary/40 hover:shadow-md"
+                className="group flex h-24 sm:h-28 w-full max-w-xs items-center justify-center border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-100 px-6 py-4 shadow-sm dark:shadow-black/30 dark:ring-1 dark:ring-slate-800 transition-all hover:border-primary/40 hover:shadow-md"
               >
                 <Image
                   src={p.logo}
@@ -104,7 +104,7 @@ export default async function PartenairesSection() {
         <div className="mt-12 flex justify-center sm:justify-start">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-primary dark:bg-slate-800 text-white px-7 py-3 text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 transition-colors group shadow-sm"
+            className="inline-flex items-center gap-2 bg-primary dark:bg-slate-800 text-white px-7 py-3 text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 transition-colors group shadow-sm"
           >
             {t('home.partenaires.cta')}
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
