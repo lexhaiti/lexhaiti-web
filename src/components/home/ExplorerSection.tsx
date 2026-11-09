@@ -52,9 +52,12 @@ export default async function ExplorerSection() {
               href={entry.href}
               className={cn(
                 'group relative flex items-baseline gap-5 sm:gap-8',
-                'border-b border-border border-l-2 border-l-transparent',
+                'border-b border-border',
                 'py-5 sm:py-6 pl-4 pr-3 sm:pr-4',
-                'transition-colors hover:bg-lavender hover:border-l-primary',
+                // Hover is the Lavender surface alone. A coloured
+                // left-stripe on a list row is one of the most saturated
+                // patterns going, and the fill already carries the state.
+                'transition-colors hover:bg-lavender',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               )}
             >

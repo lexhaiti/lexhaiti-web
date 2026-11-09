@@ -59,21 +59,29 @@ export function SectionHeading({
       )}
     >
       <div className="max-w-full">
+        {/* Section mark — the Drapo-red square followed by a tracked
+            uppercase label. This is the "section eyebrow" component from
+            the Ayiti Dijital system, used verbatim so section openings
+            read the same across both properties. */}
         {eyebrow && (
-          <p className="text-xs font-bold uppercase tracking-widest text-primary/65">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
             {eyebrow}
           </p>
         )}
+        {/* Section title as the Ayiti Dijital section mark: a Drapo-red
+            square followed by the label in tracked uppercase. Sections
+            open with a mark rather than a display line, so the content
+            underneath is the loudest thing in the band. */}
         <h2
           className={cn(
-            'text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-primary dark:text-white leading-tight',
-            eyebrow && 'mt-3',
+            'flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.2em] text-foreground',
+            eyebrow && 'mt-4',
             titleMaxWidth,
           )}
         >
+          <span aria-hidden className="h-2.5 w-2.5 shrink-0 bg-national" />
           {title}
         </h2>
-        <div className="mt-5 h-[3px] w-16 bg-amber-400" />
         {subtitle && (
           <p className="mt-5 text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
             {subtitle}
