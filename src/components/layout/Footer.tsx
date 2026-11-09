@@ -15,7 +15,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative bg-primary dark:bg-slate-950 text-slate-300 overflow-hidden border-t border-transparent dark:border-slate-800">
+    <footer className="relative bg-ground text-slate-300 overflow-hidden border-t border-transparent dark:border-slate-800">
       {/* Top accent — a flag-inspired red/blue hairline, faded at the
           edges. The previous 1px solid-red stripe read as a glitch
           when stacked under a same-navy section (e.g. the closing
@@ -51,6 +51,13 @@ export default function Footer() {
                 showTagline={true}
                 taglineKey={t('nav.logoTagline')}
               />
+              {/* Credit line — LexHaïti is an Ayiti Dijital project, and
+                  the footer is where that provenance belongs. */}
+              <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-national">
+                {t('footer.initiative', {
+                  fallback: 'Une initiative d\u2019Ayiti Dijital',
+                })}
+              </p>
 
               <p className="mt-6 text-sm leading-relaxed text-slate-400 max-w-[60ch]">
                 {t('footer.description')}
@@ -149,7 +156,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-slate-800/60 bg-primary dark:bg-slate-950">
+      <div className="border-t border-slate-800/60 bg-ground">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-4">
             {/* Left: Copyright + small editor sign-in */}

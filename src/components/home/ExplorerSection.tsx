@@ -20,15 +20,19 @@ import { cn } from '@/lib/utils'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { getT } from '@/i18n/server'
 
+// The left column used to hold 01–04. A sequence number only earns its
+// place when the order carries information, and these are four parallel
+// categories, not steps. The slot now holds the size of each shelf —
+// the most useful thing a reader can know before clicking.
 const ENTRIES = [
   {
     key: 'constitutions' as const,
     href: '/lois?category=constitution',
-    number: '01',
+    count: '498 articles',
   },
-  { key: 'codes' as const, href: '/lois?category=code', number: '02' },
-  { key: 'lois' as const, href: '/lois?category=loi', number: '03' },
-  { key: 'aide' as const, href: '/a-propos', number: '04' },
+  { key: 'codes' as const, href: '/lois?category=code', count: '2 047 articles' },
+  { key: 'lois' as const, href: '/lois?category=loi', count: '1 288 textes' },
+  { key: 'aide' as const, href: '/a-propos', count: 'Aide' },
 ]
 
 export default async function ExplorerSection() {
@@ -54,10 +58,6 @@ export default async function ExplorerSection() {
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               )}
             >
-              <span className="shrink-0 tabular-nums text-sm font-bold tracking-widest text-muted-foreground group-hover:text-primary transition-colors">
-                {entry.number}
-              </span>
-
               <span className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8">
                 <span className="sm:w-[15rem] sm:shrink-0 text-base lg:text-lg font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
                   {t(`home.explorer.cards.${entry.key}.title`)}
@@ -65,6 +65,10 @@ export default async function ExplorerSection() {
                 <span className="flex-1 text-sm leading-6 text-muted-foreground">
                   {t(`home.explorer.cards.${entry.key}.description`)}
                 </span>
+              </span>
+
+              <span className="shrink-0 text-right text-sm font-bold tabular-nums text-foreground transition-colors group-hover:text-primary sm:w-40">
+                {entry.count}
               </span>
 
               <ArrowRight
