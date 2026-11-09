@@ -109,8 +109,8 @@ export function LanguageSwitcher({
               // pill (clean bare flag); the bordered pill returns at sm+
               // where the full language name shows alongside it.
               variant === 'responsive'
-                ? 'rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 sm:rounded-full sm:border sm:border-gray-200 sm:bg-white sm:shadow-sm sm:hover:bg-slate-50 sm:hover:border-red-200 dark:sm:bg-slate-900 dark:sm:border-slate-700'
-                : 'rounded-full border-gray-200 bg-white shadow-sm hover:bg-slate-50 hover:border-red-200 dark:bg-slate-900 dark:border-slate-700 dark:hover:bg-slate-800',
+                ? 'hover:bg-slate-100 dark:hover:bg-slate-800 sm:border sm:border-gray-200 sm:bg-white sm:shadow-sm sm:hover:bg-slate-50 sm:hover:border-red-200 dark:sm:bg-slate-900 dark:sm:border-slate-700'
+                : 'border-gray-200 bg-white shadow-sm hover:bg-slate-50 hover:border-red-200 dark:bg-slate-900 dark:border-slate-700 dark:hover:bg-slate-800',
               // Min 44x44 tap target on mobile (Apple/Google a11y guideline);
               // shrink to a tighter pill on sm+ where mouse users dominate.
               'h-11 sm:h-9 min-w-[44px] sm:min-w-0',
