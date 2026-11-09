@@ -154,6 +154,7 @@ export const ht = {
     resources: 'Resous',
     about: 'LexHaiti',
     madeIn: 'Fèt an Ayiti',
+    backToTop: 'Retounen anwo',
     rights: 'Tout dwa rezève.',
     legal: {
       constitution: 'Konstitisyon',

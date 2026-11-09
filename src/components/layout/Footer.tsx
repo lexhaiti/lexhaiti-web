@@ -1,7 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { Mail, MapPin } from 'lucide-react'
+import { ArrowUp, Mail, MapPin } from 'lucide-react'
+import { smoothScrollToTop } from '@/lib/scroll-to-top'
 import { useT } from '@/i18n/useT'
 import {
   footerAbout,
@@ -171,14 +172,29 @@ export default function Footer() {
               </Link>
             </div>
 
-            {/* Right: Made-in-Haiti badge. Social links omitted until the
-                project actually has accounts — empty href="#" links are
-                broken navigation and a screen-reader anti-pattern. */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800">
-              <span className="text-lg leading-none">🇭🇹</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
-                {t('footer.madeIn')}
-              </span>
+            {/* Right: Made-in-Haiti badge, then the docked back-to-top.
+                Social links omitted until the project actually has
+                accounts — empty href="#" links are broken navigation and
+                a screen-reader anti-pattern. */}
+            <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800">
+                <span className="text-lg leading-none">🇭🇹</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  {t('footer.madeIn')}
+                </span>
+              </div>
+
+              {/* The floating button stands down once the footer is in
+                  view and hands the action over here, so the control is
+                  always reachable but never covers the footer. */}
+              <button
+                type="button"
+                onClick={smoothScrollToTop}
+                className="inline-flex items-center gap-2 border border-slate-700 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-300 transition-colors hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <ArrowUp className="h-3.5 w-3.5" aria-hidden />
+                {t('footer.backToTop')}
+              </button>
             </div>
           </div>
         </div>

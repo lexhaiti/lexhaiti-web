@@ -152,6 +152,7 @@ export const fr = {
     resources: 'Ressources',
     about: 'LexHaiti',
     madeIn: 'Fait en Haïti',
+    backToTop: 'Retour en haut',
     rights: 'Tous droits réservés.',
     legal: {
       constitution: 'Constitution',
