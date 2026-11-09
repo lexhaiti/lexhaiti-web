@@ -44,18 +44,14 @@ export default async function PartenairesSection() {
     // header + footer + every other section on the landing page.
     // Mixing full-bleed visuals with container-bound content is the
     // pattern used across the site.
-    <section className="relative w-full bg-gradient-to-b from-slate-50/60 via-white to-slate-50/40 dark:from-slate-900/60 dark:via-slate-950 dark:to-slate-900/40 py-20 lg:py-28 border-t border-slate-100 dark:border-slate-800 overflow-hidden">
-      {/* Soft brand-tinted blobs for depth — match the hero's visual
-          rhythm without competing for attention. */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-blue-600/[0.025] blur-[140px] rounded-full" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/[0.02] blur-[120px] rounded-full" />
-      </div>
-
+    <section className="relative w-full overflow-hidden bg-band pb-20 lg:pb-28">
       <div className="container relative z-10">
+        {/* No eyebrow: same banned kicker as the other bands carried.
+            The mark names the section; the sentence under it is the
+            section's claim. */}
         <SectionHeading
-          eyebrow={t('home.partenaires.eyebrow')}
-          title={t('home.partenaires.title')}
+          title={t('home.partenaires.eyebrow')}
+          lead={t('home.partenaires.title')}
           subtitle={t('home.partenaires.subtitle')}
           // Let the headline stretch the full band width — the
           // SectionHeading default (``max-w-3xl``) was capping the

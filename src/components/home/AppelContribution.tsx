@@ -9,7 +9,7 @@ export default async function AppelContribution() {
   const t = await getT()
 
   return (
-    <section className="relative w-full bg-muted py-16 lg:py-20 border-t border-border">
+    <section className="relative w-full bg-band py-16 lg:py-20">
       <div className="container">
         <div className="relative overflow-hidden rounded-md bg-ground p-8 sm:p-10 lg:p-14">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
