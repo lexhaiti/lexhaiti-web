@@ -89,7 +89,14 @@ export default function HeroSection() {
             })}
           </h2>
 
-          <form onSubmit={onSubmit} className="mt-4 flex flex-col sm:flex-row">
+          {/* One control, not a field next to a button. The white surface
+              and the border belong to the form; the field is transparent
+              inside it and the submit sits flush against it, so the pair
+              shares a single edge and a single focus ring. */}
+          <form
+            onSubmit={onSubmit}
+            className="mt-4 flex flex-col overflow-hidden rounded-md border border-foreground/45 bg-card transition-shadow focus-within:ring-2 focus-within:ring-ring sm:flex-row sm:items-stretch"
+          >
             <label htmlFor="hero-search" className="sr-only">
               {t('home.hero.corpusLabel', {
                 fallback: 'Rechercher dans le corpus',
@@ -103,11 +110,14 @@ export default function HeroSection() {
               placeholder={t('home.hero.corpusPlaceholder', {
                 fallback: 'Article 1382 · Code civil · CL-007-09-09',
               })}
-              className="h-14 w-full flex-1 rounded-md border border-border bg-card px-5 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-[60px] sm:text-[17px] sm:border-r-0"
+              className="h-14 w-full min-w-0 flex-1 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:text-[17px]"
             />
             <button
               type="submit"
-              className="inline-flex h-14 shrink-0 items-center justify-center gap-3 rounded-md bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-[hsl(241_100%_50%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-[60px]"
+              // bg-primary/90 rather than a hardcoded darker Electric:
+              // in dark mode --primary is a light violet, and hovering
+              // to a fixed dark blue would invert the button.
+              className="inline-flex h-14 shrink-0 items-center justify-center gap-3 bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-[60px]"
             >
               {t('home.hero.searchButton', { fallback: 'Rechercher' })}
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -118,7 +128,7 @@ export default function HeroSection() {
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/recherche/avancee"
-              className="inline-flex items-center gap-2.5 self-start rounded-md border border-border px-4 py-2.5 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-lavender hover:text-lavender-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-2.5 self-start rounded-md border border-foreground/45 px-4 py-2.5 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-lavender hover:text-lavender-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowRight className="h-4 w-4" aria-hidden />
               {t('home.hero.advancedSwitch', {

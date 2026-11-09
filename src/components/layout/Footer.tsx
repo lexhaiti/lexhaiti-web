@@ -34,7 +34,7 @@ export default function Footer() {
             lg+. With `2fr 1fr 1fr 1fr` the link columns stay equal among
             themselves and the brand column gets room to breathe — the
             standard Stripe / Linear / Vercel pattern. */}
-        <div className="grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-10 items-start">
+        <div className="grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:gap-10 items-start">
           {/* COL 1: Brand & Contact */}
           <div className="space-y-8">
             <div className="flex flex-col items-start">
@@ -153,6 +153,29 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+          {/* COL 5: back to top.
+              The floating button stands down once the footer is in view
+              and hands the action over here, so the control is always
+              reachable but never covers the footer. The label is part of
+              the button rather than a caption beside it: one target, one
+              tab stop, and the words are its accessible name. It turns
+              upright below lg, where a vertical rail has no column to
+              live in. */}
+          <div className="sm:col-span-2 lg:col-span-1 lg:justify-self-end">
+            <button
+              type="button"
+              onClick={smoothScrollToTop}
+              className="group flex items-center gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-ground lg:flex-col lg:gap-5"
+            >
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-white text-ground transition-colors group-hover:bg-slate-200">
+                <ArrowUp className="h-5 w-5" aria-hidden />
+              </span>
+              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-slate-400 transition-colors group-hover:text-white lg:[writing-mode:vertical-rl]">
+                {t('footer.backToTop')}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -172,29 +195,14 @@ export default function Footer() {
               </Link>
             </div>
 
-            {/* Right: Made-in-Haiti badge, then the docked back-to-top.
-                Social links omitted until the project actually has
-                accounts — empty href="#" links are broken navigation and
-                a screen-reader anti-pattern. */}
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800">
-                <span className="text-lg leading-none">🇭🇹</span>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                  {t('footer.madeIn')}
-                </span>
-              </div>
-
-              {/* The floating button stands down once the footer is in
-                  view and hands the action over here, so the control is
-                  always reachable but never covers the footer. */}
-              <button
-                type="button"
-                onClick={smoothScrollToTop}
-                className="inline-flex items-center gap-2 rounded-md border border-slate-700 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-300 transition-colors hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-              >
-                <ArrowUp className="h-3.5 w-3.5" aria-hidden />
-                {t('footer.backToTop')}
-              </button>
+            {/* Right: Made-in-Haiti badge. Social links omitted until the
+                project actually has accounts — empty href="#" links are
+                broken navigation and a screen-reader anti-pattern. */}
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800">
+              <span className="text-lg leading-none">🇭🇹</span>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                {t('footer.madeIn')}
+              </span>
             </div>
           </div>
         </div>
