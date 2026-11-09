@@ -60,7 +60,10 @@ export default async function MoniteurRecentSection() {
             className="bg-white dark:bg-slate-900"
           />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 animate-in fade-in slide-in-from-bottom-2 duration-500">
+          // Two issues, so the track count is two: the old xl:grid-cols-4
+          // left both cards stranded in the left half of the container at
+          // desktop width. Each card now takes half the band, edge to edge.
+          <div className="grid grid-cols-1 gap-5 animate-in fade-in slide-in-from-bottom-2 duration-500 md:grid-cols-2">
             {issues.map((issue) => (
               <div key={issue.id} className="h-full">
                 <MoniteurIssueCard
