@@ -142,7 +142,7 @@ const STATUS_PILL: Record<
 > = {
   in_force: {
     label: { fr: 'En vigueur', ht: 'An vigè' },
-    cls: 'bg-lavender text-primary border-primary/30',
+    cls: 'bg-lavender text-lavender-foreground border-primary/30',
   },
   abrogated: {
     label: { fr: 'Abrogé', ht: 'Abwoje' },

@@ -743,7 +743,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
         // alone — and Drapo Red stays reserved for eyebrows.
         className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors group/item cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring border-l-2 ${
           isSelected
-            ? 'border-primary bg-lavender text-primary font-semibold'
+            ? 'border-primary bg-lavender text-lavender-foreground font-semibold'
             : 'border-transparent text-muted-foreground hover:text-primary hover:border-border'
         }`}
       >

@@ -483,7 +483,7 @@ export function EditableFormalBlock({
           </span>
         ) : (
           currentVersionPill && (
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-primary bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
+            <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-lavender-foreground bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
               <span>v{currentVersionPill.number}</span>
               {currentVersionPill.from && (
                 <>

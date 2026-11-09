@@ -73,7 +73,7 @@ export default async function ActualitesSection() {
                   href={`/loi/${it.slug}`}
                   className="group flex items-center gap-4 border-b border-border py-4 pl-4 pr-3 transition-colors hover:bg-lavender sm:gap-6 sm:pr-4"
                 >
-                  <span className="inline-flex shrink-0 items-center bg-lavender px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
+                  <span className="inline-flex shrink-0 items-center bg-lavender px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-lavender-foreground">
                     {categoryLabel(it.category, lang)}
                   </span>
 

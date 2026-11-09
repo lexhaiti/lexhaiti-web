@@ -100,6 +100,10 @@ button:focus-visible {
         --input: 240 6% 80%;
         --ring: 241 100% 45%;
         --lavender: 242 100% 93%;
+        /* Ink for text sitting on the Lavender surface. Electric in light
+           mode; in dark mode Lavender is a deep violet, so the ink lifts to a
+           pale tint — Electric-on-dark would only reach 3.4:1 there. */
+        --lavender-foreground: 241 100% 45%;
         /* Ayiti Dijital "Ground". Large dark surfaces use this, never
            --primary: Electric is reserved for actions, links and focus. */
         --ground: 240 20% 5%;
@@ -173,6 +177,7 @@ button:focus-visible {
         --input: 240 10% 18%;
         --ring: 243 100% 69%;
         --lavender: 243 40% 22%;
+        --lavender-foreground: 243 100% 88%;
         --ground: 240 22% 4%;
 
         --sidebar-background: 222 47% 11%;

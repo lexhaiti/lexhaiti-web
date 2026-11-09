@@ -94,7 +94,10 @@ export default {
         national: '#D21034',
         // Ayiti Dijital surface used for status and annotation. Replaces the
         // traffic-light green most legal sites reach for.
-        lavender: 'hsl(var(--lavender))',
+        lavender: {
+          DEFAULT: 'hsl(var(--lavender))',
+          foreground: 'hsl(var(--lavender-foreground))',
+        },
         ground: 'hsl(var(--ground))',
       },
       // --radius is 0. The old calc(-2px)/calc(-4px) steps would resolve to
