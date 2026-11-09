@@ -20,6 +20,7 @@ export type CategoryKey =
   | 'discours'
   | 'code'
   | 'loi'
+  | 'loi_constitutionnelle'
   | 'decret'
   | 'arrete'
   | 'circulaire'
@@ -59,6 +60,10 @@ export const CATEGORY_LABELS = {
   discours: { fr: 'Discours', ht: 'Diskou' },
   code: { fr: 'Code', ht: 'Kòd' },
   loi: { fr: 'Loi', ht: 'Lwa' },
+  loi_constitutionnelle: {
+    fr: 'Loi constitutionnelle',
+    ht: 'Lwa konstitisyonèl',
+  },
   decret: { fr: 'Décret', ht: 'Dekrè' },
   arrete: { fr: 'Arrêté', ht: 'Arète' },
   circulaire: { fr: 'Circulaire', ht: 'Sirkilè' },
@@ -83,6 +88,10 @@ export const CATEGORY_LABELS_PLURAL = {
   discours: { fr: 'Discours', ht: 'Diskou' },
   code: { fr: 'Codes', ht: 'Kòd' },
   loi: { fr: 'Lois', ht: 'Lwa' },
+  loi_constitutionnelle: {
+    fr: 'Lois constitutionnelles',
+    ht: 'Lwa konstitisyonèl',
+  },
   decret: { fr: 'Décrets', ht: 'Dekrè' },
   arrete: { fr: 'Arrêtés', ht: 'Arète' },
   circulaire: { fr: 'Circulaires', ht: 'Sirkilè' },
@@ -124,6 +133,7 @@ export const CATEGORY_BADGE_CLASS: Partial<Record<CategoryKey, string>> = {
   discours: 'bg-yellow-50 text-yellow-900',
   code: 'bg-blue-100 text-blue-800',
   loi: 'bg-indigo-100 text-indigo-800',
+  loi_constitutionnelle: 'bg-indigo-100 text-indigo-800',
   decret: 'bg-emerald-100 text-emerald-800',
   arrete: 'bg-purple-100 text-purple-800',
   circulaire: 'bg-slate-100 text-slate-700',
@@ -144,7 +154,16 @@ export function categoryLabel(
   opts?: { plural?: boolean },
 ): string {
   const map = opts?.plural ? CATEGORY_LABELS_PLURAL : CATEGORY_LABELS
-  return map[key as CategoryKey]?.[lang] ?? key
+  const label = map[key as CategoryKey]?.[lang]
+  if (label) return label
+  // No entry: the raw database enum would otherwise be printed to the
+  // reader — which is how `loi_constitutionnelle` reached the homepage.
+  // Still fall back to the key so a new category never blanks the UI,
+  // but make it loud where someone will see it.
+  if (process.env.NODE_ENV !== 'production') {
+    console.warn(`[labels] no ${lang} label for category "${key}"`)
+  }
+  return key
 }
 
 /** Resolve a subcategory key to its localized label. */

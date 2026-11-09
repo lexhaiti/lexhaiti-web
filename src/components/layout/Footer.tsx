@@ -47,14 +47,14 @@ export default function Footer() {
                   the badge edge. */}
               <BrandLogo
                 titleClassName="text-white font-extrabold text-2xl tracking-tight"
-                taglineClassName=" text-[10px] font-bold uppercase tracking-widest mt-1"
+                taglineClassName=" text-[11px] font-bold uppercase tracking-widest mt-1"
                 iconWrapperClassName="bg-white rounded-full p-0.5 ring-1 ring-white/20 shadow-md"
                 showTagline={true}
                 taglineKey={t('nav.logoTagline')}
               />
               {/* Credit line — LexHaïti is an Ayiti Dijital project, and
                   the footer is where that provenance belongs. */}
-              <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-national">
+              <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-national-ondark">
                 {t('footer.initiative', {
                   fallback: 'Une initiative d\u2019Ayiti Dijital',
                 })}
@@ -98,7 +98,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 text-sm text-slate-400 transition-all hover:text-white"
+                    className="group flex items-center gap-2 py-0.5 text-sm text-slate-400 transition-all hover:text-white"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
@@ -120,7 +120,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 text-sm text-slate-400 transition-all hover:text-white"
+                    className="group flex items-center gap-2 py-0.5 text-sm text-slate-400 transition-all hover:text-white"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
@@ -142,7 +142,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 text-sm text-slate-400 transition-all hover:text-white"
+                    className="group flex items-center gap-2 py-0.5 text-sm text-slate-400 transition-all hover:text-white"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
@@ -179,7 +179,7 @@ export default function Footer() {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800">
                 <span className="text-lg leading-none">🇭🇹</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
                   {t('footer.madeIn')}
                 </span>
               </div>
@@ -190,7 +190,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={smoothScrollToTop}
-                className="inline-flex items-center gap-2 border border-slate-700 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-slate-300 transition-colors hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                className="inline-flex items-center gap-2 rounded-md border border-slate-700 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-300 transition-colors hover:border-slate-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
                 <ArrowUp className="h-3.5 w-3.5" aria-hidden />
                 {t('footer.backToTop')}

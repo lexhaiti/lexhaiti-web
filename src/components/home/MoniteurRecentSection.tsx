@@ -47,7 +47,7 @@ export default async function MoniteurRecentSection() {
           action={
             <Link
               href="/moniteur"
-              className="inline-flex items-center gap-2 text-sm font-bold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-2 py-0.5 text-sm font-bold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {t('home.moniteurRecent.cta')}
               <ArrowRight className="h-4 w-4" aria-hidden />

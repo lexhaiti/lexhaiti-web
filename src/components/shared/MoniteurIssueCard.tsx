@@ -76,7 +76,7 @@ export function MoniteurIssueCard({
         // Square and hairline-bordered, as in the comp. The drop shadow
         // was the card system's depth cue; on a flat band the border
         // carries the edge and the hover lifts the border, not the box.
-        'group flex flex-col border border-border bg-card',
+        'group flex flex-col rounded-md border border-border bg-card',
         'hover:border-primary/40',
         'transition-colors duration-200 overflow-hidden h-full',
         className,
@@ -92,7 +92,7 @@ export function MoniteurIssueCard({
       >
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-national mb-0.5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-national mb-0.5">
               Le Moniteur
             </p>
             <p
@@ -133,7 +133,7 @@ export function MoniteurIssueCard({
           isCompact ? 'px-5 py-3' : 'px-6 py-4',
         )}
       >
-        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-2">
           {lang === 'fr' ? 'Sommaire' : 'Somè'}
         </p>
         {visible.length > 0 ? (

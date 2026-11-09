@@ -209,6 +209,7 @@ export const ht = {
       subtitle:
         'Kòpis la vivan : nouvo tèks entegre, atik revize pa editè yo, sous mete ajou.',
       seeAll: 'Wè tout tèks yo',
+      lead: 'Korpis la ap bouje. Men sa ki chanje.',
       empty: 'Pa gen mizajou resan.',
     },
     appelContribution: {

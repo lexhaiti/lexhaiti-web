@@ -91,7 +91,13 @@ export default {
         // (search-active icon, page-header subtitle quote-bar, header orb).
         // Never use as a default accent — that's amber-400's job. See
         // docs/DESIGN_SYSTEM.md §2.
-        national: '#D21034',
+        national: {
+          DEFAULT: '#D21034',
+          // Drapo red is 3.6:1 on Ground — unusable as text there. This
+          // tint of the same hue measures ~6:1 and is for type on the
+          // dark surfaces only, never for the marks or fills.
+          ondark: '#EE5F79',
+        },
         // Ayiti Dijital surface used for status and annotation. Replaces the
         // traffic-light green most legal sites reach for.
         lavender: {

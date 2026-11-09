@@ -75,7 +75,7 @@ export default async function UnderstandingSection() {
   return (
     <section className="w-full bg-background pb-16 lg:pb-20">
       <div className="container">
-        <div className="flex flex-col border border-border lg:flex-row">
+        <div className="flex flex-col overflow-hidden rounded-md border border-border lg:flex-row">
           {/* Main — two link columns on paper */}
           <div className="flex-1 bg-card px-7 py-9 sm:px-10 sm:py-11">
             <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">

@@ -61,14 +61,14 @@ export default function HeroSection() {
           range the headline occupies. */}
       <div aria-hidden className="absolute inset-0 z-0">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-[0.09] dark:opacity-[0.14]"
+          className="absolute inset-0 bg-cover bg-center opacity-[0.16] dark:opacity-[0.20]"
           style={{ backgroundImage: 'url(/hero-bg.webp)' }}
         />
         {/* Settle the lower edge into the next section. */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
-      <div className="container relative z-10 mx-auto flex flex-col items-center px-4 py-24 sm:px-6 lg:px-8 lg:py-28">
+      <div className="container relative z-10 mx-auto flex flex-col items-center px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
         <h1 className="max-w-[20ch] text-balance text-center text-4xl font-black leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:max-w-none lg:text-[4.25rem]">
           {taglineBody}
           {endsWithStop && <span className="text-national">.</span>}
@@ -103,11 +103,11 @@ export default function HeroSection() {
               placeholder={t('home.hero.corpusPlaceholder', {
                 fallback: 'Article 1382 · Code civil · CL-007-09-09',
               })}
-              className="h-14 w-full flex-1 border border-border bg-card px-5 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-[60px] sm:text-[17px] sm:border-r-0"
+              className="h-14 w-full flex-1 rounded-md border border-border bg-card px-5 text-base text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-[60px] sm:text-[17px] sm:border-r-0"
             />
             <button
               type="submit"
-              className="inline-flex h-14 shrink-0 items-center justify-center gap-3 bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-[hsl(241_100%_50%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-[60px]"
+              className="inline-flex h-14 shrink-0 items-center justify-center gap-3 rounded-md bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-[hsl(241_100%_50%)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-[60px]"
             >
               {t('home.hero.searchButton', { fallback: 'Rechercher' })}
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -118,7 +118,7 @@ export default function HeroSection() {
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href="/recherche/avancee"
-              className="inline-flex items-center gap-2.5 self-start border border-border px-4 py-2.5 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-lavender hover:text-lavender-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-2.5 self-start rounded-md border border-border px-4 py-2.5 text-sm font-bold text-foreground transition-colors hover:border-primary hover:bg-lavender hover:text-lavender-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ArrowRight className="h-4 w-4" aria-hidden />
               {t('home.hero.advancedSwitch', {

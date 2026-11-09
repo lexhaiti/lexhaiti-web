@@ -66,7 +66,7 @@ export function ScrollToTop() {
         'inline-flex items-center justify-center',
         // Square like every other control. The shadow stays: this one
         // floats over arbitrary page content and needs the separation.
-        'h-11 w-11',
+        'h-11 w-11 rounded-md',
         'bg-primary dark:bg-slate-800 text-white shadow-lg shadow-primary/30 dark:shadow-black/40',
         'hover:bg-primary/90 dark:hover:bg-slate-700 hover:shadow-primary/40',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2',

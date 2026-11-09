@@ -85,7 +85,7 @@ export default function BrandLogo({
         </span>
 
         {showTagline && (
-          <span className={`text-[10px]  hidden sm:block ${taglineClassName}`}>
+          <span className={`text-[11px]  hidden sm:block ${taglineClassName}`}>
             {t(taglineKey)}
           </span>
         )}

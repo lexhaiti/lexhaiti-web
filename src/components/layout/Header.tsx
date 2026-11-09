@@ -151,7 +151,7 @@ export default function Header() {
           <div className="flex-shrink-0 z-20 relative">
             <BrandLogo
               titleClassName="text-slate-900 dark:text-slate-100 font-extrabold text-2xl tracking-tighter"
-              taglineClassName=" text-[10px] font-bold uppercase tracking-widest mt-0.5"
+              taglineClassName=" text-[11px] font-bold uppercase tracking-widest mt-0.5"
               // Uses the BrandLogo default size (48px mobile / 56px
               // from sm+) — no override needed. Slightly bigger than
               // the pre-emblem brand mark; gives the new engraved
@@ -316,7 +316,7 @@ export default function Header() {
               aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="xl:hidden h-11 w-11 text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400"
+              className="xl:hidden h-11 w-11 rounded-md text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400"
               onClick={() => setMobileOpen(true)}
             >
               <AnimatedHamburger isOpen={mobileOpen} />
@@ -358,7 +358,7 @@ export default function Header() {
                   size="icon"
                   aria-label={t('nav.menuClose')}
                   onClick={() => setMobileOpen(false)}
-                  className="h-11 w-11 hover:bg-white dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400"
+                  className="h-11 w-11 rounded-md hover:bg-white dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400"
                 >
                   <AnimatedHamburger isOpen={true} />
                 </Button>
@@ -432,7 +432,7 @@ function MobileMenuItem({
         href={item.href}
         onClick={closeMenu}
         className={cn(
-          'group relative block px-4 py-3.5',
+          'group relative block rounded-md px-4 py-3.5',
           'text-base font-semibold text-slate-800 dark:text-slate-200',
           'border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900',
           'shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
@@ -454,7 +454,7 @@ function MobileMenuItem({
   return (
     <div
       className={cn(
-        'border bg-white dark:bg-slate-900 overflow-hidden',
+        'rounded-md border bg-white dark:bg-slate-900 overflow-hidden',
         'transition-all duration-200',
         isOpen
           ? 'border-red-200 dark:border-red-900/50 shadow-[0_6px_16px_-8px_rgba(220,38,38,0.18)]'
@@ -480,7 +480,7 @@ function MobileMenuItem({
         </span>
         <span
           className={cn(
-            'inline-flex items-center justify-center w-7 h-7',
+            'inline-flex items-center justify-center w-7 h-7 rounded-md',
             'transition-all duration-300',
             isOpen
               ? 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400'
@@ -522,7 +522,7 @@ function MobileMenuItem({
                         onClick={closeMenu}
                         className={cn(
                           'flex items-center justify-between gap-2',
-                          'py-2 px-2',
+                          'py-2 px-2 rounded-md',
                           'text-sm font-medium text-slate-700 dark:text-slate-300',
                           'hover:bg-white dark:hover:bg-slate-800 hover:text-red-700 dark:hover:text-red-400',
                           'transition-colors duration-150',

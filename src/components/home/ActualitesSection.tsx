@@ -42,14 +42,16 @@ export default async function ActualitesSection() {
   return (
     <section className="relative w-full bg-background py-16 lg:py-20 border-t border-border">
       <div className="container">
+        {/* No eyebrow: a tracked label above the section mark is the
+            kicker pattern, and the mark already names the section. The
+            sentence under it carries the claim, as in the other bands. */}
         <SectionHeading
-          eyebrow={t('home.actualites.eyebrow')}
           title={t('home.actualites.title')}
-          subtitle={t('home.actualites.subtitle')}
+          lead={t('home.actualites.lead')}
           action={
             <Link
               href="/lois"
-              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors group"
+              className="hidden sm:inline-flex items-center gap-1.5 py-0.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors group"
             >
               {t('home.actualites.seeAll')}
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -73,7 +75,7 @@ export default async function ActualitesSection() {
                   href={`/loi/${it.slug}`}
                   className="group flex items-center gap-4 border-b border-border py-4 pl-4 pr-3 transition-colors hover:bg-lavender sm:gap-6 sm:pr-4"
                 >
-                  <span className="inline-flex shrink-0 items-center bg-lavender px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-lavender-foreground">
+                  <span className="inline-flex shrink-0 items-center rounded-md bg-lavender px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-lavender-foreground">
                     {categoryLabel(it.category, lang)}
                   </span>
 

@@ -215,6 +215,7 @@ export const fr = {
       subtitle:
         'Le corpus est vivant : nouveaux textes intégrés, articles révisés par les éditeurs, sources mises à jour.',
       seeAll: 'Voir tous les textes',
+      lead: 'Le corpus bouge. Voici ce qui a changé.',
       empty: 'Pas de mise à jour récente.',
     },
     appelContribution: {

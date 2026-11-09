@@ -131,7 +131,11 @@ button:focus-visible {
 
         /* Custom tokens */
         /* Zero. The Ayiti Dijital system is square-cornered throughout. */
-        --radius: 0rem;
+        /* A slight radius: enough to take the hard corner off buttons,
+           cards and fields, not enough to read as a rounded UI. Every
+           rounded-sm/md/lg in the config maps here, so this one value
+           sets the whole page. */
+        --radius: 0.1875rem;
         --navy-dark: 229 70% 12%;
         --gold-light: 45 100% 96%;
         --gradient-hero: linear-gradient(135deg, hsl(229 70% 18%) 0%, hsl(229 60% 25%) 50%, hsl(174 72% 35%) 100%);
@@ -157,8 +161,12 @@ button:focus-visible {
            background — too low for text-primary headings, links and
            accents. 62% lifts text-primary to a readable contrast while
            bg-primary buttons (white text) stay legible. */
-        --primary: 243 100% 69%;
-        --primary-foreground: 0 0% 100%;
+        /* Electric on dark serves two jobs: the fill under button labels
+           and the colour of link text on Ground. Lowering lightness fixes
+           the first and breaks the second, so instead it goes lighter and
+           the label on top goes to ink: 5.05:1 either way. */
+        --primary: 243 100% 76%;
+        --primary-foreground: 240 5% 4%;
 
         --secondary: 240 15% 14%;
         --secondary-foreground: 0 0% 100%;
