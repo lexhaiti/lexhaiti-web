@@ -106,6 +106,7 @@ export default {
           foreground: 'hsl(var(--lavender-foreground))',
         },
         ground: 'hsl(var(--ground))',
+        header: 'hsl(var(--header))',
       },
       // --radius is 0. The old calc(-2px)/calc(-4px) steps would resolve to
       // negative lengths, so every step now pins to the token itself.

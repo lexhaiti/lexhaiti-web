@@ -338,7 +338,7 @@ export function LawHero({
                     key={tag.theme}
                     href={`/lois?theme=${tag.theme}`}
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold transition-all',
+                      'inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition-all',
                       isEditorTag
                         // Editor-curated: the Lavender annotation surface.
                         ? 'bg-lavender text-primary ring-1 ring-primary/30 hover:bg-lavender/70'

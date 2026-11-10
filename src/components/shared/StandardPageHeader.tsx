@@ -39,7 +39,7 @@ export function StandardPageHeader({
   children,
 }: StandardPageHeaderProps) {
   return (
-    <div className="relative bg-ground text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
+    <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
       {/* The same engraved plate the landing hero carries, inverted for
           a Ground surface. What stood here before — two 500px
           `blur-[120px]` colour discs and a 32px rule grid — was
@@ -70,7 +70,7 @@ export function StandardPageHeader({
         />
         {/* Feathers the plate into the Ground field at the bottom so it
             has no visible crop edge against the page below. */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ground to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-header to-transparent" />
       </div>
 
       {/* Spacer reserving the fixed menu nav's height (h-20). Decoupling

@@ -187,14 +187,12 @@ export function AllLawsUI({
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      {/* Header */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        {/* Background Decorative Elements */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
+      {/* Header — the same `bg-header` field as StandardPageHeader.
+          It used to be `bg-primary`, i.e. a full-strength Electric
+          surface, which left the Electric search button with no step
+          against the band behind it. The blur-blob and rule-grid
+          decoration went with it, as on the other two headers. */}
+      <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
 
         {/* Spacer reserving the fixed menu nav's height (h-20). Keeping the
             menu reservation separate from the inner padding lets us use
@@ -202,7 +200,6 @@ export function AllLawsUI({
             dark band. */}
         <div aria-hidden className="h-20" />
         <div className="relative z-10 container py-12 lg:py-20">
-          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[300px] bg-white/5 blur-[100px] rounded-full pointer-events-none" />
 
           <Breadcrumb
             className="mb-6"
