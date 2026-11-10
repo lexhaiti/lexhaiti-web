@@ -17,27 +17,67 @@ type LanguageEntry = {
   value: Language
   /** Two-letter mark — still the mark on Windows, and the `compact` label. */
   code: string
-  /** Shown in place of the code wherever the OS can draw it. */
+  /** CSS background for the flat flag mark — see FlagMark. */
   flag: string
   label: string
 }
 
-// The flag REPLACES the FR / HT mark rather than joining it, and that
-// is the whole trick: Windows ships no flag glyphs, so a regional-
-// indicator pair falls back to the two letters it is made of. A reader
-// on Windows therefore sees exactly the FR / HT mark this switcher had
-// before — not a broken box, and not "FR FR Français", which is what
-// adding the flag beside the code would have given roughly a third of
-// desktop readers.
+// Drawn, not typed. Flag emoji are a waving cloth on macOS and iOS, a
+// flat rectangle on Android, and on Windows not a flag at all — the
+// same glyph in three mediums, none of them ours. Two CSS bands cost
+// nothing, render identically everywhere, and sit flat beside a
+// 2px-stroke icon set the way a waving pennant never did.
+//
+// Colours: the French tricolore is the Republic's own #000091 / #E1000F
+// (the DSFR values), not the darker navy the web usually guesses at.
+// Haiti is the civil bicolour — blue over red, no coat of arms, which
+// is the correct flag without the arms rather than a simplification of
+// the one with them. Its red IS the site's Drapo Red, because that is
+// where the site's red came from.
 //
 // One thing to keep an eye on: a French tricolore on the French version
 // of a HAITIAN corpus points at France, when the text it labels is
 // Haiti's own official language. The flag is doing duty as a language
 // mark here, not a statement of jurisdiction.
 const LANGUAGES: LanguageEntry[] = [
-  { value: 'fr', code: 'FR', flag: '🇫🇷', label: 'Français' },
-  { value: 'ht', code: 'HT', flag: '🇭🇹', label: 'Kreyòl' },
+  {
+    value: 'fr',
+    code: 'FR',
+    flag:
+      'linear-gradient(90deg, #000091 0 33.333%, #ffffff 33.333% 66.666%, #e1000f 66.666% 100%)',
+    label: 'Français',
+  },
+  {
+    value: 'ht',
+    code: 'HT',
+    flag: 'linear-gradient(180deg, #00209f 0 50%, #d21034 50% 100%)',
+    label: 'Kreyòl',
+  },
 ]
+
+/**
+ * A flat 3:2 flag. The hairline ring is not decoration: the tricolore's
+ * middle band is white, and without an edge it dissolves into the white
+ * header and reads as two floating stripes.
+ */
+function FlagMark({
+  entry,
+  className,
+}: {
+  entry: LanguageEntry
+  className?: string
+}) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        'inline-block shrink-0 rounded-[1px] ring-1 ring-black/15 dark:ring-white/25',
+        className,
+      )}
+      style={{ backgroundImage: entry.flag }}
+    />
+  )
+}
 
 // Hover timing: open feels instant, close is forgiving for jittery mice that
 // briefly leave the menu while traveling between trigger and items.
@@ -136,21 +176,17 @@ export function LanguageSwitcher({
             aria-label={`Language: ${current.label}`}
           >
             <span className="flex items-center gap-2">
-              <span
-                // Two sizes, because the flag has two jobs. Below sm it
-                // is alone in a 48px button next to a 32px menu mark —
-                // at 16px it read as a sticker on an empty square. 22px
-                // holds that slot without outshouting the mark, which
-                // is an outline where this is a filled colour block.
-                // From sm it sits beside 14px uppercase text and goes
-                // back to being a mark in front of a word.
-                className="text-[22px] leading-none sm:text-[17px]"
-                // The accessible name is on the Button; the flag is
-                // decoration over the top of it.
-                aria-hidden
-              >
-                {current.flag}
-              </span>
+              {/* Two sizes, because the mark has two jobs. Below sm it
+                  is alone in a 48px button beside the 32px menu mark,
+                  and a 20px chip reads as a sticker on an empty square;
+                  27×18 holds that slot without outshouting the mark,
+                  which is an outline where this is filled colour. From
+                  sm a word follows it and it goes back to being a mark
+                  in front of that word. */}
+              <FlagMark
+                entry={current}
+                className="h-[18px] w-[27px] sm:h-[14px] sm:w-[21px]"
+              />
               {variant === 'wide' && (
                 <span className="text-sm normal-case font-semibold text-slate-600 dark:text-slate-300">
                   {current.label}
@@ -158,7 +194,7 @@ export function LanguageSwitcher({
               )}
               {variant === 'compact' && (
                 <span className="text-xs uppercase font-semibold text-slate-600 dark:text-slate-300">
-                  {current.value.toUpperCase()}
+                  {current.code}
                 </span>
               )}
               {variant === 'responsive' && (
@@ -214,9 +250,7 @@ export function LanguageSwitcher({
                 // reader, which the tick never did.
                 aria-current={active ? 'true' : undefined}
               >
-                <span className="w-5 text-base leading-none" aria-hidden>
-                  {lang.flag}
-                </span>
+                <FlagMark entry={lang} className="h-[14px] w-[21px]" />
                 <span
                   className={cn(
                     'flex-1',
