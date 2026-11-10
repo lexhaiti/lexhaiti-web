@@ -112,12 +112,18 @@ function MenuMark({ isOpen }: { isOpen: boolean }) {
   return (
     <span className="relative block size-8">
       <span
-        className={cn(layer, isOpen ? 'opacity-0 -rotate-90' : 'opacity-100 rotate-0')}
+        className={cn(
+          layer,
+          isOpen ? 'opacity-0 -rotate-90' : 'opacity-100 rotate-0',
+        )}
       >
         <GridMark className="size-8" />
       </span>
       <span
-        className={cn(layer, isOpen ? 'opacity-100 rotate-0' : 'opacity-0 rotate-90')}
+        className={cn(
+          layer,
+          isOpen ? 'opacity-100 rotate-0' : 'opacity-0 rotate-90',
+        )}
       >
         <X className="size-8" aria-hidden />
       </span>
@@ -220,10 +226,10 @@ export default function Header() {
                     'group relative flex items-center gap-1 text-sm font-bold uppercase tracking-wide transition-colors h-full',
                     isPathActive(pathname, searchParams, item.href!) ||
                       activeMegaMenu === item.labelKey
-                      // The active item had no dark variant, so it stayed
-                      // red-600 on slate-900 at 3.74:1 — the one nav state
-                      // that never got the dark pass its own hover rule did.
-                      ? 'text-red-600 dark:text-red-400'
+                      ? // The active item had no dark variant, so it stayed
+                        // red-600 on slate-900 at 3.74:1 — the one nav state
+                        // that never got the dark pass its own hover rule did.
+                        'text-red-600 dark:text-red-400'
                       : 'text-slate-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400',
                   )}
                 >
@@ -248,8 +254,7 @@ export default function Header() {
             {(() => {
               const activeItem = MENU_DATA.find(
                 (item) =>
-                  item.type === 'megamenu' &&
-                  item.labelKey === activeMegaMenu,
+                  item.type === 'megamenu' && item.labelKey === activeMegaMenu,
               )
               if (!activeItem) return null
               return (
@@ -260,9 +265,7 @@ export default function Header() {
                   exit={{ opacity: 0, y: -5 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}
                   className="fixed left-0 right-0 top-20 bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 shadow-xl z-40"
-                  onMouseEnter={() =>
-                    handleMegaMenuOpen(activeItem.labelKey)
-                  }
+                  onMouseEnter={() => handleMegaMenuOpen(activeItem.labelKey)}
                   onMouseLeave={handleMegaMenuClose}
                 >
                   {/* Red Accent Line at top of menu */}
@@ -352,14 +355,27 @@ export default function Header() {
               <ThemeToggle />
             </div>
 
-            {/* Language switcher — desktop only now. On a phone the bar
-                carries the menu button alone; language moves into the
-                drawer beside display settings, where it gets a full-width
-                row and its language names rather than a two-letter mark
-                in a 44px square. */}
-            <div className="hidden xl:block">
-              <LanguageSwitcher variant="responsive" />
-            </div>
+            {/* Language switcher — in the bar at every width, immediately
+                left of the menu button. A bilingual corpus is the one
+                control worth a permanent slot: a reader on the wrong
+                language can't use the page at all, and burying that two
+                taps deep in the drawer costs more than the space it
+                saves. Display settings stay in the drawer; they are set
+                once and never again.
+
+                The overrides exist because the trigger now sits beside a
+                48px button: `h-12` below xl matches it (and replaces the
+                component's own `sm:h-9`, which would otherwise win on
+                tablet by media query), while xl+ keeps the tighter 36px
+                pill where the menu button is gone. `hover:bg-transparent`
+                drops the grey square from the borderless mobile state,
+                where it was the same square the menu mark had removed —
+                the bordered sm+ pill keeps its fill, since a button with
+                an edge is allowed to light up inside it. */}
+            <LanguageSwitcher
+              variant="responsive"
+              triggerClassName="h-12 sm:h-12 xl:h-9 min-w-12 sm:min-w-0 hover:bg-transparent dark:hover:bg-transparent"
+            />
 
             {/* Mobile Trigger */}
             <Button
@@ -427,9 +443,7 @@ export default function Header() {
                     where mobile users had no way to log out or hit
                     the import shortcuts that the desktop "+" /
                     avatar buttons provide. */}
-                <MobileUserSection
-                  onItemClick={() => setMobileOpen(false)}
-                />
+                <MobileUserSection onItemClick={() => setMobileOpen(false)} />
                 {MENU_DATA.map((item, index) => (
                   <MobileMenuItem
                     key={index}
@@ -454,19 +468,11 @@ export default function Header() {
                       with the footer one at the owner's request — /sign-in
                       still works for anyone who knows it. */}
 
-                  {/* Language, moved off the bar. The `wide` variant gives
-                      the full language name and a full-width trigger; the
-                      overrides strip its dialog-footer chrome so it reads
-                      as a drawer row like the two around it — label left,
-                      control right, no border. `w-full` is needed on the
-                      root because the component wraps itself in an
-                      inline-block, which otherwise shrinks to content. */}
-                  <LanguageSwitcher
-                    variant="wide"
-                    align="start"
-                    className="w-full"
-                    triggerClassName="h-auto rounded-lg border-0 bg-transparent px-4 py-3 shadow-none hover:bg-red-50 dark:bg-transparent dark:hover:bg-red-950/40"
-                  />
+                  {/* Language used to have a row here. It went back to the
+                      bar, so the row is gone with it: two ways to switch
+                      language on one screen is not twice as helpful, it
+                      just makes the reader wonder whether the two do the
+                      same thing. */}
 
                   {/* Display settings, moved off the bar. Given a label
                       so it reads as a row among rows — an unlabelled icon
@@ -480,7 +486,6 @@ export default function Header() {
                   />
                 </div>
               </div>
-
             </motion.div>
           </>
         )}
@@ -541,13 +546,17 @@ function MobileMenuItem({
         className={cn(
           'flex w-full items-center justify-between px-4 py-3.5',
           'text-left transition-colors',
-          isOpen ? 'bg-red-50/40 dark:bg-red-950/30' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800',
+          isOpen
+            ? 'bg-red-50/40 dark:bg-red-950/30'
+            : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800',
         )}
       >
         <span
           className={cn(
             'text-base font-semibold transition-colors',
-            isOpen ? 'text-red-700 dark:text-red-400' : 'text-slate-800 dark:text-slate-200',
+            isOpen
+              ? 'text-red-700 dark:text-red-400'
+              : 'text-slate-800 dark:text-slate-200',
           )}
         >
           {t(item.labelKey)}
