@@ -35,14 +35,11 @@ export function DecisionHero({ decision }: Props) {
   const homeLabel = lang === 'fr' ? 'Accueil' : 'Akèy'
 
   return (
-    <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-      {/* Background decorative elements — copied verbatim from LawHero
-          so the page reads as a sibling surface. */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-      </div>
+    // The same `bg-header` field as every other page header. The
+    // decoration really was copied verbatim from LawHero, comment
+    // included — the fourth instance of two blurred discs and a rule
+    // grid, and the last one left.
+    <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800 [--ring:0_0%_100%]">
 
       {/* Fixed-menu clearance. */}
       <div aria-hidden className="h-20" />

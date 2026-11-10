@@ -332,15 +332,15 @@ export function AllLawsUI({
             </div>
 
             {/* View Toggle */}
-            <div className="hidden lg:flex items-center gap-1 bg-gray-100 dark:bg-slate-800 p-1 rounded-full px-2">
+            <div className="hidden lg:flex items-center gap-1 bg-gray-100 dark:bg-slate-800 p-1 rounded-md px-2">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => onViewModeChange('grid')}
                 className={
                   cardStyle === 'grid'
-                    ? 'bg-white dark:bg-slate-700 shadow-sm rounded-full'
-                    : 'rounded-full'
+                    ? 'bg-white dark:bg-slate-700 shadow-sm rounded-md'
+                    : 'rounded-md'
                 }
                 aria-pressed={cardStyle === 'grid'}
                 aria-label={t?.('allLaws.view.grid') ?? 'Grid'}
@@ -353,8 +353,8 @@ export function AllLawsUI({
                 onClick={() => onViewModeChange('list')}
                 className={
                   cardStyle === 'list'
-                    ? 'bg-white dark:bg-slate-700 shadow-sm rounded-full'
-                    : 'rounded-full'
+                    ? 'bg-white dark:bg-slate-700 shadow-sm rounded-md'
+                    : 'rounded-md'
                 }
                 aria-pressed={cardStyle === 'list'}
                 aria-label={t?.('allLaws.view.list') ?? 'List'}
@@ -416,7 +416,7 @@ export function AllLawsUI({
                 <Button
                   onClick={onLoadMore}
                   variant="outline"
-                  className="min-w-[200px] rounded-full"
+                  className="min-w-[200px] rounded-md"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -491,7 +491,7 @@ export function AllLawsUI({
                         })
                         onThemesChange?.([])
                       }}
-                      className="inline-flex items-center gap-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition-all active:scale-[0.99]"
+                      className="inline-flex items-center gap-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition-all active:scale-[0.99]"
                     >
                       {lang === 'fr'
                         ? 'Réinitialiser les filtres'

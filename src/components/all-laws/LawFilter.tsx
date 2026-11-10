@@ -582,7 +582,7 @@ export default function LawFilters({
               {t('filters.title')}
             </span>
             {activeFiltersCount > 0 && (
-              <Badge className="bg-white/20 text-white ml-2 rounded-full px-2.5 border-0">
+              <Badge className="bg-white/20 text-white ml-2 px-2.5 border-0">
                 {activeFiltersCount}
               </Badge>
             )}

@@ -474,7 +474,7 @@ export function EditableFormalBlock({
             at the in-force text. Otherwise it's the green live-version
             pill. */}
         {showingInitial ? (
-          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 flex-shrink-0">
+          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5 flex-shrink-0">
             <span>v1</span>
             <span className="text-amber-300">·</span>
             <span className="font-medium normal-case tracking-normal text-muted-foreground">
@@ -483,7 +483,7 @@ export function EditableFormalBlock({
           </span>
         ) : (
           currentVersionPill && (
-            <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-lavender-foreground bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
+            <span className="flex items-center gap-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-lavender-foreground bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
               <span>v{currentVersionPill.number}</span>
               {currentVersionPill.from && (
                 <>

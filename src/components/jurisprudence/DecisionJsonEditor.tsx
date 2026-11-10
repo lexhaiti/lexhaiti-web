@@ -241,7 +241,7 @@ function PreviewView({ payload }: { payload: DecisionCreatePayload }) {
               {payload.subject_matter.map((s) => (
                 <span
                   key={s}
-                  className="inline-block rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-mono"
+                  className="inline-block rounded-md bg-slate-200 px-2 py-0.5 text-[10px] font-mono"
                 >
                   {s}
                 </span>

@@ -122,7 +122,12 @@ export default async function Page({ params }: Params) {
         ]}
       />
 
-      <article className="container max-w-[46rem] py-14 lg:py-20">
+      {/* Near the full content column, as asked. Worth knowing what it
+          costs: at 17px a 1100px line runs about 130 characters, where
+          the eye tracks roughly 65–75 comfortably, so the return sweep
+          gets harder on long paragraphs. Narrow this one value back to
+          max-w-3xl to trade the width for the measure. */}
+      <article className="container max-w-6xl py-14 lg:py-20">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           {isFr ? 'Mis à jour le' : 'Mizajou nan dat'}{' '}
           <time dateTime={explainer.updated}>
