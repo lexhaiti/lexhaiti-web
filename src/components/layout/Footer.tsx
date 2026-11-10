@@ -85,8 +85,11 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* COL 2: Textes Juridiques */}
-          <div>
+          {/* COL 2: Textes Juridiques — hidden at phone width. Every
+              entry here is one tap away inside Ressources › Tous les
+              textes, so on a phone it was a second list of the same
+              corpus paying for a third of the footer's height. */}
+          <div className="hidden sm:block">
             <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2 sm:mb-6">
               {t('footer.legalTexts')}
             </h3>
@@ -161,7 +164,7 @@ export default function Footer() {
               live in. Below lg it takes the cell the third link group
               leaves empty in the two-column grid, right-aligned, rather
               than adding a band of its own below everything. */}
-          <div className="justify-self-end lg:justify-self-end">
+          <div className="col-span-2 justify-self-end sm:col-span-1 lg:justify-self-end">
             <button
               type="button"
               onClick={smoothScrollToTop}
