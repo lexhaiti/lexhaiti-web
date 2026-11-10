@@ -16,7 +16,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative bg-header text-slate-300 overflow-hidden border-t border-transparent dark:border-slate-800">
+    <footer className="relative bg-header text-slate-300 overflow-hidden border-t border-transparent dark:border-slate-800 [--ring:0_0%_100%]">
       {/* Top accent — a flag-inspired red/blue hairline, faded at the
           edges. The previous 1px solid-red stripe read as a glitch
           when stacked under a same-navy section (e.g. the closing

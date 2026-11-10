@@ -186,7 +186,10 @@ export default function Header() {
                     'group relative flex items-center gap-1 text-sm font-bold uppercase tracking-wide transition-colors h-full',
                     isPathActive(pathname, searchParams, item.href!) ||
                       activeMegaMenu === item.labelKey
-                      ? 'text-red-600'
+                      // The active item had no dark variant, so it stayed
+                      // red-600 on slate-900 at 3.74:1 — the one nav state
+                      // that never got the dark pass its own hover rule did.
+                      ? 'text-red-600 dark:text-red-400'
                       : 'text-slate-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400',
                   )}
                 >

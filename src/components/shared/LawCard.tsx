@@ -401,7 +401,9 @@ export function LawCard(props: Props) {
               <div className="flex gap-6">
                 {(stats ?? []).slice(0, 2).map((stat, i) => (
                   <div key={i} className="flex flex-col">
-                    <span className="text-[10px] uppercase text-gray-400 dark:text-slate-500 font-semibold tracking-wide leading-tight">
+                    {/* ANNÉE / TYPE / STATUT name the value under them, so they are
+    content, not decoration. At gray-400 they measured 2.6:1. */}
+                  <span className="text-[10px] uppercase text-gray-500 dark:text-slate-400 font-semibold tracking-wide leading-tight">
                       {stat.label}
                     </span>
                     <span className="text-sm font-bold text-gray-700 dark:text-slate-200 leading-tight font-mono">

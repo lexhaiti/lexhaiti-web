@@ -192,7 +192,7 @@ export function AllLawsUI({
           surface, which left the Electric search button with no step
           against the band behind it. The blur-blob and rule-grid
           decoration went with it, as on the other two headers. */}
-      <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
+      <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800 [--ring:0_0%_100%]">
 
         {/* Spacer reserving the fixed menu nav's height (h-20). Keeping the
             menu reservation separate from the inner padding lets us use
@@ -277,7 +277,7 @@ export function AllLawsUI({
             <button
               type="submit"
               aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition-all"
+              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-white dark:bg-slate-800 text-header dark:text-white text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.99] transition-all"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">

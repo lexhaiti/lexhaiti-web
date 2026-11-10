@@ -72,7 +72,15 @@ button:focus-visible {
            (was "229 70% 18%" — visually identical but ~1% off; pinning
            to the canonical hex so `bg-primary` matches `bg-[#0D1B4C]`
            pixel-for-pixel during the migration). */
-        --primary: 241 100% 45%;
+        /* One blue. The action colour is now the same #0D184A as
+           --header, the way DSFR's blue France is both Légifrance's
+           masthead and its buttons. The trade is real: an action no
+           longer announces itself by brightness, so links carry
+           their own underline and buttons their own fill. The rule
+           that follows — anything sitting ON the field inverts to
+           white rather than using --primary, which would be navy on
+           navy. */
+        --primary: 229 70% 17%;
         --primary-foreground: 0 0% 100%;
 
         /* Secondary - Soft Blue Gray */
@@ -104,18 +112,21 @@ button:focus-visible {
         /* Border & Input */
         --border: 240 6% 80%;
         --input: 240 6% 80%;
-        --ring: 241 100% 45%;
+        --ring: 229 70% 17%;
         --lavender: 242 100% 93%;
         /* Outline colour for the hero motto. It is drawn with
            -webkit-text-stroke, which takes a colour rather than a fill, so
            it needs its own token to follow the theme. */
         --motto-stroke: 10 10 11 / 0.16;
-        /* Ink for text sitting on the Lavender surface. Electric in light
-           mode; in dark mode Lavender is a deep violet, so the ink lifts to a
-           pale tint — Electric-on-dark would only reach 3.4:1 there. */
-        --lavender-foreground: 241 100% 45%;
-        /* Ayiti Dijital "Ground". Large dark surfaces use this, never
-           --primary: Electric is reserved for actions, links and focus. */
+        /* Ink for text sitting on the Lavender surface. The navy in
+           light mode; in dark mode Lavender is a deep violet, so the
+           ink lifts to a pale tint — navy-on-dark would be unreadable
+           there. */
+        --lavender-foreground: 229 70% 17%;
+        /* Ayiti Dijital "Ground". Nothing much is left on it now that
+           the headers, the footer and the contribution panel all sit
+           on --header; it survives for the few surfaces that still
+           want near-black. */
         --ground: 240 20% 5%;
 
         /* Chart colors */
@@ -185,7 +196,9 @@ button:focus-visible {
            and the colour of link text on Ground. Lowering lightness fixes
            the first and breaks the second, so instead it goes lighter and
            the label on top goes to ink: 5.05:1 either way. */
-        --primary: 243 100% 76%;
+        /* Same hue family lifted off the dark page — the navy itself
+           would disappear into it. */
+        --primary: 229 70% 72%;
         --primary-foreground: 240 5% 4%;
 
         --secondary: 240 15% 14%;
@@ -208,10 +221,10 @@ button:focus-visible {
 
         --border: 240 10% 18%;
         --input: 240 10% 18%;
-        --ring: 243 100% 69%;
+        --ring: 229 70% 68%;
         --lavender: 243 40% 22%;
         --motto-stroke: 255 255 255 / 0.17;
-        --lavender-foreground: 243 100% 88%;
+        --lavender-foreground: 229 75% 86%;
         --ground: 240 22% 4%;
 
         --sidebar-background: 222 47% 11%;

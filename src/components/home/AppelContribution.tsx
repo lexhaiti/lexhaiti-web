@@ -14,7 +14,7 @@ export default async function AppelContribution() {
         {/* The same institutional field as the page headers and the
             footer. On Ground it was a second, near-black dark on a
             page that already had a navy one two sections below. */}
-        <div className="relative overflow-hidden rounded-md bg-header p-8 sm:p-10 lg:p-14">
+        <div className="relative overflow-hidden rounded-md bg-header p-8 sm:p-10 lg:p-14 [--ring:0_0%_100%]">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
             <div className="flex-1">
               <h2 className="flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.2em] text-white">

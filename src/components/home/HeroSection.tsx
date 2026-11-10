@@ -85,7 +85,7 @@ export default function HeroSection() {
       </div>
 
       <div className="container relative z-10 mx-auto flex flex-col items-center px-4 py-14 sm:px-6 sm:py-20 md:min-h-[calc(100vh-5rem)] md:justify-center lg:px-8 lg:py-28">
-        <h1 className="max-w-[20ch] text-balance text-center text-4xl font-black leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:max-w-none lg:text-[4.25rem]">
+        <h1 className="max-w-[20ch] text-balance text-center text-4xl font-black leading-[1.06] tracking-[-0.03em] text-primary sm:text-5xl lg:max-w-none lg:text-[4.25rem]">
           {taglineBody}
           {endsWithStop && <span className="text-national">.</span>}
         </h1>

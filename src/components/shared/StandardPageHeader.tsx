@@ -39,7 +39,7 @@ export function StandardPageHeader({
   children,
 }: StandardPageHeaderProps) {
   return (
-    <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
+    <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800 [--ring:0_0%_100%]">
       {/* The same engraved plate the landing hero carries, inverted for
           a Ground surface. What stood here before — two 500px
           `blur-[120px]` colour discs and a 32px rule grid — was
