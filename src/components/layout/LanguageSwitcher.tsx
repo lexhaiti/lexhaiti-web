@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -15,26 +15,28 @@ import { cn } from '@/lib/utils'
 
 type LanguageEntry = {
   value: Language
-  /** Two-letter mark shown in the trigger and beside each menu item. */
+  /** Two-letter mark — still the mark on Windows, and the `compact` label. */
   code: string
+  /** Shown in place of the code wherever the OS can draw it. */
+  flag: string
   label: string
 }
 
-// These were flag emoji. Three reasons they are now letters:
+// The flag REPLACES the FR / HT mark rather than joining it, and that
+// is the whole trick: Windows ships no flag glyphs, so a regional-
+// indicator pair falls back to the two letters it is made of. A reader
+// on Windows therefore sees exactly the FR / HT mark this switcher had
+// before — not a broken box, and not "FR FR Français", which is what
+// adding the flag beside the code would have given roughly a third of
+// desktop readers.
 //
-//   1. A flag is a country, not a language. Both of these ARE Haitian
-//      languages — putting a French tricolore on the French version of
-//      a Haitian legal corpus says something about France that this
-//      project does not mean.
-//   2. Emoji are not an icon system. Every other glyph on this site is
-//      Lucide at a 2px stroke; a colour emoji among them is a different
-//      medium, and it renders differently on every OS — Windows draws
-//      "FR" as letters anyway, so a third of readers never saw a flag.
-//   3. FR / HT in the uppercase tracked style is already the site's
-//      voice for small labels — eyebrows, badges, HAUT DE PAGE.
+// One thing to keep an eye on: a French tricolore on the French version
+// of a HAITIAN corpus points at France, when the text it labels is
+// Haiti's own official language. The flag is doing duty as a language
+// mark here, not a statement of jurisdiction.
 const LANGUAGES: LanguageEntry[] = [
-  { value: 'fr', code: 'FR', label: 'Français' },
-  { value: 'ht', code: 'HT', label: 'Kreyòl' },
+  { value: 'fr', code: 'FR', flag: '🇫🇷', label: 'Français' },
+  { value: 'ht', code: 'HT', flag: '🇭🇹', label: 'Kreyòl' },
 ]
 
 // Hover timing: open feels instant, close is forgiving for jittery mice that
@@ -134,8 +136,20 @@ export function LanguageSwitcher({
             aria-label={`Language: ${current.label}`}
           >
             <span className="flex items-center gap-2">
-              <span className="text-[13px] font-bold uppercase tracking-[0.12em] leading-none tabular-nums">
-                {current.code}
+              <span
+                // Two sizes, because the flag has two jobs. Below sm it
+                // is alone in a 48px button next to a 32px menu mark —
+                // at 16px it read as a sticker on an empty square. 22px
+                // holds that slot without outshouting the mark, which
+                // is an outline where this is a filled colour block.
+                // From sm it sits beside 14px uppercase text and goes
+                // back to being a mark in front of a word.
+                className="text-[22px] leading-none sm:text-[17px]"
+                // The accessible name is on the Button; the flag is
+                // decoration over the top of it.
+                aria-hidden
+              >
+                {current.flag}
               </span>
               {variant === 'wide' && (
                 <span className="text-sm normal-case font-semibold text-slate-600 dark:text-slate-300">
@@ -148,14 +162,25 @@ export function LanguageSwitcher({
                 </span>
               )}
               {variant === 'responsive' && (
-                <span className="hidden sm:inline text-sm normal-case font-semibold text-slate-600 dark:text-slate-300">
+                // Same step as a desktop nav link — text-sm, bold,
+                // uppercase, tracking-wide — so the switcher reads as
+                // one more item in that row instead of a widget parked
+                // beside it. No colour of its own: it inherits the
+                // button's, which is what makes hover redden the flag,
+                // the word and the chevron together.
+                <span className="hidden sm:inline text-sm font-bold uppercase tracking-wide">
                   {current.label}
                 </span>
               )}
             </span>
             <ChevronDown
               className={cn(
-                'h-3.5 w-3.5 opacity-60',
+                // `size-3`, not `h-3 w-3`: Button's base class carries
+                // [&_svg:not([class*='size-'])]:size-4, which outranks a
+                // plain h-/w- pair on specificity — measured, this
+                // chevron was drawing at 16px no matter what it asked
+                // for. 12px is the nav's own megamenu chevron.
+                'size-3 opacity-60',
                 // Hide the chevron on mobile flag-only view to keep the button tight
                 variant === 'responsive' && 'hidden sm:inline-block',
               )}
@@ -181,15 +206,27 @@ export function LanguageSwitcher({
                   e.preventDefault()
                   handleSelect(lang.value)
                 }}
-                className="flex items-center gap-2 cursor-pointer"
+                className="flex items-center gap-2.5 cursor-pointer"
+                // The tick is gone, so the current language has to be
+                // legible some other way — it is the red that the nav
+                // already uses for "you are here", plus the weight.
+                // aria-current carries the same fact to a screen
+                // reader, which the tick never did.
+                aria-current={active ? 'true' : undefined}
               >
-                <span className="w-6 text-[13px] font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
-                  {lang.code}
+                <span className="w-5 text-base leading-none" aria-hidden>
+                  {lang.flag}
                 </span>
-                <span className="flex-1 font-medium">{lang.label}</span>
-                {active && (
-                  <Check className="h-3.5 w-3.5 text-primary" aria-hidden />
-                )}
+                <span
+                  className={cn(
+                    'flex-1',
+                    active
+                      ? 'font-bold text-red-600 dark:text-red-400'
+                      : 'font-medium',
+                  )}
+                >
+                  {lang.label}
+                </span>
               </DropdownMenuItem>
             )
           })}
