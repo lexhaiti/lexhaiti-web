@@ -110,8 +110,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* COL 3: Ressources */}
-          <div>
+          {/* COL 3: Ressources. Order utilities rather than a DOM
+              swap: below sm this trades places with LexHaiti, while
+              sm and up keeps the authored sequence beside Textes
+              Juridiques. Each group carries its own heading, so the
+              order of two labelled lists differing by breakpoint
+              costs a reader nothing. */}
+          <div className="order-2 sm:order-none">
             <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2 sm:mb-6">
               {t('footer.resources')}
             </h3>
@@ -133,7 +138,7 @@ export default function Footer() {
           </div>
 
           {/* COL 4: À propos */}
-          <div>
+          <div className="order-1 sm:order-none">
             <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2 sm:mb-6">
               {t('footer.about')}
             </h3>
