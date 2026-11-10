@@ -19,13 +19,13 @@ export default async function MoniteurRecentSection() {
   const t = await getT()
   const lang = t.language
 
-  // Home recents shows up to 4 — enough to feel like a real list,
-  // not so many that the section dominates the homepage. The /moniteur
-  // listing page handles deeper browsing.
+  // Three issues: enough to read as a real run of the journal without
+  // the section competing with Explorer above it. The /moniteur listing
+  // page handles deeper browsing.
   let issues: MoniteurIssueRead[] = []
   let total = 0
   try {
-    const res = await listMoniteurIssues({ only_published: true, limit: 2 })
+    const res = await listMoniteurIssues({ only_published: true, limit: 3 })
     issues = res.items
     total = res.total
   } catch {
@@ -62,10 +62,11 @@ export default async function MoniteurRecentSection() {
             className="bg-white dark:bg-slate-900"
           />
         ) : (
-          // Two issues, so the track count is two: the old xl:grid-cols-4
-          // left both cards stranded in the left half of the container at
-          // desktop width. Each card now takes half the band, edge to edge.
-          <div className="grid grid-cols-1 gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500 md:grid-cols-2">
+          // The track count follows the issue count, so no card is left
+          // stranded in half a band: one column while the cards need the
+          // width, three abreast from lg where each still holds its
+          // sommaire without wrapping.
+          <div className="grid grid-cols-1 gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500 lg:grid-cols-3">
             {issues.map((issue) => (
               <div key={issue.id} className="h-full">
                 <MoniteurIssueCard
