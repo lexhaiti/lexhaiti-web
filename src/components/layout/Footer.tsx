@@ -24,16 +24,16 @@ export default function Footer() {
           let the footer dissolve into whatever sits above it. */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-500/70 to-transparent" />
 
-      <div className="container relative pt-20 pb-12">
+      <div className="container relative pt-12 pb-10 sm:pt-20 sm:pb-12">
         {/* 4-column footer grid. The brand column carries more content
             (logo + tagline + description + contact rows) than the link
             columns, so we give it 2x the width of each link column at
             lg+. With `2fr 1fr 1fr 1fr` the link columns stay equal among
             themselves and the brand column gets room to breathe — the
             standard Stripe / Linear / Vercel pattern. */}
-        <div className="grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:gap-10 items-start">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:gap-10 items-start">
           {/* COL 1: Brand & Contact */}
-          <div className="space-y-8">
+          <div className="col-span-2 space-y-6 lg:col-span-1 lg:space-y-8">
             <div className="flex flex-col items-start">
               {/* The emblem's own navy disc would merge into the
                   footer's navy background — we wrap the image in a
@@ -87,10 +87,10 @@ export default function Footer() {
 
           {/* COL 2: Textes Juridiques */}
           <div>
-            <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2 sm:mb-6">
               {t('footer.legalTexts')}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 sm:space-y-3">
               {footerLegal.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -109,10 +109,10 @@ export default function Footer() {
 
           {/* COL 3: Ressources */}
           <div>
-            <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2 sm:mb-6">
               {t('footer.resources')}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 sm:space-y-3">
               {footerResources.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -131,10 +131,10 @@ export default function Footer() {
 
           {/* COL 4: À propos */}
           <div>
-            <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2 sm:mb-6">
               {t('footer.about')}
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5 sm:space-y-3">
               {footerAbout.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -158,17 +158,19 @@ export default function Footer() {
               the button rather than a caption beside it: one target, one
               tab stop, and the words are its accessible name. It turns
               upright below lg, where a vertical rail has no column to
-              live in. */}
-          <div className="sm:col-span-2 lg:col-span-1 lg:justify-self-end">
+              live in. Below lg it takes the cell the third link group
+              leaves empty in the two-column grid, right-aligned, rather
+              than adding a band of its own below everything. */}
+          <div className="justify-self-end lg:justify-self-end">
             <button
               type="button"
               onClick={smoothScrollToTop}
-              className="group flex items-center gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-header lg:flex-col lg:gap-5"
+              className="group flex flex-col items-end gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-header sm:flex-row sm:items-center sm:gap-4 lg:flex-col lg:gap-5"
             >
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-white text-header transition-colors group-hover:bg-slate-200">
                 <ArrowUp className="h-5 w-5" aria-hidden />
               </span>
-              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-slate-400 transition-colors group-hover:text-white lg:[writing-mode:vertical-rl]">
+              <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 transition-colors group-hover:text-white sm:tracking-[0.3em] lg:[writing-mode:vertical-rl]">
                 {t('footer.backToTop')}
               </span>
             </button>
@@ -179,9 +181,9 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/10 bg-header">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col-reverse items-start justify-between gap-4 md:flex-row md:items-center">
             {/* Left: Copyright + small editor sign-in */}
-            <div className="flex flex-col sm:flex-row items-center gap-3 text-xs text-slate-300 font-medium">
+            <div className="flex flex-col items-start gap-3 text-xs text-slate-300 font-medium sm:flex-row sm:items-center">
               <span>© {currentYear} {t('footer.brand')}. {t('footer.rights')}</span>
               <span aria-hidden className="hidden sm:inline text-slate-500">·</span>
               <Link
