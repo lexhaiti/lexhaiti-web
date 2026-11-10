@@ -86,17 +86,8 @@ export function LawHero({
 
   return (
     <div className="relative bg-background text-foreground overflow-hidden border-b border-border">
-      {/* Background Decorative Elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-national/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a0a0b08_1px,transparent_1px),linear-gradient(to_bottom,#0a0a0b08_1px,transparent_1px)] bg-[size:32px_32px]" />
-      </div>
-
       <div aria-hidden className="h-20" />
       <div className="relative z-10 container py-12 lg:py-20">
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[300px] bg-transparent rounded-full pointer-events-none" />
-
         <Breadcrumb
           className="mb-8"
           items={[
