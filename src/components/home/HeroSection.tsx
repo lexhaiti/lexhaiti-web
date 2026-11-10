@@ -161,14 +161,14 @@ export default function HeroSection() {
 
             <div className="flex flex-col items-end gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
               <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground sm:gap-2 sm:text-[13px]">
+                <Unlock className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
+                {t('home.hero.badgeOpen', { fallback: 'Accès libre' })}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground sm:gap-2 sm:text-[13px]">
                 <BadgeCheck className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
                 {t('home.hero.badgeVerified', {
                   fallback: 'Sources vérifiées',
                 })}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted-foreground sm:gap-2 sm:text-[13px]">
-                <Unlock className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
-                {t('home.hero.badgeOpen', { fallback: 'Accès libre' })}
               </span>
             </div>
           </div>
