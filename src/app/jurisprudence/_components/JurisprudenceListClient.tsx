@@ -461,7 +461,7 @@ export default function JurisprudenceListClient() {
             actions={
               <Button
                 variant="outline"
-                className="rounded-full border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 hover:border-primary hover:text-primary px-6 h-11 font-bold transition-all"
+                className="border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 hover:border-primary hover:text-primary px-6 h-11 font-bold transition-all"
                 onClick={() => (window.location.href = '/lois')}
               >
                 {isFr

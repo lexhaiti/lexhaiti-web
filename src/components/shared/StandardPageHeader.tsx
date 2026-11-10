@@ -3,8 +3,13 @@
 import { Breadcrumb, type BreadcrumbItem } from '@/components/shared/Breadcrumb'
 
 interface StandardPageHeaderProps {
-  title: string
-  subtitle?: string
+  /**
+   * ReactNode, not string: /lois prefixes the active search term with a
+   * magnifier, and that was the only reason it kept its own copy of
+   * this header rather than using this one.
+   */
+  title: React.ReactNode
+  subtitle?: React.ReactNode
   /**
    * Optional breadcrumb path. When provided, rendered above the h1 in the
    * dark variant. The last item should be the current page (no href).

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import LawFilters from '@/components/all-laws/LawFilter'
 import { CardStyle, LawCard } from '@/components/shared/LawCard'
 import type { DisplayItem } from '@/lib/hooks/useAllTexts'
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { themeDescription, themeLabel } from '@/lib/themes'
 import { useEditorMode } from '@/lib/hooks/useEditorMode'
@@ -187,62 +187,46 @@ export function AllLawsUI({
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      {/* Header — the same `bg-header` field as StandardPageHeader.
-          It used to be `bg-primary`, i.e. a full-strength Electric
-          surface, which left the Electric search button with no step
-          against the band behind it. The blur-blob and rule-grid
-          decoration went with it, as on the other two headers. */}
-      <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800 [--ring:0_0%_100%]">
+      {/* The shared page header. This file used to carry its own copy of
+          the whole band — wrapper, nav spacer, container, breadcrumb,
+          h1, subtitle — which is how it drifted onto `bg-primary` and
+          kept the blur-blob decoration after the others lost it. The
+          page-specific parts (search, editor row) come through as
+          children.
 
-        {/* Spacer reserving the fixed menu nav's height (h-20). Keeping the
-            menu reservation separate from the inner padding lets us use
-            balanced py-* below for symmetric top/bottom space inside the
-            dark band. */}
-        <div aria-hidden className="h-20" />
-        <div className="relative z-10 container py-12 lg:py-20">
-
-          <Breadcrumb
-            className="mb-6"
-            items={buildBreadcrumbs(
-              lang,
-              filters.category,
-              filters.codeSubcategory,
-              themes,
-            )}
-          />
-
-          {/* Title block — fills the container width; the search bar
-              below has its own width cap for input UX. */}
-          <div>
-            <h1 className="animate-in fade-in slide-in-from-top-3 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white drop-shadow-sm">
-              {activeSearchTerm ? (
-                <span className="flex items-center gap-3">
-                  <Search className="w-8 h-8 lg:w-12 lg:h-12 text-red-600" />
-                  {activeSearchTerm}
-                </span>
-              ) : (
-                filterTitle(filters, themes, lang) ??
-                (t?.('allLaws.title') ??
-                (lang === 'fr'
-                  ? 'Tous les textes juridiques'
-                  : 'Tout tèks jiridik yo'))
-              )}
-            </h1>
-            <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-lg lg:text-xl leading-relaxed">
-              {filterSubtitle(themes, lang) ??
-                t?.('allLaws.subtitle') ??
-                (lang === 'fr'
-                  ? "Explorez l'ensemble de la législation haïtienne."
-                  : 'Eksplore tout lejislasyon ayisyen an.')}
-            </p>
-
-            {/* No header-level result count — the count lives in the
-                filter bar below, next to the filter controls where it
-                actually responds to filter changes. Keeping both led
-                to two mismatched numbers ("35 RÉSULTATS" / "24 textes
-                trouvés") because one was the API total and the other
-                was the paginated batch size. */}
-          </div>
+          No header-level result count: the count lives in the filter bar
+          below, next to the controls that actually change it. Having
+          both produced two mismatched numbers, the API total against the
+          paginated batch size. */}
+      <StandardPageHeader
+        breadcrumbs={buildBreadcrumbs(
+          lang,
+          filters.category,
+          filters.codeSubcategory,
+          themes,
+        )}
+        title={
+          activeSearchTerm ? (
+            <span className="flex items-center gap-3">
+              <Search className="w-8 h-8 lg:w-12 lg:h-12 text-national" />
+              {activeSearchTerm}
+            </span>
+          ) : (
+            (filterTitle(filters, themes, lang) ??
+            t?.('allLaws.title') ??
+            (lang === 'fr'
+              ? 'Tous les textes juridiques'
+              : 'Tout tèks jiridik yo'))
+          )
+        }
+        subtitle={
+          filterSubtitle(themes, lang) ??
+          t?.('allLaws.subtitle') ??
+          (lang === 'fr'
+            ? "Explorez l'ensemble de la législation haïtienne."
+            : 'Eksplore tout lejislasyon ayisyen an.')
+        }
+      >
 
           {/* Search — matches the home hero design: solid white pill input
               with deep navy submit, italic placeholder, full width up to a
@@ -310,8 +294,7 @@ export function AllLawsUI({
               </Link>
             </div>
           )}
-        </div>
-      </div>
+      </StandardPageHeader>
 
       {/* Filters Bar */}
       <div className="bg-white dark:bg-slate-950 border-b dark:border-slate-800 sticky top-16 lg:top-20 z-30">
