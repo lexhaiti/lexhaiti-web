@@ -178,7 +178,14 @@ export default function Footer() {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white text-header transition-colors group-hover:bg-lavender">
                 <ArrowUp className="h-5 w-5" aria-hidden />
               </span>
-              <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-foreground sm:tracking-[0.3em] lg:[writing-mode:vertical-rl]">
+              {/* `vertical-rl` alone sets the line running downwards, so
+                  the label read top-to-bottom while the button it belongs
+                  to points up. Rotating the box 180° turns it into the
+                  bottom-to-top rail this side of a page expects, and now
+                  the reading direction and the arrow agree. `sideways-lr`
+                  would say the same thing in one declaration, but Safari
+                  still does not take it. */}
+              <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-foreground sm:tracking-[0.3em] lg:rotate-180 lg:[writing-mode:vertical-rl]">
                 {t('footer.backToTop')}
               </span>
             </button>
