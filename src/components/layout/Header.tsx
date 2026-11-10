@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
@@ -68,6 +68,31 @@ function isPathActive(
 // page drawn entirely in Lucide's 2px stroke. One icon set, one weight.
 // The rotation gives the swap a direction without animating geometry
 // that has to land exactly.
+// The menu glyph: three rounded squares and a circle on a 2x2 grid.
+// Not in Lucide — the circle in the fourth cell is the whole point of
+// the mark — so it is authored to sit in the same system: 24x24 box,
+// 2px stroke, round joins, 3px margins, and the circle's r=4 giving it
+// the same 8px footprint as each square so the grid stays even.
+function GridMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <rect x="3" y="3" width="8" height="8" rx="2.5" />
+      <rect x="13" y="3" width="8" height="8" rx="2.5" />
+      <rect x="3" y="13" width="8" height="8" rx="2.5" />
+      <circle cx="17" cy="17" r="4" />
+    </svg>
+  )
+}
+
 function MenuMark({ isOpen }: { isOpen: boolean }) {
   // CSS, not framer-motion. Driving the cross-fade from `animate` meant
   // neither layer carried an opacity until hydration ran, so the
@@ -82,7 +107,7 @@ function MenuMark({ isOpen }: { isOpen: boolean }) {
       <span
         className={cn(layer, isOpen ? 'opacity-0 -rotate-90' : 'opacity-100 rotate-0')}
       >
-        <Menu className="h-6 w-6" aria-hidden />
+        <GridMark className="h-6 w-6" />
       </span>
       <span
         className={cn(layer, isOpen ? 'opacity-100 rotate-0' : 'opacity-0 rotate-90')}
@@ -320,9 +345,14 @@ export default function Header() {
               <ThemeToggle />
             </div>
 
-            {/* Language switcher — always visible. Flag only on mobile,
-                flag + full name on sm+. */}
-            <LanguageSwitcher variant="responsive" />
+            {/* Language switcher — desktop only now. On a phone the bar
+                carries the menu button alone; language moves into the
+                drawer beside display settings, where it gets a full-width
+                row and its language names rather than a two-letter mark
+                in a 44px square. */}
+            <div className="hidden xl:block">
+              <LanguageSwitcher variant="responsive" />
+            </div>
 
             {/* Mobile Trigger */}
             <Button
@@ -413,6 +443,20 @@ export default function Header() {
                   {/* The editor sign-in link was listed here too. Removed
                       with the footer one at the owner's request — /sign-in
                       still works for anyone who knows it. */}
+
+                  {/* Language, moved off the bar. The `wide` variant gives
+                      the full language name and a full-width trigger; the
+                      overrides strip its dialog-footer chrome so it reads
+                      as a drawer row like the two around it — label left,
+                      control right, no border. `w-full` is needed on the
+                      root because the component wraps itself in an
+                      inline-block, which otherwise shrinks to content. */}
+                  <LanguageSwitcher
+                    variant="wide"
+                    align="start"
+                    className="w-full"
+                    triggerClassName="h-auto rounded-lg border-0 bg-transparent px-4 py-3 shadow-none hover:bg-red-50 dark:bg-transparent dark:hover:bg-red-950/40"
+                  />
 
                   {/* Display settings, moved off the bar. Given a label
                       so it reads as a row among rows — an unlabelled icon
