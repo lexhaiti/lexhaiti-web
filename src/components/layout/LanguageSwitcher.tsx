@@ -15,13 +15,26 @@ import { cn } from '@/lib/utils'
 
 type LanguageEntry = {
   value: Language
-  flag: string
+  /** Two-letter mark shown in the trigger and beside each menu item. */
+  code: string
   label: string
 }
 
+// These were flag emoji. Three reasons they are now letters:
+//
+//   1. A flag is a country, not a language. Both of these ARE Haitian
+//      languages — putting a French tricolore on the French version of
+//      a Haitian legal corpus says something about France that this
+//      project does not mean.
+//   2. Emoji are not an icon system. Every other glyph on this site is
+//      Lucide at a 2px stroke; a colour emoji among them is a different
+//      medium, and it renders differently on every OS — Windows draws
+//      "FR" as letters anyway, so a third of readers never saw a flag.
+//   3. FR / HT in the uppercase tracked style is already the site's
+//      voice for small labels — eyebrows, badges, HAUT DE PAGE.
 const LANGUAGES: LanguageEntry[] = [
-  { value: 'fr', flag: '🇫🇷', label: 'Français' },
-  { value: 'ht', flag: '🇭🇹', label: 'Kreyòl' },
+  { value: 'fr', code: 'FR', label: 'Français' },
+  { value: 'ht', code: 'HT', label: 'Kreyòl' },
 ]
 
 // Hover timing: open feels instant, close is forgiving for jittery mice that
@@ -109,11 +122,11 @@ export function LanguageSwitcher({
               // pill (clean bare flag); the bordered pill returns at sm+
               // where the full language name shows alongside it.
               variant === 'responsive'
-                ? 'rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 sm:border sm:border-gray-200 sm:bg-white sm:shadow-sm sm:hover:bg-slate-50 sm:hover:border-red-200 dark:sm:bg-slate-900 dark:sm:border-slate-700'
+                ? 'rounded-md text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400 sm:border sm:border-gray-200 sm:bg-white sm:shadow-sm sm:hover:bg-slate-50 sm:hover:border-red-200 dark:sm:bg-slate-900 dark:sm:border-slate-700'
                 : 'rounded-md border-gray-200 bg-white shadow-sm hover:bg-slate-50 hover:border-red-200 dark:bg-slate-900 dark:border-slate-700 dark:hover:bg-slate-800',
               // Min 44x44 tap target on mobile (Apple/Google a11y guideline);
               // shrink to a tighter pill on sm+ where mouse users dominate.
-              'h-11 sm:h-9 min-w-[44px] sm:min-w-0',
+              'h-11 sm:h-9 min-w-[44px] sm:min-w-0 justify-center sm:justify-start',
               variant === 'wide' && 'w-full justify-between h-12 sm:h-12 text-base',
               variant === 'responsive' ? 'px-2 sm:px-3' : 'px-3',
               triggerClassName,
@@ -121,8 +134,8 @@ export function LanguageSwitcher({
             aria-label={`Language: ${current.label}`}
           >
             <span className="flex items-center gap-2">
-              <span className="text-lg leading-none filter drop-shadow-sm">
-                {current.flag}
+              <span className="text-[13px] font-bold uppercase tracking-[0.12em] leading-none tabular-nums">
+                {current.code}
               </span>
               {variant === 'wide' && (
                 <span className="text-sm normal-case font-semibold text-slate-600 dark:text-slate-300">
@@ -170,9 +183,13 @@ export function LanguageSwitcher({
                 }}
                 className="flex items-center gap-2 cursor-pointer"
               >
-                <span className="text-lg leading-none">{lang.flag}</span>
+                <span className="w-6 text-[13px] font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
+                  {lang.code}
+                </span>
                 <span className="flex-1 font-medium">{lang.label}</span>
-                {active && <Check className="h-3.5 w-3.5 text-red-600" />}
+                {active && (
+                  <Check className="h-3.5 w-3.5 text-primary" aria-hidden />
+                )}
               </DropdownMenuItem>
             )
           })}

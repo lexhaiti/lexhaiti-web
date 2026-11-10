@@ -69,22 +69,26 @@ function isPathActive(
 // The rotation gives the swap a direction without animating geometry
 // that has to land exactly.
 function MenuMark({ isOpen }: { isOpen: boolean }) {
+  // CSS, not framer-motion. Driving the cross-fade from `animate` meant
+  // neither layer carried an opacity until hydration ran, so the
+  // server-rendered markup painted the X on top of the Menu — the same
+  // trap as the header's old slide-in, caught by reading the SSR HTML.
+  // Classes put the right state in the markup; the transition is then
+  // just decoration on top of something already correct.
+  const layer =
+    'absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none'
   return (
     <span className="relative block h-6 w-6">
-      <motion.span
-        className="absolute inset-0 flex items-center justify-center"
-        animate={{ opacity: isOpen ? 0 : 1, rotate: isOpen ? -90 : 0 }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
+      <span
+        className={cn(layer, isOpen ? 'opacity-0 -rotate-90' : 'opacity-100 rotate-0')}
       >
         <Menu className="h-6 w-6" aria-hidden />
-      </motion.span>
-      <motion.span
-        className="absolute inset-0 flex items-center justify-center"
-        animate={{ opacity: isOpen ? 1 : 0, rotate: isOpen ? 0 : 90 }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
+      </span>
+      <span
+        className={cn(layer, isOpen ? 'opacity-100 rotate-0' : 'opacity-0 rotate-90')}
       >
         <X className="h-6 w-6" aria-hidden />
-      </motion.span>
+      </span>
     </span>
   )
 }
