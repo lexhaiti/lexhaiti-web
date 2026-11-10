@@ -24,7 +24,7 @@ export function LawDetailSkeleton() {
     <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Hero band — mirrors LawHero's dark band + internal block rhythm
           so the reserved height matches the loaded hero. */}
-      <div className="relative bg-ground overflow-hidden border-b border-white/5 dark:border-slate-800">
+      <div className="relative bg-header overflow-hidden border-b border-white/5 dark:border-slate-800">
         {/* 80px fixed-header offset — identical to LawHero. */}
         <div aria-hidden className="h-20" />
         <div className="relative z-10 container py-12 lg:py-20">

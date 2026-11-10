@@ -16,16 +16,13 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative bg-ground text-slate-300 overflow-hidden border-t border-transparent dark:border-slate-800">
+    <footer className="relative bg-header text-slate-300 overflow-hidden border-t border-transparent dark:border-slate-800">
       {/* Top accent — a flag-inspired red/blue hairline, faded at the
           edges. The previous 1px solid-red stripe read as a glitch
           when stacked under a same-navy section (e.g. the closing
           maxim on /a-propos); the gradient-with-transparency endpoints
           let the footer dissolve into whatever sits above it. */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-500/70 to-transparent" />
-
-      {/* Decorative Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-blue-900/10 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="container relative pt-20 pb-12">
         {/* 4-column footer grid. The brand column carries more content
@@ -166,9 +163,9 @@ export default function Footer() {
             <button
               type="button"
               onClick={smoothScrollToTop}
-              className="group flex items-center gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-ground lg:flex-col lg:gap-5"
+              className="group flex items-center gap-4 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-header lg:flex-col lg:gap-5"
             >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-white text-ground transition-colors group-hover:bg-slate-200">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-white text-header transition-colors group-hover:bg-slate-200">
                 <ArrowUp className="h-5 w-5" aria-hidden />
               </span>
               <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-slate-400 transition-colors group-hover:text-white lg:[writing-mode:vertical-rl]">
@@ -180,13 +177,13 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-slate-800/60 bg-ground">
+      <div className="border-t border-white/10 bg-header">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-4">
             {/* Left: Copyright + small editor sign-in */}
             <div className="flex flex-col sm:flex-row items-center gap-3 text-xs text-slate-300 font-medium">
               <span>© {currentYear} {t('footer.brand')}. {t('footer.rights')}</span>
-              <span className="hidden sm:inline text-slate-600">·</span>
+              <span aria-hidden className="hidden sm:inline text-slate-500">·</span>
               <Link
                 href="/sign-in"
                 className="text-slate-300 hover:text-white transition-colors"

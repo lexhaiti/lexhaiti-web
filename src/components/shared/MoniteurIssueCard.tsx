@@ -110,7 +110,7 @@ export function MoniteurIssueCard({
               </span>
               {issue.edition_label && (
                 <>
-                  <span className="text-muted-foreground/50">·</span>
+                  <span aria-hidden className="text-muted-foreground/70">·</span>
                   <span>
                     <HighlightText text={issue.edition_label} query={query} />
                   </span>

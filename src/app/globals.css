@@ -143,14 +143,19 @@ button:focus-visible {
            sets the whole page. */
         --radius: 0.375rem;
 
-        /* The page-header field. Electric's own hue at full
-           saturation, taken down from 45% to 36% lightness: still
-           unmistakably the site's blue, dark enough to hold white
-           text at ~12:1 and to stop the band competing head-on with
-           the Electric buttons and links that sit on it. One value
-           for every page header; raise it back to 45% to go to full
-           Electric. */
-        --header: 241 100% 36%;
+        /* The institutional field: page headers and the footer.
+           #0D184A — LexHaïti's own navy, the same 229° hue that
+           --navy-dark and --gradient-hero have carried since before
+           the Electric palette arrived.
+
+           It is deliberately NOT Electric. A surface this size has
+           to recede, and it has to leave the action colour somewhere
+           to stand: Electric on a 36%-Electric band had a luminance
+           step of 1.26:1, on this navy it is 1.59:1 and a 12° hue
+           shift besides. White text sits at ~15.6:1, which is what
+           buys the secondary labels, breadcrumbs and status pills
+           their headroom. */
+        --header: 229 70% 17%;
         --navy-dark: 229 70% 12%;
         --gold-light: 45 100% 96%;
         --gradient-hero: linear-gradient(135deg, hsl(229 70% 18%) 0%, hsl(229 60% 25%) 50%, hsl(174 72% 35%) 100%);
@@ -218,9 +223,9 @@ button:focus-visible {
         --sidebar-border: 217 33% 17%;
         --sidebar-ring: 229 70% 50%;
 
-        /* Dark mode keeps the hue and drops the field below the page
-           so the header still reads as a band, not a light box. */
-        --header: 240 45% 15%;
+        /* Dark mode keeps the hue and drops the field so the band
+           still reads against the page behind it. */
+        --header: 229 60% 11%;
         --navy-dark: 222 47% 6%;
         --gold-light: 45 100% 96%;
         --gradient-hero: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(229 60% 15%) 50%, hsl(174 50% 25%) 100%);
