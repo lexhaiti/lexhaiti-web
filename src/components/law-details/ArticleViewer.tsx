@@ -946,7 +946,7 @@ export default function ArticleViewer({
                     currentLang === 'fr' ? "Statut de l'article" : 'Estati atik la'
                   }
                   className={cn(
-                    'h-7 px-2.5 py-0 rounded-full text-[10px] font-bold uppercase tracking-wider border',
+                    'h-7 px-2.5 py-0 rounded-md text-[10px] font-bold uppercase tracking-wider border',
                     statusMeta.cls,
                     'min-w-0 w-auto gap-1',
                   )}
@@ -964,7 +964,7 @@ export default function ArticleViewer({
             ) : (
               <Badge
                 variant="outline"
-                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${statusMeta.cls}`}
+                className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${statusMeta.cls}`}
               >
                 {statusMeta.label[currentLang]}
               </Badge>

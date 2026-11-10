@@ -272,7 +272,7 @@ function FilterContent({
                 key={s.value}
                 onClick={() => patch({ status: s.value })}
                 className={cn(
-                  'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all border',
+                  'px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all border',
                   (filters.status ?? 'all') === s.value
                     ? 'bg-primary text-white border-primary shadow-md'
                     : 'bg-white dark:bg-slate-800 text-gray-500 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-600 hover:text-gray-700 dark:hover:text-slate-100',
@@ -424,7 +424,7 @@ export default function LawFilters({
 
   const triggerCls = (active: boolean) =>
     cn(
-      'rounded-full h-9 text-sm transition-all',
+      'rounded-md h-9 text-sm transition-all',
       active
         ? 'bg-primary text-white border-primary hover:bg-primary/90 shadow-sm [&_svg]:text-white/60'
         : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-600 text-gray-700 dark:text-slate-200',
@@ -557,7 +557,7 @@ export default function LawFilters({
             variant="ghost"
             size="sm"
             onClick={handleReset}
-            className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-full h-9 px-3"
+            className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-md h-9 px-3"
           >
             <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
             {t('filters.reset')}

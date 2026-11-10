@@ -134,11 +134,11 @@ export function DocumentToolbar({
     }
   }
 
-  // Plain text + outline button — uniform across the row. Pill radius
-  // (rounded-full) matches the article-viewer navigation / share
-  // buttons so the whole reader chrome reads as one button family.
+  // Plain text + outline button — uniform across the row. Shares the
+  // `--radius` token with the article-viewer navigation / share buttons
+  // so the whole reader chrome reads as one button family.
   const baseChip =
-    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-medium transition-colors whitespace-nowrap shrink-0'
+    'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-medium transition-colors whitespace-nowrap shrink-0'
   const idleChip =
     'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary'
   const activeChip =
@@ -171,7 +171,7 @@ export function DocumentToolbar({
             onClick={onToggleSidebar}
             aria-pressed={!!isSidebarOpen}
             className={cn(
-              'inline-flex items-center gap-2 rounded-full h-9 px-4',
+              'inline-flex items-center gap-2 rounded-md h-9 px-4',
               'text-[12px] font-medium',
               'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300',
               'hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors',
@@ -190,7 +190,7 @@ export function DocumentToolbar({
             <button
               type="button"
               className={cn(
-                'inline-flex items-center gap-2 rounded-full border h-9 px-4',
+                'inline-flex items-center gap-2 rounded-md border h-9 px-4',
                 'text-[12px] font-medium',
                 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300',
                 'hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors',

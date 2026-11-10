@@ -391,7 +391,7 @@ export function ArticleAccordions({
           <button
             type="button"
             onClick={() => setAddVersionOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
             title={
               isFr
                 ? 'Créer une nouvelle version ancrée à une loi modifiante'
@@ -411,7 +411,7 @@ export function ArticleAccordions({
               setAddArticleMode('amendment')
               setAddArticleOpen(true)
             }}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
             title={
               isFr
                 ? 'Insérer un nouvel article via amendement (ex. Article 9-1, 9 bis…)'
@@ -433,7 +433,7 @@ export function ArticleAccordions({
               setAddArticleMode('correction')
               setAddArticleOpen(true)
             }}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
             title={
               isFr
                 ? 'Le parser a oublié un article du texte original ? Ajoutez-le ici.'
@@ -450,7 +450,7 @@ export function ArticleAccordions({
           <button
             type="button"
             onClick={() => setDeleteOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900 hover:bg-red-50 dark:hover:bg-red-950/40 hover:border-red-300 dark:hover:border-red-800 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-white dark:bg-slate-800 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900 hover:bg-red-50 dark:hover:bg-red-950/40 hover:border-red-300 dark:hover:border-red-800 transition-colors"
             title={
               isFr
                 ? 'Supprimer cet article du texte (parser-cleanup)'
@@ -671,7 +671,7 @@ function PillTrigger({
       aria-expanded={open}
       title={disabled ? disabledTitle : undefined}
       className={cn(
-        'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all border',
+        'inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm transition-all border',
         disabled
           ? 'bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-600 border-slate-200 dark:border-slate-800 cursor-not-allowed'
           : open
@@ -684,7 +684,7 @@ function PillTrigger({
       {typeof count === 'number' && count > 0 && (
         <span
           className={cn(
-            'text-[10px] font-bold px-1.5 py-0.5 rounded-full',
+            'text-[10px] font-bold px-1.5 py-0.5 rounded-sm',
             open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
           )}
         >

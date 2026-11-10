@@ -731,6 +731,10 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
         id={`toc-article-${article.number}`}
         role="button"
         tabIndex={0}
+        // The left rule used to be the one indicator a screen reader
+        // could never see anyway; now that the fill carries the state
+        // alone visually, say it out loud too.
+        aria-current={isSelected ? 'true' : undefined}
         onClick={() => onArticleSelect(article)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -738,13 +742,14 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             onArticleSelect(article)
           }
         }}
-        // Active entry = a 2px Electric left rule on the Lavender
-        // annotation surface. Rule weight carries the state, not colour
-        // alone — and Drapo Red stays reserved for eyebrows.
-        className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors group/item cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring border-l-2 ${
+        // Active entry = the Lavender annotation surface, no left rule.
+        // The fill, the Electric label and the heavier weight already
+        // carry the state three ways over; the rule only added a hard
+        // edge the rest of the reader no longer has.
+        className={`w-full flex items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-sm transition-colors group/item cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
           isSelected
-            ? 'border-primary bg-lavender text-lavender-foreground font-semibold'
-            : 'border-transparent text-muted-foreground hover:text-primary hover:border-border'
+            ? 'bg-lavender text-lavender-foreground font-semibold'
+            : 'text-muted-foreground hover:text-primary hover:bg-muted'
         }`}
       >
         <FileText
@@ -1134,7 +1139,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                           and readers know it isn't translated yet. */}
                       {currentLang === 'ht' && !heading.title_ht && heading.title_fr && (
                         <span
-                          className="ml-1.5 inline-flex align-middle text-[9px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-1 py-0 cursor-help"
+                          className="ml-1.5 inline-flex align-middle text-[9px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-sm px-1 py-0 cursor-help"
                           title="Poko tradwi an kreyòl"
                         >
                           FR

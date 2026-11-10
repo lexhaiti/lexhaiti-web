@@ -90,7 +90,7 @@ export function SearchPanel({
                   onClick={onToggleSidebar}
                   aria-pressed={!!isSidebarOpen}
                   className={cn(
-                    'inline-flex items-center gap-2 rounded-full h-9',
+                    'inline-flex items-center gap-2 rounded-md h-9',
                     'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5',
                     'text-[12px] font-semibold text-slate-600 dark:text-slate-300',
                     'hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors',
