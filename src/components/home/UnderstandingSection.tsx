@@ -11,10 +11,11 @@
 // of plain links answers that faster than anything shaped like a feature
 // grid.
 //
-// NOTE ON DESTINATIONS: several entries resolve to /a-propos because the
-// dedicated explainer pages do not exist yet. Every href below points at
-// a route that exists today — none are invented — but the duplication is
-// a content gap to close, not a design decision.
+// NOTE ON DESTINATIONS: the six entries of the two first columns now
+// resolve to their own explainer under /comprendre. The four under
+// "Plus d'aide" still point at /a-propos or /contact — that part of the
+// content gap is still open, and the hrefs stay honest about it rather
+// than pointing at pages that do not exist.
 
 import Link from 'next/link'
 import { getT } from '@/i18n/server'
@@ -24,31 +25,35 @@ type Entry = { key: string; href: string; fallback: string }
 const COLUMN_ONE: Entry[] = [
   {
     key: 'intoForce',
-    href: '/a-propos',
+    href: '/comprendre/entree-en-vigueur',
     fallback: 'Comment une loi entre en vigueur',
   },
   {
     key: 'numbering',
-    href: '/a-propos',
+    href: '/comprendre/numerotation-et-citation',
     fallback: 'Comment les textes sont numérotés et cités',
   },
   {
     key: 'typesOfText',
-    href: '/a-propos',
+    href: '/comprendre/constitution-lois-decrets',
     fallback: 'Constitution, lois, décrets : quelles différences',
   },
 ]
 
 const COLUMN_TWO: Entry[] = [
-  { key: 'moniteur', href: '/moniteur', fallback: 'Ce que publie Le Moniteur' },
+  {
+    key: 'moniteur',
+    href: '/comprendre/ce-que-publie-le-moniteur',
+    fallback: 'Ce que publie Le Moniteur',
+  },
   {
     key: 'editorial',
-    href: '/a-propos',
+    href: '/comprendre/pratique-editoriale',
     fallback: 'Notre pratique éditoriale et nos délais de mise à jour',
   },
   {
     key: 'abrogated',
-    href: '/lois?status=abrogated',
+    href: '/comprendre/textes-abroges-versions',
     fallback: 'Textes abrogés et versions historiques',
   },
 ]
