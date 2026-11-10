@@ -361,7 +361,7 @@ export default function Header() {
               aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="xl:hidden h-11 w-11 rounded-md text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400"
+              className="xl:hidden h-11 w-11 rounded-md text-slate-700 transition-colors hover:bg-transparent hover:text-red-600 dark:text-slate-200 dark:hover:bg-transparent dark:hover:text-red-400"
               onClick={() => setMobileOpen(true)}
             >
               <MenuMark isOpen={mobileOpen} />
@@ -403,7 +403,7 @@ export default function Header() {
                   size="icon"
                   aria-label={t('nav.menuClose')}
                   onClick={() => setMobileOpen(false)}
-                  className="h-11 w-11 rounded-md hover:bg-white dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400"
+                  className="h-11 w-11 rounded-md transition-colors hover:bg-transparent hover:text-red-600 dark:hover:bg-transparent dark:hover:text-red-400"
                 >
                   <X className="h-6 w-6" aria-hidden />
                 </Button>

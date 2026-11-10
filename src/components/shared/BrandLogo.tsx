@@ -85,7 +85,11 @@ export default function BrandLogo({
         </span>
 
         {showTagline && (
-          <span className={`text-[11px]  hidden sm:block ${taglineClassName}`}>
+          // cn, not a template string: the mobile drawer passes
+          // taglineClassName="hidden" to opt out, and `block` vs `hidden`
+          // in a raw string resolves by stylesheet order rather than by
+          // intent. tailwind-merge lets the caller's display class win.
+          <span className={cn('block text-[11px]', taglineClassName)}>
             {t(taglineKey)}
           </span>
         )}
