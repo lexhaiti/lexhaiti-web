@@ -16,7 +16,15 @@ const API_TARGET = process.env.VERCEL
   ? "https://api.lexhaiti.org"
   : (process.env.LEXHAITI_API_INTERNAL_URL ?? "http://localhost:8000");
 
+// Hosts allowed to pull Next's dev-only resources (HMR socket, fonts,
+// chunks) from an origin other than localhost. Without this, testing on
+// a phone over the LAN loads the HTML but every dev resource is refused,
+// the client never hydrates, and anything that depends on JS to become
+// visible simply is not there. Dev only — Next ignores it in production.
+const DEV_ORIGINS = ["192.168.178.68", "*.local"]
+
 const nextConfig: NextConfig = {
+  allowedDevOrigins: DEV_ORIGINS,
   reactCompiler: true,
   output: "standalone",
   // Builds are now type-checked. The codebase passes ``npx tsc

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { ArrowRight, ChevronDown } from 'lucide-react'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
@@ -18,7 +18,6 @@ import {
   MobileUserSection,
   UserMenu,
 } from '@/components/layout/UserMenu'
-import { useSession } from 'next-auth/react'
 
 // --- Utility: Check Active State ---
 // Active when (a) the pathname matches, and (b) every query param the link
@@ -61,43 +60,38 @@ function isPathActive(
   return true
 }
 
-// --- Hamburger Icon ---
-// A three-bar mark with intentional asymmetry — top bar full width,
-// middle slightly shorter, bottom medium. Looks like a stylized
-// document outline (it's a legal portal — the menu glyph hints at
-// the corpus structure underneath) instead of a generic burger. On
-// open the bars cross-fade to an X, with the middle bar fading out
-// before the others rotate so the morph doesn't feel cluttered.
-function AnimatedHamburger({ isOpen }: { isOpen: boolean }) {
+// --- Menu mark ---
+// Lucide's Menu / X, cross-faded. The previous mark was three hand-rolled
+// bars at 24 / 16 / 20px, asymmetric on purpose to suggest a document
+// outline — but at 24px that intent does not survive: it reads as three
+// bars someone failed to line up, and its 2px rounded spans sat beside a
+// page drawn entirely in Lucide's 2px stroke. One icon set, one weight.
+// The rotation gives the swap a direction without animating geometry
+// that has to land exactly.
+function MenuMark({ isOpen }: { isOpen: boolean }) {
   return (
-    <div className="relative w-6 h-6 flex flex-col items-center justify-center gap-[5px]">
+    <span className="relative block h-6 w-6">
       <motion.span
-        animate={isOpen ? { rotate: 45, y: 7, width: 24 } : { rotate: 0, y: 0, width: 24 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="h-[2px] bg-current rounded-full origin-center"
-      />
-      <motion.span
-        animate={isOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1, width: 16 }}
+        className="absolute inset-0 flex items-center justify-center"
+        animate={{ opacity: isOpen ? 0 : 1, rotate: isOpen ? -90 : 0 }}
         transition={{ duration: 0.18, ease: 'easeOut' }}
-        className="h-[2px] bg-current rounded-full origin-center"
-        style={{ width: 16 }}
-      />
+      >
+        <Menu className="h-6 w-6" aria-hidden />
+      </motion.span>
       <motion.span
-        animate={isOpen ? { rotate: -45, y: -7, width: 24 } : { rotate: 0, y: 0, width: 20 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="h-[2px] bg-current rounded-full origin-center"
-      />
-    </div>
+        className="absolute inset-0 flex items-center justify-center"
+        animate={{ opacity: isOpen ? 1 : 0, rotate: isOpen ? 0 : 90 }}
+        transition={{ duration: 0.18, ease: 'easeOut' }}
+      >
+        <X className="h-6 w-6" aria-hidden />
+      </motion.span>
+    </span>
   )
 }
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeMegaMenu, setActiveMegaMenu] = useState<string | null>(null)
-  // Used by the mobile drawer to hide the "Connexion éditoriale" link
-  // when the user is already signed in — that link only makes sense
-  // for visitors; signed-in editors get the new MobileUserSection.
-  const { status: authStatus } = useSession()
   const [scrolled, setScrolled] = useState(false)
 
   const pathname = usePathname()
@@ -138,9 +132,13 @@ export default function Header() {
             ? 'bg-white dark:bg-slate-900 shadow-sm'
             : 'bg-white dark:bg-slate-900',
         )}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
+        // No entrance animation. It used to slide in from y:-100,
+        // which means the site's entire navigation sits off-screen
+        // until the client runtime boots and framer-motion runs it
+        // back. Any failure on that path — a blocked dev resource, a
+        // chunk that 404s, JS disabled — leaves the header parked
+        // above the viewport with no way to get it back. A nav bar is
+        // not worth a half-second flourish that can hide it.
       >
         {/* Permanent red gradient — visual brand spine that anchors the header
             and merges seamlessly with the megamenu's own top accent when open. */}
@@ -307,11 +305,16 @@ export default function Header() {
               <UserMenu />
             </div>
 
-            {/* Theme toggle — editorial-only. ``ThemeToggle`` checks
-                ``useEditorMode`` itself and renders nothing for
-                public visitors, so the chip never lands in a
-                visitor's navbar even though the import is shared. */}
-            <ThemeToggle />
+            {/* Theme toggle — editorial-only (``ThemeToggle`` checks
+                ``useEditorMode`` itself and renders nothing for public
+                visitors) and, from here, desktop-only. On a phone the
+                bar was carrying four controls; display settings are a
+                set-once preference, so it moves into the drawer and
+                leaves the language switcher — which a bilingual corpus
+                genuinely needs one tap away — in the bar. */}
+            <div className="hidden xl:block">
+              <ThemeToggle />
+            </div>
 
             {/* Language switcher — always visible. Flag only on mobile,
                 flag + full name on sm+. */}
@@ -327,7 +330,7 @@ export default function Header() {
               className="xl:hidden h-11 w-11 rounded-md text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400"
               onClick={() => setMobileOpen(true)}
             >
-              <AnimatedHamburger isOpen={mobileOpen} />
+              <MenuMark isOpen={mobileOpen} />
             </Button>
           </div>
         </div>
@@ -368,7 +371,7 @@ export default function Header() {
                   onClick={() => setMobileOpen(false)}
                   className="h-11 w-11 rounded-md hover:bg-white dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400"
                 >
-                  <AnimatedHamburger isOpen={true} />
+                  <X className="h-6 w-6" aria-hidden />
                 </Button>
               </div>
 
@@ -403,15 +406,20 @@ export default function Header() {
                   >
                     {t('nav.advancedSearch')}
                   </Link>
-                  {authStatus !== 'authenticated' && (
-                    <Link
-                      href="/sign-in"
-                      onClick={() => setMobileOpen(false)}
-                      className="block rounded-lg px-4 py-3 text-base font-bold text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-                    >
-                      {t('nav.editorSignIn')}
-                    </Link>
-                  )}
+                  {/* The editor sign-in link was listed here too. Removed
+                      with the footer one at the owner's request — /sign-in
+                      still works for anyone who knows it. */}
+
+                  {/* Display settings, moved off the bar. Given a label
+                      so it reads as a row among rows — an unlabelled icon
+                      under a column of text links looks like something
+                      that fell out of the bar, which is exactly what it
+                      is. Renders nothing for public visitors, and the
+                      label goes with it. */}
+                  <ThemeToggle
+                    label={t('theme.openSettings')}
+                    className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-base font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 dark:text-slate-200 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                  />
                 </div>
               </div>
 

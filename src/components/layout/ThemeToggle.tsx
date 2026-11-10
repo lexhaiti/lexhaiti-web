@@ -58,6 +58,14 @@ import { cn } from '@/lib/utils'
 
 interface Props {
   className?: string
+  /**
+   * When set, the trigger renders as a labelled row rather than a 36px
+   * icon square. The mobile drawer needs this: an icon on its own under
+   * a column of text links reads as something that fell out of the
+   * toolbar. The string is used as the visible label; the aria-label is
+   * unchanged either way.
+   */
+  label?: string
 }
 
 type ThemeValue = 'light' | 'dark' | 'system'
@@ -78,7 +86,7 @@ const OPTIONS: ReadonlyArray<{
   },
 ]
 
-export function ThemeToggle({ className }: Props) {
+export function ThemeToggle({ className, label }: Props) {
   const { theme, setTheme } = useTheme()
   const { t } = useT()
   const [open, setOpen] = useState(false)
@@ -133,16 +141,21 @@ export function ThemeToggle({ className }: Props) {
         aria-label={t('theme.openSettings')}
         title={t('theme.openSettings')}
         className={cn(
-          'inline-flex items-center justify-center rounded-md',
-          'w-9 h-9 border border-slate-200 bg-white text-slate-700',
-          'hover:border-primary hover:text-primary transition-colors',
-          'dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200',
-          'dark:hover:border-primary dark:hover:text-primary',
+          'inline-flex items-center rounded-md transition-colors',
+          label
+            ? 'gap-3'
+            : cn(
+                'justify-center w-9 h-9 border border-slate-200 bg-white text-slate-700',
+                'hover:border-primary hover:text-primary',
+                'dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200',
+                'dark:hover:border-primary dark:hover:text-primary',
+              ),
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950',
           className,
         )}
       >
-        <SunMoon className="w-4 h-4" aria-hidden />
+        {label && <span>{label}</span>}
+        <SunMoon className="w-4 h-4 shrink-0" aria-hidden />
       </button>
 
       <Dialog open={open} onOpenChange={setOpen}>
