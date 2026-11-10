@@ -85,7 +85,14 @@ export function LawHero({
   const { t } = useT()
 
   return (
-    <div className="relative bg-background text-foreground overflow-hidden border-b border-border">
+    // The band redefines the semantic colour tokens for its own
+    // subtree rather than restating a dark variant on forty
+    // descendants. `text-foreground`, `text-muted-foreground`,
+    // `bg-muted`, `bg-background` and `border-border` keep their
+    // meaning and resolve against the blue field; the dropdown
+    // breakdown below portals out of this subtree, so its white card
+    // is untouched.
+    <div className="relative overflow-hidden border-b border-white/10 bg-header text-white [--background:240_55%_30%] [--border:240_45%_46%] [--foreground:0_0%_100%] [--muted:240_55%_30%] [--muted-foreground:240_35%_85%] [--ring:0_0%_100%]">
       <div aria-hidden className="h-20" />
       <div className="relative z-10 container py-12 lg:py-20">
         <Breadcrumb
@@ -95,7 +102,6 @@ export function LawHero({
             { label: t('lawDetail.breadcrumb.laws'), href: '/lois' },
             { label: category[currentLang] },
           ]}
-          variant="light"
         />
 
         <div className="flex flex-col gap-8 lg:gap-10">
@@ -189,7 +195,7 @@ export function LawHero({
                   <Calendar className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
                     {t('lawDetail.meta.year')}
                   </p>
                   <p className="text-foreground font-bold">
@@ -233,7 +239,7 @@ export function LawHero({
                   <FileText className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
                     {t('lawDetail.meta.content')}
                   </p>
                   <p className="text-foreground font-bold inline-flex items-center gap-1.5">
@@ -297,7 +303,7 @@ export function LawHero({
                   <PenLine className="w-5 h-5 text-amber-300" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-national mb-0.5">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-rose-300 mb-0.5">
                     {currentLang === 'fr' ? 'Amendements' : 'Amandman yo'}
                   </p>
                   <p className="text-foreground font-bold inline-flex items-center gap-1.5 group-hover:underline">
@@ -326,7 +332,7 @@ export function LawHero({
               className="animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both flex flex-wrap items-center gap-2"
               style={{ animationDelay: '350ms' }}
             >
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 mr-1">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-1">
                 <Tags className="w-3.5 h-3.5" />
                 {currentLang === 'fr' ? 'Thématiques' : 'Tèm'}
               </span>
@@ -418,7 +424,7 @@ function ArticleCountBreakdown({
                 </span>
               </span>
               <span className="flex flex-col">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                   {currentLang === 'fr' ? 'Total' : 'Total'}
                 </span>
                 <span className="text-lg font-black text-slate-900 tabular-nums">
@@ -428,7 +434,7 @@ function ArticleCountBreakdown({
             </>
           ) : (
             <span className="flex flex-col">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                 {currentLang === 'fr' ? 'Articles' : 'Atik'}
               </span>
               <span className="text-lg font-black text-slate-900 tabular-nums">
@@ -562,7 +568,7 @@ function MoniteurReference({
           <Newspaper className="w-5 h-5 text-muted-foreground" />
         </div>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
             {currentLang === 'fr' ? 'Publié dans' : 'Pibliye nan'}
           </p>
           <p className="text-foreground font-medium truncate max-w-[24rem]">
@@ -582,7 +588,7 @@ function MoniteurReference({
               className="block mt-0.5 text-[11px] text-muted-foreground hover:text-foreground hover:underline"
             >
               {prettyNum(law.moniteur_issue_number_ht)}{' '}
-              <span className="text-slate-500">
+              <span className="opacity-80">
                 ·{' '}
                 {currentLang === 'fr'
                   ? 'version créole'
@@ -610,7 +616,7 @@ function MoniteurReference({
         <Newspaper className="w-5 h-5 text-muted-foreground" />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {currentLang === 'fr' ? 'Référence' : 'Referans'}
         </p>
         <p className="text-foreground font-medium truncate max-w-[24rem]">
@@ -638,7 +644,7 @@ function AmendedByChip({
         <PenLine className="w-5 h-5 text-muted-foreground" />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {currentLang === 'fr' ? 'Amendée par' : 'Modifye pa'}
         </p>
         <DropdownMenu>

@@ -51,7 +51,7 @@ export function DownloadDropdown({ slug, language }: DownloadDropdownProps) {
         <Download className="w-5 h-5 text-muted-foreground group-hover/dl:text-foreground transition-colors" />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {t('lawDetail.download.label')}
         </p>
         <p className="text-foreground font-bold">PDF</p>

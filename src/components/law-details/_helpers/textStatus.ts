@@ -49,12 +49,12 @@ export const TEXT_STATUS_PILL: Record<
 > = {
   in_force: {
     label: { fr: 'En vigueur', ht: 'An vigè' },
-    cls: 'bg-primary text-primary-foreground border-primary',
+    cls: 'bg-white/15 text-white border-white/40',
     icon: CheckCircle,
   },
   abrogated: {
     label: { fr: 'Abrogée', ht: 'Abwoje' },
-    cls: 'bg-lavender text-foreground border-primary/25',
+    cls: 'bg-rose-400/20 text-rose-100 border-rose-300/40',
     icon: XCircle,
   },
   suspended: {
@@ -96,7 +96,7 @@ export const TEXT_STATUS_PILL: Record<
   // treaty equivalent of an abrogated domestic act.
   denounced: {
     label: { fr: 'Dénoncée', ht: 'Denonse' },
-    cls: 'bg-lavender text-foreground border-primary/25',
+    cls: 'bg-rose-400/20 text-rose-100 border-rose-300/40',
     icon: ShieldOff,
   },
 }
