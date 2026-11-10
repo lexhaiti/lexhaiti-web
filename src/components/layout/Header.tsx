@@ -102,17 +102,24 @@ function MenuMark({ isOpen }: { isOpen: boolean }) {
   // just decoration on top of something already correct.
   const layer =
     'absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none'
+  // `size-8`, not `h-8 w-8`. Button's base class carries
+  // `[&_svg:not([class*='size-'])]:size-4`, which outranks a plain
+  // h-/w- pair on specificity — the mark asked for 24px and the
+  // browser drew 16. Spelling the size with `size-` both sets it and
+  // opts the svg out of that rule. 32px against the 48px emblem:
+  // the mark is an outline and the emblem a filled disc, so matching
+  // their heights outright would make the mark the louder of the two.
   return (
-    <span className="relative block h-6 w-6">
+    <span className="relative block size-8">
       <span
         className={cn(layer, isOpen ? 'opacity-0 -rotate-90' : 'opacity-100 rotate-0')}
       >
-        <GridMark className="h-6 w-6" />
+        <GridMark className="size-8" />
       </span>
       <span
         className={cn(layer, isOpen ? 'opacity-100 rotate-0' : 'opacity-0 rotate-90')}
       >
-        <X className="h-6 w-6" aria-hidden />
+        <X className="size-8" aria-hidden />
       </span>
     </span>
   )
@@ -361,7 +368,7 @@ export default function Header() {
               aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="xl:hidden h-11 w-11 rounded-md text-slate-700 transition-colors hover:bg-transparent hover:text-red-600 dark:text-slate-200 dark:hover:bg-transparent dark:hover:text-red-400"
+              className="xl:hidden h-12 w-12 rounded-md text-slate-700 transition-colors hover:bg-transparent hover:text-red-600 dark:text-slate-200 dark:hover:bg-transparent dark:hover:text-red-400"
               onClick={() => setMobileOpen(true)}
             >
               <MenuMark isOpen={mobileOpen} />
@@ -403,9 +410,12 @@ export default function Header() {
                   size="icon"
                   aria-label={t('nav.menuClose')}
                   onClick={() => setMobileOpen(false)}
-                  className="h-11 w-11 rounded-md transition-colors hover:bg-transparent hover:text-red-600 dark:hover:bg-transparent dark:hover:text-red-400"
+                  className="h-12 w-12 rounded-md transition-colors hover:bg-transparent hover:text-red-600 dark:hover:bg-transparent dark:hover:text-red-400"
                 >
-                  <X className="h-6 w-6" aria-hidden />
+                  {/* Same `size-` spelling and same 32px as the bar's
+                      mark: the drawer header carries the same 48px
+                      emblem, so open and closed read at one scale. */}
+                  <X className="size-8" aria-hidden />
                 </Button>
               </div>
 
