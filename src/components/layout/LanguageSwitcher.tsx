@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Globe } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -15,69 +15,25 @@ import { cn } from '@/lib/utils'
 
 type LanguageEntry = {
   value: Language
-  /** Two-letter mark — still the mark on Windows, and the `compact` label. */
+  /** Two-letter mark: the whole label on a phone, the menu's row mark. */
   code: string
-  /** CSS background for the flat flag mark — see FlagMark. */
-  flag: string
   label: string
 }
 
-// Drawn, not typed. Flag emoji are a waving cloth on macOS and iOS, a
-// flat rectangle on Android, and on Windows not a flag at all — the
-// same glyph in three mediums, none of them ours. Two CSS bands cost
-// nothing, render identically everywhere, and sit flat beside a
-// 2px-stroke icon set the way a waving pennant never did.
+// No flag. A flag is a country and these are two languages, both of
+// them Haiti's own — a tricolore on the French version of a HAITIAN
+// corpus pointed at France, which is not a claim this project wants to
+// make about its own law. The globe says "language" and claims nothing,
+// and it is Lucide at the same 2px stroke as every other glyph on the
+// site, where a flag was always a foreign object in that set.
 //
-// Colours: the French tricolore is the Republic's own #000091 / #E1000F
-// (the DSFR values), not the darker navy the web usually guesses at.
-// Haiti is the civil bicolour — blue over red, no coat of arms, which
-// is the correct flag without the arms rather than a simplification of
-// the one with them. Its red IS the site's Drapo Red, because that is
-// where the site's red came from.
-//
-// One thing to keep an eye on: a French tricolore on the French version
-// of a HAITIAN corpus points at France, when the text it labels is
-// Haiti's own official language. The flag is doing duty as a language
-// mark here, not a statement of jurisdiction.
+// The globe cannot say WHICH language, though, so the text beside it
+// has to: FR on a phone, the full name from sm. That is why the code
+// survives even though nothing calls the `compact` variant any more.
 const LANGUAGES: LanguageEntry[] = [
-  {
-    value: 'fr',
-    code: 'FR',
-    flag:
-      'linear-gradient(90deg, #000091 0 33.333%, #ffffff 33.333% 66.666%, #e1000f 66.666% 100%)',
-    label: 'Français',
-  },
-  {
-    value: 'ht',
-    code: 'HT',
-    flag: 'linear-gradient(180deg, #00209f 0 50%, #d21034 50% 100%)',
-    label: 'Kreyòl',
-  },
+  { value: 'fr', code: 'FR', label: 'Français' },
+  { value: 'ht', code: 'HT', label: 'Kreyòl' },
 ]
-
-/**
- * A flat 3:2 flag. The hairline ring is not decoration: the tricolore's
- * middle band is white, and without an edge it dissolves into the white
- * header and reads as two floating stripes.
- */
-function FlagMark({
-  entry,
-  className,
-}: {
-  entry: LanguageEntry
-  className?: string
-}) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        'inline-block shrink-0 rounded-[1px] ring-1 ring-black/15 dark:ring-white/25',
-        className,
-      )}
-      style={{ backgroundImage: entry.flag }}
-    />
-  )
-}
 
 // Hover timing: open feels instant, close is forgiving for jittery mice that
 // briefly leave the menu while traveling between trigger and items.
@@ -86,9 +42,9 @@ const HOVER_CLOSE_MS = 180
 
 export type LanguageSwitcherProps = {
   /**
-   * `responsive` (default) — flag only on `<sm`, flag + full name on `sm+`.
-   * `compact`              — flag + 2-letter code (legacy).
-   * `wide`                 — flag + full name, full-width (e.g., dialog footer).
+   * `responsive` (default) — globe + code on `<sm`, globe + full name on `sm+`.
+   * `compact`              — globe + 2-letter code (legacy).
+   * `wide`                 — globe + full name, full-width (e.g., dialog footer).
    */
   variant?: 'responsive' | 'compact' | 'wide'
   /** Where to align the dropdown content. */
@@ -160,9 +116,9 @@ export function LanguageSwitcher({
             size="sm"
             className={cn(
               'flex items-center gap-2 transition-all',
-              // Responsive (header): flag-only on mobile = NO circular
-              // pill (clean bare flag); the bordered pill returns at sm+
-              // where the full language name shows alongside it.
+              // Responsive (header): globe + code on mobile, bare with
+              // no pill; the bordered pill returns at sm+ where the
+              // full language name shows alongside it.
               variant === 'responsive'
                 ? 'rounded-md text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400 sm:border sm:border-gray-200 sm:bg-white sm:shadow-sm sm:hover:bg-slate-50 sm:hover:border-red-200 dark:sm:bg-slate-900 dark:sm:border-slate-700'
                 : 'rounded-md border-gray-200 bg-white shadow-sm hover:bg-slate-50 hover:border-red-200 dark:bg-slate-900 dark:border-slate-700 dark:hover:bg-slate-800',
@@ -176,17 +132,22 @@ export function LanguageSwitcher({
             aria-label={`Language: ${current.label}`}
           >
             <span className="flex items-center gap-2">
-              {/* Two sizes, because the mark has two jobs. Below sm it
-                  is alone in a 48px button beside the 32px menu mark,
-                  and a 20px chip reads as a sticker on an empty square;
-                  27×18 holds that slot without outshouting the mark,
-                  which is an outline where this is filled colour. From
-                  sm a word follows it and it goes back to being a mark
-                  in front of that word. */}
-              <FlagMark
-                entry={current}
-                className="h-[18px] w-[27px] sm:h-[14px] sm:w-[21px]"
-              />
+              {/* `size-`, not `h-/w-`: Button's base class carries
+                  [&_svg:not([class*='size-'])]:size-4 and outranks a
+                  plain h-/w- pair on specificity. 18px below sm, where
+                  the globe shares a 48px button with nothing but the
+                  code and the 32px menu mark is its neighbour; 16px
+                  from sm, the size of an icon in front of a word. */}
+              <Globe className="size-[18px] sm:size-4 opacity-70" aria-hidden />
+              {variant === 'responsive' && (
+                // The globe says "language"; this says which one. On a
+                // phone it is the only thing that does — an icon-only
+                // switcher would leave a reader no way to tell what
+                // they are currently reading.
+                <span className="sm:hidden text-[13px] font-bold uppercase tracking-[0.1em] leading-none">
+                  {current.code}
+                </span>
+              )}
               {variant === 'wide' && (
                 <span className="text-sm normal-case font-semibold text-slate-600 dark:text-slate-300">
                   {current.label}
@@ -202,7 +163,7 @@ export function LanguageSwitcher({
                 // uppercase, tracking-wide — so the switcher reads as
                 // one more item in that row instead of a widget parked
                 // beside it. No colour of its own: it inherits the
-                // button's, which is what makes hover redden the flag,
+                // button's, which is what makes hover redden the globe,
                 // the word and the chevron together.
                 <span className="hidden sm:inline text-sm font-bold uppercase tracking-wide">
                   {current.label}
@@ -250,7 +211,9 @@ export function LanguageSwitcher({
                 // reader, which the tick never did.
                 aria-current={active ? 'true' : undefined}
               >
-                <FlagMark entry={lang} className="h-[14px] w-[21px]" />
+                <span className="w-6 text-[13px] font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
+                  {lang.code}
+                </span>
                 <span
                   className={cn(
                     'flex-1',
