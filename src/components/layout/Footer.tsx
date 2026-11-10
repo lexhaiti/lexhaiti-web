@@ -16,7 +16,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative bg-header text-slate-300 overflow-hidden border-t border-transparent dark:border-slate-800 [--ring:0_0%_100%]">
+    <footer className="relative overflow-hidden border-t border-transparent bg-header text-muted-foreground dark:border-slate-800 [--border:229_28%_28%] [--foreground:0_0%_100%] [--muted-foreground:229_32%_78%] [--ring:0_0%_100%]">
       {/* Top accent — a flag-inspired red/blue hairline, faded at the
           edges. The previous 1px solid-red stripe read as a glitch
           when stacked under a same-navy section (e.g. the closing
@@ -57,7 +57,7 @@ export default function Footer() {
                 })}
               </p>
 
-              <p className="mt-6 text-sm leading-relaxed text-slate-400 max-w-[60ch]">
+              <p className="mt-6 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
                 {t('footer.description')}
               </p>
             </div>
@@ -65,7 +65,7 @@ export default function Footer() {
             <div className="space-y-4">
               <div className="flex items-center gap-3 group">
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 border border-slate-800 transition-colors group-hover:border-red-500/50">
-                  <MapPin className="h-3.5 w-3.5 text-slate-400 transition-colors group-hover:text-red-500" />
+                  <MapPin className="h-3.5 w-3.5 text-muted-foreground transition-colors group-hover:text-national-ondark" />
                 </div>
                 <span className="text-xs font-medium group-hover:text-white transition-colors">
                   {t('footer.location')}
@@ -76,7 +76,7 @@ export default function Footer() {
                 className="flex items-center gap-3 group"
               >
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 border border-slate-800 transition-colors group-hover:border-red-500/50">
-                  <Mail className="h-3.5 w-3.5 text-slate-400 transition-colors group-hover:text-red-500" />
+                  <Mail className="h-3.5 w-3.5 text-muted-foreground transition-colors group-hover:text-national-ondark" />
                 </div>
                 <span className="text-xs font-medium group-hover:text-white transition-colors">
                   {t('footer.email')}
@@ -95,7 +95,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 py-0.5 text-sm text-slate-400 transition-all hover:text-white"
+                    className="group flex items-center gap-2 py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
@@ -117,7 +117,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 py-0.5 text-sm text-slate-400 transition-all hover:text-white"
+                    className="group flex items-center gap-2 py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
@@ -139,7 +139,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 py-0.5 text-sm text-slate-400 transition-all hover:text-white"
+                    className="group flex items-center gap-2 py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
@@ -167,10 +167,10 @@ export default function Footer() {
               onClick={smoothScrollToTop}
               className="group flex flex-col items-end gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-header sm:flex-row sm:items-center sm:gap-4 lg:flex-col lg:gap-5"
             >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-white text-header transition-colors group-hover:bg-slate-200">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white text-header transition-colors group-hover:bg-lavender">
                 <ArrowUp className="h-5 w-5" aria-hidden />
               </span>
-              <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 transition-colors group-hover:text-white sm:tracking-[0.3em] lg:[writing-mode:vertical-rl]">
+              <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-foreground sm:tracking-[0.3em] lg:[writing-mode:vertical-rl]">
                 {t('footer.backToTop')}
               </span>
             </button>
@@ -179,31 +179,16 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/10 bg-header">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col-reverse items-start justify-between gap-4 md:flex-row md:items-center">
-            {/* Left: Copyright + small editor sign-in */}
-            <div className="flex flex-col items-start gap-3 text-xs text-slate-300 font-medium sm:flex-row sm:items-center">
-              <span>© {currentYear} {t('footer.brand')}. {t('footer.rights')}</span>
-              <span aria-hidden className="hidden sm:inline text-slate-500">·</span>
-              <Link
-                href="/sign-in"
-                className="text-slate-300 hover:text-white transition-colors"
-              >
-                {t('nav.editorSignIn')}
-              </Link>
-            </div>
-
-            {/* Right: Made-in-Haiti badge. Social links omitted until the
-                project actually has accounts — empty href="#" links are
-                broken navigation and a screen-reader anti-pattern. */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800">
-              <span className="text-lg leading-none">🇭🇹</span>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
-                {t('footer.madeIn')}
-              </span>
-            </div>
-          </div>
+      <div className="border-t border-border bg-header">
+        {/* One line, so one line — not a two-sided bar balancing a
+            single item. The editor sign-in link is gone at the owner's
+            request: the route still exists at /sign-in, it is simply no
+            longer advertised. So is the made-in-Haiti badge, which set
+            a flag emoji where an icon belongs. */}
+        <div className="container mx-auto px-4 py-5 sm:px-6 lg:px-8">
+          <p className="text-xs font-medium text-muted-foreground">
+            © {currentYear} {t('footer.brand')}. {t('footer.rights')}
+          </p>
         </div>
       </div>
     </footer>
