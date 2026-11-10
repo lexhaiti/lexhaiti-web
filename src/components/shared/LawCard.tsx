@@ -214,7 +214,7 @@ export function LawCard(props: Props) {
                                 return (
                                   <div
                                     key={si}
-                                    className="text-xs border-l-2 border-red-500/30 pl-3 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-r-lg"
+                                    className="text-xs px-3 py-1.5 bg-gray-50/50 dark:bg-slate-800/50 rounded-md"
                                   >
                                     <p className="font-bold text-gray-900 dark:text-slate-100 mb-1">
                                       Article {snippet.article.number}
@@ -381,7 +381,7 @@ export function LawCard(props: Props) {
                   return (
                     <div
                       key={si}
-                      className="text-[11px] border-l-2 border-red-500/30 pl-2 py-0.5 bg-gray-50/50 dark:bg-slate-800/50 rounded-r-lg italic text-gray-600 dark:text-slate-300 line-clamp-2"
+                      className="text-[11px] px-2 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-md italic text-gray-600 dark:text-slate-300 line-clamp-2"
                     >
                       &quot;
                       <HighlightText

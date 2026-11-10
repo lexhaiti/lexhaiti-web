@@ -136,7 +136,7 @@ export default function DecisionDetailClient({ decision }: Props) {
                 title={t('jurisprudence.sections.summaryTitle')}
               >
                 {hasHeadnotes && (
-                  <div className="mb-6 rounded-lg border-l-4 border-amber-400 bg-amber-50/40 dark:bg-amber-500/10 p-5">
+                  <div className="mb-6 rounded-md border border-amber-300/60 dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/10 p-5">
                     <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
                       {t('jurisprudence.sections.headnotesTitle')}
                     </p>

@@ -503,7 +503,7 @@ export default function MoniteurListClient() {
                     sommaireLimit={4}
                     className={
                       isEditor && isDraft
-                        ? 'border-l-4 border-l-amber-500'
+                        ? 'border-amber-500 dark:border-amber-500'
                         : undefined
                     }
                   />

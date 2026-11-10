@@ -41,14 +41,14 @@ function BlockView({ block, lang }: { block: Block; lang: 'fr' | 'ht' }) {
   switch (block.kind) {
     case 'h2':
       return (
-        <h2 className="mt-12 flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.2em] text-foreground">
+        <h2 className="mt-11 flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.18em] text-foreground sm:mt-12 sm:text-[13px] sm:tracking-[0.2em]">
           <span aria-hidden className="h-2.5 w-2.5 shrink-0 bg-national" />
           {block[lang]}
         </h2>
       )
     case 'p':
       return (
-        <p className="mt-5 text-[17px] leading-[1.7] text-foreground/90">
+        <p className="mt-5 text-[16px] leading-[1.75] text-foreground sm:text-[17px] sm:leading-[1.7]">
           {block[lang]}
         </p>
       )
@@ -58,7 +58,7 @@ function BlockView({ block, lang }: { block: Block; lang: 'fr' | 'ht' }) {
           {block[lang].map((item, i) => (
             <li
               key={i}
-              className="relative pl-6 text-[17px] leading-[1.7] text-foreground/90"
+              className="relative pl-6 text-[16px] leading-[1.75] text-foreground sm:text-[17px] sm:leading-[1.7]"
             >
               <span
                 aria-hidden
@@ -72,10 +72,11 @@ function BlockView({ block, lang }: { block: Block; lang: 'fr' | 'ht' }) {
     case 'cite':
       // The quotation is the evidence for the paragraph above it, so it
       // links into the corpus rather than merely naming the article.
+      // The tint carries the block on its own — no left rule.
       return (
-        <figure className="mt-7 border-l-2 border-primary bg-lavender/60 py-5 pl-6 pr-5">
+        <figure className="mt-7 bg-lavender/60 px-5 py-5 sm:px-7 sm:py-6">
           <Quote aria-hidden className="h-4 w-4 text-primary" />
-          <blockquote className="mt-3 font-serif text-[17px] italic leading-[1.65] text-foreground">
+          <blockquote className="mt-3 font-serif text-[16px] italic leading-[1.65] text-foreground sm:text-[17px]">
             « {block[lang]} »
           </blockquote>
           <figcaption className="mt-3 text-sm">
@@ -90,7 +91,7 @@ function BlockView({ block, lang }: { block: Block; lang: 'fr' | 'ht' }) {
       )
     case 'note':
       return (
-        <aside className="mt-7 border border-border bg-muted/60 px-5 py-4 text-[15px] leading-[1.65] text-muted-foreground">
+        <aside className="mt-7 border border-border bg-muted/60 px-5 py-4 text-[15px] leading-[1.65] text-foreground">
           {block[lang]}
         </aside>
       )
@@ -133,7 +134,7 @@ export default async function Page({ params }: Params) {
             to know. Passing an unreviewed translation off as settled on a
             legal corpus would be worse than the inconvenience of saying so. */}
         {!isFr && !explainer.htReviewed && (
-          <aside className="mt-6 border border-border bg-muted/60 px-5 py-4 text-[15px] leading-[1.65] text-muted-foreground">
+          <aside className="mt-6 border border-border bg-muted/60 px-5 py-4 text-[15px] leading-[1.65] text-foreground">
             Tradiksyon kreyòl sa a se yon bouyon: yon moun ki pale kreyòl poko
             reli l. Vèsyon fransè a se li ki referans pou kounye a.
           </aside>

@@ -958,7 +958,7 @@ function ResultCard({ text, lang, t, query = '' }: ResultCardProps) {
           that exact article selected. Backend wraps matched terms in
           `<mark>` via `ts_headline`. */}
       {snippets.length > 0 && (
-        <ul className="mb-3 space-y-2 border-l-2 border-amber-200 pl-3">
+        <ul className="mb-3 space-y-2 rounded-md bg-amber-50/50 dark:bg-amber-500/5 px-3 py-2">
           {snippets.map((s, i) => {
             const snippetHtml =
               lang === 'ht' && s.snippet_ht ? s.snippet_ht : s.snippet_fr

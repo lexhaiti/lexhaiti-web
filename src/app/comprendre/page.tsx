@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: 'https://www.lexhaiti.org/comprendre' },
     title: isFr ? 'Comprendre le droit haïtien' : 'Konprann dwa ayisyen an',
     description: isFr
-      ? "Six repères pour lire le corpus : entrée en vigueur, hiérarchie des textes, citation, Journal officiel, pratique éditoriale, textes abrogés."
+      ? 'Six repères pour lire le corpus : entrée en vigueur, hiérarchie des textes, citation, Journal officiel, pratique éditoriale, textes abrogés.'
       : 'Sis repè pou li korpis la : antre an vigè, yerachi tèks yo, sitasyon, Jounal ofisyèl, pratik editoryal, tèks abwoje.',
   }
 }

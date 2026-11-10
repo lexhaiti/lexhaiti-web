@@ -84,7 +84,7 @@ export default function HeroSection() {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
       </div>
 
-      <div className="container relative z-10 mx-auto flex flex-col items-center px-4 py-14 sm:px-6 sm:py-20 md:min-h-[calc(100vh-5rem)] md:justify-center lg:px-8 lg:py-28">
+      <div className="container relative z-10 mx-auto flex flex-col items-center px-4 py-10 sm:px-6 sm:py-20 md:min-h-[calc(100vh-5rem)] md:justify-center lg:px-8 lg:py-28">
         <h1 className="max-w-[20ch] text-balance text-center text-4xl font-black leading-[1.06] tracking-[-0.03em] text-primary sm:text-5xl lg:max-w-none lg:text-[4.25rem]">
           {taglineBody}
           {endsWithStop && <span className="text-national">.</span>}
@@ -98,7 +98,7 @@ export default function HeroSection() {
         </p>
 
         {/* ── Search block ── */}
-        <div className="mt-12 w-full max-w-4xl">
+        <div className="mt-9 w-full max-w-4xl sm:mt-12">
           <h2 className="text-lg font-bold tracking-[-0.01em] text-foreground sm:text-xl">
             {t('home.hero.corpusLabel', {
               fallback: 'Rechercher dans le corpus',
@@ -124,16 +124,16 @@ export default function HeroSection() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('home.hero.corpusPlaceholder', {
-                fallback: 'Article 1382 · Code civil · CL-007-09-09',
+                fallback: 'Article 1382 · Code civil',
               })}
-              className="h-14 w-full min-w-0 flex-1 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:text-[17px]"
+              className="h-14 w-full min-w-0 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:flex-1 sm:text-[17px]"
             />
             <button
               type="submit"
               // bg-primary/90 rather than a hardcoded darker Electric:
               // in dark mode --primary is a light violet, and hovering
               // to a fixed dark blue would invert the button.
-              className="inline-flex h-14 shrink-0 items-center justify-center gap-3 bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-[60px]"
+              className="inline-flex h-14 w-full shrink-0 items-center justify-center gap-3 border-t border-foreground/20 bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:h-[60px] sm:w-auto sm:border-l sm:border-t-0"
             >
               {t('home.hero.searchButton', { fallback: 'Rechercher' })}
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -152,7 +152,7 @@ export default function HeroSection() {
               })}
             </Link>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
               <span className="inline-flex items-center gap-2 text-[13px] font-medium text-muted-foreground">
                 <BadgeCheck className="h-4 w-4" aria-hidden />
                 {t('home.hero.badgeVerified', {
@@ -170,7 +170,7 @@ export default function HeroSection() {
         {/* ── Outlined motto ── */}
         <p
           aria-hidden
-          className="pointer-events-none mt-16 w-full select-none overflow-hidden whitespace-nowrap text-center text-[clamp(0.85rem,3.55vw,3.1rem)] font-black italic uppercase leading-none tracking-[-0.025em] text-transparent"
+          className="pointer-events-none mt-16 hidden w-full select-none overflow-hidden whitespace-nowrap text-center text-[clamp(1.4rem,3.55vw,3.1rem)] font-black italic uppercase leading-none tracking-[-0.025em] text-transparent sm:block"
           style={{ WebkitTextStroke: '1.5px rgb(var(--motto-stroke))' }}
         >
           Publicitas iuris fundamentum libertatis
