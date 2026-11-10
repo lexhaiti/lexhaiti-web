@@ -86,7 +86,7 @@ button:focus-visible {
            using it read as the same white page. This is a real step away
            from the hero's white, so the corpus sections register as one
            continuous block. */
-        --band: 240 16% 91%;
+        --band: 232 42% 93%;
         --muted-foreground: 240 6% 38%;
 
         /* Accent - Soft Slate (dropdown hovers, interactive highlights) */
@@ -178,7 +178,7 @@ button:focus-visible {
         --secondary-foreground: 0 0% 100%;
 
         --muted: 240 12% 14%;
-        --band: 240 14% 11%;
+        --band: 232 30% 13%;
         /* 78%: 70% measured 4.15:1 against Ground, just under the 4.5:1
            small text needs. */
         --muted-foreground: 240 8% 78%;
