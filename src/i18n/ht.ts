@@ -213,9 +213,17 @@ export const ht = {
       empty: 'Pa gen mizajou resan.',
       error: 'Lis mizajou yo pa disponib pou kounye a.',
     },
+    publieRecemment: {
+      eyebrow: 'Pibliye dènyèman',
+      lead: 'Nouvo dwa a parèt dabò nan Moniteur la.',
+      cta: 'Parkouri Le Moniteur',
+      asideTitle: 'Sa ki ajoute oswa modifye dènyèman',
+      asideCta: 'Tout istorik la',
+      updatedOn: 'Mizajou nan dat',
+    },
     understanding: {
       title: 'Konprann dwa ayisyen an',
-      project: 'Pwojè a',
+      moreHelp: 'Plis èd',
       links: {
         intoForce: 'Kijan yon lwa antre an vigè',
         numbering: 'Kijan tèks yo nimewote epi site',
@@ -223,8 +231,7 @@ export const ht = {
         moniteur: 'Sa Le Moniteur pibliye',
         editorial: 'Pratik editoryal nou ak delè mizajou nou yo',
         abrogated: 'Tèks abwoje ak vèsyon istorik',
-        about: 'Konsènan LexHaïti',
-        support: 'Sipòte pwojè a',
+        advancedSearch: 'Rechèch avanse',
         report: 'Siyale yon erè',
       },
     },

@@ -22,7 +22,7 @@ import { categoryLabel } from '@/lib/legal/labels'
  * Single canonical card for a Moniteur issue. Used on:
  *
  *   - the /moniteur listing page
- *   - the home page's MoniteurRecentSection
+ *   - the home page's PublieRecemmentSection
  *   - any future surface that lists Moniteur issues (e.g. an editor
  *     dashboard preview)
  *

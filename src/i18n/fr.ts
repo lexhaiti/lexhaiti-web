@@ -221,9 +221,20 @@ export const fr = {
       // editorial stagnation when it is really a timeout.
       error: 'La liste des mises à jour est momentanément indisponible.',
     },
+    publieRecemment: {
+      eyebrow: 'Publié récemment',
+      // Says why this band leads and why the gazette matters, in one
+      // line, to a reader who does not yet know what Le Moniteur is.
+      lead: 'Le droit nouveau paraît d’abord au Moniteur.',
+      cta: 'Parcourir Le Moniteur',
+      asideTitle: 'Récemment ajouté ou modifié',
+      asideCta: 'Tout l’historique',
+      // Labels the date, which used to stand bare beside a 1987 text.
+      updatedOn: 'Mis à jour le',
+    },
     understanding: {
       title: 'Comprendre le droit haïtien',
-      project: 'Le projet',
+      moreHelp: 'Plus d’aide',
       links: {
         intoForce: 'Comment une loi entre en vigueur',
         numbering: 'Comment les textes sont numérotés et cités',
@@ -231,8 +242,7 @@ export const fr = {
         moniteur: 'Ce que publie Le Moniteur',
         editorial: 'Notre pratique éditoriale et nos délais de mise à jour',
         abrogated: 'Textes abrogés et versions historiques',
-        about: 'À propos de LexHaïti',
-        support: 'Soutenir le projet',
+        advancedSearch: 'Recherche avancée',
         report: 'Signaler une erreur',
       },
     },

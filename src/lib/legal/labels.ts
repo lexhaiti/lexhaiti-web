@@ -7,9 +7,9 @@
  * handle the new value.
  *
  * Three formerly-duplicated maps (in MoniteurIssueCard, AllLawsUI,
- * editorial review page, and home/ActualitesSection) all route through
+ * editorial review page, and home/PublieRecemmentSection) all route through
  * the helpers below. The decorative variant (badge background colour
- * for ActualitesSection) lives in `CATEGORY_BADGE_CLASS` and stays
+ * for the home band) lives in `CATEGORY_BADGE_CLASS` and stays
  * decoupled from the labels themselves.
  */
 
@@ -129,7 +129,7 @@ export const SUBCATEGORY_LABELS = {
   autre: { fr: 'Autre', ht: 'Lòt' },
 } satisfies Record<SubcategoryKey, Bilingual> as Record<string, Bilingual>
 
-/** Tailwind classes for category badges on the home `ActualitesSection`
+/** Tailwind classes for category badges on the home band
  * (and any future surface that wants a coloured pill). Keep these
  * decoupled from the labels: the colour scheme is a design decision,
  * not a data attribute. */

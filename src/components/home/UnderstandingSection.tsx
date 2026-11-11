@@ -19,10 +19,12 @@
 // not exist, and the citation guide already does: it is the explainer
 // in column one.
 //
-// So the aside stopped pretending to be a help index and became what
-// its three real destinations are: the project. That also gives the
-// page's last screen somewhere to carry "Soutenir le projet", which
-// used to live in the contribution band below this one.
+// It is "Plus d'aide" again, as on the reference, but carrying only
+// destinations that exist. "À propos", "Soutenir" and the rest moved
+// out because the header and the footer already hold them, and a third
+// copy on the same screen is not a third route, it is noise. The FAQ
+// and the glossary the reference has are not here: those two pages are
+// still to be written, and a link is a promise.
 
 import Link from 'next/link'
 import { getT } from '@/i18n/server'
@@ -65,9 +67,12 @@ const COLUMN_TWO: Entry[] = [
   },
 ]
 
-const PROJECT: Entry[] = [
-  { key: 'about', href: '/a-propos', fallback: 'À propos de LexHaïti' },
-  { key: 'support', href: '/soutenir', fallback: 'Soutenir le projet' },
+const MORE_HELP: Entry[] = [
+  {
+    key: 'advancedSearch',
+    href: '/recherche/avancee',
+    fallback: 'Recherche avancée',
+  },
   { key: 'report', href: '/contact', fallback: 'Signaler une erreur' },
 ]
 
@@ -118,10 +123,10 @@ export default async function UnderstandingSection() {
           {/* Aside — the grey "more help" column */}
           <aside className="bg-muted px-7 py-9 sm:px-10 sm:py-11 lg:w-[22rem] lg:shrink-0">
             <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
-              {t('home.understanding.project', { fallback: 'Le projet' })}
+              {t('home.understanding.moreHelp', { fallback: 'Plus d’aide' })}
             </h2>
             <div className="mt-5 flex flex-col gap-0.5">
-              {PROJECT.map((e) => (
+              {MORE_HELP.map((e) => (
                 <Link key={e.key} href={e.href} className={LINK_CLASS}>
                   {label(e)}
                 </Link>

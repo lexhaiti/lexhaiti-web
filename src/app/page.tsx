@@ -1,9 +1,8 @@
 export const revalidate = 3600
 
 import HeroSection from '@/components/home/HeroSection'
+import PublieRecemmentSection from '@/components/home/PublieRecemmentSection'
 import ExplorerSection from '@/components/home/ExplorerSection'
-import MoniteurRecentSection from '@/components/home/MoniteurRecentSection'
-import ActualitesSection from '@/components/home/ActualitesSection'
 import UnderstandingSection from '@/components/home/UnderstandingSection'
 import { HomePrefetch } from '@/components/home/HomePrefetch'
 import type { Metadata } from 'next'
@@ -18,9 +17,16 @@ export default function Page() {
   return (
     <div className="bg-white dark:bg-slate-950 min-h-screen">
       <HeroSection />
+      {/* What is new comes first, as it does on legislation.gov.uk —
+          the reader with a reason to return has one question, and the
+          page should not make them scroll past the shelves to reach
+          it. It also answers the question a first-time visitor cannot
+          ask: why the gazette is where the law begins.
+
+          The Moniteur run and "récemment ajouté ou modifié" used to be
+          two bands in a row; they are one band with an aside now. */}
+      <PublieRecemmentSection />
       <ExplorerSection />
-      <MoniteurRecentSection />
-      <ActualitesSection />
       {/* The page used to continue with AppelContribution and then
           PartenairesSection. Both are cut at the owner's decision, and
           the reason is peak-end: the page spent ~2 400px building the
