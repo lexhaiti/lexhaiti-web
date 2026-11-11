@@ -101,8 +101,17 @@ export default async function MoniteurRecentSection() {
           // width, three abreast from lg where each still holds its
           // sommaire without wrapping.
           <div className="grid grid-cols-1 gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500 lg:grid-cols-3">
-            {issues.map((issue) => (
-              <div key={issue.id} className="h-full">
+            {issues.map((issue, i) => (
+              // Two cards, not three, until the grid actually goes
+              // three-abreast. Below lg they stack, so the third was a
+              // full extra screen of scrolling to see one more issue of
+              // the same run — "Tous les numéros" in the heading row is
+              // the better route to the rest. The request still asks
+              // for three so lg+ is unaffected.
+              <div
+                key={issue.id}
+                className={i === 2 ? 'hidden h-full lg:block' : 'h-full'}
+              >
                 <MoniteurIssueCard
                   issue={issue}
                   lang={lang}

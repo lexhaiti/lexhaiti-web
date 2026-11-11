@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUp, Mail, MapPin } from 'lucide-react'
+import { ArrowUp, Mail } from 'lucide-react'
 import { smoothScrollToTop } from '@/lib/scroll-to-top'
 import { useT } from '@/i18n/useT'
 import {
@@ -62,15 +62,11 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="space-y-4">
-              <div className="flex items-center gap-3 group">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 border border-slate-800 transition-colors group-hover:border-red-500/50">
-                  <MapPin className="h-3.5 w-3.5 text-muted-foreground transition-colors group-hover:text-national-ondark" />
-                </div>
-                <span className="text-xs font-medium group-hover:text-white transition-colors">
-                  {t('footer.location')}
-                </span>
-              </div>
+            {/* The city line ("Port-au-Prince, Haïti") used to sit above
+                the address: removed at the owner's request. Mail is the
+                only contact route this footer offers, so it no longer
+                needs a stack. */}
+            <div>
               <a
                 href={`mailto:${t('footer.email')}`}
                 className="flex items-center gap-3 group"
@@ -169,7 +165,14 @@ export default function Footer() {
               live in. Below lg it takes the cell the third link group
               leaves empty in the two-column grid, right-aligned, rather
               than adding a band of its own below everything. */}
-          <div className="col-span-2 justify-self-end sm:col-span-1 lg:justify-self-end">
+          {/* `order-3` below sm only. In source order this cell is
+              last, but the two link groups carry order-1 and order-2 to
+              trade places on a phone, which left this one — at the
+              default 0 — sitting ABOVE them, floating to the right of
+              nothing. It belongs under the last link in the last
+              column, where a reader arrives having finished the lists.
+              From sm the grid is wide enough that nothing reorders. */}
+          <div className="order-3 col-span-2 justify-self-end sm:order-none sm:col-span-1 lg:justify-self-end">
             <button
               type="button"
               onClick={smoothScrollToTop}

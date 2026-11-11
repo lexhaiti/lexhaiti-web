@@ -372,10 +372,12 @@ export default function Header() {
                 where it was the same square the menu mark had removed —
                 the bordered sm+ pill keeps its fill, since a button with
                 an edge is allowed to light up inside it. */}
-            <LanguageSwitcher
-              variant="responsive"
-              triggerClassName="h-12 sm:h-12 xl:h-9 min-w-12 sm:min-w-0 hover:bg-transparent dark:hover:bg-transparent"
-            />
+            <div className="hidden xl:block">
+              <LanguageSwitcher
+                variant="responsive"
+                triggerClassName="h-9 hover:bg-transparent dark:hover:bg-transparent"
+              />
+            </div>
 
             {/* Mobile Trigger */}
             <Button
@@ -468,11 +470,18 @@ export default function Header() {
                       with the footer one at the owner's request — /sign-in
                       still works for anyone who knows it. */}
 
-                  {/* Language used to have a row here. It went back to the
-                      bar, so the row is gone with it: two ways to switch
-                      language on one screen is not twice as helpful, it
-                      just makes the reader wonder whether the two do the
-                      same thing. */}
+                  {/* Language. It sat in the bar for a while and is back
+                      here: wherever there is a drawer, the bar is the
+                      scarcest row on the site, and a control set once per
+                      visit does not need a permanent seat in it. At xl+,
+                      where no drawer exists, the bar keeps it. Only ever
+                      one of the two is rendered. */}
+                  <LanguageSwitcher
+                    variant="wide"
+                    align="start"
+                    className="block w-full"
+                    triggerClassName="w-full justify-between rounded-lg border-0 bg-transparent px-4 py-3 text-base font-bold text-slate-700 shadow-none hover:bg-red-50 hover:text-red-600 dark:bg-transparent dark:text-slate-200 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                  />
 
                   {/* Display settings, moved off the bar. Given a label
                       so it reads as a row among rows — an unlabelled icon

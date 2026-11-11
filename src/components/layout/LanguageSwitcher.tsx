@@ -149,9 +149,12 @@ export function LanguageSwitcher({
                 </span>
               )}
               {variant === 'wide' && (
-                <span className="text-sm normal-case font-semibold text-slate-600 dark:text-slate-300">
-                  {current.label}
-                </span>
+                // No size or colour of its own. `wide` is the drawer
+                // row, and it sits in a column of text-base bold links
+                // — a 14px semibold slate label among them read as a
+                // caption that had wandered in. Inheriting also means
+                // the whole row reddens together on press.
+                <span>{current.label}</span>
               )}
               {variant === 'compact' && (
                 <span className="text-xs uppercase font-semibold text-slate-600 dark:text-slate-300">
