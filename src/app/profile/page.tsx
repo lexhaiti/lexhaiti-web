@@ -30,14 +30,14 @@ interface FieldCardProps {
 
 function FieldCard({ icon: Icon, label, children }: FieldCardProps) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50/40 p-5 hover:border-slate-300 hover:bg-slate-50/80 transition-colors">
-      <div className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3 py-1.5 mb-3">
+    <div className="rounded-lg border border-border bg-slate-50/40 p-5 hover:border-slate-300 hover:bg-slate-50/80 transition-colors">
+      <div className="inline-flex items-center gap-2 rounded-full bg-white border border-border px-3 py-1.5 mb-3">
         <Icon className="w-3.5 h-3.5 text-red-600" />
         <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-600">
           {label}
         </span>
       </div>
-      <div className="text-base text-slate-900 font-semibold break-all leading-snug">
+      <div className="text-base text-foreground font-semibold break-all leading-snug">
         {children}
       </div>
     </div>
@@ -59,7 +59,7 @@ export default function ProfilePage() {
   if (status === 'loading' || !session?.user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
-        <Loader2 className="w-6 h-6 animate-spin text-slate-400" />
+        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
       </div>
     )
   }
@@ -107,13 +107,13 @@ export default function ProfilePage() {
         {/* Back button — matches the editor import page style, same position */}
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition-colors mb-8"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition-colors mb-8"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t('profile.backHome')}
         </Link>
 
-        <section className="rounded-lg border border-slate-200 bg-white p-6 sm:p-8">
+        <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
           <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-700 mb-6">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-red-100 text-red-700">
               <IdCard className="w-3.5 h-3.5" />
@@ -124,7 +124,7 @@ export default function ProfilePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <FieldCard icon={UserIcon} label={t('profile.nameLabel')}>
               {session.user.name || (
-                <span className="text-slate-400 italic font-normal">—</span>
+                <span className="text-muted-foreground italic font-normal">—</span>
               )}
             </FieldCard>
             <FieldCard icon={Mail} label={t('profile.emailLabel')}>
@@ -151,7 +151,7 @@ export default function ProfilePage() {
               onClick={() => signOut({ callbackUrl: '/' })}
               variant="outline"
               size="sm"
-              className="h-9 rounded-full border-slate-200 text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200"
+              className="h-9 rounded-full border-border text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200"
             >
               <LogOut className="mr-1.5 h-3.5 w-3.5" />
               {t('profile.signOut')}

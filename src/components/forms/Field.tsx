@@ -55,7 +55,7 @@ export function Field({
 
   return (
     <label className={cn('block', className)}>
-      <span className="mb-1.5 flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-slate-500">
+      <span className="mb-1.5 flex items-center gap-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">
         {label}
         {required && <span className="text-red-500">*</span>}
         {isAutoFilled && !isLowConfidence && (
@@ -72,7 +72,7 @@ export function Field({
       </span>
       {children}
       {hint && (
-        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-slate-500">
+        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-muted-foreground">
           {hint}
         </span>
       )}

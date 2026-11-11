@@ -222,7 +222,7 @@ export default function EditorialDashboardPage() {
                   <ShieldCheck className="w-3 h-3" />
                   {role ?? 'editor'}
                 </span>
-                <span className="text-sm text-slate-400">
+                <span className="text-sm text-muted-foreground">
                   {new Date().toLocaleDateString(isFr ? 'fr-FR' : 'fr-FR', {
                     weekday: 'long',
                     day: 'numeric',
@@ -775,7 +775,7 @@ function OverviewStat({
 }) {
   return (
     <div className="rounded-lg bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-3">
-      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
+      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
         {label}
       </p>
       <div className="flex items-baseline gap-2">

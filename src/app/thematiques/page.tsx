@@ -137,7 +137,7 @@ export default async function Page() {
                       className="group block"
                     >
                       <div className="flex items-baseline gap-4">
-                        <span className="text-[0.6875rem] font-bold tabular-nums tracking-widest text-slate-400 group-hover:text-red-600 transition-colors">
+                        <span className="text-[0.6875rem] font-bold tabular-nums tracking-widest text-muted-foreground group-hover:text-red-600 transition-colors">
                           {String(seq).padStart(2, '0')}
                         </span>
                         <span className="flex-1 min-w-0">

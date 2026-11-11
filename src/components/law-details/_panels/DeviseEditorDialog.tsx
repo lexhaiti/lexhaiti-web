@@ -114,8 +114,8 @@ export function DeviseEditorDialog({
           {/* Live preview — uses the actual DeviseBanner so the
               editor sees the exact rendering. Falls back to the
               canonical default when both fields are empty. */}
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-6 py-6">
-            <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-3 text-center">
+          <div className="rounded-lg border border-border bg-muted px-6 py-6">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-3 text-center">
               Aperçu
             </p>
             <DeviseBanner
@@ -124,8 +124,8 @@ export function DeviseEditorDialog({
               customText={valueFr.trim() || null}
             />
             {valueHt.trim() && (
-              <div className="mt-6 pt-4 border-t border-slate-200">
-                <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-3 text-center">
+              <div className="mt-6 pt-4 border-t border-border">
+                <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-3 text-center">
                   Aperçu Kreyòl
                 </p>
                 <DeviseBanner

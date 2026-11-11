@@ -563,7 +563,7 @@ export function RichArticleEditor({
               .updateAttributes('orderedList', { listStyle: e.target.value })
               .run()
           }
-          className="h-8 rounded border border-slate-200 bg-white/70 px-1.5 text-xs text-slate-600 outline-none disabled:opacity-40"
+          className="h-8 rounded border border-border bg-white/70 px-1.5 text-xs text-slate-600 outline-none disabled:opacity-40"
         >
           {ORDERED_LIST_STYLES.map((s) => (
             <option key={s.value} value={s.value}>

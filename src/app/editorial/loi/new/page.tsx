@@ -341,7 +341,7 @@ function TabStrip({
                   className={cn(
                     'text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
                     active === t.key
-                      ? 'bg-amber-300 text-slate-900'
+                      ? 'bg-amber-300 text-foreground'
                       : 'bg-amber-100 text-amber-800',
                   )}
                 >
@@ -352,7 +352,7 @@ function TabStrip({
             <div
               className={cn(
                 'text-xs mt-0.5',
-                active === t.key ? 'text-slate-300' : 'text-slate-500',
+                active === t.key ? 'text-slate-300' : 'text-muted-foreground',
               )}
             >
               {t.desc}
@@ -385,7 +385,7 @@ function IdentitySection({
         <select
           value={draft.category}
           onChange={(e) => update('category', e.target.value)}
-          className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+          className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
         >
           {CATEGORIES.map((c) => (
             <option key={c.value} value={c.value}>
@@ -402,7 +402,7 @@ function IdentitySection({
             onChange={(e) =>
               update('code_subcategory', e.target.value || null)
             }
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           >
             <option value="">— choisir —</option>
             {CODE_SUBCATS.map((c) => (
@@ -453,7 +453,7 @@ function IdentitySection({
             update('slug', e.target.value)
             update('slugTouched', true)
           }}
-          className="block w-full rounded-md border-slate-300 bg-white text-sm font-mono focus:border-slate-500 focus:ring-slate-500"
+          className="block w-full rounded-md border-border bg-white text-sm font-mono focus:border-slate-500 focus:ring-slate-500"
         />
         {effectiveSlug && (
           <p className="mt-1 text-xs text-muted-foreground dark:text-slate-500">
@@ -470,7 +470,7 @@ function IdentitySection({
           <select
             value={draft.status}
             onChange={(e) => update('status', e.target.value)}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           >
             {STATUSES.map((s) => (
               <option key={s.value} value={s.value}>
@@ -485,7 +485,7 @@ function IdentitySection({
             type="text"
             value={draft.jurisdiction}
             onChange={(e) => update('jurisdiction', e.target.value)}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </FieldGroup>
       </div>
@@ -496,7 +496,7 @@ function IdentitySection({
             type="date"
             value={draft.promulgation_date}
             onChange={(e) => update('promulgation_date', e.target.value)}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </FieldGroup>
         <FieldGroup label="Date de publication">
@@ -504,7 +504,7 @@ function IdentitySection({
             type="date"
             value={draft.publication_date}
             onChange={(e) => update('publication_date', e.target.value)}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </FieldGroup>
       </div>
@@ -515,7 +515,7 @@ function IdentitySection({
           onChange={(e) => update('issuing_authority', e.target.value)}
           rows={2}
           placeholder="Conseil Présidentiel de Transition · Président de la République · Conseil des Ministres…"
-          className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+          className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
         />
       </FieldGroup>
 
@@ -528,7 +528,7 @@ function IdentitySection({
           value={draft.moniteur_ref}
           onChange={(e) => update('moniteur_ref', e.target.value)}
           placeholder="N° 102 du 12 juin 2020"
-          className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+          className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
         />
       </FieldGroup>
 
@@ -642,7 +642,7 @@ function BlockField({
     <FieldGroup label={label} help={hint}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
-          <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
+          <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
             🇫🇷 Français
           </div>
           <RichArticleEditor
@@ -653,7 +653,7 @@ function BlockField({
           />
         </div>
         <div>
-          <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
+          <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
             🇭🇹 Kreyòl
           </div>
           <RichArticleEditor
@@ -684,15 +684,15 @@ function ReviewSection({
   const cat = CATEGORIES.find((c) => c.value === draft.category)?.label
   return (
     <div className="space-y-6">
-      <div className="rounded-md bg-slate-50 ring-1 ring-slate-200 p-5 space-y-3">
+      <div className="rounded-md bg-muted ring-1 ring-slate-200 p-5 space-y-3">
         <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground dark:text-slate-500">
           Aperçu
         </h3>
         <div className="space-y-1">
-          <div className="text-xs uppercase tracking-wider text-slate-500">
+          <div className="text-xs uppercase tracking-wider text-muted-foreground">
             {cat}
           </div>
-          <div className="text-xl font-bold text-slate-900">
+          <div className="text-xl font-bold text-foreground">
             {draft.title_fr || (
               <span className="italic text-muted-foreground">Sans titre</span>
             )}
@@ -764,11 +764,11 @@ function ActionBar({
   const isLast = activeTab === 'review'
   const isFirst = activeTab === 'identity'
   return (
-    <div className="fixed inset-x-0 bottom-0 bg-white border-t border-slate-200 shadow-[0_-2px_8px_rgba(0,0,0,0.04)]">
+    <div className="fixed inset-x-0 bottom-0 bg-white border-t border-border shadow-[0_-2px_8px_rgba(0,0,0,0.04)]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
         <Link
           href="/editorial/loi"
-          className="text-xs font-semibold text-slate-500 hover:text-slate-700 underline-offset-2 hover:underline"
+          className="text-xs font-semibold text-muted-foreground hover:text-slate-700 underline-offset-2 hover:underline"
         >
           Annuler
         </Link>
@@ -861,7 +861,7 @@ function BilingualInput({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
       <div>
-        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
+        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
           🇫🇷 Français
         </div>
         <InputTag
@@ -869,11 +869,11 @@ function BilingualInput({
           onChange={(e: any) => onChange(e.target.value, htValue)}
           rows={textarea ? rows : undefined}
           placeholder={placeholderFr}
-          className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+          className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
         />
       </div>
       <div>
-        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
+        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
           🇭🇹 Kreyòl
         </div>
         <InputTag
@@ -881,7 +881,7 @@ function BilingualInput({
           onChange={(e: any) => onChange(frValue, e.target.value)}
           rows={textarea ? rows : undefined}
           placeholder={placeholderHt}
-          className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+          className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
         />
       </div>
     </div>
@@ -899,7 +899,7 @@ function Pair({
 }) {
   return (
     <>
-      <dt className="text-slate-500 uppercase tracking-wider">{label}</dt>
+      <dt className="text-muted-foreground uppercase tracking-wider">{label}</dt>
       <dd
         className={cn(
           'text-slate-800 font-semibold truncate',

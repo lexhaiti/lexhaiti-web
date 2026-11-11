@@ -34,10 +34,10 @@ export default function SignInError() {
         <div className="mx-auto w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center mb-5">
           <AlertCircle className="w-6 h-6 text-amber-700" />
         </div>
-        <h1 className="text-center text-2xl font-bold text-slate-900 tracking-tight">
+        <h1 className="text-center text-2xl font-bold text-foreground tracking-tight">
           {t(`signIn.error.${code}.title`)}
         </h1>
-        <p className="mt-2 text-center text-sm text-slate-500 leading-relaxed">
+        <p className="mt-2 text-center text-sm text-muted-foreground leading-relaxed">
           {t(`signIn.error.${code}.body`)}
         </p>
 
@@ -50,7 +50,7 @@ export default function SignInError() {
           </Button>
           <a
             href="mailto:contact@lexhaiti.org"
-            className="flex h-11 w-full items-center justify-center rounded-md text-sm text-slate-500 hover:text-slate-900 transition-colors"
+            className="flex h-11 w-full items-center justify-center rounded-md text-sm text-muted-foreground hover:text-slate-900 transition-colors"
           >
             <Mail className="mr-1.5 h-4 w-4" />
             {t('signIn.error.contact')}

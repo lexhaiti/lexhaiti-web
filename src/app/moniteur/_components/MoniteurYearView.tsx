@@ -118,7 +118,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
 
   if (years === null) {
     return (
-      <div className="flex items-center justify-center py-20 text-slate-400">
+      <div className="flex items-center justify-center py-20 text-muted-foreground">
         <Loader2 className="w-6 h-6 animate-spin" />
       </div>
     )
@@ -165,7 +165,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
               >
                 <ChevronRight
                   className={cn(
-                    'w-5 h-5 text-slate-400 transition-transform flex-shrink-0',
+                    'w-5 h-5 text-muted-foreground transition-transform flex-shrink-0',
                     open && 'rotate-90',
                   )}
                 />
@@ -202,7 +202,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
               {/* Bulk assign-year dropdown */}
               <div className="flex items-center gap-2 flex-shrink-0">
                 {busyYear === y.year && (
-                  <Loader2 className="w-4 h-4 animate-spin text-slate-400" />
+                  <Loader2 className="w-4 h-4 animate-spin text-muted-foreground" />
                 )}
                 <select
                   aria-label={
@@ -244,7 +244,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                   className="overflow-hidden border-t border-slate-100 dark:border-slate-800"
                 >
                   {!issues ? (
-                    <div className="flex items-center justify-center py-6 text-slate-400">
+                    <div className="flex items-center justify-center py-6 text-muted-foreground">
                       <Loader2 className="w-5 h-5 animate-spin" />
                     </div>
                   ) : (
@@ -259,7 +259,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                             className="flex-1 min-w-0 group"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="text-[0.6875rem] font-mono text-slate-400 tabular-nums flex-shrink-0">
+                              <span className="text-[0.6875rem] font-mono text-muted-foreground tabular-nums flex-shrink-0">
                                 {it.publication_date ?? '—'}
                               </span>
                               <span className="text-sm text-slate-700 dark:text-slate-300 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
@@ -282,7 +282,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                             </span>
                           )}
                           {it.assigned_reviewer_email && (
-                            <span className="hidden sm:inline text-[0.6875rem] text-slate-400 truncate max-w-[140px]">
+                            <span className="hidden sm:inline text-[0.6875rem] text-muted-foreground truncate max-w-[140px]">
                               {it.assigned_reviewer_name ||
                                 it.assigned_reviewer_email}
                             </span>
@@ -325,7 +325,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
       })}
 
       {visibleYears && visibleYears.length === 0 && (
-        <div className="text-center py-16 text-slate-400 text-sm">
+        <div className="text-center py-16 text-muted-foreground text-sm">
           {mineOnly
             ? isFr
               ? 'Aucune année ne vous est assignée.'

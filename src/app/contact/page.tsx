@@ -168,7 +168,7 @@ export default async function Page() {
                   <Send className="w-5 h-5 mr-2" />
                   {isFr ? 'Bientôt disponible' : 'Byento disponib'}
                 </Button>
-                <p className="text-xs text-slate-400 text-center">
+                <p className="text-xs text-muted-foreground text-center">
                   {isFr
                     ? 'Le formulaire sera bientôt opérationnel. En attendant, écrivez-nous directement par email.'
                     : 'Fòmilè a pral fonksyone byento. Annatandan, ekri nou dirèkteman pa imèl.'}

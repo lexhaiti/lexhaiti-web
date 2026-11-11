@@ -27,7 +27,7 @@ export default function Error({
             />
           </svg>
         </div>
-        <h2 className="text-2xl font-bold text-slate-900 mb-2">
+        <h2 className="text-2xl font-bold text-foreground mb-2">
           Quelque chose s&apos;est mal passé
         </h2>
         <p className="text-slate-600 mb-6">
@@ -42,13 +42,13 @@ export default function Error({
           </button>
           <Link
             href="/"
-            className="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+            className="px-5 py-2.5 rounded-lg border border-border text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
           >
             Accueil
           </Link>
         </div>
         {error.digest && (
-          <p className="mt-6 text-xs text-slate-400 font-mono">
+          <p className="mt-6 text-xs text-muted-foreground font-mono">
             {error.digest}
           </p>
         )}

@@ -133,10 +133,10 @@ export function UserMenu({ className }: { className?: string }) {
 
       <DropdownMenuContent align="end" sideOffset={8} className="w-64">
         <DropdownMenuLabel className="px-3 py-3">
-          <div className="text-sm font-semibold text-slate-900 truncate">
+          <div className="text-sm font-semibold text-foreground truncate">
             {name}
           </div>
-          <div className="text-xs text-slate-500 truncate">{email}</div>
+          <div className="text-xs text-muted-foreground truncate">{email}</div>
           <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3 h-3" />
             {role}
@@ -209,15 +209,15 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
   return (
     <div className="border-b border-gray-100 pb-4 mb-4">
       {/* Identity card — mirrors the avatar dropdown header on desktop. */}
-      <div className="flex items-center gap-3 rounded-lg px-4 py-3 bg-slate-50">
+      <div className="flex items-center gap-3 rounded-lg px-4 py-3 bg-muted">
         <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-bold shadow-sm">
           {initial}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-slate-900 truncate">
+          <div className="text-sm font-semibold text-foreground truncate">
             {name}
           </div>
-          <div className="text-xs text-slate-500 truncate">{email}</div>
+          <div className="text-xs text-muted-foreground truncate">{email}</div>
           <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3 h-3" />
             {role}
@@ -239,7 +239,7 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
 
       {/* Import shortcuts — same set as the desktop "+" dropdown. */}
       <div className="mt-3">
-        <div className="px-4 pb-1 text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500">
+        <div className="px-4 pb-1 text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
           {t('userMenu.importGroup', { fallback: 'Importer' })}
         </div>
         <div className="space-y-1">

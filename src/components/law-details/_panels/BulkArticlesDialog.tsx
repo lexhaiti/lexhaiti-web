@@ -299,7 +299,7 @@ export function BulkArticlesDialog({
               </SelectContent>
             </Select>
             {insertAtRoot && (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted-foreground">
                 Articles attaches directement au texte (pas de titre
                 ni de section). Pour proclamations, discours, actes.
               </p>
@@ -324,7 +324,7 @@ export function BulkArticlesDialog({
             />
             <div className="flex items-center gap-2 text-xs">
               {parsed === null && (
-                <span className="text-slate-500">
+                <span className="text-muted-foreground">
                   Tableau JSON ou objet {`{"items": [...]}`}, jusqu’à
                   200 articles par lot.
                 </span>

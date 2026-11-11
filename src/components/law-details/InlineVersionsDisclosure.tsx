@@ -127,7 +127,7 @@ export function InlineVersionsDisclosure({
       {open && (
         <div className="mt-2">
           {loading && (
-            <div className="flex items-center gap-2 text-xs text-slate-500 py-3">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground py-3">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               {isFr ? 'Chargement de l’historique…' : 'Chajman istwa…'}
             </div>

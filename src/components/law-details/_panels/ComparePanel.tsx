@@ -97,7 +97,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
 
   return (
     <div className="pt-6">
-      <p className="text-xs text-slate-500 mb-4">
+      <p className="text-xs text-muted-foreground mb-4">
         {currentLang === 'fr'
           ? 'Sélectionnez deux versions pour comparer.'
           : 'Chwazi de vèsyon pou konpare.'}
@@ -128,7 +128,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
               ? 'Inverser les versions'
               : 'Echanje vèsyon yo'
           }
-          className="text-slate-400 hover:text-slate-700 flex-shrink-0"
+          className="text-muted-foreground hover:text-slate-700 flex-shrink-0"
         >
           <ArrowLeftRight className="w-4 h-4" />
         </button>
@@ -148,7 +148,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
       </div>
 
       {isSameVersion ? (
-        <p className="text-xs italic text-slate-400">
+        <p className="text-xs italic text-muted-foreground">
           {currentLang === 'fr'
             ? 'Choisissez deux versions différentes pour afficher les différences.'
             : 'Chwazi de vèsyon diferan pou wè diferans yo.'}

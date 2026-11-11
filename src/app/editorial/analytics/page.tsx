@@ -245,7 +245,7 @@ export default function AnalyticsPage() {
                           key={`${row.event_type}-${row.target_type}-${row.target_id}-${i}`}
                           className="hover:bg-slate-50/40 dark:hover:bg-slate-800/40"
                         >
-                          <td className="px-5 py-3.5 tabular-nums text-slate-400">
+                          <td className="px-5 py-3.5 tabular-nums text-muted-foreground">
                             {i + 1}
                           </td>
                           <td className="px-5 py-3.5 font-medium text-slate-800 dark:text-slate-100">
@@ -264,7 +264,7 @@ export default function AnalyticsPage() {
                                 className="text-primary"
                               />
                             ) : (
-                              <span className="text-xs text-slate-400">—</span>
+                              <span className="text-xs text-muted-foreground">—</span>
                             )}
                           </td>
                           <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-slate-700 dark:text-slate-200">
@@ -468,7 +468,7 @@ function SearchTable({
               key={`${row.query}-${i}`}
               className="hover:bg-slate-50/40 dark:hover:bg-slate-800/40"
             >
-              <td className="px-5 py-3.5 tabular-nums text-slate-400">
+              <td className="px-5 py-3.5 tabular-nums text-muted-foreground">
                 {i + 1}
               </td>
               <td className="px-5 py-3.5 font-medium text-slate-800 dark:text-slate-100 break-words">

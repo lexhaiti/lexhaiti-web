@@ -393,7 +393,7 @@ export default function AmendementsPage() {
       {/* Body — full-width container (was max-w-4xl before). */}
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-14">
         {loading && (
-          <div className="flex items-center gap-3 text-slate-400">
+          <div className="flex items-center gap-3 text-muted-foreground">
             <Loader2 className="w-5 h-5 animate-spin" />
             <span className="text-sm">{t('amendments.loading')}</span>
           </div>

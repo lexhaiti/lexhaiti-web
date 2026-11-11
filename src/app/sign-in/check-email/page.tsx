@@ -28,18 +28,18 @@ export default async function CheckEmail() {
         <div className="mx-auto w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center mb-6 shadow-sm">
           <Mail className="w-7 h-7 text-emerald-700" />
         </div>
-        <h1 className="text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+        <h1 className="text-2xl lg:text-3xl font-bold text-foreground tracking-tight">
           {t('signIn.checkEmail.title')}
         </h1>
-        <p className="mt-3 text-sm text-slate-500 leading-relaxed">
+        <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
           {t('signIn.checkEmail.body')}
         </p>
 
         {isDev ? (
           /* Dev-only convenience: Mailpit is the local SMTP catcher
              at :8025. Hidden on prod because there's no Mailpit there. */
-          <div className="mt-8 rounded-lg border border-slate-200 bg-slate-50 p-4">
-            <p className="text-xs text-slate-500 mb-3">
+          <div className="mt-8 rounded-lg border border-border bg-muted p-4">
+            <p className="text-xs text-muted-foreground mb-3">
               {t('signIn.checkEmail.devNote')}
             </p>
             <a
@@ -54,21 +54,21 @@ export default async function CheckEmail() {
           </div>
         ) : (
           /* Prod: helpful follow-up info instead of the dev shortcut. */
-          <div className="mt-8 text-left space-y-3 rounded-lg border border-slate-200 bg-white p-5">
+          <div className="mt-8 text-left space-y-3 rounded-lg border border-border bg-white p-5">
             <div className="flex items-start gap-3">
-              <Clock className="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0" />
+              <Clock className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t('signIn.checkEmail.tipExpiry')}
               </p>
             </div>
             <div className="flex items-start gap-3">
-              <Mail className="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0" />
+              <Mail className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t('signIn.checkEmail.tipSpam')}
               </p>
             </div>
             <div className="flex items-start gap-3">
-              <Shield className="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0" />
+              <Shield className="w-4 h-4 text-muted-foreground mt-0.5 flex-shrink-0" />
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t('signIn.checkEmail.tipSecurity')}
               </p>
@@ -78,7 +78,7 @@ export default async function CheckEmail() {
 
         <Link
           href="/sign-in"
-          className="mt-8 inline-flex items-center gap-1 text-xs text-slate-400 hover:text-slate-700"
+          className="mt-8 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-slate-700"
         >
           ← {t('signIn.checkEmail.backToSignIn')}
         </Link>

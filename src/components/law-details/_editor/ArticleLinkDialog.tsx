@@ -266,7 +266,7 @@ function ArticleLinkDialogInner({
               className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             >
               {t('editor.articleLink.display')}
-              <span className="ml-1 font-normal normal-case tracking-normal text-slate-400">
+              <span className="ml-1 font-normal normal-case tracking-normal text-muted-foreground">
                 {t('editor.articleLink.optional')}
               </span>
             </label>
@@ -432,12 +432,12 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
               onChange(SELF_OPTION)
             }}
             onMouseDown={(e) => e.preventDefault()}
-            className="text-slate-400 hover:text-slate-600 cursor-pointer"
+            className="text-muted-foreground hover:text-slate-600 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </span>
         )}
-        <ChevronDown className="w-4 h-4 text-slate-400 flex-shrink-0" />
+        <ChevronDown className="w-4 h-4 text-muted-foreground flex-shrink-0" />
       </button>
 
       {value.kind === 'text' && (
@@ -450,7 +450,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
         <div className="absolute z-50 left-0 right-0 mt-1 rounded-lg border border-border bg-card shadow-lg overflow-hidden">
           <div className="border-b border-slate-100 dark:border-slate-800 px-2 py-1.5">
             <div className="relative">
-              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
               <input
                 ref={searchInputRef}
                 type="text"
@@ -488,14 +488,14 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
             </li>
 
             {loading && (
-              <li className="flex items-center gap-2 px-3 py-2 text-xs text-slate-500">
+              <li className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 {t('editor.articleLink.loading')}
               </li>
             )}
 
             {!loading && filtered.length === 0 && items !== null && (
-              <li className="px-3 py-2 text-xs italic text-slate-400">
+              <li className="px-3 py-2 text-xs italic text-muted-foreground">
                 {t('editor.articleLink.noResults')}
               </li>
             )}
@@ -532,7 +532,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
                         <div className="font-semibold truncate text-slate-700 dark:text-slate-200">
                           {it.title_fr}
                         </div>
-                        <div className="font-mono text-[0.6875rem] text-slate-400 truncate">
+                        <div className="font-mono text-[0.6875rem] text-muted-foreground truncate">
                           {it.slug}
                         </div>
                       </div>

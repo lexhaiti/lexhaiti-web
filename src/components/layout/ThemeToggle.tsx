@@ -145,7 +145,7 @@ export function ThemeToggle({ className, label }: Props) {
           label
             ? 'gap-3'
             : cn(
-                'justify-center w-9 h-9 border border-slate-200 bg-white text-slate-700',
+                'justify-center w-9 h-9 border border-border bg-white text-slate-700',
                 'hover:border-primary hover:text-primary',
                 'dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200',
                 'dark:hover:border-primary dark:hover:text-primary',

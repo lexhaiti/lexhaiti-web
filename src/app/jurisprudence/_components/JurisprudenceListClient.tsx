@@ -237,7 +237,7 @@ export default function JurisprudenceListClient() {
             works because the StandardPageHeader's subtitle sits between. */}
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-card shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow">
           <div className="relative flex-1 min-w-0">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
             <input
               type="search"
               value={query}

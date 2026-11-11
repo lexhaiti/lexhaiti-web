@@ -57,7 +57,7 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
               <p className="text-sm text-slate-700 dark:text-slate-200">
                 {r.message}
               </p>
-              <p className="mt-0.5 text-[0.6875rem] text-slate-400 truncate">
+              <p className="mt-0.5 text-[0.6875rem] text-muted-foreground truncate">
                 {r.target_type}
                 {r.location ? ` · ${r.location}` : ''}
                 {r.reporter_email ? ` · ${r.reporter_email}` : ''}
@@ -92,7 +92,7 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
                 type="button"
                 onClick={() => act(r.id, 'dismissed')}
                 disabled={busyId === r.id}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 text-slate-500 bg-white px-2.5 py-1 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-md border border-border text-muted-foreground bg-white px-2.5 py-1 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50"
               >
                 <X className="w-3.5 h-3.5" />
                 {isFr ? 'Rejeter' : 'Rejte'}

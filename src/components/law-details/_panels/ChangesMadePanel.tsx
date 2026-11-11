@@ -172,7 +172,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
       <div id="changes-made-panel-body">
 
       {loading && (
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 className="w-3 h-3 animate-spin" />
           {lang === 'fr' ? 'Chargement…' : 'Ap chaje…'}
         </div>
@@ -192,7 +192,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
             const kindMeta = CHANGE_KIND_LABEL[r.change_kind] ?? {
               fr: r.change_kind,
               ht: r.change_kind,
-              cls: 'bg-slate-100 text-slate-600 border-slate-200',
+              cls: 'bg-muted text-slate-600 border-border',
             }
             // A change row targets either an article OR a formal block
             // — the populated FK selects which. ``target`` flattens

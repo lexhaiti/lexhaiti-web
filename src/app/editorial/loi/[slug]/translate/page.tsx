@@ -589,7 +589,7 @@ export default function TranslateLegalTextPage() {
                           ? 'Tapez ici la traduction Kreyòl…'
                           : 'Tape tradiksyon Kreyòl la la…'
                       }
-                      className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 leading-relaxed outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                      className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-800 leading-relaxed outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                     />
                     {d.error && (
                       <p className="mt-1 text-xs text-red-600">{d.error}</p>

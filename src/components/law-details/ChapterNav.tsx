@@ -69,7 +69,7 @@ export function ChapterNav({
         <span className="sm:hidden">{isFr ? 'Préc.' : 'Avan'}</span>
       </button>
 
-      <span className="text-[0.6875rem] font-medium uppercase tracking-wider text-slate-400 tabular-nums whitespace-nowrap">
+      <span className="text-[0.6875rem] font-medium uppercase tracking-wider text-muted-foreground tabular-nums whitespace-nowrap">
         {index + 1} / {total}
       </span>
 

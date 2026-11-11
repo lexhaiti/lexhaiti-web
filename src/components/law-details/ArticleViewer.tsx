@@ -906,7 +906,7 @@ export default function ArticleViewer({
                         ? '— numéro —'
                         : '— nimewo —'
                     }
-                    inputClassName="font-bold text-slate-900 tracking-tight text-sm w-24"
+                    inputClassName="font-bold text-foreground tracking-tight text-sm w-24"
                     onSave={async (next) => {
                       if (!next) {
                         throw new Error(
@@ -1133,7 +1133,7 @@ export default function ArticleViewer({
               className={cn(
                 'text-2xl lg:text-3xl font-bold mb-3 leading-tight tracking-tight',
                 strikeThrough
-                  ? 'text-slate-400 line-through decoration-slate-400/70'
+                  ? 'text-muted-foreground line-through decoration-slate-400/70'
                   : 'text-gray-900 dark:text-slate-100',
               )}
             >
@@ -1223,7 +1223,7 @@ export default function ArticleViewer({
                   />
                 )}
                 <div className="mt-3 flex items-center justify-between gap-3 flex-wrap">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     {isBilingualEdit
                       ? currentLang === 'fr'
                         ? 'Édition bilingue : remplissez les deux colonnes pour synchroniser FR + HT.'
@@ -1266,7 +1266,7 @@ export default function ArticleViewer({
                 className={cn(
                   'max-w-none font-[family-name:var(--font-source-serif-4)] text-[1.0625rem] lg:text-lg leading-[1.7] legal-article',
                   strikeThrough
-                    ? 'text-slate-400 line-through decoration-slate-400/70'
+                    ? 'text-muted-foreground line-through decoration-slate-400/70'
                     : 'text-gray-800 dark:text-slate-200',
                 )}
               >

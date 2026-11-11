@@ -58,7 +58,7 @@ export function ConfirmDialog({
         <DialogPrimitive.Content
           className={cn(
             'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2',
-            'w-[calc(100vw-2rem)] max-w-md rounded-lg border border-slate-200 bg-white shadow-2xl',
+            'w-[calc(100vw-2rem)] max-w-md rounded-lg border border-border bg-white shadow-2xl',
             'dark:border-slate-700 dark:bg-slate-900',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
@@ -86,7 +86,7 @@ export function ConfirmDialog({
                 )}
               </div>
               <DialogPrimitive.Close
-                className="flex-shrink-0 text-slate-400 hover:text-slate-600 -mt-1 -mr-1"
+                className="flex-shrink-0 text-muted-foreground hover:text-slate-600 -mt-1 -mr-1"
                 aria-label="Fermer"
                 disabled={loading}
               >
@@ -98,7 +98,7 @@ export function ConfirmDialog({
               <DialogPrimitive.Close
                 disabled={loading}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white',
+                  'inline-flex items-center gap-1.5 rounded-md border border-border bg-white',
                   'px-4 py-2 text-sm font-semibold text-slate-700',
                   'hover:border-slate-400 hover:bg-slate-50 transition-colors',
                   'dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800',

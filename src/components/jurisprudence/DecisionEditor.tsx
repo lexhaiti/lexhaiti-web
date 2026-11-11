@@ -570,7 +570,7 @@ export function DecisionEditor({
                 onChange={(e) =>
                   patch('parties_anonymized', e.target.checked)
                 }
-                className="rounded border-slate-300"
+                className="rounded border-border"
               />
               {t('decisionEditor.sheet.fields.partiesAnonymized')}
             </label>
@@ -1073,7 +1073,7 @@ function SectionBlock({
 }) {
   return (
     <section className="space-y-4">
-      <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 border-b border-slate-200 pb-2">
+      <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground border-b border-border pb-2">
         {title}
       </h3>
       <div className="space-y-4">{children}</div>
@@ -1092,12 +1092,12 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+      <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
         {label}
       </span>
       {children}
       {hint && (
-        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-slate-500">
+        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-muted-foreground">
           {hint}
         </span>
       )}
@@ -1124,12 +1124,12 @@ function RepeatingList<T extends RowKey>({
       {rows.map((row, idx) => (
         <div
           key={row._key}
-          className="relative rounded-lg border border-slate-200 bg-slate-50/40 p-3 sm:p-4"
+          className="relative rounded-lg border border-border bg-slate-50/40 p-3 sm:p-4"
         >
           <button
             type="button"
             onClick={() => onRemove(idx)}
-            className="absolute top-2 right-2 p-1 text-slate-400 hover:text-red-600 rounded-md hover:bg-red-50"
+            className="absolute top-2 right-2 p-1 text-muted-foreground hover:text-red-600 rounded-md hover:bg-red-50"
             aria-label={t('decisionEditor.sheet.removeRow')}
             title={t('decisionEditor.sheet.removeRow')}
           >
@@ -1219,8 +1219,8 @@ function PartyRow({
         />
       )}
 
-      <div className="space-y-2 rounded-md border border-slate-200 bg-white p-3">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500">
+      <div className="space-y-2 rounded-md border border-border bg-white p-3">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
           {t('decisionEditor.sheet.fields.lawyers')}
         </p>
         {party.lawyers.map((lawyer, lidx) => (
@@ -1261,7 +1261,7 @@ function PartyRow({
                   lawyers: party.lawyers.filter((_, i) => i !== lidx),
                 })
               }
-              className="col-span-1 flex items-center justify-center text-slate-400 hover:text-red-600"
+              className="col-span-1 flex items-center justify-center text-muted-foreground hover:text-red-600"
               aria-label={t('decisionEditor.sheet.removeRow')}
             >
               <X className="w-4 h-4" />
@@ -1307,20 +1307,20 @@ function ChipInput({
   return (
     <div
       className={cn(
-        'flex flex-wrap items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2 py-1.5 min-h-[36px]',
+        'flex flex-wrap items-center gap-1.5 rounded-md border border-border bg-white px-2 py-1.5 min-h-[36px]',
         'focus-within:border-gray-400 focus-within:ring-gray-400/20 focus-within:ring-[3px]',
       )}
     >
       {value.map((tag, idx) => (
         <span
           key={`${tag}-${idx}`}
-          className="inline-flex items-center gap-1 rounded-full bg-slate-100 text-slate-700 text-xs px-2 py-0.5"
+          className="inline-flex items-center gap-1 rounded-full bg-muted text-slate-700 text-xs px-2 py-0.5"
         >
           {tag}
           <button
             type="button"
             onClick={() => onChange(value.filter((_, i) => i !== idx))}
-            className="text-slate-400 hover:text-red-600"
+            className="text-muted-foreground hover:text-red-600"
             aria-label="Remove tag"
           >
             <X className="w-3 h-3" />

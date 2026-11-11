@@ -411,7 +411,7 @@ function ArticleCountBreakdown({
                 <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-emerald-700">
                   {currentLang === 'fr' ? 'En vigueur' : 'An vigè'}
                 </span>
-                <span className="text-lg font-black text-slate-900 tabular-nums">
+                <span className="text-lg font-black text-foreground tabular-nums">
                   {articleCounts.total}
                 </span>
               </span>
@@ -419,7 +419,7 @@ function ArticleCountBreakdown({
                 <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-rose-700">
                   {currentLang === 'fr' ? 'Abrogés' : 'Abwoje'}
                 </span>
-                <span className="text-lg font-black text-slate-900 tabular-nums">
+                <span className="text-lg font-black text-foreground tabular-nums">
                   {articleCounts.abrogated}
                 </span>
               </span>
@@ -427,7 +427,7 @@ function ArticleCountBreakdown({
                 <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
                   {currentLang === 'fr' ? 'Total' : 'Total'}
                 </span>
-                <span className="text-lg font-black text-slate-900 tabular-nums">
+                <span className="text-lg font-black text-foreground tabular-nums">
                   {rawCount}
                 </span>
               </span>
@@ -437,7 +437,7 @@ function ArticleCountBreakdown({
               <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
                 {currentLang === 'fr' ? 'Articles' : 'Atik'}
               </span>
-              <span className="text-lg font-black text-slate-900 tabular-nums">
+              <span className="text-lg font-black text-foreground tabular-nums">
                 {rawCount}
               </span>
             </span>
@@ -448,11 +448,11 @@ function ArticleCountBreakdown({
             (currentLang === 'fr' ? (
               <p>
                 Le dernier article est numéroté{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.highestNumber}
                 </span>
                 , mais le corpus n'en contient que{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {rawCount}
                 </span>
                 {' '}: certains articles manquent encore
@@ -462,11 +462,11 @@ function ArticleCountBreakdown({
             ) : (
               <p>
                 Dènye atik la nimewote{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.highestNumber}
                 </span>
                 , men korpis la genyen sèlman{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {rawCount}
                 </span>
                 {' '}: kèk atik manke nan transkripsyon
@@ -478,11 +478,11 @@ function ArticleCountBreakdown({
             (currentLang === 'fr' ? (
               <p>
                 Le dernier article est numéroté{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.highestNumber}
                 </span>
                 , mais le texte contient{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {rawCount}
                 </span>{' '}
                 articles : un article 10 et un article
@@ -493,11 +493,11 @@ function ArticleCountBreakdown({
             ) : (
               <p>
                 Dènye atik la nimewote{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.highestNumber}
                 </span>
                 , men tèks la gen{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {rawCount}
                 </span>{' '}
                 atik : yon atik 10 ak yon atik
@@ -509,7 +509,7 @@ function ArticleCountBreakdown({
             (currentLang === 'fr' ? (
               <p>
                 Les{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.abrogated}
                 </span>{' '}
                 article{articleCounts.abrogated > 1 ? 's' : ''}{' '}
@@ -521,7 +521,7 @@ function ArticleCountBreakdown({
             ) : (
               <p>
                 Yo pa konte{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.abrogated}
                 </span>{' '}
                 atik abwoje nan total ki an vigè a,
@@ -682,11 +682,11 @@ function AmendedByChip({
                     href={`/loi/${a.slug}`}
                     className="flex flex-col items-start gap-0.5 py-2"
                   >
-                    <span className="text-sm font-medium text-slate-900 line-clamp-2">
+                    <span className="text-sm font-medium text-foreground line-clamp-2">
                       {aTitle}
                     </span>
                     {a.publication_date && (
-                      <span className="text-[0.6875rem] text-slate-500">
+                      <span className="text-[0.6875rem] text-muted-foreground">
                         {formatLongDate(
                           a.publication_date,
                           currentLang,

@@ -566,7 +566,7 @@ export function ArticleAccordions({
                   currentLang={currentLang}
                 />
               ) : (
-                <p className="text-xs italic text-slate-400 py-2">
+                <p className="text-xs italic text-muted-foreground py-2">
                   {isFr
                     ? 'Au moins deux versions sont nécessaires pour comparer.'
                     : 'Pou konpare, ou bezwen omwen de vèsyon.'}

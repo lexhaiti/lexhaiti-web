@@ -140,7 +140,7 @@ export function DecisionEditorBar({
 
   return (
     <>
-      <div className="animate-in fade-in slide-in-from-bottom-24 duration-500 fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 shadow-2xl backdrop-blur-md">
+      <div className="animate-in fade-in slide-in-from-bottom-24 duration-500 fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 shadow-2xl backdrop-blur-md">
         <div className="container max-w-7xl px-3 sm:px-4 py-2.5">
           <div className="flex items-center gap-3 overflow-x-auto">
             {/* Status pill */}
@@ -155,7 +155,7 @@ export function DecisionEditorBar({
             </div>
 
             {editorEmail && (
-              <span className="hidden lg:inline text-xs text-slate-500 truncate min-w-0 flex-shrink">
+              <span className="hidden lg:inline text-xs text-muted-foreground truncate min-w-0 flex-shrink">
                 {editorEmail}
               </span>
             )}
@@ -286,7 +286,7 @@ export function DecisionEditorBar({
           </div>
 
           {showCommentBox && (
-            <div className="animate-in fade-in slide-in-from-top-2 duration-300 mt-3 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <div className="animate-in fade-in slide-in-from-top-2 duration-300 mt-3 overflow-hidden rounded-lg border border-border bg-muted p-3">
               <Textarea
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}

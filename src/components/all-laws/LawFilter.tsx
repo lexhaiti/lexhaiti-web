@@ -248,7 +248,7 @@ function FilterContent({
             value={filters.year ?? 'all'}
             onValueChange={(v) => patch({ year: v })}
           >
-            <SelectTrigger className="w-full h-12 rounded-lg bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-muted border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -297,7 +297,7 @@ function FilterContent({
             value={currentTheme}
             onValueChange={(v) => onThemesChange(v === 'all' ? [] : [v])}
           >
-            <SelectTrigger className="w-full h-12 rounded-lg bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-muted border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -319,7 +319,7 @@ function FilterContent({
             value={filters.sort ?? 'newest'}
             onValueChange={(v) => patch({ sort: v })}
           >
-            <SelectTrigger className="w-full h-12 rounded-lg bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-muted border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

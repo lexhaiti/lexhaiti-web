@@ -344,7 +344,7 @@ export function EditableFormalBlock({
               onClick={() => {
                 void onAlignChange(align === 'center' ? 'left' : 'center')
               }}
-              className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-primary flex-shrink-0 mt-0.5"
+              className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary flex-shrink-0 mt-0.5"
               aria-label={
                 align === 'center'
                   ? isFr ? 'Aligner à gauche' : 'Aliyen agoch'
@@ -367,7 +367,7 @@ export function EditableFormalBlock({
                 setDraft(value ?? '')
                 setError(null)
               }}
-              className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-primary flex-shrink-0 mt-0.5"
+              className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary flex-shrink-0 mt-0.5"
               aria-label={isFr ? 'Modifier' : 'Modifye'}
             >
               <PenLine className="w-3.5 h-3.5" />
@@ -430,7 +430,7 @@ export function EditableFormalBlock({
         />
         <ChevronDown
           className={cn(
-            'w-4 h-4 text-slate-400 flex-shrink-0 transition-transform duration-200',
+            'w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-200',
             expanded ? 'rotate-0 text-primary' : '-rotate-90',
           )}
         />

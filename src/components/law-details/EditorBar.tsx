@@ -136,7 +136,7 @@ export function EditorBar({
   }
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-24 duration-500 fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 shadow-2xl backdrop-blur-md">
+    <div className="animate-in fade-in slide-in-from-bottom-24 duration-500 fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 shadow-2xl backdrop-blur-md">
       <div className="container max-w-7xl px-3 sm:px-4 py-2.5">
         {/* One-line layout, scrolls horizontally on overflow before wrapping */}
         <div className="flex items-center gap-3 overflow-x-auto">
@@ -153,7 +153,7 @@ export function EditorBar({
 
           {/* Email — hidden on small screens */}
           {editorEmail && (
-            <span className="hidden lg:inline text-xs text-slate-500 truncate min-w-0 flex-shrink">
+            <span className="hidden lg:inline text-xs text-muted-foreground truncate min-w-0 flex-shrink">
               {editorEmail}
             </span>
           )}
@@ -311,7 +311,7 @@ export function EditorBar({
             variant="ghost"
             disabled={pending}
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="text-slate-500 hover:text-red-600 h-8 px-2 sm:px-3 flex-shrink-0"
+            className="text-muted-foreground hover:text-red-600 h-8 px-2 sm:px-3 flex-shrink-0"
             title={t('editorBar.signOut')}
           >
             <LogOut className="h-3.5 w-3.5 sm:mr-1.5" />
@@ -368,7 +368,7 @@ export function EditorBar({
                 <>
                   <br />
                   <br />
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-foreground">
                     « {metadata.title_fr} »
                   </span>
                 </>
@@ -382,7 +382,7 @@ export function EditorBar({
         />
 
         {showCommentBox && (
-          <div className="animate-in fade-in slide-in-from-top-2 duration-300 mt-3 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="animate-in fade-in slide-in-from-top-2 duration-300 mt-3 overflow-hidden rounded-lg border border-border bg-muted p-3">
             <Textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}

@@ -95,7 +95,7 @@ export function InlineCompareDisclosure({
       {open && (
         <div className="mt-3">
           {loading && (
-            <div className="flex items-center gap-2 text-xs text-slate-500 py-3">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground py-3">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               {isFr ? 'Chargement…' : 'Chajman…'}
             </div>
@@ -105,7 +105,7 @@ export function InlineCompareDisclosure({
             <ComparePanel versions={rows} currentLang={lang} />
           )}
           {!loading && !error && loaded && rows.length < 2 && (
-            <p className="text-xs italic text-slate-400 py-2">
+            <p className="text-xs italic text-muted-foreground py-2">
               {isFr
                 ? 'Au moins deux versions sont nécessaires pour comparer.'
                 : 'Pou konpare, ou bezwen omwen de vèsyon.'}

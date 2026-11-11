@@ -259,7 +259,7 @@ function SectionBlock({
         >
           <ChevronDown
             className={cn(
-              'w-4 h-4 text-slate-400 flex-shrink-0 transition-transform duration-200',
+              'w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-200',
               expanded ? 'rotate-0 text-primary' : '-rotate-90',
             )}
           />
@@ -272,7 +272,7 @@ function SectionBlock({
             </span>
           )}
           {!expanded && !hasContent && (
-            <span className="text-xs text-slate-400 italic truncate">
+            <span className="text-xs text-muted-foreground italic truncate">
               {isFr ? 'Vide — à compléter' : 'Vid — pou ranpli'}
             </span>
           )}
@@ -281,14 +281,14 @@ function SectionBlock({
         {isEditor && (
           <div className="flex items-center gap-0.5 pr-2 flex-shrink-0">
             {busy && (
-              <Loader2 className="w-4 h-4 animate-spin text-slate-400 mr-0.5" />
+              <Loader2 className="w-4 h-4 animate-spin text-muted-foreground mr-0.5" />
             )}
             <button
               type="button"
               onClick={onEdit}
               aria-label={isFr ? 'Modifier la section' : 'Modifye seksyon'}
               title={isFr ? 'Modifier' : 'Modifye'}
-              className="p-1.5 text-slate-400 hover:text-primary transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-primary transition-colors"
             >
               <Pencil className="w-4 h-4" />
             </button>
@@ -298,7 +298,7 @@ function SectionBlock({
               disabled={busy || index === 0}
               aria-label={isFr ? 'Monter' : 'Monte'}
               title={isFr ? 'Monter' : 'Monte'}
-              className="p-1.5 text-slate-400 hover:text-primary disabled:opacity-30 transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-primary disabled:opacity-30 transition-colors"
             >
               <ChevronUp className="w-4 h-4" />
             </button>
@@ -308,7 +308,7 @@ function SectionBlock({
               disabled={busy || index === total - 1}
               aria-label={isFr ? 'Descendre' : 'Desann'}
               title={isFr ? 'Descendre' : 'Desann'}
-              className="p-1.5 text-slate-400 hover:text-primary disabled:opacity-30 transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-primary disabled:opacity-30 transition-colors"
             >
               <ChevronDown className="w-4 h-4" />
             </button>
@@ -318,7 +318,7 @@ function SectionBlock({
               disabled={busy}
               aria-label={isFr ? 'Supprimer la section' : 'Efase seksyon'}
               title={isFr ? 'Supprimer' : 'Efase'}
-              className="p-1.5 text-slate-400 hover:text-red-600 disabled:opacity-30 transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-red-600 disabled:opacity-30 transition-colors"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -498,7 +498,7 @@ function SectionFormDialog({
           <div className="space-y-1">
             <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {isFr ? 'Intitulé' : 'Tit'}
-              <span className="ml-1 font-normal normal-case tracking-normal text-slate-400">
+              <span className="ml-1 font-normal normal-case tracking-normal text-muted-foreground">
                 {isFr ? '(facultatif)' : '(opsyonèl)'}
               </span>
             </label>
@@ -510,7 +510,7 @@ function SectionFormDialog({
               placeholder={SECTION_TYPE_LABELS[type][currentLang]}
               className="w-full h-10 rounded-lg border border-border px-3 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
             />
-            <p className="text-[0.6875rem] text-slate-400">
+            <p className="text-[0.6875rem] text-muted-foreground">
               {isFr
                 ? 'Laissez vide pour utiliser l’intitulé par défaut du type.'
                 : 'Kite vid pou itilize tit pa defo a.'}
@@ -521,7 +521,7 @@ function SectionFormDialog({
           <div className="space-y-1">
             <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {isFr ? 'Contenu' : 'Kontni'}
-              <span className="ml-1 font-normal normal-case tracking-normal text-slate-400">
+              <span className="ml-1 font-normal normal-case tracking-normal text-muted-foreground">
                 {currentLang === 'ht' ? '(Kreyòl)' : '(Français)'}
               </span>
             </label>

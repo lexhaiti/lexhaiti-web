@@ -161,7 +161,7 @@ export function CrossReferencesPanel({
           <p className="text-xs text-red-600 py-2 px-2">{error}</p>
         )}
         {open && loaded && !hasCitedBy && !hasCites && (
-          <p className="text-xs italic text-slate-400 py-2 px-2">
+          <p className="text-xs italic text-muted-foreground py-2 px-2">
             {isFr
               ? 'Aucune référence connue pour cet article.'
               : 'Pa gen referans pou atik sa a.'}
@@ -227,7 +227,7 @@ function renderBody({
                       className="group inline-flex items-start gap-1.5 text-[0.8125rem] text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary"
                     >
                       <Icon
-                        className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary flex-shrink-0 mt-0.5"
+                        className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-0.5"
                         aria-hidden
                       />
                       <span className="underline-offset-2 group-hover:underline">
@@ -261,7 +261,7 @@ function renderBody({
                       className="group inline-flex items-start gap-1.5 text-[0.8125rem] text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary"
                     >
                       <Icon
-                        className="w-3.5 h-3.5 text-slate-400 group-hover:text-primary flex-shrink-0 mt-0.5"
+                        className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-0.5"
                         aria-hidden
                       />
                       <span className="underline-offset-2 group-hover:underline">

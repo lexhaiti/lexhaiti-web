@@ -231,7 +231,7 @@ export function VersionsPanel({
                     onClick={() => setPendingDelete(v)}
                     aria-label={isFr ? 'Supprimer cette version' : 'Efase vèsyon sa a'}
                     title={isFr ? 'Supprimer cette version' : 'Efase vèsyon sa a'}
-                    className="ml-auto opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity text-slate-400 hover:text-red-600"
+                    className="ml-auto opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity text-muted-foreground hover:text-red-600"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

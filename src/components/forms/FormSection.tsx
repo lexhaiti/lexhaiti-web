@@ -34,22 +34,22 @@ export function FormSection({
   return (
     <section
       className={cn(
-        'rounded-lg border border-slate-200 bg-white p-6 sm:p-8',
+        'rounded-lg border border-border bg-white p-6 sm:p-8',
         className,
       )}
     >
       <div className="mb-5 flex items-center gap-3">
         {Icon && (
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-primary">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-primary">
             <Icon className="w-4.5 h-4.5" />
           </span>
         )}
         <div>
-          <h2 className="text-lg font-bold text-slate-900 leading-tight">
+          <h2 className="text-lg font-bold text-foreground leading-tight">
             {title}
           </h2>
           {help && (
-            <p className="text-xs text-slate-500 leading-relaxed mt-1 max-w-3xl">
+            <p className="text-xs text-muted-foreground leading-relaxed mt-1 max-w-3xl">
               {help}
             </p>
           )}

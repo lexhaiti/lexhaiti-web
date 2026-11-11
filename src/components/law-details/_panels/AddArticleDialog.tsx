@@ -355,7 +355,7 @@ export function AddArticleDialog({
         <div className="flex flex-col gap-5 mt-2">
           {/* Article number */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? 'Numéro de l’article *' : "Nimewo atik la *"}
             </label>
             <Input
@@ -369,7 +369,7 @@ export function AddArticleDialog({
               className="font-mono"
               autoFocus
             />
-            <p className="mt-1 text-[0.6875rem] text-slate-500 leading-relaxed">
+            <p className="mt-1 text-[0.6875rem] text-muted-foreground leading-relaxed">
               {lang === 'fr'
                 ? 'La numérotation des amendements en France et en Haïti utilise le suffixe « -N » ou « bis / ter ». Aucun renumérotage des articles suivants — ils gardent leur numéro.'
                 : 'Nimewotaj amannman an Fransè ak an Ayisyen sèvi ak sifiks « -N » oswa « bis / ter ». Atik ki vini apre yo kenbe nimewo yo.'}
@@ -386,8 +386,8 @@ export function AddArticleDialog({
                   heading so a missing ``8`` slots between ``7`` and
                   ``9``. */}
           {hasHeadingPicker && (
-            <div className="rounded-lg border border-slate-200 bg-slate-50/40 px-3 py-2.5">
-              <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500 mb-2">
+            <div className="rounded-lg border border-border bg-slate-50/40 px-3 py-2.5">
+              <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
                 {lang === 'fr' ? 'Où insérer ?' : "Kote pou mete l ?"}
               </p>
               <div className="space-y-2">
@@ -402,10 +402,10 @@ export function AddArticleDialog({
                     />
                     <span className="text-sm">
                       {lang === 'fr' ? 'Après ' : 'Apre '}
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-foreground">
                         {afterArticleLabel}
                       </span>
-                      <span className="ml-1 text-[0.6875rem] text-slate-500">
+                      <span className="ml-1 text-[0.6875rem] text-muted-foreground">
                         {lang === 'fr'
                           ? '(même section)'
                           : '(menm seksyon an)'}
@@ -436,7 +436,7 @@ export function AddArticleDialog({
                           )
                         }
                         disabled={saving}
-                        className="mt-1.5 block w-full h-9 px-2 rounded-md border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-50"
+                        className="mt-1.5 block w-full h-9 px-2 rounded-md border border-border bg-white text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-50"
                       >
                         {effectiveHeadings.map((h) => (
                           <option key={h.id} value={h.id}>
@@ -458,7 +458,7 @@ export function AddArticleDialog({
               ``source_legal_text_id=null``. */}
           {!isCorrection && (
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr'
                 ? 'Texte qui introduit cet article *'
                 : 'Tèks ki entwodwi atik sa *'}
@@ -466,10 +466,10 @@ export function AddArticleDialog({
             {picked ? (
               <div className="flex items-center justify-between gap-2 rounded-md border border-emerald-200 bg-emerald-50/40 px-3 py-2">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-slate-900 truncate">
+                  <p className="text-sm font-semibold text-foreground truncate">
                     {picked.title_fr}
                   </p>
-                  <p className="text-[0.6875rem] text-slate-500">
+                  <p className="text-[0.6875rem] text-muted-foreground">
                     {picked.publication_date
                       ? new Date(picked.publication_date).toLocaleDateString(
                           'fr-FR',
@@ -484,7 +484,7 @@ export function AddArticleDialog({
                     setPicked(null)
                     setPickerQuery('')
                   }}
-                  className="text-slate-400 hover:text-red-600 flex-shrink-0"
+                  className="text-muted-foreground hover:text-red-600 flex-shrink-0"
                   aria-label={lang === 'fr' ? 'Changer' : 'Chanje'}
                 >
                   <X className="w-4 h-4" />
@@ -492,7 +492,7 @@ export function AddArticleDialog({
               </div>
             ) : (
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
                 <Input
                   value={pickerQuery}
                   onChange={(e) => setPickerQuery(e.target.value)}
@@ -504,15 +504,15 @@ export function AddArticleDialog({
                   className="pl-9"
                 />
                 {pickerQuery.trim() && (
-                  <div className="mt-1 rounded-md border border-slate-200 bg-white shadow-sm max-h-56 overflow-y-auto">
+                  <div className="mt-1 rounded-md border border-border bg-white shadow-sm max-h-56 overflow-y-auto">
                     {pickerLoading ? (
-                      <div className="flex items-center gap-2 px-3 py-2 text-xs text-slate-500">
+                      <div className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
                         <Loader2 className="w-3 h-3 animate-spin" />
                         {lang === 'fr' ? 'Recherche…' : 'Ap chèche…'}
                       </div>
                     ) : pickerResults.length === 0 ? (
                       <div className="px-3 py-2 text-xs">
-                        <p className="text-slate-500 mb-1">
+                        <p className="text-muted-foreground mb-1">
                           {lang === 'fr'
                             ? 'Aucun texte ne correspond à votre recherche.'
                             : 'Pa gen tèks ki koresponn ak rechèch ou a.'}
@@ -542,10 +542,10 @@ export function AddArticleDialog({
                                 'flex flex-col gap-0.5',
                               )}
                             >
-                              <span className="font-semibold text-slate-900 truncate">
+                              <span className="font-semibold text-foreground truncate">
                                 {t.title_fr}
                               </span>
-                              <span className="text-[0.6875rem] text-slate-500">
+                              <span className="text-[0.6875rem] text-muted-foreground">
                                 {t.publication_date
                                   ? new Date(
                                       t.publication_date,
@@ -570,7 +570,7 @@ export function AddArticleDialog({
 
           {/* Effective from */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? "Date d'entrée en vigueur" : 'Dat antre an vigè'}
             </label>
             <Input
@@ -578,7 +578,7 @@ export function AddArticleDialog({
               value={effectiveFrom}
               onChange={(e) => setEffectiveFrom(e.target.value)}
             />
-            <p className="mt-1 text-[0.6875rem] text-slate-500 leading-relaxed">
+            <p className="mt-1 text-[0.6875rem] text-muted-foreground leading-relaxed">
               {lang === 'fr'
                 ? "Optionnel — par défaut, la date de promulgation/publication du texte modificateur."
                 : "Opsyonèl — pa default, dat pwomilgasyon/piblikasyon tèks modifikatè a."}
@@ -587,7 +587,7 @@ export function AddArticleDialog({
 
           {/* Title (optional) */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? "Titre (FR, optionnel)" : "Tit (FR, opsyonèl)"}
             </label>
             <Input
@@ -599,7 +599,7 @@ export function AddArticleDialog({
           {/* Content FR — rich editor, formatting (bold/italic/lists/
               align) survives the round trip to the backend sanitizer. */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? 'Contenu (FR) *' : 'Kontni (FR) *'}
             </label>
             <RichArticleEditor
@@ -618,7 +618,7 @@ export function AddArticleDialog({
 
           {/* Content HT */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr'
                 ? 'Contenu (KW, optionnel)'
                 : 'Kontni (KW, opsyonèl)'}

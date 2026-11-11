@@ -179,7 +179,7 @@ const CATEGORY_META: Record<
     plural: 'Circulaires',
     badge: 'bg-muted text-slate-700 dark:text-slate-300 border-border',
     bar: 'bg-slate-400',
-    icon: 'text-slate-500',
+    icon: 'text-muted-foreground',
   },
   convention: {
     label: 'Convention',
@@ -214,7 +214,7 @@ const CATEGORY_META: Record<
     plural: 'Promulgations',
     badge: 'bg-muted text-gray-600 dark:text-slate-300 border-border',
     bar: 'bg-gray-400',
-    icon: 'text-gray-500',
+    icon: 'text-muted-foreground',
   },
   errata: {
     // "Errata" is invariable in French (already plural of erratum).
@@ -260,7 +260,7 @@ const CATEGORY_META: Record<
     plural: 'Autres',
     badge: 'bg-muted text-slate-600 dark:text-slate-300 border-border',
     bar: 'bg-slate-400',
-    icon: 'text-slate-500',
+    icon: 'text-muted-foreground',
   },
 }
 
@@ -358,7 +358,7 @@ function SommaireCard({
             </div>
 
             {candidate.page_from != null && (
-              <span className="hidden sm:inline-flex items-center gap-1 text-[0.6875rem] font-mono text-slate-400 tabular-nums whitespace-nowrap">
+              <span className="hidden sm:inline-flex items-center gap-1 text-[0.6875rem] font-mono text-muted-foreground tabular-nums whitespace-nowrap">
                 <BookOpen className="w-3 h-3" />
                 p. {candidate.page_from}
                 {candidate.page_to != null && candidate.page_to !== candidate.page_from
@@ -393,7 +393,7 @@ function SommaireCard({
                     expanded ? 'rotate-90' : '',
                   )}
                 >
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
+                  <ChevronRight className="w-4 h-4 text-muted-foreground" />
                 </span>
                 <span className="font-bold leading-snug hover:text-primary dark:hover:text-primary transition-colors text-base sm:text-lg text-foreground">
                   {title}
@@ -547,7 +547,7 @@ function CompanionRow({
           {hasRawText && (
             <ChevronRight
               className={cn(
-                'w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform duration-200 mt-0.5',
+                'w-3.5 h-3.5 text-muted-foreground flex-shrink-0 transition-transform duration-200 mt-0.5',
                 expanded && 'rotate-90',
               )}
             />
@@ -557,7 +557,7 @@ function CompanionRow({
               <span
                 className={cn(
                   'text-[0.6875rem] font-bold uppercase tracking-widest',
-                  meta?.icon ?? 'text-slate-400',
+                  meta?.icon ?? 'text-muted-foreground',
                 )}
               >
                 {label}
@@ -576,7 +576,7 @@ function CompanionRow({
           </span>
         </span>
         {candidate.page_from != null && (
-          <span className="inline-flex items-center gap-1 text-[0.6875rem] font-mono text-slate-400 tabular-nums whitespace-nowrap flex-shrink-0 mt-0.5">
+          <span className="inline-flex items-center gap-1 text-[0.6875rem] font-mono text-muted-foreground tabular-nums whitespace-nowrap flex-shrink-0 mt-0.5">
             <BookOpen className="w-3 h-3" />
             p. {candidate.page_from}
             {candidate.page_to != null && candidate.page_to !== candidate.page_from
@@ -594,7 +594,7 @@ function CompanionRow({
           onClick={() => setConfirmDelete(true)}
           aria-label="Supprimer cette entrée"
           title="Supprimer cette entrée"
-          className="opacity-0 group-hover/companion:opacity-100 focus:opacity-100 transition-opacity mt-2 mr-1 p-1.5 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50"
+          className="opacity-0 group-hover/companion:opacity-100 focus:opacity-100 transition-opacity mt-2 mr-1 p-1.5 rounded-md text-muted-foreground hover:text-red-600 hover:bg-red-50"
         >
           <Trash2 className="w-3.5 h-3.5" />
         </button>
@@ -954,12 +954,12 @@ export default function MoniteurDetailClient({
                     <Download className="w-5 h-5 text-amber-200" />
                   </div>
                   <div>
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
                       Télécharger
                     </p>
                     <p className="text-white font-bold inline-flex items-center gap-1.5">
                       PDF &amp; scan
-                      <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                      <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
                     </p>
                   </div>
                 </button>
@@ -1036,7 +1036,7 @@ export default function MoniteurDetailClient({
                       )}
 
                       <div className="flex items-start gap-2 mt-3.5 pt-3 border-t border-border">
-                        <Info className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
+                        <Info className="w-4 h-4 text-muted-foreground mt-0.5 shrink-0" />
                         <span className="text-[0.75rem] text-muted-foreground leading-relaxed">
                           Édition numérisée à titre informatif. En cas de
                           divergence, la version officielle du Moniteur fait
@@ -1070,7 +1070,7 @@ export default function MoniteurDetailClient({
                   setView(view === 'editor' ? 'public' : 'editor')
                 }
                 aria-pressed={view === 'editor'}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-400 text-slate-900 text-sm font-bold border border-amber-300 hover:bg-amber-300 transition"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-400 text-foreground text-sm font-bold border border-amber-300 hover:bg-amber-300 transition"
               >
                 <Pencil className="w-4 h-4" />
                 {view === 'editor' ? 'Vue publique' : 'Vue éditeur'}
@@ -1224,10 +1224,10 @@ function HeroChip({
   return (
     <div className="flex items-center gap-4">
       <div className="p-3 bg-white/5 rounded-full border border-white/10">
-        <Icon className="w-5 h-5 text-slate-400" />
+        <Icon className="w-5 h-5 text-muted-foreground" />
       </div>
       <div>
-        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {label}
         </p>
         <p className="text-white font-bold">{value}</p>

@@ -55,7 +55,7 @@ const STATUS_LABEL: Record<
   uploaded: {
     fr: 'Téléversé',
     ht: 'Telechaje',
-    cls: 'bg-slate-100 text-slate-700 border-slate-200',
+    cls: 'bg-muted text-slate-700 border-border',
     Icon: FileText,
   },
   ocr_pending: {
@@ -346,7 +346,7 @@ export default function MoniteurListClient() {
                 className={cn(
                   'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors',
                   view === 'grid'
-                    ? 'bg-white text-slate-900'
+                    ? 'bg-white text-foreground'
                     : 'bg-transparent text-white/80 hover:bg-white/10',
                 )}
               >
@@ -359,7 +359,7 @@ export default function MoniteurListClient() {
                 className={cn(
                   'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors',
                   view === 'year'
-                    ? 'bg-white text-slate-900'
+                    ? 'bg-white text-foreground'
                     : 'bg-transparent text-white/80 hover:bg-white/10',
                 )}
               >
@@ -375,7 +375,7 @@ export default function MoniteurListClient() {
                 /moniteur page stays clean. */}
             <Link
               href="/editorial/import?type=moniteur"
-              className="inline-flex items-center gap-1.5 rounded-md bg-amber-400 text-slate-900 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md bg-amber-400 text-foreground px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               {t('moniteurList.importButton', {
@@ -468,7 +468,7 @@ export default function MoniteurListClient() {
         {!(isEditor && view === 'year') &&
           !loading &&
           displayIssues.length > 0 && (
-            <p className="mb-6 text-sm text-slate-400">
+            <p className="mb-6 text-sm text-muted-foreground">
               {displayIssues.length} {isFr ? 'numéros' : 'nimewo'}
             </p>
           )}

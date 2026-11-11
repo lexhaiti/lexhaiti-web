@@ -58,7 +58,7 @@ type Filters = {
 
 const PILL =
   'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-colors'
-const PILL_OFF = 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+const PILL_OFF = 'bg-white text-slate-700 border-border hover:border-slate-400'
 const PILL_ON = 'bg-slate-900 text-white border-slate-900'
 
 /** Pill-style trigger for shadcn Select (matches /lois & /moniteur). */
@@ -145,7 +145,7 @@ function EntryEditForm({
   }, [lawQ, linked])
 
   const inputCls =
-    'w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 outline-none focus:border-slate-500'
+    'w-full rounded-md border border-border bg-white px-2.5 py-1.5 text-sm text-foreground outline-none focus:border-slate-500'
 
   const save = async () => {
     setSaving(true)
@@ -170,7 +170,7 @@ function EntryEditForm({
   }
 
   return (
-    <div className="space-y-2 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200">
+    <div className="space-y-2 rounded-lg bg-muted p-3 ring-1 ring-slate-200">
       <input
         value={d.rubrique}
         onChange={(e) => setD({ ...d, rubrique: e.target.value })}
@@ -219,8 +219,8 @@ function EntryEditForm({
       />
 
       {/* Link to a law in the corpus */}
-      <div className="rounded-md border border-slate-200 bg-white p-2">
-        <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+      <div className="rounded-md border border-border bg-white p-2">
+        <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
           <Link2 className="h-3.5 w-3.5" />
           {isFr ? 'Loi liée (corpus)' : 'Lwa ki lye (kòpis)'}
         </div>
@@ -245,7 +245,7 @@ function EntryEditForm({
               className={inputCls}
             />
             {lawResults.length > 0 && (
-              <ul className="absolute z-20 mt-1 max-h-48 w-full overflow-auto rounded-md border border-slate-200 bg-white shadow-lg">
+              <ul className="absolute z-20 mt-1 max-h-48 w-full overflow-auto rounded-md border border-border bg-white shadow-lg">
                 {lawResults.map((l) => (
                   <li key={l.id}>
                     <button
@@ -273,7 +273,7 @@ function EntryEditForm({
 
       {/* Editorial status */}
       <div className="flex items-center gap-2">
-        <span className="text-xs font-semibold text-slate-500">
+        <span className="text-xs font-semibold text-muted-foreground">
           {isFr ? 'Statut' : 'Estati'}:
         </span>
         {(['draft', 'published'] as const).map((s) => (
@@ -287,7 +287,7 @@ function EntryEditForm({
                 ? s === 'published'
                   ? 'border-emerald-600 bg-emerald-600 text-white'
                   : 'border-amber-500 bg-amber-500 text-white'
-                : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400',
+                : 'border-border bg-white text-slate-600 hover:border-slate-400',
             )}
           >
             {s === 'published'
@@ -323,7 +323,7 @@ function EntryEditForm({
         <button
           type="button"
           onClick={onCancel}
-          className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-slate-500 hover:text-slate-800"
+          className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:text-slate-800"
         >
           <X className="h-3.5 w-3.5" />
           {isFr ? 'Annuler' : 'Anile'}
@@ -528,14 +528,14 @@ export default function RepertoireClient() {
 
   const searchField = (
     <div className="relative min-w-[180px] flex-1">
-      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
       <input
         value={qDraft}
         onChange={(e) => setQDraft(e.target.value)}
         placeholder={
           isFr ? 'Rechercher (rubrique, acte…)' : 'Chèche (rubrik, zak…)'
         }
-        className="h-9 w-full rounded-full border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-slate-400"
+        className="h-9 w-full rounded-full border border-border bg-white pl-9 pr-3 text-sm outline-none focus:border-slate-400"
       />
     </div>
   )
@@ -595,7 +595,7 @@ export default function RepertoireClient() {
           {hasFilters && (
             <button
               onClick={reset}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-slate-500 hover:text-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:text-slate-800"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               {isFr ? 'Réinitialiser' : 'Reyinisyalize'}
@@ -639,19 +639,19 @@ export default function RepertoireClient() {
       <div className="container py-8 lg:py-12">
         {/* Results */}
       {loading ? (
-        <div className="flex items-center justify-center py-20 text-slate-400">
+        <div className="flex items-center justify-center py-20 text-muted-foreground">
           <Loader2 className="h-6 w-6 animate-spin" />
         </div>
       ) : entries.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-slate-200 py-16 text-center text-slate-500">
+        <div className="rounded-lg border border-dashed border-border py-16 text-center text-muted-foreground">
           {isFr ? 'Aucune entrée trouvée.' : 'Pa jwenn anyen.'}
         </div>
       ) : (
         <>
-          <p className="mb-2 text-xs text-slate-400">
+          <p className="mb-2 text-xs text-muted-foreground">
             {total.toLocaleString('fr-FR')} {isFr ? 'résultats' : 'rezilta'}
           </p>
-          <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white">
+          <ul className="divide-y divide-slate-100 rounded-lg border border-border bg-white">
             {entries.map((e) => (
               <li
                 key={e.id}
@@ -667,7 +667,7 @@ export default function RepertoireClient() {
                 ) : (
                   <>
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="font-semibold text-slate-900">
+                  <span className="font-semibold text-foreground">
                     {e.rubrique}
                   </span>
                   {e.acte_type && (
@@ -675,14 +675,14 @@ export default function RepertoireClient() {
                       className={cn(
                         'rounded-full border px-2 py-0.5 text-xs font-medium',
                         ACTE_LABEL[e.acte_type]?.cls ??
-                          'bg-slate-50 text-slate-600 border-slate-200',
+                          'bg-muted text-slate-600 border-border',
                       )}
                     >
                       {ACTE_LABEL[e.acte_type]?.fr ?? e.acte_type}
                     </span>
                   )}
                   {e.year && (
-                    <span className="text-xs font-medium text-slate-400">
+                    <span className="text-xs font-medium text-muted-foreground">
                       {e.year}
                     </span>
                   )}
@@ -728,12 +728,12 @@ export default function RepertoireClient() {
                         <ArrowRight className="h-3 w-3" />
                       </Link>
                     ) : (
-                      <span className="font-medium text-slate-500">
+                      <span className="font-medium text-muted-foreground">
                         {e.moniteur_ref_raw}
                       </span>
                     ))}
                   {e.cross_refs && e.cross_refs.length > 0 && (
-                    <span className="text-slate-400">
+                    <span className="text-muted-foreground">
                       {isFr ? 'Voir' : 'Gade'}: {e.cross_refs.join(', ')}
                     </span>
                   )}
@@ -756,7 +756,7 @@ export default function RepertoireClient() {
                     type="button"
                     onClick={() => setEditingId(e.id)}
                     title={isFr ? 'Corriger (OCR)' : 'Korije (OCR)'}
-                    className="absolute right-2 top-3 inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 opacity-0 transition hover:bg-slate-100 hover:text-slate-700 group-hover:opacity-100"
+                    className="absolute right-2 top-3 inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground opacity-0 transition hover:bg-slate-100 hover:text-slate-700 group-hover:opacity-100"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
@@ -772,7 +772,7 @@ export default function RepertoireClient() {
               <button
                 onClick={loadMore}
                 disabled={loadingMore}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 hover:border-slate-400 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2 text-sm font-medium text-slate-700 hover:border-slate-400 disabled:opacity-50"
               >
                 {loadingMore && <Loader2 className="h-4 w-4 animate-spin" />}
                 {isFr ? 'Charger plus' : 'Chaje plis'} ({entries.length}/{total})

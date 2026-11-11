@@ -297,7 +297,7 @@ export function BulkHeadingsDialog({
                 ))}
               </SelectContent>
             </Select>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               Les blocs sans {`"parent_key"`} dans le JSON seront
               attachés ici. Avec {`"parent_key"`} ils peuvent se
               nester sous un autre bloc du même lot ou un bloc déjà
@@ -323,7 +323,7 @@ export function BulkHeadingsDialog({
             />
             <div className="flex items-center gap-2 text-xs">
               {parsed === null && (
-                <span className="text-slate-500">
+                <span className="text-muted-foreground">
                   Niveaux acceptés : titre, chapitre, section,
                   sous-section. Jusqu&apos;à 200 blocs par lot.
                 </span>

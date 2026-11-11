@@ -780,7 +780,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                 moveArticleBy(article, -1)
               }}
               disabled={isFirst || busy}
-              className="opacity-0 group-hover/item:opacity-100 transition-opacity text-slate-400 hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed"
+              className="opacity-0 group-hover/item:opacity-100 transition-opacity text-muted-foreground hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed"
               aria-label={
                 currentLang === 'fr' ? "Monter l'article" : 'Monte atik la'
               }
@@ -797,7 +797,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                 moveArticleBy(article, 1)
               }}
               disabled={isLast || busy}
-              className="opacity-0 group-hover/item:opacity-100 transition-opacity text-slate-400 hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed"
+              className="opacity-0 group-hover/item:opacity-100 transition-opacity text-muted-foreground hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed"
               aria-label={
                 currentLang === 'fr' ? "Descendre l'article" : 'Desann atik la'
               }
@@ -962,7 +962,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                       cancelEditNumber()
                     }}
                     disabled={numberSaving}
-                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 disabled:opacity-50"
+                    className="text-muted-foreground hover:text-slate-600 dark:hover:text-slate-200 disabled:opacity-50"
                     aria-label={currentLang === 'fr' ? 'Annuler' : 'Anile'}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -986,7 +986,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                       codeSubcategory,
                     )
                   ) : (
-                    <span className="italic text-slate-400 normal-case tracking-normal">
+                    <span className="italic text-muted-foreground normal-case tracking-normal">
                       {currentLang === 'fr'
                         ? '(sans numéro)'
                         : '(san nimewo)'}
@@ -999,7 +999,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         startEditNumber(heading)
                       }}
-                      className="opacity-0 group-hover/num:opacity-100 transition-opacity text-slate-400 hover:text-primary"
+                      className="opacity-0 group-hover/num:opacity-100 transition-opacity text-muted-foreground hover:text-primary"
                       title={
                         currentLang === 'fr'
                           ? 'Modifier le numéro de la section'
@@ -1036,7 +1036,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         tabIndex={0}
                         onClick={(e) => e.stopPropagation()}
                         onKeyDown={(e) => e.stopPropagation()}
-                        className="inline-flex items-center text-slate-400 hover:text-primary cursor-help flex-shrink-0"
+                        className="inline-flex items-center text-muted-foreground hover:text-primary cursor-help flex-shrink-0"
                         aria-label={
                           currentLang === 'fr'
                             ? "Pourquoi 'Préliminaire' ?"
@@ -1117,7 +1117,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                     type="button"
                     onClick={cancelEditHeading}
                     disabled={headingSaving}
-                    className="text-slate-400 hover:text-red-600 disabled:opacity-50"
+                    className="text-muted-foreground hover:text-red-600 disabled:opacity-50"
                     aria-label={currentLang === 'fr' ? 'Annuler' : 'Anile'}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1151,7 +1151,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                        they can click to add one — the parser sometimes
                        finds the number but not the title (truncated
                        OCR). */
-                    <span className="text-sm italic text-slate-400 line-clamp-2 min-w-0">
+                    <span className="text-sm italic text-muted-foreground line-clamp-2 min-w-0">
                       {currentLang === 'fr' ? 'Sans titre' : 'San tit'}
                     </span>
                   ) : null}
@@ -1162,7 +1162,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         startEditHeading(heading)
                       }}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-primary flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary flex-shrink-0"
                       aria-label={
                         currentLang === 'fr'
                           ? 'Modifier le titre'
@@ -1179,7 +1179,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         onAddSiblingHeading(heading)
                       }}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-emerald-600 flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-emerald-600 flex-shrink-0"
                       aria-label={
                         currentLang === 'fr'
                           ? 'Ajouter une section après celle-ci'
@@ -1201,7 +1201,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         setPendingDelete(heading)
                       }}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-red-600 flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-red-600 flex-shrink-0"
                       aria-label={
                         currentLang === 'fr'
                           ? 'Supprimer cette section'
@@ -1240,7 +1240,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                             moveHeadingBy(node, -1)
                           }}
                           disabled={isFirst || busy}
-                          className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed flex-shrink-0"
+                          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed flex-shrink-0"
                           aria-label={
                             currentLang === 'fr'
                               ? 'Monter cette section'
@@ -1261,7 +1261,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                             moveHeadingBy(node, 1)
                           }}
                           disabled={isLast || busy}
-                          className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed flex-shrink-0"
+                          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed flex-shrink-0"
                           aria-label={
                             currentLang === 'fr'
                               ? 'Descendre cette section'

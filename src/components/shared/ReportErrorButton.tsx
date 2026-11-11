@@ -149,7 +149,7 @@ export function ReportErrorButton({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-[0.8125rem] text-slate-500 hover:text-slate-700"
+          className="text-[0.8125rem] text-muted-foreground hover:text-slate-700"
         >
           {isFr ? 'Annuler' : 'Anile'}
         </button>

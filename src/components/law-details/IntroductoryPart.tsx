@@ -105,7 +105,7 @@ export function IntroductoryPart({
         />
         <ChevronDown
           className={cn(
-            'w-4 h-4 text-slate-400 flex-shrink-0 transition-transform duration-200',
+            'w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-200',
             expanded ? 'rotate-0 text-primary' : '-rotate-90',
           )}
         />

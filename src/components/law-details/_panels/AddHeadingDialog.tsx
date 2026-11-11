@@ -164,7 +164,7 @@ export function AddHeadingDialog({
         <div className="flex flex-col gap-4 mt-2">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
                 {lang === 'fr' ? 'Niveau *' : 'Nivo *'}
               </label>
               <Select
@@ -188,7 +188,7 @@ export function AddHeadingDialog({
               </Select>
             </div>
             <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+              <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
                 {lang === 'fr' ? 'Numéro' : 'Nimewo'}
               </label>
               <Input
@@ -206,7 +206,7 @@ export function AddHeadingDialog({
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? 'Clé (unique dans le texte) *' : 'Kle (inik nan tèks la) *'}
             </label>
             <Input
@@ -215,7 +215,7 @@ export function AddHeadingDialog({
               placeholder="chapter-iii"
               className="font-mono"
             />
-            <p className="mt-1 text-[0.6875rem] text-slate-500 leading-relaxed">
+            <p className="mt-1 text-[0.6875rem] text-muted-foreground leading-relaxed">
               {lang === 'fr'
                 ? 'Identifiant interne — généré automatiquement depuis le niveau + numéro.'
                 : 'Idantifyan entèn — kreye otomatikman depi nivo + nimewo.'}
@@ -223,7 +223,7 @@ export function AddHeadingDialog({
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? 'Titre (FR)' : 'Tit (FR)'}
             </label>
             <Textarea
@@ -234,7 +234,7 @@ export function AddHeadingDialog({
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? 'Titre (KW)' : 'Tit (KW)'}
             </label>
             <Textarea

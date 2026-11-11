@@ -567,7 +567,7 @@ export function MetadataEditor({
                       'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition border',
                       isSelected
                         ? 'bg-amber-100 text-amber-900 border-amber-300 ring-1 ring-amber-300/50 hover:bg-amber-200'
-                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900',
+                        : 'bg-white text-slate-600 border-border hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900',
                     )}
                     aria-pressed={isSelected}
                   >
@@ -578,7 +578,7 @@ export function MetadataEditor({
               })}
             </div>
             {selectedThemes.size > 0 && (
-              <p className="mt-2 text-[0.6875rem] text-slate-500">
+              <p className="mt-2 text-[0.6875rem] text-muted-foreground">
                 {isFr
                   ? `${selectedThemes.size} thématique${selectedThemes.size > 1 ? 's' : ''} sélectionnée${selectedThemes.size > 1 ? 's' : ''}.`
                   : `${selectedThemes.size} tèm chwazi.`}
@@ -722,12 +722,12 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+      <span className="block text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">
         {label}
       </span>
       {children}
       {hint && (
-        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-slate-500">
+        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-muted-foreground">
           {hint}
         </span>
       )}
@@ -822,11 +822,11 @@ function AbrogatingLawPicker({
         <div className="flex items-start gap-2 min-w-0">
           <Ban className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-900 leading-tight">
+            <p className="text-sm font-semibold text-foreground leading-tight">
               {(isFr ? value.title_fr : value.title_ht || value.title_fr) ||
                 value.slug}
             </p>
-            <p className="text-[0.6875rem] text-slate-500 font-mono mt-0.5 truncate">
+            <p className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 truncate">
               {value.slug}
             </p>
           </div>
@@ -838,7 +838,7 @@ function AbrogatingLawPicker({
             setQuery('')
             setResults([])
           }}
-          className="text-slate-400 hover:text-red-600 flex-shrink-0"
+          className="text-muted-foreground hover:text-red-600 flex-shrink-0"
           aria-label={isFr ? 'Effacer' : 'Efase'}
         >
           <X className="w-4 h-4" />
@@ -849,7 +849,7 @@ function AbrogatingLawPicker({
 
   return (
     <div ref={containerRef} className="relative">
-      <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+      <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
       <Input
         type="search"
         value={query}
@@ -867,9 +867,9 @@ function AbrogatingLawPicker({
         <Loader2 className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 animate-spin" />
       )}
       {open && query.trim().length >= 2 && (
-        <div className="absolute z-10 mt-1 left-0 right-0 max-h-72 overflow-auto rounded-lg border border-slate-200 bg-white shadow-lg">
+        <div className="absolute z-10 mt-1 left-0 right-0 max-h-72 overflow-auto rounded-lg border border-border bg-white shadow-lg">
           {results.length === 0 && !loading ? (
-            <p className="px-3 py-2.5 text-xs text-slate-400 italic">
+            <p className="px-3 py-2.5 text-xs text-muted-foreground italic">
               {isFr ? 'Aucun résultat' : 'Pa gen rezilta'}
             </p>
           ) : (
@@ -890,7 +890,7 @@ function AbrogatingLawPicker({
                     <p className="text-sm text-slate-800 leading-tight line-clamp-2">
                       {(isFr ? r.title_fr : r.title_ht || r.title_fr) || r.slug}
                     </p>
-                    <p className="text-[0.6875rem] text-slate-400 font-mono mt-0.5 truncate">
+                    <p className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 truncate">
                       {r.slug}
                     </p>
                   </button>

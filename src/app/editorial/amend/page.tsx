@@ -324,7 +324,7 @@ export default function EditorialAmendPage() {
             onChange={(e) => setJson(e.target.value)}
             placeholder={PLACEHOLDER}
             spellCheck={false}
-            className="w-full min-h-[360px] rounded-lg border border-slate-200 bg-muted p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full min-h-[360px] rounded-lg border border-border bg-muted p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
 
           {/* Status legend — small reminder of what target_status maps to */}

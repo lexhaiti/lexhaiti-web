@@ -84,7 +84,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
 
   if (versions.length < 2) {
     return (
-      <p className="mt-3 px-5 py-3 text-xs italic text-slate-400">
+      <p className="mt-3 px-5 py-3 text-xs italic text-muted-foreground">
         {isFr
           ? 'Aucune comparaison possible — une seule version pour le moment.'
           : 'Pa gen konparezon posib — sèlman yon vèsyon pou kounye a.'}
@@ -123,7 +123,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
             setToId(tmp)
           }}
           aria-label={isFr ? 'Inverser les versions' : 'Echanje vèsyon yo'}
-          className="text-slate-400 hover:text-slate-700 flex-shrink-0"
+          className="text-muted-foreground hover:text-slate-700 flex-shrink-0"
         >
           <ArrowLeftRight className="w-4 h-4" />
         </button>
@@ -143,7 +143,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
       </div>
 
       {isSameVersion ? (
-        <p className="text-xs italic text-slate-400">
+        <p className="text-xs italic text-muted-foreground">
           {isFr
             ? 'Choisissez deux versions différentes pour afficher les différences.'
             : 'Chwazi de vèsyon diferan pou wè diferans yo.'}

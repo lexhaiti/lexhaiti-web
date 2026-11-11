@@ -80,7 +80,7 @@ export default async function NotFound() {
             <Compass className="h-10 w-10" aria-hidden />
           </div>
 
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
             {t('notFound.eyebrow')}
           </p>
 
@@ -106,7 +106,7 @@ export default async function NotFound() {
             <div className="relative flex-1 min-w-0">
               <Search
                 aria-hidden
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none"
               />
               <input
                 type="search"
@@ -145,7 +145,7 @@ export default async function NotFound() {
             Same hover treatment as the home Explorer cards so the
             visual language stays consistent across the site. */}
         <div className="mt-20 mx-auto max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-400 text-center mb-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-center mb-6">
             {t('notFound.popular')}
           </p>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

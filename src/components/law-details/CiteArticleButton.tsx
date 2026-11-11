@@ -185,7 +185,7 @@ export function CiteArticleButton({
             {copied === 'short' ? (
               <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             ) : (
-              <Copy className="w-4 h-4 text-slate-400 group-hover:text-primary flex-shrink-0" />
+              <Copy className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0" />
             )}
           </button>
           <button
@@ -205,7 +205,7 @@ export function CiteArticleButton({
             {copied === 'long' ? (
               <Check className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-1" />
             ) : (
-              <Copy className="w-4 h-4 text-slate-400 group-hover:text-primary flex-shrink-0 mt-1" />
+              <Copy className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-1" />
             )}
           </button>
         </div>

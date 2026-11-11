@@ -87,13 +87,13 @@ export function DecisionHero({ decision }: Props) {
         <div className="animate-in fade-in duration-500 delay-300 fill-mode-both flex flex-wrap items-center gap-x-8 gap-y-4">
           {decision.case_number && (
             <MetadataChip
-              icon={<Hash className="w-5 h-5 text-slate-400" />}
+              icon={<Hash className="w-5 h-5 text-muted-foreground" />}
               label={t('jurisprudence.caseNumberLabel')}
               value={decision.case_number}
             />
           )}
           <MetadataChip
-            icon={<Calendar className="w-5 h-5 text-slate-400" />}
+            icon={<Calendar className="w-5 h-5 text-muted-foreground" />}
             label={lang === 'fr' ? 'Date' : 'Dat'}
             value={dateStr}
           />
@@ -123,7 +123,7 @@ function MetadataChip({
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {label}
         </p>
         <p className="text-white font-bold truncate max-w-[18rem]">{value}</p>

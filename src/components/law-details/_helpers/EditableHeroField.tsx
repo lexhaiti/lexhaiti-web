@@ -105,11 +105,11 @@ export function EditableHeroField({
   const _iconColorClassName =
     iconColorClassName ??
     (isLight
-      ? 'text-slate-400 hover:text-slate-700'
+      ? 'text-muted-foreground hover:text-slate-700'
       : 'text-white/60 hover:text-white')
   const _placeholderClassName =
     placeholderClassName ??
-    (isLight ? 'text-slate-400 italic' : 'text-white/40 italic')
+    (isLight ? 'text-muted-foreground italic' : 'text-white/40 italic')
   const _saveBtnClassName =
     saveBtnClassName ??
     (isLight
@@ -118,14 +118,14 @@ export function EditableHeroField({
   const _cancelBtnClassName =
     cancelBtnClassName ??
     (isLight
-      ? 'text-slate-400 hover:text-slate-700'
+      ? 'text-muted-foreground hover:text-slate-700'
       : 'text-white/60 hover:text-white')
   const _errorClassName =
     errorClassName ?? (isLight ? 'text-red-600' : 'text-red-300')
   const _inputClassNameDefault = isLight
     ? cn(
-        'rounded-md border border-slate-300 bg-white',
-        'px-2 py-1 text-slate-900 placeholder:text-slate-400',
+        'rounded-md border border-border bg-white',
+        'px-2 py-1 text-foreground placeholder:text-slate-400',
         'outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/60',
         'disabled:opacity-50',
         'min-w-0 max-w-full',

@@ -76,9 +76,9 @@ export function CitationColumn({
 
   const arrowIcon =
     direction === 'outbound' ? (
-      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+      <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground" />
     ) : (
-      <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+      <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
     )
 
   return (
@@ -89,15 +89,15 @@ export function CitationColumn({
           <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight">
             {title}
           </h4>
-          <span className="text-xs font-medium text-slate-400">
+          <span className="text-xs font-medium text-muted-foreground">
             ({entries.length})
           </span>
         </div>
       </div>
-      <p className="text-xs text-slate-500 mb-4">{subtitle}</p>
+      <p className="text-xs text-muted-foreground mb-4">{subtitle}</p>
 
       {entries.length === 0 ? (
-        <p className="text-sm text-slate-400 italic">
+        <p className="text-sm text-muted-foreground italic">
           {currentLang === 'fr' ? 'Aucun lien.' : 'Pa gen lyen.'}
         </p>
       ) : (
@@ -133,7 +133,7 @@ export function CitationColumn({
                       </span>
                     )}
                     {c.note && (
-                      <span className="text-slate-500"> — {c.note}</span>
+                      <span className="text-muted-foreground"> — {c.note}</span>
                     )}
                   </li>
                 ))}

@@ -52,7 +52,7 @@ export default function SignInPage() {
           <p className="text-sm text-slate-600">
             {t('signIn.alreadySignedInPrefix')}
           </p>
-          <p className="mt-1 text-base font-semibold text-slate-900 break-all">
+          <p className="mt-1 text-base font-semibold text-foreground break-all">
             {session.user.email}
           </p>
           <div className="mt-6 flex flex-col gap-3">
@@ -78,16 +78,16 @@ export default function SignInPage() {
     <ShellWrapper>
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors mb-6 sm:mb-8 min-h-[44px] py-2 -my-2"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-slate-900 transition-colors mb-6 sm:mb-8 min-h-[44px] py-2 -my-2"
       >
         <ArrowLeft className="h-4 w-4" />
         {t('signIn.backHome')}
       </Link>
 
-      <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+      <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
         {t('signIn.title')}
       </h1>
-      <p className="mt-2 text-sm text-slate-500 leading-relaxed">
+      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
         {t('signIn.subtitle')}
       </p>
 
@@ -109,8 +109,8 @@ export default function SignInPage() {
             // can read the prompt — drop it on small viewports. The
             // ``sm:focus:`` and tap targets handle the rest.
             className={cn(
-              'w-full px-4 py-3 sm:py-2.5 rounded-lg border border-slate-300 bg-white',
-              'placeholder:text-slate-400 text-slate-900 text-base sm:text-sm',
+              'w-full px-4 py-3 sm:py-2.5 rounded-lg border border-border bg-white',
+              'placeholder:text-slate-400 text-foreground text-base sm:text-sm',
               // text-base on mobile keeps iOS Safari from zooming when
               // the input focuses (Safari only zooms inputs < 16px).
               'focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary',
@@ -137,7 +137,7 @@ export default function SignInPage() {
         </Button>
       </form>
 
-      <p className="mt-6 text-xs text-slate-400 leading-relaxed">{t('signIn.note')}</p>
+      <p className="mt-6 text-xs text-muted-foreground leading-relaxed">{t('signIn.note')}</p>
     </ShellWrapper>
   )
 }
@@ -166,7 +166,7 @@ function ShellWrapper({ children }: { children: React.ReactNode }) {
             alt="LexHaiti"
             className="h-9 w-9 object-contain"
           />
-          <span className="text-lg font-black tracking-tight text-slate-900">
+          <span className="text-lg font-black tracking-tight text-foreground">
             Lex<span className="text-primary">Haïti</span>
           </span>
         </Link>

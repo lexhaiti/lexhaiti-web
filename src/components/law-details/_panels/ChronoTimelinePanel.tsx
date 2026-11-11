@@ -461,7 +461,7 @@ export function ChronoTimelinePanel({
                     <ChevronRight
                       aria-hidden
                       className={cn(
-                        'w-4 h-4 text-slate-400 transition-transform',
+                        'w-4 h-4 text-muted-foreground transition-transform',
                         yearOpen && 'rotate-90',
                       )}
                     />
@@ -485,7 +485,7 @@ export function ChronoTimelinePanel({
                             <ChevronRight
                               aria-hidden
                               className={cn(
-                                'w-3.5 h-3.5 text-slate-400 transition-transform',
+                                'w-3.5 h-3.5 text-muted-foreground transition-transform',
                                 dateOpen && 'rotate-90',
                               )}
                             />

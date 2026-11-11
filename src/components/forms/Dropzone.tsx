@@ -98,7 +98,7 @@ export function Dropzone({
             <p className="text-sm text-slate-800 font-medium truncate">
               {file!.name}
             </p>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {(file!.size / 1024 / 1024).toFixed(2)} Mo
             </p>
           </div>
@@ -132,10 +132,10 @@ export function Dropzone({
               ? 'border-primary bg-primary/5'
               : error
                 ? 'border-red-300 bg-red-50/40'
-                : 'border-slate-300 bg-slate-50/40 hover:border-slate-400 hover:bg-slate-50',
+                : 'border-border bg-slate-50/40 hover:border-slate-400 hover:bg-slate-50',
           )}
         >
-          <Upload className="w-8 h-8 text-slate-400" />
+          <Upload className="w-8 h-8 text-muted-foreground" />
           {browseLabel ? (
             <p className="text-sm text-slate-600 text-center">
               {prompt}
@@ -148,7 +148,7 @@ export function Dropzone({
               {prompt}
             </p>
           )}
-          <p className="text-[0.6875rem] text-slate-400">{formatsLabel}</p>
+          <p className="text-[0.6875rem] text-muted-foreground">{formatsLabel}</p>
           <input
             id={inputId}
             ref={inputRef}

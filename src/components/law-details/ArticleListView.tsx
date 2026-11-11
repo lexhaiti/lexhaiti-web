@@ -623,7 +623,7 @@ const HeadingChip = memo(function HeadingChip({
       >
         <ChevronDown
           className={cn(
-            'w-3.5 h-3.5 flex-shrink-0 mt-0.5 transition-transform text-slate-400',
+            'w-3.5 h-3.5 flex-shrink-0 mt-0.5 transition-transform text-muted-foreground',
             collapsed && '-rotate-90',
           )}
           aria-hidden
