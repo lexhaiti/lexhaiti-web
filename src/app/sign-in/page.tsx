@@ -110,7 +110,7 @@ export default function SignInPage() {
             // ``sm:focus:`` and tap targets handle the rest.
             className={cn(
               'w-full px-4 py-3 sm:py-2.5 rounded-lg border border-border bg-white',
-              'placeholder:text-slate-400 text-foreground text-base sm:text-sm',
+              'placeholder:text-muted-foreground text-foreground text-base sm:text-sm',
               // text-base on mobile keeps iOS Safari from zooming when
               // the input focuses (Safari only zooms inputs < 16px).
               'focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary',

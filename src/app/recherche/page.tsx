@@ -67,7 +67,7 @@ function SearchBar({
               : 'Chèche yon lwa, yon nimewo CL, yon Moniteur…'
           }
           aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-          className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
+          className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
           style={{ fontSize: '16px' }}
         />
       </div>

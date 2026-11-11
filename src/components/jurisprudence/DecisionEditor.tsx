@@ -1339,7 +1339,7 @@ function ChipInput({
           }
         }}
         onBlur={() => commit(draft)}
-        className="flex-1 min-w-[120px] text-sm bg-transparent outline-none placeholder:text-slate-400"
+        className="flex-1 min-w-[120px] text-sm bg-transparent outline-none placeholder:text-muted-foreground"
       />
     </div>
   )

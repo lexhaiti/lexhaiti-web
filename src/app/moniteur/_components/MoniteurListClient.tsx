@@ -567,9 +567,13 @@ export default function MoniteurListClient() {
             <div className="w-20 h-20 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-8 shadow-sm">
               <Newspaper className="w-10 h-10 text-slate-300 dark:text-slate-600" />
             </div>
-            <h3 className="text-2xl font-bold text-foreground mb-4">
+            {/* h2, not h3. This empty state is the only heading between
+                the page's h1 and the body, so an h3 here left a hole in
+                the outline that a screen reader reads as a missing
+                section. Its size is set by the class, not by the tag. */}
+            <h2 className="text-2xl font-bold text-foreground mb-4">
               {isFr ? 'Bientôt disponible' : 'Byento disponib'}
-            </h3>
+            </h2>
             <p className="text-muted-foreground max-w-md mx-auto mb-10">
               {isFr
                 ? 'La base de données complète du Moniteur est en cours de numérisation. Vous pouvez déjà retrouver les textes principaux dans la section Lois.'

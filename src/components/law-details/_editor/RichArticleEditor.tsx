@@ -364,7 +364,7 @@ export function RichArticleEditor({
           // parse so leading spaces show up while the editor is open.
           'prose prose-slate max-w-none px-4 py-3 outline-none min-h-[8rem]',
           'text-base leading-relaxed text-gray-900 whitespace-pre-wrap',
-          'placeholder:text-slate-400 placeholder:italic',
+          'placeholder:text-muted-foreground placeholder:italic',
           // Make empty ``<p></p>`` paragraphs render with a visible
           // height in the editor — otherwise the blank lines the
           // editor types collapse on screen and look as if the Enter

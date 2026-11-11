@@ -125,7 +125,7 @@ export function EditableHeroField({
   const _inputClassNameDefault = isLight
     ? cn(
         'rounded-md border border-border bg-white',
-        'px-2 py-1 text-foreground placeholder:text-slate-400',
+        'px-2 py-1 text-foreground placeholder:text-muted-foreground',
         'outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/60',
         'disabled:opacity-50',
         'min-w-0 max-w-full',

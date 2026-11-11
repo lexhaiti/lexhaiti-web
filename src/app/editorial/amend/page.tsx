@@ -324,7 +324,7 @@ export default function EditorialAmendPage() {
             onChange={(e) => setJson(e.target.value)}
             placeholder={PLACEHOLDER}
             spellCheck={false}
-            className="w-full min-h-[360px] rounded-lg border border-border bg-muted p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full min-h-[360px] rounded-lg border border-border bg-muted p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
 
           {/* Status legend — small reminder of what target_status maps to */}
@@ -513,7 +513,7 @@ function LawPicker({
             placeholder={
               isFr ? 'Rechercher par titre ou slug…' : 'Chèche pa tit oswa slug…'
             }
-            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
           {loading && (
             <Loader2 className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-600 animate-spin" />

@@ -1088,7 +1088,7 @@ export default function ArticleViewer({
                 }
                 placeholder="Titre (FR) — facultatif"
                 aria-label="Titre français"
-                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-amber-300 focus:border-amber-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 dark:placeholder:text-slate-600 placeholder:font-normal placeholder:italic"
+                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-amber-300 focus:border-amber-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
               />
               <input
                 type="text"
@@ -1100,7 +1100,7 @@ export default function ArticleViewer({
                 }
                 placeholder="Tit (HT) — opsyonèl"
                 aria-label="Tit kreyòl"
-                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-blue-300 focus:border-blue-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 dark:placeholder:text-slate-600 placeholder:font-normal placeholder:italic"
+                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-blue-300 focus:border-blue-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
               />
             </div>
           ) : (
@@ -1124,7 +1124,7 @@ export default function ArticleViewer({
                   ? `Titre (${currentLang.toUpperCase()}) — facultatif`
                   : `Tit (${currentLang.toUpperCase()}) — opsyonèl`
               }
-              className="w-full text-2xl lg:text-3xl font-bold text-gray-900 dark:text-slate-100 mb-3 leading-tight tracking-tight border-0 border-b-2 border-amber-300 focus:border-amber-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 dark:placeholder:text-slate-600 placeholder:font-normal placeholder:italic"
+              className="w-full text-2xl lg:text-3xl font-bold text-gray-900 dark:text-slate-100 mb-3 leading-tight tracking-tight border-0 border-b-2 border-amber-300 focus:border-amber-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
             />
           )
         ) : (

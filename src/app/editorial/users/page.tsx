@@ -294,7 +294,7 @@ export default function AdminUsersPage() {
               placeholder={
                 isFr ? 'Filtrer par email, nom ou rôle…' : 'Filtre pa imèl, non oswa wòl…'
               }
-              className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+              className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             />
             {query && (
               <button
