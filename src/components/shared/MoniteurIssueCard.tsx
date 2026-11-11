@@ -9,10 +9,14 @@ import { formatLongDate } from '@/lib/format/date'
 import { smartIssueNumber } from '@/lib/format/moniteur'
 import { categoryLabel } from '@/lib/legal/labels'
 
-function titleCase(s: string): string {
-  if (!s) return s
-  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase()
-}
+// There used to be a `titleCase()` here, sentence-casing every sommaire
+// entry. The corpus does not need it and never did: the ingested titles
+// are already cased the way the gazette set them — "Arrêté nommant le
+// citoyen Alix Didier Fils-Aimé Premier Ministre", "les Départements de
+// l'Ouest, de l'Artibonite", "(PNPPS)". Lowercasing the tail of the
+// string turned the Prime Minister, three Departments and an acronym
+// into mush on the one surface whose job is to show that the corpus is
+// transcribed faithfully. The source's casing is the authority.
 
 /**
  * Single canonical card for a Moniteur issue. Used on:
@@ -156,9 +160,7 @@ export function MoniteurIssueCard({
                   )}
                   <span className="text-slate-600 dark:text-slate-300">
                     <HighlightText
-                      text={titleCase(
-                        s.title ?? (lang === 'fr' ? 'Sans titre' : 'San tit'),
-                      )}
+                      text={s.title ?? (lang === 'fr' ? 'Sans titre' : 'San tit')}
                       query={query}
                     />
                   </span>

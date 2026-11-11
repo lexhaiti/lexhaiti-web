@@ -61,17 +61,44 @@ export default async function ExplorerSection() {
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               )}
             >
-              <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-8">
-                <span className="sm:w-[15rem] sm:shrink-0 text-base lg:text-lg font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
+              {/* Two shapes, because a phone and a desk want different
+                  rows. Below sm this is a 2x2 grid: title and count
+                  share the first line, and the description gets the
+                  full width of the row beneath them. It used to sit in
+                  a ~157px stub beside the count, where even two lines
+                  held about six words. From sm it unfolds into the
+                  three-track row the list was designed as — title,
+                  description, count — with `order` putting the count
+                  back on the right. Source order is title, count,
+                  description because that is the grid's order; the
+                  flex row reorders, the grid does not. */}
+              <span className="grid min-w-0 flex-1 grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1.5 sm:flex sm:items-center sm:gap-8">
+                <span className="text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:order-1 sm:w-[15rem] sm:shrink-0 lg:text-lg">
                   {t(`home.explorer.cards.${entry.key}.title`)}
                 </span>
-                <span className="flex-1 truncate text-sm leading-6 text-muted-foreground">
+
+                <span className="shrink-0 text-right text-sm font-bold tabular-nums text-foreground transition-colors group-hover:text-primary sm:order-3 sm:w-28">
+                  {entry.count}
+                </span>
+                {/* `truncate` clipped this at every width below 1440px
+                    — 3 of 4 rows at 1440 itself, and 4 of 4 in Kreyòl,
+                    measured. These four sentences are the only place on
+                    the landing page where the Haitian legal taxonomy is
+                    explained, so the reader who most needs them (the one
+                    who does not already know what a décret-loi is) was
+                    the one getting the ellipsis, and worst in the
+                    language least likely to know. Two lines, and the
+                    count column gives back the 48px it was not using. */}
+                {/* No clamp on a phone. Two lines of 247px still cut these at
+                    about 80 of 139 characters, and this sentence is the
+                    only explanation of the taxonomy the landing page
+                    offers — the reader who needs it is the one who does
+                    not already know what a décret-loi is. Four rows grow
+                    by ~70px each on a page that just lost 890. From sm
+                    the three-track row has the width for two lines. */}
+                <span className="col-span-2 text-sm leading-6 text-muted-foreground sm:order-2 sm:line-clamp-2 sm:flex-1">
                   {t(`home.explorer.cards.${entry.key}.description`)}
                 </span>
-              </span>
-
-              <span className="shrink-0 text-right text-sm font-bold tabular-nums text-foreground transition-colors group-hover:text-primary sm:w-40">
-                {entry.count}
               </span>
 
               <ArrowRight

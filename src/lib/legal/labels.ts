@@ -26,6 +26,7 @@ export type CategoryKey =
   | 'circulaire'
   | 'convention'
   | 'ordonnance'
+  | 'resolution'
   | 'communique'
   | 'correspondance'
   | 'promulgation'
@@ -69,6 +70,11 @@ export const CATEGORY_LABELS = {
   circulaire: { fr: 'Circulaire', ht: 'Sirkilè' },
   convention: { fr: 'Convention', ht: 'Konvansyon' },
   ordonnance: { fr: 'Ordonnance', ht: 'Òdonans' },
+  // The backend has emitted `resolution` since the 2024 issues went in
+  // (e.g. "Résolution du 8 novembre 2024"); with no entry here the raw
+  // enum printed itself, lowercase, in a sommaire whose neighbours read
+  // "Décret" and "Arrêté".
+  resolution: { fr: 'Résolution', ht: 'Rezolisyon' },
   communique: { fr: 'Communiqué', ht: 'Kominike' },
   correspondance: { fr: 'Correspondance', ht: 'Korespondans' },
   promulgation: { fr: 'Promulgation', ht: 'Pwomilgasyon' },
@@ -97,6 +103,7 @@ export const CATEGORY_LABELS_PLURAL = {
   circulaire: { fr: 'Circulaires', ht: 'Sirkilè' },
   convention: { fr: 'Conventions', ht: 'Konvansyon' },
   ordonnance: { fr: 'Ordonnances', ht: 'Òdonans' },
+  resolution: { fr: 'Résolutions', ht: 'Rezolisyon' },
   communique: { fr: 'Communiqués', ht: 'Kominike' },
   correspondance: { fr: 'Correspondances', ht: 'Korespondans' },
   promulgation: { fr: 'Promulgations', ht: 'Pwomilgasyon' },
@@ -139,6 +146,7 @@ export const CATEGORY_BADGE_CLASS: Partial<Record<CategoryKey, string>> = {
   circulaire: 'bg-slate-100 text-slate-700',
   convention: 'bg-rose-100 text-rose-800',
   ordonnance: 'bg-cyan-100 text-cyan-800',
+  resolution: 'bg-sky-100 text-sky-800',
   communique: 'bg-orange-100 text-orange-800',
   correspondance: 'bg-yellow-100 text-yellow-800',
   promulgation: 'bg-teal-100 text-teal-800',

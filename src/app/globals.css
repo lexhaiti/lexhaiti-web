@@ -627,5 +627,15 @@ button:focus-visible {
 
     @media (prefers-reduced-motion: reduce) {
         .animate-marquee { animation: none; }
+
+        /* tailwindcss-animate's entrance classes were never covered
+           here. The landing page alone fires five of them, so a reader
+           who has asked the OS for less motion still got five blocks
+           sliding up at them. `animation: none` on `.animate-in` leaves
+           the element at its final state, which is what the class is
+           animating towards anyway, so nothing is hidden. */
+        .animate-in,
+        .fade-in,
+        .slide-in-from-bottom-2 { animation: none; }
     }
 }

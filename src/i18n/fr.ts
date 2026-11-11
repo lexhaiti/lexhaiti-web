@@ -217,6 +217,24 @@ export const fr = {
       seeAll: 'Voir tous les textes',
       lead: 'Le corpus bouge. Voici ce qui a changé.',
       empty: 'Pas de mise à jour récente.',
+      // Failure, not emptiness: "pas de mise à jour récente" reads as
+      // editorial stagnation when it is really a timeout.
+      error: 'La liste des mises à jour est momentanément indisponible.',
+    },
+    understanding: {
+      title: 'Comprendre le droit haïtien',
+      project: 'Le projet',
+      links: {
+        intoForce: 'Comment une loi entre en vigueur',
+        numbering: 'Comment les textes sont numérotés et cités',
+        typesOfText: 'Constitution, lois, décrets : quelles différences',
+        moniteur: 'Ce que publie Le Moniteur',
+        editorial: 'Notre pratique éditoriale et nos délais de mise à jour',
+        abrogated: 'Textes abrogés et versions historiques',
+        about: 'À propos de LexHaïti',
+        support: 'Soutenir le projet',
+        report: 'Signaler une erreur',
+      },
     },
     appelContribution: {
       eyebrow: 'Appel à contribution',
@@ -310,6 +328,13 @@ export const fr = {
       leadSuffix: 'numéros, du 19ᵉ siècle à août 2025.',
       empty:
         "Les numéros du Moniteur seront publiés dès qu'ils auront été ingérés.",
+      // Said only when the request FAILED. An outage used to render the
+      // empty copy above, under a headline reading "0 numéros, du 19ᵉ
+      // siècle à août 2025." — i.e. a timeout on a slow connection told
+      // the reader this institution holds nothing.
+      errorTitle: 'Les numéros ne se chargent pas',
+      error:
+        'La liste est momentanément indisponible. Le journal officiel reste consultable.',
       issuesLabel: 'numéro(s) publié(s)',
     },
     partenaires: {

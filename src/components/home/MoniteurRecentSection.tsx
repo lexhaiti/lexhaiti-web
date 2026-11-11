@@ -24,12 +24,20 @@ export default async function MoniteurRecentSection() {
   // page handles deeper browsing.
   let issues: MoniteurIssueRead[] = []
   let total = 0
+  // `failed` is tracked apart from `total === 0` because the two used to
+  // collapse into one branch, and the collapse was visible: on a timeout
+  // the headline still rendered its count, so the section announced
+  // "0 numéros, du 19ᵉ siècle à août 2025." above an empty state. On the
+  // slow mobile connections much of this audience reads on, that is not
+  // an edge case, and it says the archive is empty rather than that the
+  // request did not arrive.
+  let failed = false
   try {
     const res = await listMoniteurIssues({ only_published: true, limit: 3 })
     issues = res.items
     total = res.total
   } catch {
-    // Soft fail — homepage stays usable even if this section's API is down.
+    failed = true
   }
 
   const hasIssues = issues.length > 0
@@ -43,11 +51,18 @@ export default async function MoniteurRecentSection() {
             editorial copy in i18n. */}
         <SectionHeading
           title={t('home.moniteurRecent.eyebrow')}
-          lead={`${total.toLocaleString(lang === 'ht' ? 'fr-HT' : 'fr-FR')} ${t('home.moniteurRecent.leadSuffix')}`}
+          // The count sentence is the corpus stating its own size, so it
+          // appears only when there is a size to state. A failed request
+          // and a genuine zero both suppress it rather than printing one.
+          lead={
+            !failed && total > 0
+              ? `${total.toLocaleString(lang === 'ht' ? 'fr-HT' : 'fr-FR')} ${t('home.moniteurRecent.leadSuffix')}`
+              : undefined
+          }
           action={
             <Link
               href="/moniteur"
-              className="inline-flex items-center gap-2 py-0.5 text-sm font-bold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="-my-3 inline-flex items-center gap-2 py-3 text-sm font-bold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {t('home.moniteurRecent.cta')}
               <ArrowRight className="h-4 w-4" aria-hidden />
@@ -55,7 +70,26 @@ export default async function MoniteurRecentSection() {
           }
         />
 
-        {!hasIssues ? (
+        {failed ? (
+          // Names the problem and leaves a way out, which the shared
+          // empty state never did: /moniteur is server-rendered from the
+          // same API but a separate request, so it is worth the click.
+          <EmptyState
+            title={t('home.moniteurRecent.errorTitle')}
+            description={t('home.moniteurRecent.error')}
+            density="compact"
+            className="bg-white dark:bg-slate-900"
+            actions={
+              <Link
+                href="/moniteur"
+                className="inline-flex items-center gap-2 text-sm font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {t('home.moniteurRecent.cta')}
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            }
+          />
+        ) : !hasIssues ? (
           <EmptyState
             description={t('home.moniteurRecent.empty')}
             density="compact"

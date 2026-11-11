@@ -211,6 +211,22 @@ export const ht = {
       seeAll: 'Wè tout tèks yo',
       lead: 'Korpis la ap bouje. Men sa ki chanje.',
       empty: 'Pa gen mizajou resan.',
+      error: 'Lis mizajou yo pa disponib pou kounye a.',
+    },
+    understanding: {
+      title: 'Konprann dwa ayisyen an',
+      project: 'Pwojè a',
+      links: {
+        intoForce: 'Kijan yon lwa antre an vigè',
+        numbering: 'Kijan tèks yo nimewote epi site',
+        typesOfText: 'Konstitisyon, lwa, dekrè : ki diferans',
+        moniteur: 'Sa Le Moniteur pibliye',
+        editorial: 'Pratik editoryal nou ak delè mizajou nou yo',
+        abrogated: 'Tèks abwoje ak vèsyon istorik',
+        about: 'Konsènan LexHaïti',
+        support: 'Sipòte pwojè a',
+        report: 'Siyale yon erè',
+      },
     },
     appelContribution: {
       eyebrow: 'Apèl pou kontribisyon',
@@ -299,6 +315,9 @@ export const ht = {
       cta: 'Tout nimewo yo',
       leadSuffix: 'nimewo, depi 19yèm syèk la rive out 2025.',
       empty: 'Nimewo Moniteur yo ap pibliye depi yo enpòte yo.',
+      errorTitle: 'Nimewo yo pa chaje',
+      error:
+        'Lis la pa disponib pou kounye a. Ou ka toujou konsilte jounal ofisyèl la.',
       issuesLabel: 'nimewo pibliye',
     },
     partenaires: {

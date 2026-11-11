@@ -11,11 +11,18 @@
 // of plain links answers that faster than anything shaped like a feature
 // grid.
 //
-// NOTE ON DESTINATIONS: the six entries of the two first columns now
-// resolve to their own explainer under /comprendre. The four under
-// "Plus d'aide" still point at /a-propos or /contact — that part of the
-// content gap is still open, and the hrefs stay honest about it rather
-// than pointing at pages that do not exist.
+// NOTE ON DESTINATIONS: every link here resolves somewhere of its own.
+// The aside used to be the four-entry "Plus d'aide", of which three —
+// the FAQ, the glossary and the citation guide — all pointed at
+// /a-propos. Three distinct promises, one page, and a reader who
+// clicked two of them landed in the same place twice. The glossary does
+// not exist, and the citation guide already does: it is the explainer
+// in column one.
+//
+// So the aside stopped pretending to be a help index and became what
+// its three real destinations are: the project. That also gives the
+// page's last screen somewhere to carry "Soutenir le projet", which
+// used to live in the contribution band below this one.
 
 import Link from 'next/link'
 import { getT } from '@/i18n/server'
@@ -58,19 +65,20 @@ const COLUMN_TWO: Entry[] = [
   },
 ]
 
-const MORE_HELP: Entry[] = [
-  { key: 'faq', href: '/a-propos', fallback: 'Questions fréquentes' },
-  {
-    key: 'glossary',
-    href: '/a-propos',
-    fallback: 'Glossaire des termes juridiques',
-  },
-  { key: 'citing', href: '/a-propos', fallback: 'Guide de citation' },
+const PROJECT: Entry[] = [
+  { key: 'about', href: '/a-propos', fallback: 'À propos de LexHaïti' },
+  { key: 'support', href: '/soutenir', fallback: 'Soutenir le projet' },
   { key: 'report', href: '/contact', fallback: 'Signaler une erreur' },
 ]
 
+// The padding is not decoration. At leading-6 with none, these links
+// were 24 CSS px tall: level with WCAG 2.2 AA's floor and well under
+// the 44 every touch guideline asks for. 10px top and bottom makes
+// the target 44, and because the gap shrinks to match, it leaves MORE
+// white between the lines than the old 16px gap did. Calmer list,
+// bigger targets, same ink.
 const LINK_CLASS =
-  'block text-[15px] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  'block py-2.5 text-[15px] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 export default async function UnderstandingSection() {
   const t = await getT()
@@ -89,15 +97,15 @@ export default async function UnderstandingSection() {
               })}
             </h2>
 
-            <div className="mt-7 grid grid-cols-1 gap-x-12 gap-y-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-4">
+            <div className="mt-5 grid grid-cols-1 gap-x-12 gap-y-1 sm:grid-cols-2">
+              <div className="flex flex-col gap-0.5">
                 {COLUMN_ONE.map((e) => (
                   <Link key={e.key} href={e.href} className={LINK_CLASS}>
                     {label(e)}
                   </Link>
                 ))}
               </div>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-0.5">
                 {COLUMN_TWO.map((e) => (
                   <Link key={e.key} href={e.href} className={LINK_CLASS}>
                     {label(e)}
@@ -110,10 +118,10 @@ export default async function UnderstandingSection() {
           {/* Aside — the grey "more help" column */}
           <aside className="bg-muted px-7 py-9 sm:px-10 sm:py-11 lg:w-[22rem] lg:shrink-0">
             <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
-              {t('home.understanding.moreHelp', { fallback: 'Plus d’aide' })}
+              {t('home.understanding.project', { fallback: 'Le projet' })}
             </h2>
-            <div className="mt-7 flex flex-col gap-4">
-              {MORE_HELP.map((e) => (
+            <div className="mt-5 flex flex-col gap-0.5">
+              {PROJECT.map((e) => (
                 <Link key={e.key} href={e.href} className={LINK_CLASS}>
                   {label(e)}
                 </Link>

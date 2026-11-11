@@ -28,6 +28,10 @@ export default async function ActualitesSection() {
   const lang = t.language
 
   let items: LegalTextListItem[] = []
+  // Same split as the Moniteur band: a failed request said "Pas de mise
+  // à jour récente.", which reads as an editorial team that has stopped
+  // working rather than a request that did not arrive.
+  let failed = false
   try {
     const res = await listTexts({
       limit: 4,
@@ -36,7 +40,7 @@ export default async function ActualitesSection() {
     })
     items = res.items.slice(0, 4)
   } catch {
-    // Soft fail — homepage stays usable even if the API hiccups.
+    failed = true
   }
 
   return (
@@ -51,7 +55,7 @@ export default async function ActualitesSection() {
           action={
             <Link
               href="/lois"
-              className="hidden sm:inline-flex items-center gap-1.5 py-0.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors group"
+              className="group -my-3 hidden items-center gap-1.5 py-3 text-sm font-semibold text-primary transition-colors hover:text-primary/80 sm:inline-flex"
             >
               {t('home.actualites.seeAll')}
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
@@ -62,8 +66,20 @@ export default async function ActualitesSection() {
         {/* A list, not a grid. These are dated records of what changed
             in the corpus — a reader scans them top-to-bottom for a date
             and a title, which is exactly what a ruled list is for. */}
-        {items.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400 italic">{t('home.actualites.empty')}</p>
+        {failed ? (
+          <p className="text-sm text-muted-foreground">
+            {t('home.actualites.error')}{' '}
+            <Link
+              href="/lois"
+              className="font-semibold text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t('home.actualites.seeAll')}
+            </Link>
+          </p>
+        ) : items.length === 0 ? (
+          <p className="text-sm italic text-muted-foreground">
+            {t('home.actualites.empty')}
+          </p>
         ) : (
           <div className="animate-in fade-in slide-in-from-bottom-2 border-t border-border duration-500">
             {items.map((it) => {
@@ -103,7 +119,7 @@ export default async function ActualitesSection() {
         <div className="mt-8 sm:hidden text-center">
           <Link
             href="/lois"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+            className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-semibold text-primary hover:underline"
           >
             {t('home.actualites.seeAll')}
             <ArrowRight className="w-4 h-4" />
