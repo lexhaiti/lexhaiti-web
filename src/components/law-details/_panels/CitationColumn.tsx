@@ -18,7 +18,7 @@ const RELATION_META: Record<
 > = {
   vise: {
     label: { fr: 'vise', ht: 'vize' },
-    cls: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
+    cls: 'bg-muted text-slate-700 dark:text-slate-200',
   },
   modifie: {
     label: { fr: 'modifie', ht: 'modifye' },
@@ -106,7 +106,7 @@ export function CitationColumn({
             <li key={relation}>
               <div className="mb-1.5">
                 <span
-                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.6875rem] font-bold uppercase tracking-wider ${
                     RELATION_META[relation as CitationEntry['relation']].cls
                   }`}
                 >
@@ -128,7 +128,7 @@ export function CitationColumn({
                         {c.target_label}
                       </a>
                     ) : (
-                      <span className="font-medium text-slate-800 dark:text-slate-200">
+                      <span className="font-medium text-foreground">
                         {c.target_label}
                       </span>
                     )}

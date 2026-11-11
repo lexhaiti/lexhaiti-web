@@ -33,7 +33,7 @@ function FieldCard({ icon: Icon, label, children }: FieldCardProps) {
     <div className="rounded-lg border border-slate-200 bg-slate-50/40 p-5 hover:border-slate-300 hover:bg-slate-50/80 transition-colors">
       <div className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3 py-1.5 mb-3">
         <Icon className="w-3.5 h-3.5 text-red-600" />
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">
+        <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-600">
           {label}
         </span>
       </div>
@@ -93,7 +93,7 @@ export default function ProfilePage() {
               <p className="text-sm text-slate-300 truncate">
                 {session.user.email}
               </p>
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider">
                 <ShieldCheck className="w-3 h-3" />
                 {role}
               </div>

@@ -171,7 +171,7 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
       {issues && issues.length > 0 && (
         <div className="overflow-hidden rounded-lg border border-slate-200">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50/70 border-b border-slate-200 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500">
+            <thead className="bg-slate-50/70 border-b border-slate-200 text-left text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500">
               <tr>
                 <th className="px-5 py-3">{t('editorial.moniteur.list.columns.issue')}</th>
                 <th className="px-5 py-3">{t('editorial.moniteur.list.columns.date')}</th>
@@ -201,7 +201,7 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
                       <span
                         className={cn(
                           'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md',
-                          'border text-[11px] font-bold uppercase tracking-wider',
+                          'border text-[0.6875rem] font-bold uppercase tracking-wider',
                           pill.cls,
                         )}
                       >

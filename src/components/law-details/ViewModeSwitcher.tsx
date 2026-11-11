@@ -61,7 +61,7 @@ export function ViewModeSwitcher({
         // row (one control per row pattern); on sm+ it goes back to
         // ``inline-flex`` for the desktop right-cluster's natural
         // width.
-        'flex w-full sm:inline-flex sm:w-auto items-center h-9 rounded-md border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/80 p-1 backdrop-blur-sm shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
+        'flex w-full sm:inline-flex sm:w-auto items-center h-9 rounded-md border border-border bg-white/80 dark:bg-slate-800/80 p-1 backdrop-blur-sm shadow-[0_1px_2px_rgba(15,23,42,0.04)]',
         className,
       )}
     >
@@ -87,7 +87,7 @@ export function ViewModeSwitcher({
               // distributes the row evenly across Tous / Titre /
               // Article. At sm+ they go back to their natural
               // content widths inside the inline-flex pill.
-              'group inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-md px-4 sm:px-3 py-1.5 text-[12px] font-semibold transition-all',
+              'group inline-flex flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-md px-4 sm:px-3 py-1.5 text-[0.75rem] font-semibold transition',
               isActive
                 ? 'bg-primary dark:bg-slate-700 text-white shadow-sm'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100',

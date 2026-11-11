@@ -628,7 +628,7 @@ export function MoniteurIssueEditorPanel({
                     <span
                       key={i.key}
                       className={cn(
-                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-semibold uppercase tracking-wider',
+                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[0.6875rem] font-semibold uppercase tracking-wider',
                         i.cls,
                       )}
                     >
@@ -716,7 +716,7 @@ export function MoniteurIssueEditorPanel({
                     <span
                       className={cn(
                         'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md',
-                        'border text-[11px] font-bold uppercase tracking-wider',
+                        'border text-[0.6875rem] font-bold uppercase tracking-wider',
                         pill.cls,
                       )}
                     >
@@ -725,7 +725,7 @@ export function MoniteurIssueEditorPanel({
                     {c.review_risk && (
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-bold uppercase tracking-wider',
+                          'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[0.6875rem] font-bold uppercase tracking-wider',
                           RISK_BADGE[c.review_risk],
                         )}
                         title={
@@ -745,14 +745,14 @@ export function MoniteurIssueEditorPanel({
                       </span>
                     )}
                     {c.confidence && (
-                      <span className="text-[11px] text-slate-500 tabular-nums">
+                      <span className="text-[0.6875rem] text-slate-500 tabular-nums">
                         {t('editorial.moniteur.review.cardConfidence')}: {Number(c.confidence).toFixed(2)}
                       </span>
                     )}
                     {c.ocr_confidence_score != null && (
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold tabular-nums',
+                          'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[0.6875rem] font-semibold tabular-nums',
                           ocrBadgeCls(Number(c.ocr_confidence_score)),
                         )}
                       >
@@ -761,12 +761,12 @@ export function MoniteurIssueEditorPanel({
                       </span>
                     )}
                     {c.needs_ocr_review && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-400">
+                      <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-amber-700 dark:text-amber-400">
                         <Flag className="w-3 h-3" aria-hidden="true" /> à vérifier
                       </span>
                     )}
                     {c.page_from && (
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[0.6875rem] text-slate-400">
                         {t('editorial.moniteur.review.pages')} {c.page_from}
                         {c.page_to && c.page_to !== c.page_from
                           ? `–${c.page_to}`
@@ -1007,21 +1007,21 @@ export function MoniteurIssueEditorPanel({
 
                 {/* Qualité OCR — machine metrics (read-only) + reviewer
                     annotations. Editor-only surface, so always shown. */}
-                <div className="mt-4 rounded-lg border border-slate-200 dark:border-slate-700 p-3">
+                <div className="mt-4 rounded-lg border border-border p-3">
                   <div className="flex items-center gap-2 mb-2">
                     <ScanLine className="w-4 h-4 text-slate-500" aria-hidden="true" />
                     <span className="text-sm font-medium">Qualité OCR</span>
                     {c.ocr_confidence_score != null ? (
                       <span
                         className={cn(
-                          'ml-auto inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold tabular-nums',
+                          'ml-auto inline-flex items-center px-2 py-0.5 rounded-md border text-[0.6875rem] font-semibold tabular-nums',
                           ocrBadgeCls(Number(c.ocr_confidence_score)),
                         )}
                       >
                         {Math.round(Number(c.ocr_confidence_score) * 100)}%
                       </span>
                     ) : (
-                      <span className="ml-auto text-[11px] text-slate-400">
+                      <span className="ml-auto text-[0.6875rem] text-slate-400">
                         pas d’OCR (texte/transcription)
                       </span>
                     )}
@@ -1033,7 +1033,7 @@ export function MoniteurIssueEditorPanel({
                       forces the high-risk tier + four-eyes. */}
                   {c.critical_flags && c.critical_flags.length > 0 && (
                     <div className="rounded-md border border-red-200 dark:border-red-500/30 bg-red-50/60 dark:bg-red-950/30 px-2.5 py-2 mb-2">
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-300 mb-1">
+                      <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-red-700 dark:text-red-300 mb-1">
                         <Flag className="w-3 h-3" aria-hidden="true" />
                         {lang === 'fr'
                           ? 'À vérifier manuellement'
@@ -1051,7 +1051,7 @@ export function MoniteurIssueEditorPanel({
                           return (
                             <li
                               key={i}
-                              className="text-[12px] text-slate-700 dark:text-slate-300"
+                              className="text-[0.75rem] text-slate-700 dark:text-slate-300"
                             >
                               {field && (
                                 <span className="font-semibold">{field}: </span>
@@ -1076,7 +1076,7 @@ export function MoniteurIssueEditorPanel({
                         className="w-4 h-4 text-indigo-600 dark:text-indigo-300 shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
-                      <p className="text-[13px] text-indigo-900 dark:text-indigo-200 m-0">
+                      <p className="text-[0.8125rem] text-indigo-900 dark:text-indigo-200 m-0">
                         {c.ocr_remark_ai}
                       </p>
                     </div>
@@ -1093,7 +1093,7 @@ export function MoniteurIssueEditorPanel({
                         }
                         rows={2}
                         placeholder="Remarque du relecteur sur la qualité OCR…"
-                        className="w-full text-[13px] rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"
+                        className="w-full text-[0.8125rem] rounded-md border border-border bg-card px-2 py-1.5"
                       />
                       <div className="flex flex-wrap gap-1.5">
                         {OCR_ISSUE_VALUES.map((v) => (
@@ -1102,17 +1102,17 @@ export function MoniteurIssueEditorPanel({
                             type="button"
                             onClick={() => toggleOcrIssue(v)}
                             className={cn(
-                              'text-[11px] px-2 py-0.5 rounded-full border transition-colors',
+                              'text-[0.6875rem] px-2 py-0.5 rounded-full border transition-colors',
                               editingOcr.ocr_issues.includes(v)
                                 ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/50 dark:text-amber-200'
-                                : 'bg-white dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-700',
+                                : 'bg-card text-slate-500 border-border',
                             )}
                           >
                             {OCR_ISSUE_LABEL[v]}
                           </button>
                         ))}
                       </div>
-                      <label className="flex items-center gap-2 text-[13px] text-slate-700 dark:text-slate-300">
+                      <label className="flex items-center gap-2 text-[0.8125rem] text-slate-700 dark:text-slate-300">
                         <input
                           type="checkbox"
                           checked={editingOcr.needs_ocr_review}
@@ -1155,13 +1155,13 @@ export function MoniteurIssueEditorPanel({
                       {(c.ocr_issues ?? []).map((v) => (
                         <span
                           key={v}
-                          className="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200"
+                          className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200"
                         >
                           {OCR_ISSUE_LABEL[v] ?? v}
                         </span>
                       ))}
                       {c.ocr_remark && (
-                        <span className="text-[12px] text-slate-600 dark:text-slate-300 italic">
+                        <span className="text-[0.75rem] text-slate-600 dark:text-slate-300 italic">
                           “{c.ocr_remark}”
                         </span>
                       )}
@@ -1320,7 +1320,7 @@ export function MoniteurIssueEditorPanel({
                     compare text vs source. Auth flows via the same-origin
                     Next proxy → the auth-gated /scan endpoint. */}
                 {scanOpenId === c.id && issue?.file_url && (
-                  <div className="mt-4 rounded-lg border border-slate-300 dark:border-slate-700 overflow-hidden">
+                  <div className="mt-4 rounded-lg border border-border overflow-hidden">
                     <iframe
                       src={`/api/v1/moniteur/issues/${issue.id}/scan#page=${c.page_from ?? 1}`}
                       title={
@@ -1335,7 +1335,7 @@ export function MoniteurIssueEditorPanel({
 
                 {/* Audit trail (Phase 2 step 7) — who vouched / published. */}
                 {(c.reviewed_by_name || c.promoted_by_name) && (
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400 dark:text-slate-500">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.6875rem] text-muted-foreground">
                     {c.reviewed_by_name && (
                       <span className="inline-flex items-center gap-1">
                         <ShieldCheck className="w-3 h-3" aria-hidden="true" />
@@ -1532,17 +1532,17 @@ function TranscriptPreviewPanel({
   return (
     <div className="mt-4 rounded-md border border-slate-200 bg-slate-50/40 p-3">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500">
           {t('editorial.moniteur.review.previewTitle')}
         </p>
         {loading && (
-          <span className="text-[10px] text-slate-400 inline-flex items-center gap-1">
+          <span className="text-[0.6875rem] text-slate-400 inline-flex items-center gap-1">
             <Loader2 className="w-3 h-3 animate-spin" />
             {t('editorial.moniteur.review.previewLoading')}
           </span>
         )}
       </div>
-      <p className="text-[11px] text-slate-500 leading-relaxed mb-3">
+      <p className="text-[0.6875rem] text-slate-500 leading-relaxed mb-3">
         {t('editorial.moniteur.review.previewHint')}
       </p>
       {!preview ||
@@ -1567,7 +1567,7 @@ function TranscriptPreviewPanel({
                     : 'border-slate-200 bg-white text-slate-400',
                 )}
               >
-                <div className="text-[9px] font-bold uppercase tracking-wider">
+                <div className="text-[0.6875rem] font-bold uppercase tracking-wider">
                   {label}
                 </div>
                 <div className="text-base font-bold tabular-nums">
@@ -1584,7 +1584,7 @@ function TranscriptPreviewPanel({
                 : 'border-slate-200 bg-white text-slate-400',
             )}
           >
-            <div className="text-[9px] font-bold uppercase tracking-wider">
+            <div className="text-[0.6875rem] font-bold uppercase tracking-wider">
               {t('editorial.moniteur.review.previewArticles')}
             </div>
             <div className="text-base font-bold tabular-nums">
@@ -1596,13 +1596,13 @@ function TranscriptPreviewPanel({
                   <span
                     key={a.number}
                     title={`${a.body_length} car.`}
-                    className="inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-blue-200 text-[10px] font-mono text-blue-700"
+                    className="inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-blue-200 text-[0.6875rem] font-mono text-blue-700"
                   >
                     {a.number}
                   </span>
                 ))}
                 {preview.articles.length > 12 && (
-                  <span className="text-[10px] text-blue-700">
+                  <span className="text-[0.6875rem] text-blue-700">
                     +{preview.articles.length - 12}
                   </span>
                 )}
@@ -1624,7 +1624,7 @@ function Detail({
 }) {
   return (
     <div className="text-sm">
-      <p className="text-[11px] font-bold uppercase tracking-widest text-primary/65 mb-1">
+      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-primary/65 mb-1">
         {label}
       </p>
       <div className="text-slate-700">{children}</div>

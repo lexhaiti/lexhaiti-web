@@ -25,17 +25,12 @@ interface StandardPageHeaderProps {
 // /a-propos, /contact — would crash at hydration. Removing the prop
 // fixes both the dead code AND the cross-boundary error.
 
-// Keeps the engraved plate out of the band the type occupies: fully
-// transparent to 64%, then ramping in across the right margin.
-// Authored once here so the mask and its -webkit- twin cannot drift
-// apart.
-//
-// The stops are viewport-relative while the text is container-relative,
-// so the two only stay clear of each other because the headline and
-// subtitle below are held to a measure. At 2560 the container ends at
-// 77% and a full-width h1 would have run straight into the plate.
-const MARGIN_MASK =
-  'linear-gradient(to right, transparent 0%, transparent 64%, rgba(0,0,0,0.5) 82%, rgba(0,0,0,1) 100%)'
+// The engraved plate that used to sit in this header's right margin is
+// gone, and with it the MARGIN_MASK that held it clear of the type. It
+// read as a texture rather than as an image — on every sub-page at
+// once, which is where a watermark stops being a signature and becomes
+// a pattern. The band is flat Ground now. The hero still carries the
+// engraving, where it is large enough to be the photograph it is.
 
 export function StandardPageHeader({
   title,
@@ -45,38 +40,11 @@ export function StandardPageHeader({
 }: StandardPageHeaderProps) {
   return (
     <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800 [--ring:0_0%_100%]">
-      {/* The same engraved plate the landing hero carries, inverted for
-          a Ground surface. What stood here before — two 500px
-          `blur-[120px]` colour discs and a 32px rule grid — was
-          decoration with no source in the design: the grid belongs to no
-          part of the brand, and the discs put soft Electric and Drapo
-          Red glows behind text that needs a flat field. The engraving is
-          the one image LexHaïti already owns, so the page headers now
-          read as the hero's darker sibling.
-
-          The plate is masked away from the left half rather than merely
-          dimmed. A flat 12% wash across the whole band measured fine
-          against Ground but put the engraving's lightest passages
-          directly behind the h1, and white-on-engraving is white on
-          nothing. Text keeps an untextured field; the plate reads as a
-          watermark in the margin the type never reaches. Below md the
-          copy runs the full width, so it is dropped entirely. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0 hidden select-none overflow-hidden md:block"
-      >
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-[0.16]"
-          style={{
-            backgroundImage: 'url(/hero-bg.webp)',
-            maskImage: MARGIN_MASK,
-            WebkitMaskImage: MARGIN_MASK,
-          }}
-        />
-        {/* Feathers the plate into the Ground field at the bottom so it
-            has no visible crop edge against the page below. */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-header to-transparent" />
-      </div>
+      {/* Flat Ground. The engraved plate that used to sit in the right
+          margin, and the gradient that feathered its bottom edge, are
+          both gone — see the note above the component. A page header is
+          a label for the page under it, and it does that better with
+          nothing behind the type. */}
 
       {/* Spacer reserving the fixed menu nav's height (h-20). Decoupling
           this from the inner padding lets us use balanced py-* values

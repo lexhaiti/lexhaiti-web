@@ -177,7 +177,7 @@ const CATEGORY_META: Record<
   circulaire: {
     label: 'Circulaire',
     plural: 'Circulaires',
-    badge: 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700',
+    badge: 'bg-muted text-slate-700 dark:text-slate-300 border-border',
     bar: 'bg-slate-400',
     icon: 'text-slate-500',
   },
@@ -212,7 +212,7 @@ const CATEGORY_META: Record<
   promulgation: {
     label: 'Promulgation',
     plural: 'Promulgations',
-    badge: 'bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-200 dark:border-slate-700',
+    badge: 'bg-muted text-gray-600 dark:text-slate-300 border-border',
     bar: 'bg-gray-400',
     icon: 'text-gray-500',
   },
@@ -258,7 +258,7 @@ const CATEGORY_META: Record<
   autre: {
     label: 'Autre',
     plural: 'Autres',
-    badge: 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700',
+    badge: 'bg-muted text-slate-600 dark:text-slate-300 border-border',
     bar: 'bg-slate-400',
     icon: 'text-slate-500',
   },
@@ -326,7 +326,7 @@ function SommaireCard({
       style={{ animationDelay: `${index * 40}ms` }}
       className={cn(
         'animate-in fade-in slide-in-from-bottom-3 duration-500 fill-mode-both',
-        'group rounded-lg border bg-white dark:bg-slate-900 overflow-hidden transition-all duration-300',
+        'group rounded-lg border bg-card overflow-hidden transition duration-300',
         'hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)]',
         'border-slate-200/80 dark:border-slate-800',
       )}
@@ -341,14 +341,14 @@ function SommaireCard({
           {/* Header strip: index + category badge + page range */}
           <div className="flex items-center justify-between gap-3 px-5 sm:px-6 pt-4 pb-2">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="text-[11px] font-mono font-semibold text-slate-300 tabular-nums">
+              <span className="text-[0.6875rem] font-mono font-semibold text-slate-300 tabular-nums">
                 {String(index + 1).padStart(2, '0')}
               </span>
               {meta && (
                 <span
                   className={cn(
                     'inline-flex items-center px-2 py-0.5 rounded border',
-                    'text-[10px] font-bold uppercase tracking-wider',
+                    'text-[0.6875rem] font-bold uppercase tracking-wider',
                     meta.badge,
                   )}
                 >
@@ -358,7 +358,7 @@ function SommaireCard({
             </div>
 
             {candidate.page_from != null && (
-              <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-slate-400 tabular-nums whitespace-nowrap">
+              <span className="hidden sm:inline-flex items-center gap-1 text-[0.6875rem] font-mono text-slate-400 tabular-nums whitespace-nowrap">
                 <BookOpen className="w-3 h-3" />
                 p. {candidate.page_from}
                 {candidate.page_to != null && candidate.page_to !== candidate.page_from
@@ -378,7 +378,7 @@ function SommaireCard({
                     ? `/loi/${candidate.promoted_legal_text_slug}?lang=ht`
                     : `/loi/${candidate.promoted_legal_text_slug}`
                 }
-                className="block text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 hover:text-primary dark:hover:text-primary transition-colors leading-snug"
+                className="block text-base sm:text-lg font-bold text-foreground hover:text-primary dark:hover:text-primary transition-colors leading-snug"
               >
                 {title}
               </Link>
@@ -395,12 +395,12 @@ function SommaireCard({
                 >
                   <ChevronRight className="w-4 h-4 text-slate-400" />
                 </span>
-                <span className="font-bold leading-snug hover:text-primary dark:hover:text-primary transition-colors text-base sm:text-lg text-slate-900 dark:text-slate-100">
+                <span className="font-bold leading-snug hover:text-primary dark:hover:text-primary transition-colors text-base sm:text-lg text-foreground">
                   {title}
                 </span>
               </button>
             ) : (
-              <p className="font-bold leading-snug text-base sm:text-lg text-slate-900 dark:text-slate-100">
+              <p className="font-bold leading-snug text-base sm:text-lg text-foreground">
                 {title}
               </p>
             )}
@@ -414,13 +414,13 @@ function SommaireCard({
                 )}
               >
                 {candidate.detected_date && (
-                  <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
-                    <Calendar className="w-3 h-3 text-slate-400 dark:text-slate-500" />
+                  <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+                    <Calendar className="w-3 h-3 text-muted-foreground" />
                     Promulguée le {formatLongDate(candidate.detected_date)}
                   </span>
                 )}
                 {candidate.detected_number && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px]">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-muted text-slate-600 dark:text-slate-300 font-mono text-[0.6875rem]">
                     N° {candidate.detected_number}
                   </span>
                 )}
@@ -556,14 +556,14 @@ function CompanionRow({
             <span className="inline-flex items-center gap-2 flex-wrap">
               <span
                 className={cn(
-                  'text-[10px] font-bold uppercase tracking-widest',
+                  'text-[0.6875rem] font-bold uppercase tracking-widest',
                   meta?.icon ?? 'text-slate-400',
                 )}
               >
                 {label}
               </span>
               {candidate.detected_number && (
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[10px]">
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-muted text-slate-600 dark:text-slate-300 font-mono text-[0.6875rem]">
                   N° {candidate.detected_number}
                 </span>
               )}
@@ -576,7 +576,7 @@ function CompanionRow({
           </span>
         </span>
         {candidate.page_from != null && (
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400 tabular-nums whitespace-nowrap flex-shrink-0 mt-0.5">
+          <span className="inline-flex items-center gap-1 text-[0.6875rem] font-mono text-slate-400 tabular-nums whitespace-nowrap flex-shrink-0 mt-0.5">
             <BookOpen className="w-3 h-3" />
             p. {candidate.page_from}
             {candidate.page_to != null && candidate.page_to !== candidate.page_from
@@ -807,7 +807,7 @@ export default function MoniteurDetailClient({
     return (
       <div className="min-h-screen bg-white dark:bg-slate-950 flex items-center justify-center">
         <div className="text-center">
-          <p className="text-slate-500 dark:text-slate-400 text-lg">{error ?? 'Erreur de chargement'}</p>
+          <p className="text-muted-foreground text-lg">{error ?? 'Erreur de chargement'}</p>
           <Link href="/moniteur" className="text-primary hover:underline mt-4 inline-block">
             ← Retour au Moniteur
           </Link>
@@ -856,7 +856,7 @@ export default function MoniteurDetailClient({
             {/* "LE MONITEUR" wordmark */}
             <div className="animate-in fade-in duration-500 flex items-center gap-3">
               <Newspaper className="w-4 h-4 text-red-400" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-[0.3em] text-white/60">
                 Le Moniteur · Journal Officiel
               </span>
             </div>
@@ -954,7 +954,7 @@ export default function MoniteurDetailClient({
                     <Download className="w-5 h-5 text-amber-200" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
                       Télécharger
                     </p>
                     <p className="text-white font-bold inline-flex items-center gap-1.5">
@@ -979,7 +979,7 @@ export default function MoniteurDetailClient({
                     }}
                     className="w-[420px] max-w-[calc(100vw-24px)]"
                   >
-                    <div className="bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xl p-4 animate-in fade-in slide-in-from-top-1 duration-150">
+                    <div className="bg-white dark:bg-slate-800 rounded-lg border border-border shadow-2xl p-4 animate-in fade-in slide-in-from-top-1 duration-150">
                       <a
                         href={`/api/v1/moniteur/issues/${issue.id}/export`}
                         download
@@ -991,7 +991,7 @@ export default function MoniteurDetailClient({
                             <span className="text-sm font-semibold text-blue-900 dark:text-blue-100">
                               Édition LexHaïti — PDF
                             </span>
-                            <span className="text-[11px] font-medium text-blue-900 dark:text-blue-100 bg-white dark:bg-slate-800 rounded-full px-2 py-0.5">
+                            <span className="text-[0.6875rem] font-medium text-blue-900 dark:text-blue-100 bg-white dark:bg-slate-800 rounded-full px-2 py-0.5">
                               recommandé
                             </span>
                           </div>
@@ -999,7 +999,7 @@ export default function MoniteurDetailClient({
                             Texte structuré et recherchable
                           </p>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-white bg-blue-600 rounded-lg px-3 py-2 shrink-0">
+                        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-white bg-blue-600 rounded-lg px-3 py-2 shrink-0">
                           <Download className="w-4 h-4" />
                           Télécharger
                         </span>
@@ -1010,34 +1010,34 @@ export default function MoniteurDetailClient({
                           href={`/api/v1/moniteur/issues/${issue.id}/scan`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-3.5 rounded-lg border border-slate-200 dark:border-slate-700 p-3 mt-2.5 hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"
+                          className="flex items-center gap-3.5 rounded-lg border border-border p-3 mt-2.5 hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors"
                         >
-                          <Newspaper className="w-7 h-7 text-slate-500 dark:text-slate-400 shrink-0" />
+                          <Newspaper className="w-7 h-7 text-muted-foreground shrink-0" />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                                 Source officielle — Le Moniteur {numberDisplay}
                               </span>
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-full px-2 py-0.5">
+                              <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-full px-2 py-0.5">
                                 <CircleCheck className="w-3 h-3" />
                                 fait foi
                               </span>
                             </div>
-                            <p className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">
+                            <p className="text-[12.5px] text-muted-foreground mt-0.5">
                               Scan original du journal ·{' '}
                               {formatLongDate(issue.publication_date)} · PDF
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 shrink-0">
+                          <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 shrink-0">
                             <ExternalLink className="w-4 h-4" />
                             Voir le scan
                           </span>
                         </a>
                       )}
 
-                      <div className="flex items-start gap-2 mt-3.5 pt-3 border-t border-slate-200 dark:border-slate-700">
+                      <div className="flex items-start gap-2 mt-3.5 pt-3 border-t border-border">
                         <Info className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
-                        <span className="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        <span className="text-[0.75rem] text-muted-foreground leading-relaxed">
                           Édition numérisée à titre informatif. En cas de
                           divergence, la version officielle du Moniteur fait
                           foi.
@@ -1070,7 +1070,7 @@ export default function MoniteurDetailClient({
                   setView(view === 'editor' ? 'public' : 'editor')
                 }
                 aria-pressed={view === 'editor'}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-400 text-slate-900 text-sm font-bold border border-amber-300 hover:bg-amber-300 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-400 text-slate-900 text-sm font-bold border border-amber-300 hover:bg-amber-300 transition"
               >
                 <Pencil className="w-4 h-4" />
                 {view === 'editor' ? 'Vue publique' : 'Vue éditeur'}
@@ -1093,7 +1093,7 @@ export default function MoniteurDetailClient({
         {/* Category breakdown chips */}
         {sortedCategoryEntries.length > 0 && (
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 mb-10 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mr-2">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mr-2">
               Composition
             </span>
             {sortedCategoryEntries.map(([cat, n]) => {
@@ -1122,7 +1122,7 @@ export default function MoniteurDetailClient({
         {/* Sommaire */}
         <section className="animate-in fade-in slide-in-from-bottom-4 duration-500 delay-75 fill-mode-both">
           <div className="flex items-baseline justify-between mb-6">
-            <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400">
+            <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground">
               Sommaire
             </h2>
           </div>
@@ -1159,10 +1159,10 @@ export default function MoniteurDetailClient({
         </section>
 
         {/* Footer: back-link (left) + report-error (right), under the line */}
-        <div className="mt-16 pt-8 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div className="mt-16 pt-8 border-t border-border flex items-center justify-between gap-4">
           <Link
             href="/moniteur"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary dark:hover:text-primary transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Retour aux numéros du Moniteur
@@ -1227,7 +1227,7 @@ function HeroChip({
         <Icon className="w-5 h-5 text-slate-400" />
       </div>
       <div>
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
           {label}
         </p>
         <p className="text-white font-bold">{value}</p>

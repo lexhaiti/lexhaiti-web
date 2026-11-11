@@ -163,7 +163,7 @@ export function EntryTranslationPanel({
             {isFr ? 'Source de la traduction' : 'Sous tradiksyon an'}
           </h4>
           {hasPointer && (
-            <span className="inline-flex items-center px-1.5 py-px rounded text-[9px] font-bold uppercase tracking-widest bg-emerald-100 text-emerald-700 border border-emerald-200">
+            <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-emerald-100 text-emerald-700 border border-emerald-200">
               {entry.translation_issue_number
                 ? `N° ${entry.translation_issue_number}`
                 : 'HT'}
@@ -198,7 +198,7 @@ export function EntryTranslationPanel({
         <div className="mt-4 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
             <label className="flex flex-col gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400">
                 {isFr ? 'Moniteur HT (compagnon)' : 'Moniteur HT (konpayon)'}
               </span>
               <select
@@ -220,7 +220,7 @@ export function EntryTranslationPanel({
               </select>
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400">
                 {isFr ? 'N° dans le Moniteur HT' : 'Nimewo nan Moniteur HT'}
               </span>
               <input
@@ -232,7 +232,7 @@ export function EntryTranslationPanel({
               />
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400">
                 {isFr ? 'Pages' : 'Paj'}
               </span>
               <div className="flex items-center gap-1.5">
@@ -256,7 +256,7 @@ export function EntryTranslationPanel({
           </div>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400">
               {isFr ? 'Titre en Kreyòl' : 'Tit an Kreyòl'}
             </span>
             <input
@@ -268,7 +268,7 @@ export function EntryTranslationPanel({
           </label>
 
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400">
               {isFr ? 'Résumé en Kreyòl' : 'Rezime an Kreyòl'}
             </span>
             <textarea
@@ -282,7 +282,7 @@ export function EntryTranslationPanel({
           {/* Companion documents — variable-length JSONB list */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400">
                 {isFr ? 'Documents associés' : 'Dokiman ki mache ak li'}
               </span>
               <button

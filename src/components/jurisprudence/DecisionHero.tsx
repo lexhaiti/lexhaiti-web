@@ -74,7 +74,7 @@ export function DecisionHero({ decision }: Props) {
               return (
                 <span
                   key={s.key}
-                  className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90 ring-1 ring-white/10"
+                  className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[0.6875rem] font-semibold text-white/90 ring-1 ring-white/10"
                 >
                   {label}
                 </span>
@@ -98,7 +98,7 @@ export function DecisionHero({ decision }: Props) {
             value={dateStr}
           />
           {decision.parties_anonymized && (
-            <p className="text-[11px] italic text-white/60 max-w-md leading-relaxed">
+            <p className="text-[0.6875rem] italic text-white/60 max-w-md leading-relaxed">
               {t('jurisprudence.anonymized')}
             </p>
           )}
@@ -123,7 +123,7 @@ function MetadataChip({
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
           {label}
         </p>
         <p className="text-white font-bold truncate max-w-[18rem]">{value}</p>

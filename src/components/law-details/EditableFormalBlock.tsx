@@ -74,7 +74,7 @@ const RichArticleEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full min-h-[120px] rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 animate-pulse" />
+      <div className="w-full min-h-[120px] rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/60 animate-pulse" />
     ),
   },
 )
@@ -323,7 +323,7 @@ export function EditableFormalBlock({
           {looksLikeHtml(displayValue) ? (
             <div
               className={cn(
-                'flex-1 text-sm font-semibold italic text-slate-500 dark:text-slate-400 tracking-wide leading-relaxed formal-block-html',
+                'flex-1 text-sm font-semibold italic text-muted-foreground tracking-wide leading-relaxed formal-block-html',
                 align === 'center' ? 'text-center' : 'text-left',
               )}
               dangerouslySetInnerHTML={{ __html: displayValue }}
@@ -331,7 +331,7 @@ export function EditableFormalBlock({
           ) : (
             <p
               className={cn(
-                'flex-1 text-sm font-semibold italic text-slate-500 dark:text-slate-400 tracking-wide whitespace-pre-line leading-relaxed',
+                'flex-1 text-sm font-semibold italic text-muted-foreground tracking-wide whitespace-pre-line leading-relaxed',
                 align === 'center' ? 'text-center' : 'text-left',
               )}
             >
@@ -400,9 +400,9 @@ export function EditableFormalBlock({
   const renderCollapsible = () => (
     <div
       className={cn(
-        'group rounded-lg border bg-white dark:bg-slate-900 transition-all duration-200 overflow-hidden',
+        'group rounded-lg border bg-card transition duration-200 overflow-hidden',
         expanded
-          ? 'border-slate-200 dark:border-slate-700 shadow-sm'
+          ? 'border-border shadow-sm'
           : 'border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm',
       )}
     >
@@ -417,7 +417,7 @@ export function EditableFormalBlock({
           'transition-colors',
           expanded
             ? 'bg-gradient-to-r from-primary/5 via-white to-white dark:from-slate-800/60 dark:via-slate-900 dark:to-slate-900'
-            : 'bg-white dark:bg-slate-900 hover:bg-slate-50/60 dark:hover:bg-slate-800/60',
+            : 'bg-card hover:bg-slate-50/60 dark:hover:bg-slate-800/60',
         )}
       >
         {/* Left accent rail — animates in when expanded. */}
@@ -434,7 +434,7 @@ export function EditableFormalBlock({
             expanded ? 'rotate-0 text-primary' : '-rotate-90',
           )}
         />
-        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-300 flex-shrink-0">
+        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-300 flex-shrink-0">
           {title}
         </span>
         {/* "Pa tradwi" pill — shown when the page is in Kreyòl but
@@ -444,7 +444,7 @@ export function EditableFormalBlock({
         {fallbackToFr && hasContent && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-1.5 py-0.5 flex-shrink-0 cursor-help">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-1.5 py-0.5 flex-shrink-0 cursor-help">
                 {isFr ? 'FR' : 'FR'}
               </span>
             </TooltipTrigger>
@@ -459,12 +459,12 @@ export function EditableFormalBlock({
             and we're not currently expanded. Helps the reader scan the
             page without expanding each block individually. */}
         {!expanded && hasContent && (
-          <span className="text-sm text-slate-500 dark:text-slate-400 italic truncate min-w-0 flex-1">
+          <span className="text-sm text-muted-foreground italic truncate min-w-0 flex-1">
             {snippet}
           </span>
         )}
         {!expanded && !hasContent && hint && (
-          <span className="text-xs text-slate-400 dark:text-slate-500 italic flex-shrink truncate">
+          <span className="text-xs text-muted-foreground italic flex-shrink truncate">
             {hint}
           </span>
         )}
@@ -474,7 +474,7 @@ export function EditableFormalBlock({
             at the in-force text. Otherwise it's the green live-version
             pill. */}
         {showingInitial ? (
-          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5 flex-shrink-0">
+          <span className="flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5 flex-shrink-0">
             <span>v1</span>
             <span className="text-amber-300">·</span>
             <span className="font-medium normal-case tracking-normal text-muted-foreground">
@@ -483,7 +483,7 @@ export function EditableFormalBlock({
           </span>
         ) : (
           currentVersionPill && (
-            <span className="flex items-center gap-1 rounded-md text-[10px] font-bold uppercase tracking-wider text-lavender-foreground bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
+            <span className="flex items-center gap-1 rounded-md text-[0.6875rem] font-bold uppercase tracking-wider text-lavender-foreground bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
               <span>v{currentVersionPill.number}</span>
               {currentVersionPill.from && (
                 <>
@@ -513,7 +513,7 @@ export function EditableFormalBlock({
                   whenever the live version was introduced by an
                   amending law. Matches the article-viewer pattern. */}
               {!editing && !showingInitial && liveVersion?.source_amendment_slug && (
-                <p className="mb-3 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                <p className="mb-3 text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
                   <span>
                     {isFr ? 'Modifié par ' : 'Modifye pa '}
                     <a
@@ -554,7 +554,7 @@ export function EditableFormalBlock({
                       {versions.length > 0 && (
                         <span
                           className={cn(
-                            'text-[10px] font-bold px-1 rounded',
+                            'text-[0.6875rem] font-bold px-1 rounded',
                             versionsExpanded
                               ? 'bg-white/20 text-white'
                               : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
@@ -748,30 +748,30 @@ export function EditableFormalBlock({
 // ── Action-row chip styles ──────────────────────────────────────────────
 
 const actionChipCls = cn(
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px]',
-  'font-semibold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700',
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
+  'font-semibold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-border',
   'hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors',
 )
 const actionChipActiveCls = cn(
   'bg-primary text-white border-primary hover:text-white hover:border-primary',
 )
 const actionChipDisabledCls = cn(
-  'bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-600 border-slate-200 dark:border-slate-800 cursor-not-allowed',
+  'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed',
   'hover:border-slate-200 dark:hover:border-slate-800 hover:text-slate-400 dark:hover:text-slate-600',
 )
 const addVersionChipCls = cn(
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px]',
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
   'font-semibold bg-amber-50 text-amber-800 border border-amber-200',
   'hover:bg-amber-100 hover:border-amber-300 transition-colors',
 )
 const editChipCls = cn(
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px]',
-  'font-semibold bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 border border-slate-200 dark:border-slate-700',
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
+  'font-semibold bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 border border-border',
   'hover:text-primary hover:border-primary dark:hover:text-primary dark:hover:border-primary transition-colors',
 )
 
 const cancelBtnCls = cn(
-  'inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700',
+  'inline-flex items-center gap-1.5 rounded-md border border-border',
   'bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300',
   'hover:border-slate-400 dark:hover:border-slate-600 disabled:opacity-50',
 )
@@ -796,7 +796,7 @@ function BlockVersionsTimeline({
 }) {
   if (versions.length === 0) {
     return (
-      <p className="mt-3 px-5 py-3 text-xs text-slate-500 dark:text-slate-400 italic">
+      <p className="mt-3 px-5 py-3 text-xs text-muted-foreground italic">
         {isFr
           ? "Aucune version enregistrée pour ce bloc."
           : 'Pa gen vèsyon anrejistre pou blòk sa a.'}
@@ -822,7 +822,7 @@ function BlockVersionsTimeline({
           <li key={v.id} className={isLast ? '' : 'pb-3'}>
             <span
               className={cn(
-                'absolute -left-[0.4rem] w-3 h-3 rounded-full border-[2.5px] flex items-center justify-center bg-white dark:bg-slate-900',
+                'absolute -left-[0.4rem] w-3 h-3 rounded-full border-[2.5px] flex items-center justify-center bg-card',
                 isCurrent ? 'border-emerald-500' : 'border-slate-300 dark:border-slate-600',
               )}
             >
@@ -836,8 +836,8 @@ function BlockVersionsTimeline({
             <div className="flex items-baseline gap-3 flex-wrap">
               <span
                 className={cn(
-                  'text-[10px] font-bold uppercase tracking-widest',
-                  isCurrent ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500',
+                  'text-[0.6875rem] font-bold uppercase tracking-widest',
+                  isCurrent ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground',
                 )}
               >
                 v{v.version_number}
@@ -848,12 +848,12 @@ function BlockVersionsTimeline({
                   : isFr ? `Depuis le ${from}` : `Depi ${from}`}
               </span>
               {isCurrent && (
-                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">
                   {isFr ? 'En vigueur' : 'An vigè'}
                 </span>
               )}
               {v.editorial_status === 'draft' && !isCurrent && (
-                <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
                   {isFr ? 'Brouillon' : 'Brouyon'}
                 </span>
               )}

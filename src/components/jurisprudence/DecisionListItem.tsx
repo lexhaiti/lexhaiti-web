@@ -52,8 +52,8 @@ export function DecisionListItem({ decision }: Props) {
     >
       <article
         className={cn(
-          'relative overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900',
-          'transition-all duration-300',
+          'relative overflow-hidden rounded-lg border border-border bg-card',
+          'transition duration-300',
           'hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5',
         )}
       >
@@ -72,22 +72,22 @@ export function DecisionListItem({ decision }: Props) {
                 {court}
               </span>
               {decision.chamber && (
-                <span className="text-slate-500 dark:text-slate-400">· {decision.chamber}</span>
+                <span className="text-muted-foreground">· {decision.chamber}</span>
               )}
               {decision.case_number && (
-                <span className="text-slate-400 dark:text-slate-500">· N° {decision.case_number}</span>
+                <span className="text-muted-foreground">· N° {decision.case_number}</span>
               )}
             </div>
             <time
               dateTime={decision.decision_date}
-              className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums"
+              className="text-xs font-semibold text-muted-foreground tabular-nums"
             >
               {dateStr}
             </time>
           </header>
 
           {/* Title */}
-          <h3 className="mb-3 text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 leading-snug group-hover:text-primary transition-colors line-clamp-2">
+          <h3 className="mb-3 text-base sm:text-lg font-bold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
             {title}
           </h3>
 
@@ -97,7 +97,7 @@ export function DecisionListItem({ decision }: Props) {
               {decision.outcome && (
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider',
+                    'inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider',
                     outcomeBadgeClass(decision.outcome),
                   )}
                 >
@@ -111,14 +111,14 @@ export function DecisionListItem({ decision }: Props) {
                 return (
                   <span
                     key={s.key}
-                    className="inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-300"
+                    className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300"
                   >
                     {label}
                   </span>
                 )
               })}
               {subjects.length > 4 && (
-                <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                <span className="text-[0.6875rem] font-semibold text-muted-foreground">
                   +{subjects.length - 4}
                 </span>
               )}
@@ -127,10 +127,10 @@ export function DecisionListItem({ decision }: Props) {
 
           {/* Footer: stat strip + arrow affordance */}
           <footer className="flex items-end justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-muted-foreground">
               {typeof decision.moyens_count === 'number' && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Gavel className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+                  <Gavel className="h-3.5 w-3.5 text-muted-foreground" />
                   <span className="tabular-nums font-bold text-slate-700 dark:text-slate-200">
                     {decision.moyens_count}
                   </span>{' '}
@@ -139,7 +139,7 @@ export function DecisionListItem({ decision }: Props) {
               )}
               {typeof decision.cited_articles_count === 'number' && (
                 <span className="inline-flex items-center gap-1.5">
-                  <BookText className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500" />
+                  <BookText className="h-3.5 w-3.5 text-muted-foreground" />
                   <span className="tabular-nums font-bold text-slate-700 dark:text-slate-200">
                     {decision.cited_articles_count}
                   </span>{' '}
@@ -151,7 +151,7 @@ export function DecisionListItem({ decision }: Props) {
               aria-hidden
               className={cn(
                 'flex h-9 w-9 items-center justify-center rounded-full bg-primary/5 text-primary',
-                'transition-all duration-200',
+                'transition duration-200',
                 'group-hover:bg-primary group-hover:text-white group-hover:scale-110',
               )}
             >

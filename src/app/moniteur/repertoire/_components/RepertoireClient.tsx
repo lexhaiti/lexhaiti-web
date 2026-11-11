@@ -64,10 +64,10 @@ const PILL_ON = 'bg-slate-900 text-white border-slate-900'
 /** Pill-style trigger for shadcn Select (matches /lois & /moniteur). */
 const PILL_TRIGGER = (active: boolean) =>
   cn(
-    'w-auto rounded-full h-9 text-sm transition-all',
+    'w-auto rounded-full h-9 text-sm transition',
     active
       ? 'bg-primary text-white border-primary hover:bg-primary/90 shadow-sm [&_svg]:text-white/60'
-      : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200',
+      : 'bg-card text-slate-700 border-border hover:border-slate-400 dark:text-slate-200',
   )
 
 const ACTE_TYPES = [
@@ -689,7 +689,7 @@ export default function RepertoireClient() {
                   {isEditor && (
                     <span
                       className={cn(
-                        'rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide',
+                        'rounded-full px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wide',
                         e.editorial_status === 'published'
                           ? 'bg-emerald-100 text-emerald-700'
                           : 'bg-amber-100 text-amber-700',

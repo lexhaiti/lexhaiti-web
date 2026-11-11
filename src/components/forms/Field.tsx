@@ -65,19 +65,19 @@ export function Field({
           />
         )}
         {isLowConfidence && lowConfidenceLabel && (
-          <span className="ml-1 inline-flex items-center gap-1 text-[9px] font-bold normal-case tracking-normal text-amber-700">
+          <span className="ml-1 inline-flex items-center gap-1 text-[0.6875rem] font-bold normal-case tracking-normal text-amber-700">
             ⚠ {lowConfidenceLabel}
           </span>
         )}
       </span>
       {children}
       {hint && (
-        <span className="mt-1 block text-[11px] leading-relaxed text-slate-500">
+        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-slate-500">
           {hint}
         </span>
       )}
       {error && (
-        <span className="mt-1 block text-[11px] leading-relaxed text-red-600">
+        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-red-600">
           {error}
         </span>
       )}

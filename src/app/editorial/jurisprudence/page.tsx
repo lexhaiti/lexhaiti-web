@@ -260,14 +260,14 @@ export default function EditorialJurisprudencePage() {
                   'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
                   active
                     ? 'bg-primary text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700',
+                    : 'bg-muted text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700',
                 )}
               >
                 {t(f.labelKey)}
                 {count > 0 && (
                   <span
                     className={cn(
-                      'rounded-full text-[10px] px-1.5 py-0.5 tabular-nums',
+                      'rounded-full text-[0.6875rem] px-1.5 py-0.5 tabular-nums',
                       active
                         ? 'bg-white/20 text-white'
                         : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300',
@@ -283,7 +283,7 @@ export default function EditorialJurisprudencePage() {
 
         {/* Search */}
         <div className="relative max-w-xl">
-          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
@@ -292,7 +292,7 @@ export default function EditorialJurisprudencePage() {
               setPage(1)
             }}
             placeholder={t('decisionEditor.list.searchPlaceholder')}
-            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
           {query && (
             <button
@@ -301,7 +301,7 @@ export default function EditorialJurisprudencePage() {
                 setQuery('')
                 setPage(1)
               }}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 p-1"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-slate-700 dark:hover:text-slate-200 p-1"
               aria-label="Clear"
             >
               <X className="w-4 h-4" />
@@ -317,21 +317,21 @@ export default function EditorialJurisprudencePage() {
         )}
 
         {items === null && !error && (
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {t('decisionEditor.list.loading')}
           </div>
         )}
 
         {items !== null && items.length === 0 && !error && (
-          <p className="text-sm text-slate-400 dark:text-slate-500 italic px-1">
+          <p className="text-sm text-muted-foreground italic px-1">
             {t('decisionEditor.list.empty')}
           </p>
         )}
 
         {/* Rows */}
         {items && items.length > 0 && (
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="rounded-lg border border-border bg-card overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
             {items.map((d) => {
               const status =
                 (d.editorial_status as EditorialStatus | undefined) ?? 'draft'
@@ -355,7 +355,7 @@ export default function EditorialJurisprudencePage() {
                 >
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider flex-shrink-0',
+                      'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider flex-shrink-0',
                       STATUS_TONE[status],
                     )}
                   >
@@ -371,10 +371,10 @@ export default function EditorialJurisprudencePage() {
                     )}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
+                    <p className="text-sm font-semibold text-foreground truncate">
                       {title}
                     </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    <p className="text-[0.6875rem] text-muted-foreground truncate">
                       {courtLabel} · {dateStr}
                       {d.case_number ? ` · N° ${d.case_number}` : ''}
                     </p>
@@ -422,7 +422,7 @@ export default function EditorialJurisprudencePage() {
         {/* Pagination + total */}
         {items && items.length > 0 && (
           <div className="flex items-center justify-between gap-3 flex-wrap pt-2">
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-muted-foreground">
               {t('decisionEditor.list.total').replace('{n}', String(total))}
             </p>
             {totalPages > 1 && (
@@ -435,7 +435,7 @@ export default function EditorialJurisprudencePage() {
                 >
                   {t('jurisprudence.previous')}
                 </Button>
-                <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                <span className="text-xs text-muted-foreground tabular-nums">
                   {t('jurisprudence.page')} {page} {t('jurisprudence.of')}{' '}
                   {totalPages}
                 </span>
@@ -467,7 +467,7 @@ export default function EditorialJurisprudencePage() {
               <>
                 <br />
                 <br />
-                <span className="font-semibold text-slate-900 dark:text-slate-100 font-mono text-xs">
+                <span className="font-semibold text-foreground font-mono text-xs">
                   {deleteTarget.slug}
                 </span>
               </>

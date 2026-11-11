@@ -107,7 +107,7 @@ export function InlineVersionsDisclosure({
         onClick={toggle}
         aria-expanded={open}
         className={cn(
-          'inline-flex items-center gap-2 rounded-md px-2 py-1 text-[12px] font-semibold transition-colors',
+          'inline-flex items-center gap-2 rounded-md px-2 py-1 text-[0.75rem] font-semibold transition-colors',
           'text-slate-600 hover:text-primary hover:bg-slate-100',
         )}
       >

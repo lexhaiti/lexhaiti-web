@@ -185,11 +185,11 @@ export function TocSidebar({
                 // information-dense and benefits from the extra
                 // horizontal room for nested heading labels.
                 'top-20 bottom-0',
-                'bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800',
+                'bg-card border-r border-border',
                 'shadow-2xl',
               )}
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                 <div className="flex items-center gap-2.5">
                   <div className="p-1.5 bg-red-50 dark:bg-red-950/40 rounded-md">
                     <PanelLeft className="w-4 h-4 text-red-600 dark:text-red-400" />
@@ -210,7 +210,7 @@ export function TocSidebar({
                     title={
                       currentLang === 'fr' ? 'Tout ouvrir' : 'Ouvri tout'
                     }
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-md text-muted-foreground hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                   >
                     <Maximize2 className="w-4 h-4" />
                   </button>
@@ -223,7 +223,7 @@ export function TocSidebar({
                     title={
                       currentLang === 'fr' ? 'Tout fermer' : 'Fèmen tout'
                     }
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-md text-muted-foreground hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                   >
                     <Minimize2 className="w-4 h-4" />
                   </button>
@@ -231,7 +231,7 @@ export function TocSidebar({
                     type="button"
                     onClick={() => setIsSidebarOpen(false)}
                     aria-label={currentLang === 'fr' ? 'Fermer' : 'Fèmen'}
-                    className="inline-flex items-center justify-center w-9 h-9 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-md text-muted-foreground hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -321,7 +321,7 @@ export function TocSidebar({
           'fixed z-40 right-20 sm:right-24',
           'bottom-6 sm:bottom-8',
           'h-12 w-12 lg:h-11 lg:w-11 rounded-full',
-          'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shadow-lg',
+          'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-border shadow-lg',
           'hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2',
           'transition-opacity duration-200',

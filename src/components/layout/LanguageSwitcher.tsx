@@ -115,13 +115,13 @@ export function LanguageSwitcher({
             variant={variant === 'responsive' ? 'ghost' : 'outline'}
             size="sm"
             className={cn(
-              'flex items-center gap-2 transition-all',
+              'flex items-center gap-2 transition',
               // Responsive (header): globe + code on mobile, bare with
               // no pill; the bordered pill returns at sm+ where the
               // full language name shows alongside it.
               variant === 'responsive'
                 ? 'rounded-md text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400 sm:border sm:border-gray-200 sm:bg-white sm:shadow-sm sm:hover:bg-slate-50 sm:hover:border-red-200 dark:sm:bg-slate-900 dark:sm:border-slate-700'
-                : 'rounded-md border-gray-200 bg-white shadow-sm hover:bg-slate-50 hover:border-red-200 dark:bg-slate-900 dark:border-slate-700 dark:hover:bg-slate-800',
+                : 'rounded-md border-border bg-card shadow-sm hover:bg-slate-50 hover:border-red-200 dark:hover:bg-slate-800',
               // Min 44x44 tap target on mobile (Apple/Google a11y guideline);
               // shrink to a tighter pill on sm+ where mouse users dominate.
               'h-11 sm:h-9 min-w-[44px] sm:min-w-0 justify-center sm:justify-start',
@@ -144,7 +144,7 @@ export function LanguageSwitcher({
                 // phone it is the only thing that does — an icon-only
                 // switcher would leave a reader no way to tell what
                 // they are currently reading.
-                <span className="sm:hidden text-[13px] font-bold uppercase tracking-[0.1em] leading-none">
+                <span className="sm:hidden text-[0.8125rem] font-bold uppercase tracking-[0.1em] leading-none">
                   {current.code}
                 </span>
               )}
@@ -214,7 +214,7 @@ export function LanguageSwitcher({
                 // reader, which the tick never did.
                 aria-current={active ? 'true' : undefined}
               >
-                <span className="w-6 text-[13px] font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
+                <span className="w-6 text-[0.8125rem] font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
                   {lang.code}
                 </span>
                 <span

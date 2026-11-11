@@ -369,7 +369,7 @@ export function AddArticleDialog({
               className="font-mono"
               autoFocus
             />
-            <p className="mt-1 text-[11px] text-slate-500 leading-relaxed">
+            <p className="mt-1 text-[0.6875rem] text-slate-500 leading-relaxed">
               {lang === 'fr'
                 ? 'La numérotation des amendements en France et en Haïti utilise le suffixe « -N » ou « bis / ter ». Aucun renumérotage des articles suivants — ils gardent leur numéro.'
                 : 'Nimewotaj amannman an Fransè ak an Ayisyen sèvi ak sifiks « -N » oswa « bis / ter ». Atik ki vini apre yo kenbe nimewo yo.'}
@@ -387,7 +387,7 @@ export function AddArticleDialog({
                   ``9``. */}
           {hasHeadingPicker && (
             <div className="rounded-lg border border-slate-200 bg-slate-50/40 px-3 py-2.5">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">
+              <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500 mb-2">
                 {lang === 'fr' ? 'Où insérer ?' : "Kote pou mete l ?"}
               </p>
               <div className="space-y-2">
@@ -405,7 +405,7 @@ export function AddArticleDialog({
                       <span className="font-semibold text-slate-900">
                         {afterArticleLabel}
                       </span>
-                      <span className="ml-1 text-[11px] text-slate-500">
+                      <span className="ml-1 text-[0.6875rem] text-slate-500">
                         {lang === 'fr'
                           ? '(même section)'
                           : '(menm seksyon an)'}
@@ -469,7 +469,7 @@ export function AddArticleDialog({
                   <p className="text-sm font-semibold text-slate-900 truncate">
                     {picked.title_fr}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[0.6875rem] text-slate-500">
                     {picked.publication_date
                       ? new Date(picked.publication_date).toLocaleDateString(
                           'fr-FR',
@@ -545,7 +545,7 @@ export function AddArticleDialog({
                               <span className="font-semibold text-slate-900 truncate">
                                 {t.title_fr}
                               </span>
-                              <span className="text-[11px] text-slate-500">
+                              <span className="text-[0.6875rem] text-slate-500">
                                 {t.publication_date
                                   ? new Date(
                                       t.publication_date,
@@ -578,7 +578,7 @@ export function AddArticleDialog({
               value={effectiveFrom}
               onChange={(e) => setEffectiveFrom(e.target.value)}
             />
-            <p className="mt-1 text-[11px] text-slate-500 leading-relaxed">
+            <p className="mt-1 text-[0.6875rem] text-slate-500 leading-relaxed">
               {lang === 'fr'
                 ? "Optionnel — par défaut, la date de promulgation/publication du texte modificateur."
                 : "Opsyonèl — pa default, dat pwomilgasyon/piblikasyon tèks modifikatè a."}

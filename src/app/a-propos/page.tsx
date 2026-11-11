@@ -114,14 +114,14 @@ export default async function Page() {
                 className="text-center sm:text-left animate-in fade-in slide-in-from-bottom-2 duration-500"
                 style={{ animationDelay: `${idx * 80}ms` }}
               >
-                <p className="text-5xl lg:text-6xl font-black text-slate-900 dark:text-slate-100 leading-none tabular-nums">
+                <p className="text-5xl lg:text-6xl font-black text-foreground leading-none tabular-nums">
                   {stat.value}
                 </p>
                 <p className="text-sm text-slate-700 dark:text-slate-300 mt-3 font-bold uppercase tracking-wider">
                   {stat.label}
                 </p>
                 {stat.hint && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{stat.hint}</p>
+                  <p className="text-xs text-muted-foreground mt-1">{stat.hint}</p>
                 )}
               </div>
             ))}
@@ -137,7 +137,7 @@ export default async function Page() {
           <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
             {isFr ? 'Engagements' : 'Angajman'}
           </p>
-          <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight">
             {isFr
               ? 'Deux principes qui guident chaque décision technique.'
               : 'De prensip ki gide chak desizyon teknik.'}
@@ -150,10 +150,10 @@ export default async function Page() {
               className="group animate-in fade-in slide-in-from-bottom-2 duration-500"
               style={{ animationDelay: `${idx * 80}ms` }}
             >
-              <div className="mb-5 inline-flex p-3.5 rounded-lg bg-primary/[0.06] border border-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
+              <div className="mb-5 inline-flex p-3.5 rounded-lg bg-primary/[0.06] border border-primary/10 text-primary transition duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
                 <value.icon className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100 leading-tight">
+              <h3 className="text-xl font-bold mb-3 text-foreground leading-tight">
                 {value.title}
               </h3>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -174,7 +174,7 @@ export default async function Page() {
               <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
                 {isFr ? 'Le corpus' : 'Kòpis la'}
               </p>
-              <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight mb-5">
+              <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
                 {isFr
                   ? 'Du premier acte fondateur aux lois en vigueur.'
                   : 'Depi premye akt fondatè a jiska lwa ki an vigè yo.'}
@@ -218,16 +218,16 @@ export default async function Page() {
               ].map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5"
+                  className="flex items-start gap-4 rounded-lg border border-border bg-card p-5"
                 >
                   <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/[0.06] border border-primary/10 text-primary">
                     <item.icon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">
+                    <p className="text-sm font-bold text-foreground leading-tight">
                       {isFr ? item.fr : item.ht}
                     </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       {isFr ? item.hint_fr : item.hint_ht}
                     </p>
                   </div>
@@ -247,7 +247,7 @@ export default async function Page() {
           <Users className="w-3.5 h-3.5" />
           {isFr ? 'Gouvernance' : 'Gouvènans'}
         </p>
-        <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight mb-5">
+        <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
           {isFr
             ? "Une association au service de l'accès au droit."
             : 'Yon asosiyasyon pou ouvri aksè dwa.'}

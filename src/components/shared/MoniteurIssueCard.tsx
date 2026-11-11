@@ -82,6 +82,11 @@ export function MoniteurIssueCard({
         // carries the edge and the hover lifts the border, not the box.
         'group flex flex-col rounded-md border border-border bg-card',
         'hover:border-primary/40',
+        // This card had no focus style at all — the only link on the
+        // landing page falling back to the user agent's outline while
+        // everything around it used the project's ring. On the
+        // /moniteur grid that was every card on the page.
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
         'transition-colors duration-200 overflow-hidden h-full',
         className,
       )}
@@ -96,7 +101,7 @@ export function MoniteurIssueCard({
       >
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-national dark:text-national-ondark mb-0.5">
+            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-national dark:text-national-ondark mb-0.5">
               Le Moniteur
             </p>
             <p
@@ -114,7 +119,9 @@ export function MoniteurIssueCard({
               </span>
               {issue.edition_label && (
                 <>
-                  <span aria-hidden className="text-muted-foreground/70">·</span>
+                  <span aria-hidden className="text-muted-foreground/70">
+                    ·
+                  </span>
                   <span>
                     <HighlightText text={issue.edition_label} query={query} />
                   </span>
@@ -123,7 +130,7 @@ export function MoniteurIssueCard({
             </div>
           </div>
           <div className="p-2 bg-white/10 group-hover:bg-white/20 transition-colors flex-shrink-0">
-            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition" />
           </div>
         </div>
       </div>
@@ -132,35 +139,31 @@ export function MoniteurIssueCard({
           Always renders so the card height stays consistent across the
           grid even when an issue has zero entries. */}
       <div
-        className={cn(
-          'flex-1 min-h-0',
-          isCompact ? 'px-5 py-3' : 'px-6 py-4',
-        )}
+        className={cn('flex-1 min-h-0', isCompact ? 'px-5 py-3' : 'px-6 py-4')}
       >
-        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-2">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-2">
           {lang === 'fr' ? 'Sommaire' : 'Somè'}
         </p>
         {visible.length > 0 ? (
           <ul className="space-y-1.5">
             {visible.map((s, idx) => (
-              <li
-                key={idx}
-                className="text-sm leading-snug"
-              >
+              <li key={idx} className="text-sm leading-snug">
                 <span className="line-clamp-2">
                   {s.category && (
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-[11px] uppercase tracking-wide mr-1">
+                    <span className="font-bold text-foreground text-[0.6875rem] uppercase tracking-wide mr-1">
                       {categoryLabel(s.category, lang)}
                     </span>
                   )}
                   {s.number && (
-                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mr-1">
+                    <span className="font-mono text-[0.6875rem] text-muted-foreground mr-1">
                       N° <HighlightText text={s.number} query={query} />
                     </span>
                   )}
                   <span className="text-slate-600 dark:text-slate-300">
                     <HighlightText
-                      text={s.title ?? (lang === 'fr' ? 'Sans titre' : 'San tit')}
+                      text={
+                        s.title ?? (lang === 'fr' ? 'Sans titre' : 'San tit')
+                      }
                       query={query}
                     />
                   </span>
@@ -168,7 +171,7 @@ export function MoniteurIssueCard({
               </li>
             ))}
             {overflow > 0 && (
-              <li className="text-xs italic text-slate-400 dark:text-slate-500 pl-3">
+              <li className="text-xs italic text-muted-foreground pl-3">
                 {lang === 'fr'
                   ? `+ ${overflow} de plus…`
                   : `+ ${overflow} ankò…`}
@@ -176,7 +179,7 @@ export function MoniteurIssueCard({
             )}
           </ul>
         ) : (
-          <p className="text-xs italic text-slate-400 dark:text-slate-500">
+          <p className="text-xs italic text-muted-foreground">
             {lang === 'fr' ? 'Sommaire non indexé.' : 'Somè pa endekse.'}
           </p>
         )}
@@ -186,7 +189,7 @@ export function MoniteurIssueCard({
           all cards in the grid line up regardless of sommaire length. */}
       <div
         className={cn(
-          'border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 mt-auto flex items-center gap-5 text-xs text-slate-500 dark:text-slate-400',
+          'border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 mt-auto flex items-center gap-5 text-xs text-muted-foreground',
           isCompact ? 'px-5 py-2.5' : 'px-6 py-3',
         )}
       >
@@ -195,8 +198,12 @@ export function MoniteurIssueCard({
             <FileText className="w-3.5 h-3.5" />
             {sommaire.length}{' '}
             {sommaire.length === 1
-              ? lang === 'fr' ? 'texte' : 'tèks'
-              : lang === 'fr' ? 'textes' : 'tèks'}
+              ? lang === 'fr'
+                ? 'texte'
+                : 'tèks'
+              : lang === 'fr'
+                ? 'textes'
+                : 'tèks'}
           </span>
         )}
         {issue.page_count && (

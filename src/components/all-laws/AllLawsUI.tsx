@@ -237,7 +237,7 @@ export function AllLawsUI({
               e.preventDefault()
               onSearch?.()
             }}
-            className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-white dark:bg-slate-900 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow"
+            className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-card shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow"
           >
             <div className="relative flex-1 min-w-0">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
@@ -254,14 +254,14 @@ export function AllLawsUI({
                 aria-label={
                   lang === 'fr' ? 'Rechercher un texte' : 'Chèche yon tèks'
                 }
-                className="w-full h-14 pl-11 pr-4 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
+                className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
                 style={{ fontSize: '16px' }}
               />
             </div>
             <button
               type="submit"
               aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-white dark:bg-slate-800 text-header dark:text-white text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.99] transition-all"
+              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-white dark:bg-slate-800 text-header dark:text-white text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.99] transition"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">
@@ -356,10 +356,10 @@ export function AllLawsUI({
             instead of competing with filter chrome for horizontal space. */}
         {!isLoading && laws.length > 0 && (
           <div className="mb-6 flex items-baseline gap-2 text-sm">
-            <span className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+            <span className="text-base font-bold text-foreground tabular-nums">
               {typeof total === 'number' ? total : laws.length}
             </span>
-            <span className="text-slate-500 dark:text-slate-400">
+            <span className="text-muted-foreground">
               {(typeof total === 'number' ? total : laws.length) === 1
                 ? lang === 'fr' ? 'texte trouvé' : 'tèks jwenn'
                 : lang === 'fr' ? 'textes trouvés' : 'tèks jwenn'}
@@ -474,7 +474,7 @@ export function AllLawsUI({
                         })
                         onThemesChange?.([])
                       }}
-                      className="inline-flex items-center gap-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition-all active:scale-[0.99]"
+                      className="inline-flex items-center gap-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition active:scale-[0.99]"
                     >
                       {lang === 'fr'
                         ? 'Réinitialiser les filtres'

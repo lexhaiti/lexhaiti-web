@@ -25,7 +25,7 @@ export default function PreambleViewer({
 }: PreambleViewerProps) {
   if (!text) {
     return (
-      <div className="animate-in fade-in duration-500 bg-white dark:bg-slate-900 rounded-lg border border-gray-100 dark:border-slate-800 p-12 text-center">
+      <div className="animate-in fade-in duration-500 bg-card rounded-lg border border-gray-100 dark:border-slate-800 p-12 text-center">
         <FileText className="w-16 h-16 mx-auto text-gray-200 dark:text-slate-700 mb-4" />
         <h3 className="text-lg font-semibold text-gray-400 dark:text-slate-500">
           {currentLang === 'fr'
@@ -48,7 +48,7 @@ export default function PreambleViewer({
   const readingTime = Math.max(1, Math.ceil(wordCount / 220))
 
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 bg-white dark:bg-slate-900 rounded-lg border border-gray-100 dark:border-slate-800 shadow-xl overflow-hidden">
+    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 bg-card rounded-lg border border-gray-100 dark:border-slate-800 shadow-xl overflow-hidden">
       <div className="border-b border-gray-100 dark:border-slate-800 p-6 lg:p-8 bg-gradient-to-r from-gray-50/50 to-white dark:from-slate-800/50 dark:to-slate-900">
         <h2 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-slate-100 mb-3 leading-tight tracking-tight">
           {title}

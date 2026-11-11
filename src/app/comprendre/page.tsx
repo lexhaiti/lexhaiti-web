@@ -49,7 +49,7 @@ export default async function Page() {
               >
                 <span
                   aria-hidden
-                  className="shrink-0 text-[11px] font-bold tabular-nums tracking-widest text-muted-foreground"
+                  className="shrink-0 text-[0.6875rem] font-bold tabular-nums tracking-widest text-muted-foreground"
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -63,7 +63,7 @@ export default async function Page() {
                 </span>
                 <ArrowRight
                   aria-hidden
-                  className="mt-1 hidden h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary sm:block"
+                  className="mt-1 hidden h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary sm:block"
                 />
               </Link>
             </li>

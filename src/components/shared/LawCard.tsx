@@ -88,7 +88,7 @@ function badgeClass(tone: 'success' | 'warning' | 'danger' | 'neutral') {
     case 'danger':
       return 'bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/30'
     default:
-      return 'bg-gray-50 text-gray-600 border-gray-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+      return 'bg-muted text-gray-600 border-border dark:text-slate-300'
   }
 }
 
@@ -151,7 +151,7 @@ export function LawCard(props: Props) {
         <div
           style={activeStyle}
           className={cn(
-            'relative overflow-hidden rounded-lg bg-white dark:bg-slate-900 transition-all duration-300',
+            'relative overflow-hidden rounded-lg bg-card transition duration-300',
             'border border-gray-100 dark:border-slate-800 hover:border-[var(--card-theme-medium)]',
             'shadow-sm hover:shadow-md hover:shadow-[var(--card-theme-light)]',
             'hover:-translate-y-0.5',
@@ -167,7 +167,7 @@ export function LawCard(props: Props) {
                 <div
                   className={cn(
                     'relative flex h-10 w-10 items-center justify-center rounded-full',
-                    'border border-white/60 shadow-sm transition-all duration-500 backdrop-blur-md',
+                    'border border-white/60 shadow-sm transition duration-500 backdrop-blur-md',
                     'group-hover:scale-105 group-hover:rotate-3',
                     'bg-[var(--card-theme-light)]',
                   )}
@@ -249,7 +249,7 @@ export function LawCard(props: Props) {
                       className={cn(
                         'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border',
                         badgeClass(tone),
-                        'transition-all duration-300 group-hover:shadow-sm',
+                        'transition duration-300 group-hover:shadow-sm',
                       )}
                     >
                       {StatusIcon && <StatusIcon className="h-3.5 w-3.5" />}
@@ -284,7 +284,7 @@ export function LawCard(props: Props) {
                   {/* Action affordance — scales + tints on group hover. */}
                   <div
                     className={cn(
-                      'relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 border',
+                      'relative flex h-10 w-10 items-center justify-center rounded-full transition duration-300 border',
                       'group-hover:scale-110 group-hover:rotate-[5deg] group-hover:bg-[var(--card-theme-strong)]',
                     )}
                     style={{
@@ -317,7 +317,7 @@ export function LawCard(props: Props) {
       <div
         style={activeStyle}
         className={cn(
-          'relative flex h-full flex-col justify-between overflow-hidden rounded-lg bg-white dark:bg-slate-900 transition-all duration-500',
+          'relative flex h-full flex-col justify-between overflow-hidden rounded-lg bg-card transition duration-500',
           'border border-gray-100 dark:border-slate-800 hover:border-[var(--card-theme-medium)]',
           'shadow-sm hover:shadow-xl hover:shadow-[var(--card-theme-light)]',
           'hover:-translate-y-1',
@@ -341,7 +341,7 @@ export function LawCard(props: Props) {
 
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider border',
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider border',
                 badgeClass(tone),
                 badgeVariant === 'outline' && 'bg-transparent shadow-none',
               )}
@@ -360,7 +360,7 @@ export function LawCard(props: Props) {
             </h3>
 
             {subtitle && (
-              <div className="mb-4 inline-block rounded-full bg-gray-50 dark:bg-slate-800 px-3 py-1 text-xs font-medium text-gray-500 dark:text-slate-400 border border-gray-100 dark:border-slate-700">
+              <div className="mb-4 inline-block rounded-full bg-muted px-3 py-1 text-xs font-medium text-gray-500 dark:text-slate-400 border border-gray-100 dark:border-slate-700">
                 {subtitle}
               </div>
             )}
@@ -381,7 +381,7 @@ export function LawCard(props: Props) {
                   return (
                     <div
                       key={si}
-                      className="text-[11px] px-2 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-md italic text-gray-600 dark:text-slate-300 line-clamp-2"
+                      className="text-[0.6875rem] px-2 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-md italic text-gray-600 dark:text-slate-300 line-clamp-2"
                     >
                       &quot;
                       <HighlightText
@@ -403,7 +403,7 @@ export function LawCard(props: Props) {
                   <div key={i} className="flex flex-col">
                     {/* ANNÉE / TYPE / STATUT name the value under them, so they are
     content, not decoration. At gray-400 they measured 2.6:1. */}
-                  <span className="text-[10px] uppercase text-gray-500 dark:text-slate-400 font-semibold tracking-wide leading-tight">
+                  <span className="text-[0.6875rem] uppercase text-gray-500 dark:text-slate-400 font-semibold tracking-wide leading-tight">
                       {stat.label}
                     </span>
                     <span className="text-sm font-bold text-gray-700 dark:text-slate-200 leading-tight font-mono">
@@ -415,7 +415,7 @@ export function LawCard(props: Props) {
 
               <div
                 className={cn(
-                  'relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 border',
+                  'relative flex h-10 w-10 items-center justify-center rounded-full transition duration-300 border',
                   'group-hover:scale-110 group-hover:rotate-[5deg] group-hover:bg-[var(--card-theme-strong)]',
                 )}
                 style={{

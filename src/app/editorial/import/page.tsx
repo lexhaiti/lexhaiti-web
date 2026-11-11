@@ -122,7 +122,7 @@ export default function EditorialImportPage() {
           <div className="mt-10 flex justify-end">
             <Link
               href="/editorial/moniteur"
-              className="group inline-flex items-center gap-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-primary/40 hover:text-primary transition-colors"
+              className="group inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-primary/40 hover:text-primary transition-colors"
             >
               <LayoutDashboard className="w-4 h-4" />
               {t('editorial.import.chooser.moniteurDashboard')}
@@ -155,10 +155,10 @@ function ChooserButton({
       aria-pressed={active}
       className={cn(
         'group flex items-start gap-4 rounded-lg border p-5 lg:p-6 text-left',
-        'transition-all duration-200',
+        'transition duration-200',
         active
           ? 'border-primary bg-primary/[0.04] dark:bg-primary/[0.12] shadow-sm'
-          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm',
+          : 'border-border bg-card hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm',
       )}
     >
       <div

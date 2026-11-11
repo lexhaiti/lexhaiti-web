@@ -89,7 +89,7 @@ const STATUS_META: Record<
     pill: 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300',
     dotBorder: 'border-slate-400 dark:border-slate-500',
     dotCenter: 'bg-slate-400 dark:bg-slate-500',
-    versionText: 'text-slate-500 dark:text-slate-400',
+    versionText: 'text-muted-foreground',
   },
 }
 
@@ -134,7 +134,7 @@ export function VersionsPanel({
 
   return (
     <div className="pt-6">
-      <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
+      <p className="text-xs text-muted-foreground mb-5">
         {isFr
           ? 'Historique des versions de cet article — du plus récent au plus ancien.'
           : 'Istwa vèsyon atik sa a — pi resan an pi vye.'}
@@ -189,7 +189,7 @@ export function VersionsPanel({
             // newer one's date). Fall back to plain "En vigueur" so
             // we don't render a misleading green "depuis le" pill.
             pillLabel = isFr ? 'En vigueur' : 'An vigè'
-            pillCls = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+            pillCls = 'bg-muted text-slate-700 dark:text-slate-300 border-border'
           } else {
             pillLabel = isFr ? meta.label.fr : meta.label.ht
             pillCls = meta.pill
@@ -211,12 +211,12 @@ export function VersionsPanel({
 
               <div className="flex items-baseline gap-3 flex-wrap mb-1">
                 <span
-                  className={`text-[11px] font-bold uppercase tracking-widest ${meta.versionText}`}
+                  className={`text-[0.6875rem] font-bold uppercase tracking-widest ${meta.versionText}`}
                 >
                   v{v.version}
                 </span>
                 <span
-                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${pillCls}`}
+                  className={`text-[0.6875rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${pillCls}`}
                 >
                   {pillLabel}
                 </span>
@@ -239,7 +239,7 @@ export function VersionsPanel({
               </div>
 
               {v.amended_by && (
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-muted-foreground">
                   {isFr ? 'Modifié par' : 'Modifye pa'}{' '}
                   <a
                     href={v.href ?? '#'}
@@ -276,7 +276,7 @@ export function VersionsPanel({
           pendingDelete ? (
             <span>
               {isFr ? 'La version ' : 'Vèsyon '}
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
+              <span className="font-semibold text-foreground">
                 v{pendingDelete.version}
               </span>{' '}
               {isFr

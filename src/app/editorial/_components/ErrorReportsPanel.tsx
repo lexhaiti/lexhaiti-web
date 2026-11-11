@@ -43,21 +43,21 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
     <section className="space-y-3">
       <header className="flex items-center gap-2">
         <Flag className="w-4 h-4 text-red-500" />
-        <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+        <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
           {isFr ? 'Signalements de lecteurs' : 'Siyalman lektè'}
         </h2>
-        <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 text-[11px] font-bold">
+        <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 text-[0.6875rem] font-bold">
           {reports.length}
         </span>
       </header>
-      <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+      <div className="rounded-lg border border-border bg-card overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
         {reports.map((r) => (
           <div key={r.id} className="px-4 py-3 flex items-start gap-3">
             <div className="flex-1 min-w-0">
               <p className="text-sm text-slate-700 dark:text-slate-200">
                 {r.message}
               </p>
-              <p className="mt-0.5 text-[11px] text-slate-400 truncate">
+              <p className="mt-0.5 text-[0.6875rem] text-slate-400 truncate">
                 {r.target_type}
                 {r.location ? ` · ${r.location}` : ''}
                 {r.reporter_email ? ` · ${r.reporter_email}` : ''}

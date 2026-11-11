@@ -235,7 +235,7 @@ export default function JurisprudenceListClient() {
             element would be invasive. Instead we drop an eyebrow line into
             the children slot below the title; the visual hierarchy still
             works because the StandardPageHeader's subtitle sits between. */}
-        <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-white dark:bg-slate-900 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow">
+        <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-card shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow">
           <div className="relative flex-1 min-w-0">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
             <input
@@ -244,14 +244,14 @@ export default function JurisprudenceListClient() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('jurisprudence.searchPlaceholder')}
               aria-label={t('jurisprudence.searchPlaceholder')}
-              className="w-full h-14 pl-11 pr-4 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
+              className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
               style={{ fontSize: '16px' }}
             />
           </div>
           <button
             type="button"
             aria-label={t('jurisprudence.searchButton')}
-            className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition-all"
+            className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition"
           >
             <Search className="w-4 h-4" aria-hidden />
             <span className="hidden sm:inline">
@@ -267,7 +267,7 @@ export default function JurisprudenceListClient() {
             surface them on the same public surface they edit on. */}
         {isEditor && (
           <div className="mb-4 flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-700">
+            <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-widest text-amber-700">
               <ShieldCheck className="h-3.5 w-3.5" />
               {isFr ? 'Vue éditeur' : 'Vi editè'}
             </span>
@@ -282,7 +282,7 @@ export default function JurisprudenceListClient() {
                     'inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
                     active
                       ? 'bg-primary dark:bg-slate-700 text-white'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700',
+                      : 'bg-muted text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700',
                   )}
                 >
                   {t(f.labelKey)}
@@ -293,8 +293,8 @@ export default function JurisprudenceListClient() {
         )}
 
         {/* Filter bar */}
-        <div className="mb-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 p-4">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-3">
+        <div className="mb-8 rounded-lg border border-border bg-slate-50/40 dark:bg-slate-900/40 p-4">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
             <Filter className="h-3.5 w-3.5" />
             {t('jurisprudence.filtersLabel')}
           </div>
@@ -343,7 +343,7 @@ export default function JurisprudenceListClient() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-border bg-card px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 {t('jurisprudence.reset')}
@@ -354,8 +354,8 @@ export default function JurisprudenceListClient() {
 
         {/* Results count */}
         {!loading && !error && total > 0 && (
-          <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">
-            <span className="font-bold tabular-nums text-slate-900 dark:text-slate-100">{total}</span>{' '}
+          <p className="mb-6 text-sm text-muted-foreground">
+            <span className="font-bold tabular-nums text-foreground">{total}</span>{' '}
             {t('jurisprudence.resultsCount')}
           </p>
         )}
@@ -396,7 +396,7 @@ export default function JurisprudenceListClient() {
                     {showBadge && (
                       <span
                         className={cn(
-                          'absolute -top-2 left-4 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider shadow-sm',
+                          'absolute -top-2 left-4 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider shadow-sm',
                           EDITOR_STATUS_TONE[status],
                         )}
                       >
@@ -425,17 +425,17 @@ export default function JurisprudenceListClient() {
                   disabled={page === 1}
                   onClick={() => handlePageChange(Math.max(1, page - 1))}
                   className={cn(
-                    'rounded-full border-slate-200 dark:border-slate-700 px-5 h-10 font-semibold',
+                    'rounded-full border-border px-5 h-10 font-semibold',
                     page === 1 && 'opacity-50',
                   )}
                 >
                   ← {t('jurisprudence.previous')}
                 </Button>
-                <p className="text-sm text-slate-500 dark:text-slate-400 tabular-nums">
+                <p className="text-sm text-muted-foreground tabular-nums">
                   {t('jurisprudence.page')}{' '}
-                  <span className="font-bold text-slate-900 dark:text-slate-100">{page}</span>{' '}
+                  <span className="font-bold text-foreground">{page}</span>{' '}
                   {t('jurisprudence.of')}{' '}
-                  <span className="font-bold text-slate-900 dark:text-slate-100">{totalPages}</span>
+                  <span className="font-bold text-foreground">{totalPages}</span>
                 </p>
                 <Button
                   variant="outline"
@@ -444,7 +444,7 @@ export default function JurisprudenceListClient() {
                     handlePageChange(Math.min(totalPages, page + 1))
                   }
                   className={cn(
-                    'rounded-full border-slate-200 dark:border-slate-700 px-5 h-10 font-semibold',
+                    'rounded-full border-border px-5 h-10 font-semibold',
                     page >= totalPages && 'opacity-50',
                   )}
                 >
@@ -461,7 +461,7 @@ export default function JurisprudenceListClient() {
             actions={
               <Button
                 variant="outline"
-                className="border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 hover:border-primary hover:text-primary px-6 h-11 font-bold transition-all"
+                className="border-border hover:bg-white dark:hover:bg-slate-800 hover:border-primary hover:text-primary px-6 h-11 font-bold transition"
                 onClick={() => (window.location.href = '/lois')}
               >
                 {isFr
@@ -493,14 +493,14 @@ interface FilterSelectProps {
  */
 function FilterSelect({ label, value, onChange, options }: FilterSelectProps) {
   return (
-    <label className="flex flex-shrink-0 items-center gap-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5">
-      <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+    <label className="flex flex-shrink-0 items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5">
+      <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
         {label}
       </span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="bg-transparent text-sm font-semibold text-slate-800 dark:text-slate-200 outline-none cursor-pointer pr-1"
+        className="bg-transparent text-sm font-semibold text-foreground outline-none cursor-pointer pr-1"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

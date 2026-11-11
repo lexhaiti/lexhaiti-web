@@ -113,7 +113,7 @@ export function DecisionTOC({ entries }: Props) {
                 {typeof entry.count === 'number' && entry.count > 0 && (
                   <span
                     className={cn(
-                      'flex-shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums',
+                      'flex-shrink-0 rounded-full px-1.5 py-0.5 text-[0.6875rem] font-bold tabular-nums',
                       isActive
                         ? 'bg-primary/15 text-primary'
                         : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300',
@@ -143,7 +143,7 @@ export function DecisionTOC({ entries }: Props) {
         aria-label={t('jurisprudence.toc.summary')}
       >
         <nav className="sticky top-28">
-          <p className="mb-3 flex items-center gap-2 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+          <p className="mb-3 flex items-center gap-2 px-3 text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
             <ListOrdered className="h-3.5 w-3.5" />
             {t('jurisprudence.toc.summary')}
           </p>
@@ -158,19 +158,19 @@ export function DecisionTOC({ entries }: Props) {
           onClick={() => setMobileOpen((v) => !v)}
           aria-expanded={mobileOpen}
           className={cn(
-            'flex w-full items-center justify-between rounded-lg border bg-white dark:bg-slate-900 px-4 py-3 text-left transition-colors',
+            'flex w-full items-center justify-between rounded-lg border bg-card px-4 py-3 text-left transition-colors',
             mobileOpen
               ? 'border-primary/30 bg-primary/[0.03] dark:bg-primary/10'
-              : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800',
+              : 'border-border hover:bg-slate-50 dark:hover:bg-slate-800',
           )}
         >
-          <span className="flex items-center gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
+          <span className="flex items-center gap-2 text-sm font-bold text-foreground">
             <ListOrdered className="h-4 w-4 text-primary" />
             {t('jurisprudence.toc.summary')}
           </span>
           <ChevronDown
             className={cn(
-              'h-4 w-4 text-slate-500 dark:text-slate-400 transition-transform',
+              'h-4 w-4 text-muted-foreground transition-transform',
               mobileOpen && 'rotate-180',
             )}
           />
@@ -187,7 +187,7 @@ export function DecisionTOC({ entries }: Props) {
               }}
               style={{ overflow: 'hidden' }}
             >
-              <div className="mt-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2">
+              <div className="mt-2 rounded-lg border border-border bg-card p-2">
                 {list}
               </div>
             </motion.nav>

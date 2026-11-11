@@ -218,7 +218,7 @@ export default function EditorialDashboardPage() {
                 {user?.name ?? user?.email?.split('@')[0] ?? ''}
               </h1>
               <div className="mt-2 flex items-center gap-3 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider">
                   <ShieldCheck className="w-3 h-3" />
                   {role ?? 'editor'}
                 </span>
@@ -380,8 +380,8 @@ export default function EditorialDashboardPage() {
       {((drafts && drafts.length > 0) || (pendingReview && pendingReview.length > 0)) && (
         <section className="space-y-3">
           <header className="flex items-center gap-2">
-            <FilePen className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-            <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <FilePen className="w-4 h-4 text-muted-foreground" />
+            <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               {isFr ? 'Textes à traiter' : 'Tèks pou trete'}
             </h2>
           </header>
@@ -417,12 +417,12 @@ export default function EditorialDashboardPage() {
       {recentTexts && recentTexts.length > 0 && (
         <section className="space-y-3">
           <header className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-            <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <Clock className="w-4 h-4 text-muted-foreground" />
+            <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
               {isFr ? 'Dernières modifications' : 'Dènye modifikasyon'}
             </h2>
           </header>
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="rounded-lg border border-border bg-card overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
             {recentTexts.map((law) => {
               const title =
                 (isFr ? law.title_fr : law.title_ht || law.title_fr) || law.slug
@@ -434,7 +434,7 @@ export default function EditorialDashboardPage() {
                   className="flex items-center gap-4 px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group"
                 >
                   <span
-                    className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider flex-shrink-0 ${categoryBadgeClass(law.category)}`}
+                    className={`inline-flex items-center px-2 py-0.5 rounded-md text-[0.6875rem] font-bold uppercase tracking-wider flex-shrink-0 ${categoryBadgeClass(law.category)}`}
                   >
                     {categoryLabel(law.category, isFr ? 'fr' : 'ht')}
                   </span>
@@ -442,7 +442,7 @@ export default function EditorialDashboardPage() {
                     {title}
                   </span>
                   {date && (
-                    <span className="text-[11px] text-slate-400 dark:text-slate-500 tabular-nums flex-shrink-0">
+                    <span className="text-[0.6875rem] text-muted-foreground tabular-nums flex-shrink-0">
                       {new Date(date).toLocaleDateString(isFr ? 'fr-FR' : 'fr-FR', {
                         day: 'numeric',
                         month: 'short',
@@ -461,8 +461,8 @@ export default function EditorialDashboardPage() {
 
       <section className="space-y-3">
         <header className="flex items-center gap-2">
-          <Languages className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <Languages className="w-4 h-4 text-muted-foreground" />
+          <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
             {isFr ? 'Couverture des traductions' : 'Kouvèti tradiksyon yo'}
           </h2>
         </header>
@@ -515,7 +515,7 @@ export default function EditorialDashboardPage() {
             />
           </div>
         ) : (
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {isFr ? 'Chargement…' : 'Chaje…'}
           </div>
@@ -554,12 +554,12 @@ export default function EditorialDashboardPage() {
           block for instant title lookup. */}
       <section className="space-y-3">
         <header className="flex items-center gap-2">
-          <CalendarRange className="w-4 h-4 text-slate-400 dark:text-slate-500" />
-          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <CalendarRange className="w-4 h-4 text-muted-foreground" />
+          <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
             {isFr ? 'Tous les textes par année' : 'Tout tèks pa ane'}
           </h2>
           {allLaws && (
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
               {allLaws.length}
             </span>
           )}
@@ -567,7 +567,7 @@ export default function EditorialDashboardPage() {
         {/* Search filter — purely client-side, hits title_fr / title_ht
             / slug. Active query also force-opens every accordion. */}
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={lawsQuery}
@@ -577,13 +577,13 @@ export default function EditorialDashboardPage() {
                 ? 'Filtrer par titre ou slug…'
                 : 'Filtre pa tit oswa slug…'
             }
-            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
           {lawsQuery && (
             <button
               type="button"
               onClick={() => setLawsQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 p-1"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-slate-700 dark:hover:text-slate-200 p-1"
               aria-label={isFr ? 'Effacer le filtre' : 'Efase filtè'}
             >
               <X className="w-4 h-4" />
@@ -591,12 +591,12 @@ export default function EditorialDashboardPage() {
           )}
         </div>
         {lawsByYear === null ? (
-          <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {isFr ? 'Chargement…' : 'Chaje…'}
           </div>
         ) : lawsByYear.length === 0 ? (
-          <p className="text-sm text-slate-400 dark:text-slate-500 italic px-1">
+          <p className="text-sm text-muted-foreground italic px-1">
             {lawsQuery.trim()
               ? isFr
                 ? 'Aucun texte ne correspond à ce filtre.'
@@ -612,7 +612,7 @@ export default function EditorialDashboardPage() {
               return (
                 <div
                   key={year}
-                  className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
+                  className="rounded-lg border border-border bg-card overflow-hidden"
                 >
                   <button
                     type="button"
@@ -626,14 +626,14 @@ export default function EditorialDashboardPage() {
                   >
                     <ChevronDown
                       className={cn(
-                        'w-4 h-4 text-slate-400 dark:text-slate-500 transition-transform',
+                        'w-4 h-4 text-muted-foreground transition-transform',
                         !isOpen && '-rotate-90',
                       )}
                     />
                     <span className="text-xl font-black text-slate-300 dark:text-slate-600 tabular-nums leading-none">
                       {year}
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums">
+                    <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
                       {items.length}{' '}
                       {items.length === 1
                         ? isFr
@@ -699,14 +699,14 @@ function DashboardCard({
   return (
     <Link
       href={href}
-      className="group rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-primary/30 hover:shadow-md transition-all"
+      className="group rounded-lg border border-border bg-card p-5 hover:border-primary/30 hover:shadow-md transition"
     >
       <div className="flex items-start justify-between mb-3">
-        <Icon className="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors" />
-        <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+        <Icon className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+        <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-primary group-hover:translate-x-0.5 transition" />
       </div>
-      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-0.5">{title}</h3>
-      <p className="text-xs text-slate-500 dark:text-slate-400">{subtitle}</p>
+      <h3 className="text-base font-bold text-foreground mb-0.5">{title}</h3>
+      <p className="text-xs text-muted-foreground">{subtitle}</p>
     </Link>
   )
 }
@@ -727,16 +727,16 @@ function StatCard({
   return (
     <div
       className={cn(
-        'rounded-lg border bg-white dark:bg-slate-900 p-4',
+        'rounded-lg border bg-card p-4',
         accent === 'emerald'
           ? 'border-emerald-100 dark:border-emerald-500/20'
           : accent === 'amber'
             ? 'border-amber-100 dark:border-amber-500/20'
-            : 'border-slate-200 dark:border-slate-800',
+            : 'border-border',
       )}
     >
       <div className="flex items-center justify-between gap-2 mb-2">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 leading-tight">
+        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground leading-tight">
           {label}
         </p>
         {Icon && <Icon className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 flex-shrink-0" />}
@@ -749,13 +749,13 @@ function StatCard({
               ? 'text-emerald-700 dark:text-emerald-400'
               : accent === 'amber'
                 ? 'text-amber-700 dark:text-amber-400'
-                : 'text-slate-900 dark:text-slate-100',
+                : 'text-foreground',
           )}
         >
           {value.toLocaleString('fr-FR')}
         </span>
         {hint && (
-          <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+          <span className="text-xs font-semibold text-muted-foreground tabular-nums">
             {hint}
           </span>
         )}
@@ -775,7 +775,7 @@ function OverviewStat({
 }) {
   return (
     <div className="rounded-lg bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-3">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
         {label}
       </p>
       <div className="flex items-baseline gap-2">
@@ -813,9 +813,9 @@ function PipelineCard({
   return (
     <div className={cn('rounded-lg border p-5', borderCls, bgCls)}>
       <div className="flex items-center gap-2 mb-3">
-        <Icon className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-        <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">{title}</h3>
-        <span className={cn('ml-auto text-[10px] font-bold rounded-full px-2 py-0.5 tabular-nums', countCls)}>
+        <Icon className="w-4 h-4 text-muted-foreground" />
+        <h3 className="text-sm font-bold text-foreground">{title}</h3>
+        <span className={cn('ml-auto text-[0.6875rem] font-bold rounded-full px-2 py-0.5 tabular-nums', countCls)}>
           {count}
         </span>
       </div>

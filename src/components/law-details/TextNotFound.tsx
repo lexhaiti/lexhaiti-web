@@ -54,7 +54,7 @@ export function TextNotFound() {
         <div className="mt-8">
           <Link
             href="/lois"
-            className="inline-flex items-center gap-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition-all active:scale-[0.99]"
+            className="inline-flex items-center gap-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition active:scale-[0.99]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden />
             {isFr ? 'Retour à la liste' : 'Retounen nan lis la'}

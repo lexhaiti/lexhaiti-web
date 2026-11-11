@@ -85,7 +85,7 @@ const STATUS_PILL: Record<
   },
   obsolete: {
     labelKey: 'amendments.statusObsolete',
-    cls: 'bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    cls: 'bg-muted text-slate-600 border-border dark:text-slate-300',
     icon: Archive,
   },
 }
@@ -380,7 +380,7 @@ export default function AmendementsPage() {
                 <button
                   type="button"
                   onClick={() => setFilter(null)}
-                  className="text-[11px] font-semibold uppercase tracking-widest text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
+                  className="text-[0.6875rem] font-semibold uppercase tracking-widest text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
                 >
                   ← {t('amendments.showAll')}
                 </button>
@@ -534,7 +534,7 @@ function StatTile({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'rounded-lg border px-4 py-3 flex items-center gap-3 text-left transition-all',
+        'rounded-lg border px-4 py-3 flex items-center gap-3 text-left transition',
         active ? activeColorCls : colorCls,
       )}
     >
@@ -543,7 +543,7 @@ function StatTile({
         <div className="text-2xl font-black text-white leading-none tabular-nums">
           {count}
         </div>
-        <div className="text-[10px] font-bold uppercase tracking-widest mt-1 truncate">
+        <div className="text-[0.6875rem] font-bold uppercase tracking-widest mt-1 truncate">
           {t(labelKey)}
         </div>
       </div>
@@ -622,16 +622,16 @@ function Section({
           >
             <Icon className="w-4 h-4" />
           </span>
-          <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h2 className="text-2xl lg:text-3xl font-bold text-foreground tracking-tight">
             {title}
           </h2>
-          <span className="ml-1 inline-flex items-center text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums">
+          <span className="ml-1 inline-flex items-center text-xs font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
             {count}
           </span>
           {!forceOpen && (
             <ChevronDown
               className={cn(
-                'ml-auto w-5 h-5 text-slate-400 dark:text-slate-500 transition-transform duration-200',
+                'ml-auto w-5 h-5 text-muted-foreground transition-transform duration-200',
                 open ? 'rotate-0' : '-rotate-90',
                 'group-hover:text-slate-600 dark:group-hover:text-slate-300',
               )}
@@ -639,7 +639,7 @@ function Section({
             />
           )}
         </div>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-5 max-w-3xl">{subtitle}</p>
+        <p className="text-sm text-muted-foreground mb-5 max-w-3xl">{subtitle}</p>
       </button>
       {open && <div id={panelId}>{children}</div>}
     </section>
@@ -739,7 +739,7 @@ function ModifiedCard({
   const PillIcon = pill.icon
 
   return (
-    <article className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+    <article className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-lg border border-border bg-card overflow-hidden">
       <header className="flex items-baseline justify-between gap-4 px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/40">
         <div className="flex items-baseline gap-3 flex-wrap min-w-0">
           <h3 className="text-lg lg:text-xl font-bold text-primary">
@@ -756,7 +756,7 @@ function ModifiedCard({
             <span
               className={cn(
                 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md',
-                'border text-[10px] font-bold uppercase tracking-wider',
+                'border text-[0.6875rem] font-bold uppercase tracking-wider',
                 pill.cls,
               )}
             >
@@ -765,7 +765,7 @@ function ModifiedCard({
             </span>
           )}
         </div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums flex-shrink-0">
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground tabular-nums flex-shrink-0">
           {versions.length || 1} {t('amendments.versionLabel')}
           {(versions.length || 1) > 1 ? 's' : ''}
         </p>
@@ -775,7 +775,7 @@ function ModifiedCard({
 
       {diffOps && (
         <div className="px-6 py-5 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-3 mb-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+          <div className="flex items-center gap-3 mb-3 text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
             <span>{t('amendments.diffLabel')}</span>
             <span className="text-slate-300 dark:text-slate-600">·</span>
             <span>
@@ -794,20 +794,20 @@ function ModifiedCard({
         aria-expanded={historyOpen}
         className={cn(
           'w-full flex items-center justify-between gap-3 px-6 py-3 text-left',
-          'text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400',
+          'text-xs font-bold uppercase tracking-widest text-muted-foreground',
           'hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors',
           historyOpen ? 'bg-slate-50/60 dark:bg-slate-800/40' : '',
         )}
       >
         <span className="inline-flex items-center gap-2">
-          <History className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+          <History className="w-3.5 h-3.5 text-muted-foreground" />
           {historyOpen
             ? t('amendments.hideHistory')
             : t('amendments.showHistory')}
         </span>
         <ChevronDown
           className={cn(
-            'w-3.5 h-3.5 text-slate-400 dark:text-slate-500 transition-transform',
+            'w-3.5 h-3.5 text-muted-foreground transition-transform',
             historyOpen ? 'rotate-180' : '',
           )}
         />
@@ -834,13 +834,13 @@ function ModifiedCard({
                     article. So we drop the per-row pill and keep just
                     Version N sur M · date. */}
                 <div className="flex items-center flex-wrap gap-2 mb-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums">
+                  <span className="text-[0.6875rem] font-semibold uppercase tracking-widest text-muted-foreground tabular-nums">
                     {t('amendments.versionLabel')} {v.version_number}{' '}
                     <span className="text-slate-300 dark:text-slate-600">{t('amendments.of')}</span>{' '}
                     {versions.length}
                   </span>
                   {dateLabel && (
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 italic">
+                    <span className="text-[0.6875rem] text-muted-foreground italic">
                       {dateLabel}
                     </span>
                   )}
@@ -853,12 +853,12 @@ function ModifiedCard({
                 {text ? (
                   <VersionBody text={text} />
                 ) : (
-                  <p className="text-sm text-slate-400 dark:text-slate-500 italic">
+                  <p className="text-sm text-muted-foreground italic">
                     {t('amendments.noText')}
                   </p>
                 )}
                 {v.source_amendment_slug && (
-                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-3 text-xs text-muted-foreground">
                     {t('amendments.amendedBy')}{' '}
                     <Link
                       href={`/loi/${v.source_amendment_slug}`}
@@ -873,7 +873,7 @@ function ModifiedCard({
                   </p>
                 )}
                 {idx === 0 && versions.length > 1 && (
-                  <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+                  <div className="mt-3 inline-flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
                     <FileText className="w-3 h-3" />
                     {t('amendments.currentlyApplicable')}
                   </div>
@@ -923,10 +923,10 @@ function CompactChangeCard({
     <Link
       href={`/loi/${slug}?article=${encodeURIComponent(articleNumber)}`}
       className={cn(
-        'relative block rounded-lg border bg-white dark:bg-slate-900 px-4 py-3 transition-all',
+        'relative block rounded-lg border bg-card px-4 py-3 transition',
         'before:content-[""] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px]',
         accentRail,
-        'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm',
+        'border-border hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm',
       )}
     >
       <div className="flex items-baseline justify-between gap-3 mb-1">
@@ -940,12 +940,12 @@ function CompactChangeCard({
           {articleLabel}
         </h3>
         {row.effective_on && (
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex-shrink-0">
+          <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground flex-shrink-0">
             {formatDate(row.effective_on)}
           </span>
         )}
       </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+      <p className="text-xs text-muted-foreground truncate">
         <span className="font-semibold text-slate-600 dark:text-slate-300">
           {t('amendments.amendedBy')}
         </span>{' '}
@@ -966,7 +966,7 @@ function AmendingLine({ row, t }: { row: LegalChangeReceivedRead; t: Tr }) {
   return (
     <div className="px-6 py-3 border-b border-slate-100 dark:border-slate-800 bg-amber-50/30 dark:bg-amber-500/5">
       <p className="text-xs text-slate-700 dark:text-slate-300">
-        <span className="font-semibold text-slate-500 dark:text-slate-400">
+        <span className="font-semibold text-muted-foreground">
           {t('amendments.amendedBy')}
         </span>{' '}
         <Link
@@ -978,7 +978,7 @@ function AmendingLine({ row, t }: { row: LegalChangeReceivedRead; t: Tr }) {
         {row.effective_on && (
           <>
             <span className="text-slate-300 dark:text-slate-600 mx-2">·</span>
-            <span className="text-slate-500 dark:text-slate-400 italic">
+            <span className="text-muted-foreground italic">
               {t('amendments.inForceSince')}{' '}
               {formatDate(row.effective_on)}
             </span>
@@ -987,7 +987,7 @@ function AmendingLine({ row, t }: { row: LegalChangeReceivedRead; t: Tr }) {
         {row.new_version_number != null && (
           <>
             <span className="text-slate-300 dark:text-slate-600 mx-2">·</span>
-            <span className="text-slate-500 dark:text-slate-400 font-mono">
+            <span className="text-muted-foreground font-mono">
               v{row.new_version_number}
             </span>
           </>

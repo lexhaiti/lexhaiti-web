@@ -72,7 +72,7 @@ export function DeviseBanner({
         aria-label={customLines.join(' — ')}
       >
         {!isCompact && (
-          <span className="text-amber-500/70 text-[10px] tracking-[0.5em] leading-none">
+          <span className="text-amber-500/70 text-[0.6875rem] tracking-[0.5em] leading-none">
             ⁂
           </span>
         )}
@@ -80,8 +80,8 @@ export function DeviseBanner({
           className={cn(
             'font-bold uppercase',
             isCompact
-              ? 'text-[9px] tracking-[0.3em]'
-              : 'text-[11px] sm:text-xs tracking-[0.42em]',
+              ? 'text-[0.6875rem] tracking-[0.3em]'
+              : 'text-[0.6875rem] sm:text-xs tracking-[0.42em]',
           )}
         >
           {customMotto}
@@ -113,7 +113,7 @@ export function DeviseBanner({
           a decorative break in formal typography. Mirrors the small
           dingbat the Moniteur uses above the devise on official acts. */}
       {!isCompact && (
-        <span className="text-amber-500/70 text-[10px] tracking-[0.5em] leading-none">
+        <span className="text-amber-500/70 text-[0.6875rem] tracking-[0.5em] leading-none">
           ⁂
         </span>
       )}
@@ -127,8 +127,8 @@ export function DeviseBanner({
           // apart from each other without forcing extra letter-
           // spacing inside each word.
           isCompact
-            ? 'text-[9px] tracking-[0.3em]'
-            : 'text-[11px] sm:text-xs tracking-[0.42em]',
+            ? 'text-[0.6875rem] tracking-[0.3em]'
+            : 'text-[0.6875rem] sm:text-xs tracking-[0.42em]',
         )}
       >
         {motto[0]}

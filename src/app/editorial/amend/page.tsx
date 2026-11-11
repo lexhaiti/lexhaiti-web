@@ -271,14 +271,14 @@ export default function EditorialAmendPage() {
         </section>
 
         {/* Amendments JSON */}
-        <section className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+        <section className="rounded-lg border border-border bg-card p-6 space-y-4">
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+              <h2 className="text-base font-bold text-foreground flex items-center gap-2">
                 <GitMerge className="w-4 h-4 text-primary" />
                 {isFr ? 'Amendements (JSON)' : 'Amandman yo (JSON)'}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-xs text-muted-foreground mt-1">
                 {isFr
                   ? 'Un objet par amendement. La loi modifiée sélectionnée ci-dessus s’applique à chaque ligne (pas besoin de répéter le slug).'
                   : 'Yon objè pa amandman. Lwa ki modifye chwazi anwo a aplike pou chak liy (pa bezwen repete slug la).'}
@@ -297,7 +297,7 @@ export default function EditorialAmendPage() {
           {parsed && (
             <div
               className={cn(
-                'inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-widest',
+                'inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-widest',
                 parsed.ok
                   ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                   : 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300',
@@ -324,17 +324,17 @@ export default function EditorialAmendPage() {
             onChange={(e) => setJson(e.target.value)}
             placeholder={PLACEHOLDER}
             spellCheck={false}
-            className="w-full min-h-[360px] rounded-lg border border-slate-200 bg-slate-50 dark:bg-slate-800 p-3 font-mono text-xs leading-relaxed text-slate-800 dark:text-slate-200 placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full min-h-[360px] rounded-lg border border-slate-200 bg-muted p-3 font-mono text-xs leading-relaxed text-foreground placeholder:text-slate-300 dark:placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
 
           {/* Status legend — small reminder of what target_status maps to */}
-          <details className="text-xs text-slate-500 dark:text-slate-400 group">
+          <details className="text-xs text-muted-foreground group">
             <summary className="cursor-pointer font-semibold text-slate-600 dark:text-slate-300 hover:text-primary">
               {isFr
                 ? 'Statuts disponibles + comportement'
                 : 'Estati ki disponib + konpòtman'}
             </summary>
-            <ul className="mt-2 space-y-1 pl-4 border-l-2 border-slate-200 dark:border-slate-700">
+            <ul className="mt-2 space-y-1 pl-4 border-l-2 border-border">
               <li>
                 <code className="text-primary">in_force</code> + new_version →{' '}
                 {isFr
@@ -364,7 +364,7 @@ export default function EditorialAmendPage() {
 
         {/* Submit + result */}
         <section className="flex items-center justify-between gap-3 flex-wrap">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-muted-foreground">
             {amendingLaw && amendedLaw && parsed?.ok
               ? isFr
                 ? `Prêt à appliquer ${parsed.data.amendments.length} amendement(s) sur ${amendedLaw.title_fr || amendedLaw.slug}.`
@@ -381,7 +381,7 @@ export default function EditorialAmendPage() {
               'inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-colors',
               canSubmit
                 ? 'bg-primary text-white hover:bg-primary/90'
-                : 'bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed',
+                : 'bg-slate-200 dark:bg-slate-800 text-muted-foreground cursor-not-allowed',
             )}
           >
             {submitting ? (
@@ -469,20 +469,20 @@ function LawPicker({
   }, [])
 
   return (
-    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2">
+    <div className="rounded-lg border border-border bg-card p-4 space-y-2">
       <label className="block text-xs font-bold uppercase tracking-widest text-primary/65">
         {label}
       </label>
-      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{help}</p>
+      <p className="text-xs text-muted-foreground leading-relaxed">{help}</p>
 
       {value ? (
         <div className="flex items-start justify-between gap-3 rounded-lg border border-primary/20 bg-primary/[0.04] p-3">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-slate-900 dark:text-slate-100 leading-tight">
+            <p className="text-sm font-semibold text-foreground leading-tight">
               {(isFr ? value.title_fr : value.title_ht || value.title_fr) ||
                 value.slug}
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5 truncate">
+            <p className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 truncate">
               {value.slug}
             </p>
           </div>
@@ -493,7 +493,7 @@ function LawPicker({
               setQuery('')
               setResults([])
             }}
-            className="text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 flex-shrink-0"
+            className="text-muted-foreground hover:text-red-600 dark:hover:text-red-400 flex-shrink-0"
             aria-label={isFr ? 'Changer' : 'Chanje'}
           >
             <X className="w-4 h-4" />
@@ -501,7 +501,7 @@ function LawPicker({
         </div>
       ) : (
         <div ref={containerRef} className="relative">
-          <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
@@ -513,15 +513,15 @@ function LawPicker({
             placeholder={
               isFr ? 'Rechercher par titre ou slug…' : 'Chèche pa tit oswa slug…'
             }
-            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
           {loading && (
             <Loader2 className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-600 animate-spin" />
           )}
           {open && query.trim().length >= 2 && (
-            <div className="absolute z-10 mt-1 left-0 right-0 max-h-72 overflow-auto rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg">
+            <div className="absolute z-10 mt-1 left-0 right-0 max-h-72 overflow-auto rounded-lg border border-border bg-card shadow-lg">
               {results.length === 0 && !loading ? (
-                <p className="px-3 py-2.5 text-xs text-slate-400 dark:text-slate-500 italic">
+                <p className="px-3 py-2.5 text-xs text-muted-foreground italic">
                   {isFr ? 'Aucun résultat' : 'Pa gen rezilta'}
                 </p>
               ) : (
@@ -537,11 +537,11 @@ function LawPicker({
                         }}
                         className="w-full text-left px-3 py-2 hover:bg-primary/[0.04] dark:hover:bg-primary/[0.15] transition-colors"
                       >
-                        <p className="text-sm text-slate-800 dark:text-slate-200 leading-tight line-clamp-2">
+                        <p className="text-sm text-foreground leading-tight line-clamp-2">
                           {(isFr ? r.title_fr : r.title_ht || r.title_fr) ||
                             r.slug}
                         </p>
-                        <p className="text-[10px] text-slate-400 dark:text-slate-500 font-mono mt-0.5 truncate">
+                        <p className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 truncate">
                           {r.slug}
                         </p>
                       </button>
@@ -598,7 +598,7 @@ function ResultPanel({
           >
             <span
               className={cn(
-                'inline-flex items-center justify-center text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full',
+                'inline-flex items-center justify-center text-[0.6875rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full',
                 row.already_applied
                   ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
                   : 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300',
@@ -609,10 +609,10 @@ function ResultPanel({
             <span className="text-slate-700 dark:text-slate-300">
               art. {row.target_article_number}
             </span>
-            <span className="text-slate-400 dark:text-slate-500">→</span>
+            <span className="text-muted-foreground">→</span>
             <span className="text-slate-700 dark:text-slate-300">{row.target_status}</span>
             {row.new_version_id && (
-              <span className="text-[10px] text-slate-400 dark:text-slate-500">
+              <span className="text-[0.6875rem] text-muted-foreground">
                 (v#{row.new_version_id})
               </span>
             )}

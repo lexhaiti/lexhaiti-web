@@ -236,7 +236,7 @@ function ArticleLinkDialogInner({
           <div className="space-y-1">
             <label
               htmlFor="article-link-number"
-              className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+              className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             >
               {t('editor.articleLink.number')}
             </label>
@@ -256,14 +256,14 @@ function ArticleLinkDialogInner({
                 }
               }}
               placeholder={t('editor.articleLink.numberPlaceholder')}
-              className="w-full h-10 rounded-lg border border-slate-200 px-3 text-sm text-slate-700 dark:text-slate-200 dark:border-slate-700 dark:bg-slate-800 outline-none focus:border-primary"
+              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary"
             />
           </div>
 
           <div className="space-y-1">
             <label
               htmlFor="article-link-display"
-              className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+              className="text-xs font-semibold uppercase tracking-wider text-muted-foreground"
             >
               {t('editor.articleLink.display')}
               <span className="ml-1 font-normal normal-case tracking-normal text-slate-400">
@@ -282,12 +282,12 @@ function ArticleLinkDialogInner({
                 }
               }}
               placeholder={t('editor.articleLink.displayPlaceholder')}
-              className="w-full h-10 rounded-lg border border-slate-200 px-3 text-sm text-slate-700 dark:text-slate-200 dark:border-slate-700 dark:bg-slate-800 outline-none focus:border-primary"
+              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {t('editor.articleLink.target')}
             </label>
             <TargetCombobox value={target} onChange={setTarget} />
@@ -300,7 +300,7 @@ function ArticleLinkDialogInner({
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-600 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-slate-600 hover:border-slate-400 dark:text-slate-300 dark:hover:border-slate-600"
           >
             {t('editor.articleLink.cancel')}
           </button>
@@ -418,7 +418,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-2 h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 dark:text-slate-200 dark:border-slate-700 dark:bg-slate-800 outline-none focus:border-primary"
+        className="w-full flex items-center justify-between gap-2 h-10 rounded-lg border border-border bg-white px-3 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary"
       >
         <span className="flex-1 min-w-0 truncate text-left">
           {triggerLabel}
@@ -441,13 +441,13 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
       </button>
 
       {value.kind === 'text' && (
-        <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="mt-1 flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
           <span className="font-mono">{value.slug}</span>
         </div>
       )}
 
       {open && (
-        <div className="absolute z-50 left-0 right-0 mt-1 rounded-lg border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900 overflow-hidden">
+        <div className="absolute z-50 left-0 right-0 mt-1 rounded-lg border border-border bg-card shadow-lg overflow-hidden">
           <div className="border-b border-slate-100 dark:border-slate-800 px-2 py-1.5">
             <div className="relative">
               <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
@@ -457,7 +457,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t('editor.articleLink.searchPlaceholder')}
-                className="w-full h-8 pl-7 pr-2 text-xs rounded border border-slate-200 dark:border-slate-700 dark:bg-slate-800 outline-none focus:border-primary"
+                className="w-full h-8 pl-7 pr-2 text-xs rounded border border-border dark:bg-slate-800 outline-none focus:border-primary"
               />
             </div>
           </div>
@@ -532,7 +532,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
                         <div className="font-semibold truncate text-slate-700 dark:text-slate-200">
                           {it.title_fr}
                         </div>
-                        <div className="font-mono text-[10px] text-slate-400 truncate">
+                        <div className="font-mono text-[0.6875rem] text-slate-400 truncate">
                           {it.slug}
                         </div>
                       </div>

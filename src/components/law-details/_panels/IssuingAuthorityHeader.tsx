@@ -43,7 +43,7 @@ export function IssuingAuthorityHeader({
           issuing organ. */}
       <span
         aria-hidden
-        className="inline-flex items-center gap-2 text-amber-500/60 text-[8px] leading-none"
+        className="inline-flex items-center gap-2 text-amber-500/60 text-[0.6875rem] leading-none"
       >
         <span className="w-6 h-px bg-current" />
         <span>· · ·</span>

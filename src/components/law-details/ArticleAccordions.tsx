@@ -433,7 +433,7 @@ export function ArticleAccordions({
               setAddArticleMode('correction')
               setAddArticleOpen(true)
             }}
-            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-border hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
             title={
               isFr
                 ? 'Le parser a oublié un article du texte original ? Ajoutez-le ici.'
@@ -629,7 +629,7 @@ export function ArticleAccordions({
                 : 'Atik la ak tout vèsyon li yo ap efase. Aksyon sa pa ka anile.'}
               <br />
               <br />
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
+              <span className="font-semibold text-foreground">
                 {articleLabel}
               </span>
             </>
@@ -671,12 +671,12 @@ function PillTrigger({
       aria-expanded={open}
       title={disabled ? disabledTitle : undefined}
       className={cn(
-        'inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm transition-all border',
+        'inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm transition border',
         disabled
-          ? 'bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-600 border-slate-200 dark:border-slate-800 cursor-not-allowed'
+          ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
             ? 'bg-primary dark:bg-slate-700 text-white border-primary dark:border-slate-600'
-            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary',
+            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-border hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary',
       )}
     >
       <Icon className="w-4 h-4" />
@@ -684,7 +684,7 @@ function PillTrigger({
       {typeof count === 'number' && count > 0 && (
         <span
           className={cn(
-            'text-[10px] font-bold px-1.5 py-0.5 rounded-sm',
+            'text-[0.6875rem] font-bold px-1.5 py-0.5 rounded-sm',
             open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
           )}
         >
@@ -703,7 +703,7 @@ function PillTrigger({
 
 function PanelSpinner({ lang }: { lang: 'fr' | 'ht' }) {
   return (
-    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 py-3">
+    <div className="flex items-center gap-2 text-xs text-muted-foreground py-3">
       <Loader2 className="w-3.5 h-3.5 animate-spin" />
       {lang === 'fr' ? 'Chargement…' : 'Chajman…'}
     </div>
@@ -777,13 +777,13 @@ function ModifiedByLine({
         // Status pill — mirrors the VersionsPanel green "Version en
         // vigueur depuis le X" chip so the in-force date reads as a
         // status, not a footnote.
-        <span className="inline-flex items-center rounded-md bg-lavender px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-lavender-foreground border border-primary/30">
+        <span className="inline-flex items-center rounded-md bg-lavender px-2.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider text-lavender-foreground border border-primary/30">
           {isFr
             ? `En vigueur depuis le ${formattedDate}`
             : `An vigè depi ${formattedDate}`}
         </span>
       )}
-      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">
+      <p className="text-[0.6875rem] text-muted-foreground truncate max-w-full">
         {isFr ? 'Modifié par' : 'Modifye pa'}{' '}
         {href ? (
           <a

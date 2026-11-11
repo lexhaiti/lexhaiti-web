@@ -76,7 +76,7 @@ export function ConfirmDialog({
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <DialogPrimitive.Title className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                <DialogPrimitive.Title className="text-base font-bold text-foreground leading-snug">
                   {title}
                 </DialogPrimitive.Title>
                 {description && (

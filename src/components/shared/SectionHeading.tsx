@@ -87,7 +87,7 @@ export function SectionHeading({
             underneath is the loudest thing in the band. */}
         <h2
           className={cn(
-            'flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.2em] text-foreground',
+            'flex items-center gap-3 text-[0.8125rem] font-bold uppercase tracking-[0.2em] text-foreground',
             eyebrow && 'mt-4',
             titleMaxWidth,
           )}
@@ -96,7 +96,7 @@ export function SectionHeading({
           {title}
         </h2>
         {lead && (
-          <p className="mt-4 text-[26px] font-black leading-[1.3125] tracking-[-0.02em] text-foreground sm:text-[32px]">
+          <p className="mt-4 text-[1.625rem] font-black leading-[1.3125] tracking-[-0.02em] text-foreground sm:text-[2rem]">
             {lead}
           </p>
         )}

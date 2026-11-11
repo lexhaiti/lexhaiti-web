@@ -43,7 +43,7 @@ export function MobileFilterSheet({
             'lg:hidden h-11 gap-2 rounded-lg',
             activeCount > 0
               ? 'bg-primary text-white border-primary hover:bg-primary/90'
-              : 'border-gray-200 dark:border-slate-700',
+              : 'border-border',
           )}
         >
           <span className="flex items-center gap-2">
@@ -62,7 +62,7 @@ export function MobileFilterSheet({
         side="bottom"
         className="h-[85vh] rounded-t-[2rem] p-0 overflow-hidden border-none"
       >
-        <div className="flex h-full flex-col bg-white dark:bg-slate-900">
+        <div className="flex h-full flex-col bg-card">
           <div className="p-6 pb-2">
             <div className="mx-auto mb-6 h-1.5 w-12 rounded-full bg-gray-200 dark:bg-slate-700" />
             <SheetHeader className="text-left">

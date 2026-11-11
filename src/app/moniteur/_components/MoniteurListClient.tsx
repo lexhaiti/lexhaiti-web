@@ -45,31 +45,48 @@ import { MoniteurYearView } from './MoniteurYearView'
 
 const STATUS_LABEL: Record<
   MoniteurIssueRead['processing_status'],
-  { fr: string; ht: string; cls: string; Icon: React.ComponentType<{ className?: string }> }
+  {
+    fr: string
+    ht: string
+    cls: string
+    Icon: React.ComponentType<{ className?: string }>
+  }
 > = {
   uploaded: {
-    fr: 'Téléversé', ht: 'Telechaje',
-    cls: 'bg-slate-100 text-slate-700 border-slate-200', Icon: FileText,
+    fr: 'Téléversé',
+    ht: 'Telechaje',
+    cls: 'bg-slate-100 text-slate-700 border-slate-200',
+    Icon: FileText,
   },
   ocr_pending: {
-    fr: 'OCR en cours', ht: 'OCR ap mache',
-    cls: 'bg-blue-50 text-blue-700 border-blue-200', Icon: Loader2,
+    fr: 'OCR en cours',
+    ht: 'OCR ap mache',
+    cls: 'bg-blue-50 text-blue-700 border-blue-200',
+    Icon: Loader2,
   },
   parsed: {
-    fr: 'Analysé', ht: 'Analize',
-    cls: 'bg-amber-50 text-amber-800 border-amber-200', Icon: Clock,
+    fr: 'Analysé',
+    ht: 'Analize',
+    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+    Icon: Clock,
   },
   reviewed: {
-    fr: 'Revu', ht: 'Revize',
-    cls: 'bg-indigo-50 text-indigo-700 border-indigo-200', Icon: CheckCircle2,
+    fr: 'Revu',
+    ht: 'Revize',
+    cls: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    Icon: CheckCircle2,
   },
   published: {
-    fr: 'Publié', ht: 'Pibliye',
-    cls: 'bg-emerald-50 text-emerald-700 border-emerald-200', Icon: CheckCircle2,
+    fr: 'Publié',
+    ht: 'Pibliye',
+    cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    Icon: CheckCircle2,
   },
   failed: {
-    fr: 'Échec', ht: 'Echèk',
-    cls: 'bg-red-50 text-red-700 border-red-200', Icon: AlertTriangle,
+    fr: 'Échec',
+    ht: 'Echèk',
+    cls: 'bg-red-50 text-red-700 border-red-200',
+    Icon: AlertTriangle,
   },
 }
 
@@ -90,7 +107,8 @@ export default function MoniteurListClient() {
   // Editors default to "all" so the in-progress brouillons are visible
   // immediately (the whole corpus is currently drafts). The public view
   // ignores this and always shows only published issues.
-  const [editorialFilter, setEditorialFilter] = useState<EditorialStatusFilter>('all')
+  const [editorialFilter, setEditorialFilter] =
+    useState<EditorialStatusFilter>('all')
   // Editor-only: switch between the public card grid and the year-grouped
   // review/assignment view. Defaults to grid so the page is unchanged for
   // the common case.
@@ -153,9 +171,10 @@ export default function MoniteurListClient() {
       )
     : filteredByQuery
 
-  const visibleIssues = isEditor && editorialFilter === 'draft'
-    ? filteredByYear.filter((i) => i.processing_status !== 'published')
-    : filteredByYear
+  const visibleIssues =
+    isEditor && editorialFilter === 'draft'
+      ? filteredByYear.filter((i) => i.processing_status !== 'published')
+      : filteredByYear
 
   const displayIssues = [...visibleIssues].sort((a, b) => {
     const da = a.publication_date ?? ''
@@ -165,10 +184,10 @@ export default function MoniteurListClient() {
 
   const pillCls = (active: boolean) =>
     cn(
-      'w-auto rounded-full h-9 text-sm transition-all',
+      'w-auto rounded-full h-9 text-sm transition',
       active
         ? 'bg-primary text-white border-primary hover:bg-primary/90 shadow-sm [&_svg]:text-white/60'
-        : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-600 text-gray-700 dark:text-slate-200',
+        : 'bg-card border-border hover:border-gray-400 dark:hover:border-slate-600 text-gray-700 dark:text-slate-200',
     )
 
   const activeFilterCount = [
@@ -267,9 +286,13 @@ export default function MoniteurListClient() {
         ]}
       >
         {/* Search bar inside header — same pattern as /lois */}
-        <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-white dark:bg-slate-900 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow">
+        <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-card shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow">
           <div className="relative flex-1 min-w-0">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+            {/* `slate-400` measured 2.6:1 on this white field — under
+                3:1 for a non-text indicator (SC 1.4.11), and the
+                placeholder beside it was the same colour at 2.6:1
+                against a 4.5:1 requirement. The muted token is 6.8:1. */}
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
             <input
               type="search"
               value={query}
@@ -279,15 +302,17 @@ export default function MoniteurListClient() {
                   ? 'Rechercher par numéro, date ou contenu…'
                   : 'Chèche pa nimewo, dat oswa konteni…'
               }
-              aria-label={isFr ? 'Rechercher dans le Moniteur' : 'Chèche nan Moniteur'}
-              className="w-full h-14 pl-11 pr-4 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
+              aria-label={
+                isFr ? 'Rechercher dans le Moniteur' : 'Chèche nan Moniteur'
+              }
+              className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
               style={{ fontSize: '16px' }}
             />
           </div>
           <button
             type="button"
             aria-label={isFr ? 'Rechercher' : 'Chèche'}
-            className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition-all"
+            className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition"
           >
             <Search className="w-4 h-4" aria-hidden="true" />
             <span className="hidden sm:inline">
@@ -387,54 +412,54 @@ export default function MoniteurListClient() {
               <div className="hidden flex-wrap items-center gap-2 lg:flex">
                 {filterSelects(false)}
 
-            {(year !== null ||
-              sort !== 'newest' ||
-              (isEditor && editorialFilter !== 'all')) && (
-              <button
-                type="button"
-                onClick={() => {
-                  setYear(null)
-                  setSort('newest')
-                  setEditorialFilter('all')
-                }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                {isFr ? 'Réinitialiser' : 'Reyinisyalize'}
-              </button>
-            )}
-            </div>
+                {(year !== null ||
+                  sort !== 'newest' ||
+                  (isEditor && editorialFilter !== 'all')) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setYear(null)
+                      setSort('newest')
+                      setEditorialFilter('all')
+                    }}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm text-muted-foreground hover:text-slate-900 dark:hover:text-slate-100"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    {isFr ? 'Réinitialiser' : 'Reyinisyalize'}
+                  </button>
+                )}
+              </div>
 
-            {/* Grid / list view toggle (matches /lois) */}
-            <div className="hidden lg:flex items-center gap-1 rounded-full bg-gray-100 p-1 px-2 dark:bg-slate-800">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setCardStyle('grid')}
-                className={
-                  cardStyle === 'grid'
-                    ? 'rounded-full bg-white shadow-sm dark:bg-slate-700'
-                    : 'rounded-full'
-                }
-                aria-label={isFr ? 'Grille' : 'Griy'}
-              >
-                <Grid3X3 className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setCardStyle('list')}
-                className={
-                  cardStyle === 'list'
-                    ? 'rounded-full bg-white shadow-sm dark:bg-slate-700'
-                    : 'rounded-full'
-                }
-                aria-label={isFr ? 'Liste' : 'Lis'}
-              >
-                <List className="h-4 w-4" />
-              </Button>
+              {/* Grid / list view toggle (matches /lois) */}
+              <div className="hidden lg:flex items-center gap-1 rounded-full bg-gray-100 p-1 px-2 dark:bg-slate-800">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setCardStyle('grid')}
+                  className={
+                    cardStyle === 'grid'
+                      ? 'rounded-full bg-white shadow-sm dark:bg-slate-700'
+                      : 'rounded-full'
+                  }
+                  aria-label={isFr ? 'Grille' : 'Griy'}
+                >
+                  <Grid3X3 className="h-4 w-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setCardStyle('list')}
+                  className={
+                    cardStyle === 'list'
+                      ? 'rounded-full bg-white shadow-sm dark:bg-slate-700'
+                      : 'rounded-full'
+                  }
+                  aria-label={isFr ? 'Liste' : 'Lis'}
+                >
+                  <List className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
-          </div>
           </div>
         </div>
       )}
@@ -515,13 +540,14 @@ export default function MoniteurListClient() {
                     <span
                       className={cn(
                         'absolute top-3 right-12 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md',
-                        'bg-white/15 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm',
+                        'bg-white/15 text-white text-[0.6875rem] font-bold uppercase tracking-wider backdrop-blur-sm',
                       )}
                     >
                       <Icon
                         className={cn(
                           'w-3 h-3',
-                          issue.processing_status === 'ocr_pending' && 'animate-spin',
+                          issue.processing_status === 'ocr_pending' &&
+                            'animate-spin',
                         )}
                       />
                       {status[lang]}
@@ -536,22 +562,22 @@ export default function MoniteurListClient() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="p-12 rounded-[3rem] bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-center"
+            className="p-12 rounded-[3rem] bg-muted border border-slate-100 dark:border-slate-800 text-center"
           >
             <div className="w-20 h-20 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-8 shadow-sm">
               <Newspaper className="w-10 h-10 text-slate-300 dark:text-slate-600" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-4">
+            <h3 className="text-2xl font-bold text-foreground mb-4">
               {isFr ? 'Bientôt disponible' : 'Byento disponib'}
             </h3>
-            <p className="text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-10">
+            <p className="text-muted-foreground max-w-md mx-auto mb-10">
               {isFr
                 ? 'La base de données complète du Moniteur est en cours de numérisation. Vous pouvez déjà retrouver les textes principaux dans la section Lois.'
                 : 'Baz done konplè Moniteur a ap nimerize. Ou ka deja jwenn tèks prensipal yo nan seksyon Lwa.'}
             </p>
             <Button
               variant="outline"
-              className="rounded-full border-slate-200 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 hover:border-red-600 hover:text-red-600 px-8 h-12 font-bold transition-all"
+              className="rounded-full border-border hover:bg-white dark:hover:bg-slate-800 hover:border-red-600 hover:text-red-600 px-8 h-12 font-bold transition"
               onClick={() => (window.location.href = '/lois')}
             >
               {isFr ? 'Voir les lois disponibles' : 'Wè lwa ki disponib yo'}

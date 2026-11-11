@@ -154,7 +154,7 @@ export default function Header() {
     <>
       <motion.header
         className={cn(
-          'fixed top-0 z-50 w-full transition-all duration-300',
+          'fixed top-0 z-50 w-full transition duration-300',
           // 1. Enforce consistent height/padding so it doesn't narrow
           'h-20',
 
@@ -171,8 +171,8 @@ export default function Header() {
           // touch less polish — worth the trade since the dark headers
           // are the most common landing surfaces.
           scrolled
-            ? 'bg-white dark:bg-slate-900 shadow-sm'
-            : 'bg-white dark:bg-slate-900',
+            ? 'bg-card shadow-sm'
+            : 'bg-card',
         )}
         // No entrance animation. It used to slide in from y:-100,
         // which means the site's entire navigation sits off-screen
@@ -195,8 +195,8 @@ export default function Header() {
           {/* 1. LOGO (Always Visible) */}
           <div className="flex-shrink-0 z-20 relative">
             <BrandLogo
-              titleClassName="text-slate-900 dark:text-slate-100 font-extrabold text-2xl tracking-tighter"
-              taglineClassName=" text-[11px] font-bold uppercase tracking-widest mt-0.5"
+              titleClassName="text-foreground font-extrabold text-2xl tracking-tighter"
+              taglineClassName=" text-[0.6875rem] font-bold uppercase tracking-widest mt-0.5"
               // Uses the BrandLogo default size (48px mobile / 56px
               // from sm+) — no override needed. Slightly bigger than
               // the pre-emblem brand mark; gives the new engraved
@@ -230,7 +230,7 @@ export default function Header() {
                         // red-600 on slate-900 at 3.74:1 — the one nav state
                         // that never got the dark pass its own hover rule did.
                         'text-red-600 dark:text-red-400'
-                      : 'text-slate-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400',
+                      : 'text-foreground hover:text-red-600 dark:hover:text-red-400',
                   )}
                 >
                   {t(item.labelKey)}
@@ -264,7 +264,7 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -5 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="fixed left-0 right-0 top-20 bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 shadow-xl z-40"
+                  className="fixed left-0 right-0 top-20 bg-card border-b border-gray-100 dark:border-slate-800 shadow-xl z-40"
                   onMouseEnter={() => handleMegaMenuOpen(activeItem.labelKey)}
                   onMouseLeave={handleMegaMenuClose}
                 >
@@ -275,11 +275,11 @@ export default function Header() {
                     <div className="flex gap-12">
                       {/* Left: Section Info */}
                       <div className="w-1/4 pr-8 border-r border-gray-100 dark:border-slate-800">
-                        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 mb-2">
+                        <h2 className="text-2xl font-extrabold text-foreground mb-2">
                           {t(activeItem.labelKey)}
                         </h2>
                         {activeItem.descriptionKey && (
-                          <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                          <p className="text-sm text-muted-foreground leading-relaxed">
                             {t(activeItem.descriptionKey)}
                           </p>
                         )}
@@ -299,7 +299,7 @@ export default function Header() {
                       <div className="flex-1 grid grid-cols-3 gap-8">
                         {activeItem.columns?.map((column, colIndex) => (
                           <div key={colIndex} className="space-y-4">
-                            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
                               <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
                               {t(column.titleKey)}
                             </h3>
@@ -315,7 +315,7 @@ export default function Header() {
                                       {t(subItem.labelKey)}
                                     </span>
                                     {subItem.descriptionKey && (
-                                      <p className="text-xs text-slate-400 dark:text-slate-500 group-hover:text-slate-500 dark:group-hover:text-slate-400 line-clamp-1">
+                                      <p className="text-xs text-muted-foreground group-hover:text-slate-500 dark:group-hover:text-slate-400 line-clamp-1">
                                         {t(subItem.descriptionKey)}
                                       </p>
                                     )}
@@ -416,11 +416,11 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 z-[61] w-full md:w-1/2 bg-white dark:bg-slate-900 shadow-2xl xl:hidden flex flex-col"
+              className="fixed inset-y-0 right-0 z-[61] w-full md:w-1/2 bg-card shadow-2xl xl:hidden flex flex-col"
             >
               <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
                 <BrandLogo
-                  titleClassName="text-slate-900 dark:text-slate-100 font-bold text-lg"
+                  titleClassName="text-foreground font-bold text-lg"
                   taglineClassName="hidden"
                 />
                 <Button
@@ -521,11 +521,11 @@ function MobileMenuItem({
         onClick={closeMenu}
         className={cn(
           'group relative block rounded-md px-4 py-3.5',
-          'text-base font-semibold text-slate-800 dark:text-slate-200',
-          'border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900',
+          'text-base font-semibold text-foreground',
+          'border border-slate-200/70 dark:border-slate-800 bg-card',
           'shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
           'hover:border-red-200 dark:hover:border-red-900/50 hover:bg-red-50/50 dark:hover:bg-red-950/30 hover:text-red-700 dark:hover:text-red-400',
-          'transition-all duration-200',
+          'transition duration-200',
           'active:scale-[0.99]',
         )}
       >
@@ -542,8 +542,8 @@ function MobileMenuItem({
   return (
     <div
       className={cn(
-        'rounded-md border bg-white dark:bg-slate-900 overflow-hidden',
-        'transition-all duration-200',
+        'rounded-md border bg-card overflow-hidden',
+        'transition duration-200',
         isOpen
           ? 'border-red-200 dark:border-red-900/50 shadow-[0_6px_16px_-8px_rgba(220,38,38,0.18)]'
           : 'border-slate-200/70 dark:border-slate-800 shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
@@ -557,7 +557,7 @@ function MobileMenuItem({
           'text-left transition-colors',
           isOpen
             ? 'bg-red-50/40 dark:bg-red-950/30'
-            : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800',
+            : 'bg-card hover:bg-slate-50 dark:hover:bg-slate-800',
         )}
       >
         <span
@@ -565,7 +565,7 @@ function MobileMenuItem({
             'text-base font-semibold transition-colors',
             isOpen
               ? 'text-red-700 dark:text-red-400'
-              : 'text-slate-800 dark:text-slate-200',
+              : 'text-foreground',
           )}
         >
           {t(item.labelKey)}
@@ -573,10 +573,10 @@ function MobileMenuItem({
         <span
           className={cn(
             'inline-flex items-center justify-center w-7 h-7 rounded-md',
-            'transition-all duration-300',
+            'transition duration-300',
             isOpen
               ? 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400'
-              : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400',
+              : 'bg-muted text-muted-foreground',
           )}
         >
           <ChevronDown
@@ -603,7 +603,7 @@ function MobileMenuItem({
             <div className="px-4 pb-4 pt-3 space-y-5 border-t border-red-100/60 dark:border-red-900/40 bg-gradient-to-b from-red-50/30 dark:from-red-950/20 to-transparent">
               {item.columns?.map((column: any, colIndex: number) => (
                 <div key={colIndex}>
-                  <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-red-600/80">
+                  <h4 className="mb-2 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-red-600/80">
                     {t(column.titleKey)}
                   </h4>
                   <div className="space-y-0.5">

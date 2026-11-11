@@ -196,11 +196,11 @@ export function ThemeToggle({ className, label }: Props) {
                   onClick={() => handleSelect(opt.value)}
                   onKeyDown={(e) => onRadioKeyDown(e, idx)}
                   className={cn(
-                    'group flex items-center gap-3 rounded-md border-2 px-4 py-3.5 text-left transition-all',
+                    'group flex items-center gap-3 rounded-md border-2 px-4 py-3.5 text-left transition',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900',
                     isSelected
                       ? 'border-primary bg-primary/5 dark:bg-primary/10 ring-2 ring-primary/20'
-                      : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50',
+                      : 'border-border hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50',
                   )}
                 >
                   {/* Radio circle — filled with a check when selected,
@@ -230,7 +230,7 @@ export function ThemeToggle({ className, label }: Props) {
                       {t(opt.labelKey)}
                     </p>
                     {opt.descKey && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-xs text-muted-foreground mt-0.5">
                         {t(opt.descKey)}
                       </p>
                     )}
@@ -241,7 +241,7 @@ export function ThemeToggle({ className, label }: Props) {
                       'w-5 h-5 flex-shrink-0 transition-colors',
                       isSelected
                         ? 'text-primary'
-                        : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-600 dark:group-hover:text-slate-300',
+                        : 'text-muted-foreground group-hover:text-slate-600 dark:group-hover:text-slate-300',
                     )}
                     aria-hidden
                   />

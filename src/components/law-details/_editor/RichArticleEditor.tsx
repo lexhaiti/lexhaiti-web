@@ -833,7 +833,7 @@ function TextToolButton({
       onClick={onClick}
       className={cn(
         'inline-flex items-center justify-center h-8 px-1.5 rounded',
-        'text-[11px] font-semibold text-slate-600 hover:bg-white/70',
+        'text-[0.6875rem] font-semibold text-slate-600 hover:bg-white/70',
         'transition-colors whitespace-nowrap',
       )}
     >

@@ -113,7 +113,7 @@ export default async function Page() {
           <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
             {isFr ? 'Où va l’argent' : 'Kote lajan an ale'}
           </p>
-          <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight">
             {isFr
               ? 'Trois lignes de coût, rien d’autre.'
               : 'Twa liy depans, pa gen lòt.'}
@@ -126,10 +126,10 @@ export default async function Page() {
               className="group animate-in fade-in slide-in-from-bottom-2 duration-500"
               style={{ animationDelay: `${idx * 80}ms` }}
             >
-              <div className="mb-5 inline-flex p-3.5 rounded-lg bg-primary/[0.06] border border-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
+              <div className="mb-5 inline-flex p-3.5 rounded-lg bg-primary/[0.06] border border-primary/10 text-primary transition duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
                 <item.icon className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100 leading-tight">
+              <h3 className="text-xl font-bold mb-3 text-foreground leading-tight">
                 {item.title}
               </h3>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{item.body}</p>
@@ -148,7 +148,7 @@ export default async function Page() {
               <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
                 {isFr ? 'Comment donner' : 'Kijan pou bay'}
               </p>
-              <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight mb-5">
+              <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
                 {isFr
                   ? 'Deux canaux, l’un opérationnel, l’autre bientôt.'
                   : 'De kanal — youn ki mache, lòt la byento.'}
@@ -162,17 +162,17 @@ export default async function Page() {
 
             <div className="space-y-4">
               {/* Bank transfer — the channel that actually works today. */}
-              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 lg:p-7">
+              <div className="rounded-lg border border-border bg-card p-6 lg:p-7">
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                     <Landmark className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-3 flex-wrap mb-1">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                      <h3 className="text-lg font-bold text-foreground">
                         {isFr ? 'Virement bancaire' : 'Vìreman bankè'}
                       </h3>
-                      <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                      <span className="text-[0.6875rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                         {isFr ? 'Disponible' : 'Disponib'}
                       </span>
                     </div>
@@ -193,17 +193,17 @@ export default async function Page() {
               </div>
 
               {/* Card / Stripe — placeholder. Honest "coming soon". */}
-              <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 lg:p-7">
+              <div className="rounded-lg border border-border bg-card p-6 lg:p-7">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                  <div className="flex-shrink-0 p-2.5 rounded-lg bg-muted text-muted-foreground border border-border">
                     <Heart className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-3 flex-wrap mb-1">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                      <h3 className="text-lg font-bold text-foreground">
                         {isFr ? 'Carte bancaire' : 'Kat bankè'}
                       </h3>
-                      <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                      <span className="text-[0.6875rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
                         {isFr ? 'Bientôt' : 'Byento'}
                       </span>
                     </div>
@@ -228,7 +228,7 @@ export default async function Page() {
           <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
             {isFr ? 'Partenariats institutionnels' : 'Patenarya enstitisyonèl'}
           </p>
-          <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight mb-5">
+          <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
             {isFr
               ? 'Financer une vague de numérisation ?'
               : 'Finanse yon vag nimerizasyon?'}
@@ -265,7 +265,7 @@ export default async function Page() {
             <div className="mt-10 flex justify-center">
               <Link
                 href="/lois"
-                className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-primary dark:text-white px-6 py-3 rounded-md font-semibold transition-all active:scale-[0.99] shadow-sm hover:shadow-md"
+                className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-primary dark:text-white px-6 py-3 rounded-md font-semibold transition active:scale-[0.99] shadow-sm hover:shadow-md"
               >
                 <BookOpen className="w-4 h-4" />
                 {isFr ? 'Explorer le corpus' : 'Eksplore kòpis la'}

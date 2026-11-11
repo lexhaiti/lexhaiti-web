@@ -61,7 +61,7 @@ export function AddTextButton({ className }: { className?: string }) {
             'bg-primary text-white shadow-sm',
             'hover:bg-primary/90 hover:shadow-md',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
-            'transition-all',
+            'transition',
             className,
           )}
         >
@@ -123,7 +123,7 @@ export function UserMenu({ className }: { className?: string }) {
             'bg-gradient-to-br from-red-500 to-red-700 text-sm font-bold text-white',
             'shadow-sm hover:shadow-md hover:ring-2 hover:ring-red-200',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2',
-            'transition-all',
+            'transition',
             className,
           )}
         >
@@ -137,7 +137,7 @@ export function UserMenu({ className }: { className?: string }) {
             {name}
           </div>
           <div className="text-xs text-slate-500 truncate">{email}</div>
-          <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3 h-3" />
             {role}
           </div>
@@ -218,7 +218,7 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
             {name}
           </div>
           <div className="text-xs text-slate-500 truncate">{email}</div>
-          <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3 h-3" />
             {role}
           </div>
@@ -239,7 +239,7 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
 
       {/* Import shortcuts — same set as the desktop "+" dropdown. */}
       <div className="mt-3">
-        <div className="px-4 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+        <div className="px-4 pb-1 text-[0.6875rem] font-bold uppercase tracking-widest text-slate-500">
           {t('userMenu.importGroup', { fallback: 'Importer' })}
         </div>
         <div className="space-y-1">

@@ -79,9 +79,9 @@ export function IntroductoryPart({
   return (
     <div
       className={cn(
-        'group rounded-lg border bg-white dark:bg-slate-900 transition-all duration-200 overflow-hidden',
+        'group rounded-lg border bg-card transition duration-200 overflow-hidden',
         expanded
-          ? 'border-slate-200 dark:border-slate-700 shadow-sm'
+          ? 'border-border shadow-sm'
           : 'border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm',
       )}
     >
@@ -93,7 +93,7 @@ export function IntroductoryPart({
           'relative w-full flex items-center gap-3 px-4 py-3 text-left transition-colors',
           expanded
             ? 'bg-gradient-to-r from-primary/5 via-white to-white dark:from-slate-800/60 dark:via-slate-900 dark:to-slate-900'
-            : 'bg-white dark:bg-slate-900 hover:bg-slate-50/60 dark:hover:bg-slate-800/60',
+            : 'bg-card hover:bg-slate-50/60 dark:hover:bg-slate-800/60',
         )}
       >
         <span
@@ -109,11 +109,11 @@ export function IntroductoryPart({
             expanded ? 'rotate-0 text-primary' : '-rotate-90',
           )}
         />
-        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-300 flex-shrink-0">
+        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-300 flex-shrink-0">
           {title}
         </span>
         {!expanded && (
-          <span className="text-sm text-slate-500 dark:text-slate-400 italic truncate min-w-0 flex-1">
+          <span className="text-sm text-muted-foreground italic truncate min-w-0 flex-1">
             {snippet}
           </span>
         )}

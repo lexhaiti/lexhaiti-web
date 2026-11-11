@@ -339,7 +339,7 @@ function TabStrip({
               {hasErr && (
                 <span
                   className={cn(
-                    'text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
+                    'text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
                     active === t.key
                       ? 'bg-amber-300 text-slate-900'
                       : 'bg-amber-100 text-amber-800',
@@ -456,7 +456,7 @@ function IdentitySection({
           className="block w-full rounded-md border-slate-300 bg-white text-sm font-mono focus:border-slate-500 focus:ring-slate-500"
         />
         {effectiveSlug && (
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 dark:text-slate-500">
+          <p className="mt-1 text-xs text-muted-foreground dark:text-slate-500">
             URL publique :{' '}
             <span className="font-mono">
               /loi/{effectiveSlug}
@@ -642,7 +642,7 @@ function BlockField({
     <FieldGroup label={label} help={hint}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
-          <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+          <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
             🇫🇷 Français
           </div>
           <RichArticleEditor
@@ -653,7 +653,7 @@ function BlockField({
           />
         </div>
         <div>
-          <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+          <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
             🇭🇹 Kreyòl
           </div>
           <RichArticleEditor
@@ -685,7 +685,7 @@ function ReviewSection({
   return (
     <div className="space-y-6">
       <div className="rounded-md bg-slate-50 ring-1 ring-slate-200 p-5 space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 dark:text-slate-500">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground dark:text-slate-500">
           Aperçu
         </h3>
         <div className="space-y-1">
@@ -694,7 +694,7 @@ function ReviewSection({
           </div>
           <div className="text-xl font-bold text-slate-900">
             {draft.title_fr || (
-              <span className="italic text-slate-400 dark:text-slate-500">Sans titre</span>
+              <span className="italic text-muted-foreground">Sans titre</span>
             )}
           </div>
           {draft.title_ht && (
@@ -777,7 +777,7 @@ function ActionBar({
             <button
               type="button"
               onClick={onPrev}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Précédent
@@ -830,12 +830,12 @@ function FieldGroup({
 }) {
   return (
     <div>
-      <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center gap-1">
+      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
         {label}
         {required && <span className="text-amber-600">*</span>}
       </label>
       <div className="mt-1.5">{children}</div>
-      {help && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 dark:text-slate-500">{help}</p>}
+      {help && <p className="mt-1 text-xs text-muted-foreground dark:text-slate-500">{help}</p>}
     </div>
   )
 }
@@ -861,7 +861,7 @@ function BilingualInput({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
       <div>
-        <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
           🇫🇷 Français
         </div>
         <InputTag
@@ -873,7 +873,7 @@ function BilingualInput({
         />
       </div>
       <div>
-        <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1">
+        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-400 mb-1">
           🇭🇹 Kreyòl
         </div>
         <InputTag
@@ -903,7 +903,7 @@ function Pair({
       <dd
         className={cn(
           'text-slate-800 font-semibold truncate',
-          mono && 'font-mono text-[11px]',
+          mono && 'font-mono text-[0.6875rem]',
         )}
       >
         {value}

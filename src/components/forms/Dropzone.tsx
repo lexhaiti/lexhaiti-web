@@ -91,7 +91,7 @@ export function Dropzone({
           <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             {fileSelectedLabel && (
-              <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-1">
+              <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-emerald-700 mb-1">
                 {fileSelectedLabel}
               </p>
             )}
@@ -148,7 +148,7 @@ export function Dropzone({
               {prompt}
             </p>
           )}
-          <p className="text-[11px] text-slate-400">{formatsLabel}</p>
+          <p className="text-[0.6875rem] text-slate-400">{formatsLabel}</p>
           <input
             id={inputId}
             ref={inputRef}
@@ -160,7 +160,7 @@ export function Dropzone({
         </label>
       )}
       {error && (
-        <p className="mt-1 text-[11px] text-red-600">{error}</p>
+        <p className="mt-1 text-[0.6875rem] text-red-600">{error}</p>
       )}
     </div>
   )
