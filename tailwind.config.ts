@@ -24,13 +24,21 @@ export default {
       lg: '1024px',
       xl: '1280px',
       '2xl': '1536px',
+      // 27" territory. A 2560px display showed 1400px of content and
+      // 580px of empty margin on each side — 45% of the screen.
+      '3xl': '1920px',
     },
     container: {
       center: true,
       padding: '2rem',
-      screens: {
-        '2xl': '1400px',
-      },
+      // No `screens` here any more. Every entry would become a
+      // `@media (min-width: <value>) { max-width: <value> }` step in
+      // Tailwind v4's compat layer, and steps are exactly what the
+      // page is not supposed to have: the old '2xl': '1400px' froze
+      // the content at 1400px from 1400 all the way to 1920, so a
+      // 14" laptop showed the same column as a 13" one with 100px
+      // more margin, and then the width jumped 232px at once.
+      // The single cap now lives unlayered in globals.css.
     },
     extend: {
       colors: {
@@ -101,6 +109,8 @@ export default {
         // Ayiti Dijital surface used for status and annotation. Replaces the
         // traffic-light green most legal sites reach for.
         band: 'hsl(var(--band))',
+        // Sits on a band, never directly on the page.
+        panel: 'hsl(var(--panel))',
         lavender: {
           DEFAULT: 'hsl(var(--lavender))',
           foreground: 'hsl(var(--lavender-foreground))',

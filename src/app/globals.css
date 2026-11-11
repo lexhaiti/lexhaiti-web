@@ -13,10 +13,56 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary 
     cursor: pointer;
 }
 
+/* The page's one maximum width, and the only one.
+   No media query: below the cap the container is simply as wide as the
+   viewport allows, so the page grows continuously from a 13" laptop
+   upward instead of freezing at one width and then jumping at a
+   breakpoint. Unlayered on purpose — Tailwind's own container rules
+   live in `@layer utilities`, and an unlayered rule beats a layered one
+   whatever its media query, which is what lets this one line replace
+   the whole generated ladder.
+   102rem, not a px figure, so the cap rides the fluid root font below:
+   1632px at the default 16px, 1836px once the root reaches 18px on a
+   2560px display. It starts binding around 1670px; past that the page
+   stops widening and only the typography keeps growing. That is
+   deliberate — proportional growth all the way from 1280 to 2560 would
+   mean 2500px text columns. */
+.container {
+    max-width: 102rem;
+}
+
+/* Breathing room from 14" up. The cap above lets the page grow with the
+   viewport, which left the content 1433px wide inside a 40px margin on a
+   1512px laptop — edge to edge. Widening the gutter rather than adding a
+   second max-width keeps the growth continuous: a cap would freeze the
+   width over a range and then jump, which is the behaviour this file just
+   removed. In rem, so the gutter rides the fluid root font like the cap.
+   It starts at 1280 so that a 13", a 14" and a 16" laptop all show the
+   same 56px gutter instead of 40 / 56 / 78. Above ~1670px the max-width
+   takes over and the margin grows on its own, which is the intended
+   behaviour on a desktop display. */
+@media (min-width: 1280px) {
+    .container {
+        padding-inline: 3.5rem;
+    }
+}
+
 /* Accessibility: smooth scrolling with header offset.
    `scrollbar-gutter: stable` always reserves space for the scrollbar so opening
    any modal/dropdown that locks body scroll doesn't shift the page horizontally. */
 html {
+    /* One knob for large displays. The whole design is sized in rem, so
+       growing the root font grows type, spacing, icons, radii and the
+       rem-based max-widths together — rather than a breakpoint on every
+       component. The ramp runs 1512px → 2560px: 1512 is the 14" logical
+       width and the point from which the page is meant to scale, 2560
+       the 27" target. +2px over those 1048px, linear, flat outside. It
+       used to start at 1920, which left the whole laptop range flat.
+       In percent, never px: 100% is whatever the reader set as their
+       browser default, so someone running 20px keeps their increase and
+       gets 22px here. A px value would silently overwrite it, which is
+       the usual way sites break WCAG 1.4.4. */
+    font-size: clamp(100%, calc(100% + (100vw - 1512px) * 0.0019084), 112.5%);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     scrollbar-gutter: stable;
@@ -93,8 +139,25 @@ button:focus-visible {
            paper, which is a caption background, not a section: two bands
            using it read as the same white page. This is a real step away
            from the hero's white, so the corpus sections register as one
-           continuous block. */
+           continuous block.
+
+           This comment was right and got ignored. The landing page ran
+           its bands on --muted for a while and measured 1.10:1 against
+           both the paper beside them and the hero above them — a step
+           invisible against a pale photographic hero. Sections belong
+           on --band; --panel below is for what sits on top of them. */
         --band: 232 42% 93%;
+        /* Panel surface: asides and sidebars that sit ON a band. One
+           step further from the page than the band is, so the rule
+           holds in both themes — the panel is always the furthest step
+           from the background, whichever direction that runs.
+
+           87%, not 86%. At 86% the step looked right and put
+           --muted-foreground at 4.44:1 on it — under AA by six
+           hundredths, which is still under. The ceiling on how dark
+           this can go is set by the lightest text that lands on it,
+           not by taste. */
+        --panel: 232 38% 87%;
         --muted-foreground: 240 6% 38%;
 
         /* Accent - Soft Slate (dropdown hovers, interactive highlights) */
@@ -114,10 +177,6 @@ button:focus-visible {
         --input: 240 6% 80%;
         --ring: 229 70% 17%;
         --lavender: 242 100% 93%;
-        /* Outline colour for the hero motto. It is drawn with
-           -webkit-text-stroke, which takes a colour rather than a fill, so
-           it needs its own token to follow the theme. */
-        --motto-stroke: 10 10 11 / 0.16;
         /* Ink for text sitting on the Lavender surface. The navy in
            light mode; in dark mode Lavender is a deep violet, so the
            ink lifts to a pale tint — navy-on-dark would be unreadable
@@ -205,7 +264,20 @@ button:focus-visible {
         --secondary-foreground: 0 0% 100%;
 
         --muted: 240 12% 14%;
-        --band: 232 30% 13%;
+        /* 15% and 19%, not 13% and 17%. Dark surfaces do not step the
+           way light ones do: the same lightness difference buys less
+           ratio down here, because the whole ramp is compressed near
+           black. 13% measured 1.15:1 against the page while the light
+           band measured 1.22:1 on the same design — tuned per theme so
+           both read as the same step, rather than sharing a number that
+           only looks even in the stylesheet. */
+        --band: 232 30% 15%;
+        /* Lighter than the band here, darker than it in light mode —
+           both are "one more step away from the page", which is the
+           rule the token encodes. 21% so the band→panel step measures
+           1.18:1 here against 1.19:1 in light — same step, different
+           numbers, because the ramp is compressed near black. */
+        --panel: 232 30% 21%;
         /* 78%: 70% measured 4.15:1 against Ground, just under the 4.5:1
            small text needs. */
         --muted-foreground: 240 8% 78%;
@@ -223,7 +295,6 @@ button:focus-visible {
         --input: 240 10% 18%;
         --ring: 229 70% 68%;
         --lavender: 243 40% 22%;
-        --motto-stroke: 255 255 255 / 0.17;
         --lavender-foreground: 229 75% 86%;
         --ground: 240 22% 4%;
 
