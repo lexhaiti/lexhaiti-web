@@ -872,7 +872,7 @@ const ArticleCard = memo(function ArticleCard({
 
       {body ? (
         <div
-          className="prose prose-slate dark:prose-invert max-w-[75ch] font-[family-name:var(--font-source-serif-4)] text-[1.0625rem] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
+          className="prose prose-slate dark:prose-invert max-w-[70ch] font-[family-name:var(--font-source-serif-4)] text-[1.0625rem] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
           dangerouslySetInnerHTML={{ __html: body }}
         />
       ) : (

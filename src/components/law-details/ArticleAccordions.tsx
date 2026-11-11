@@ -783,7 +783,12 @@ function ModifiedByLine({
             : `An vigè depi ${formattedDate}`}
         </span>
       )}
-      <p className="text-[0.6875rem] text-muted-foreground truncate max-w-full">
+      {/* 12px and no truncation. This is a sentence, and the thing it
+          names — the law that amended this article — is the single most
+          useful fact on the row for anyone checking which version applies.
+          At 11px with `truncate` it was set smaller than any other prose on
+          the page AND cut off mid-title. */}
+      <p className="text-[0.75rem] leading-5 text-muted-foreground max-w-full">
         {isFr ? 'Modifié par' : 'Modifye pa'}{' '}
         {href ? (
           <a

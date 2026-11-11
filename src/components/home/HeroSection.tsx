@@ -317,8 +317,14 @@ export default function HeroSection() {
         </div>
 
         {/* The card is the last thing in the hero now; this is just the
-            band's floor before the next section. */}
-        <div aria-hidden className="pb-12 sm:pb-20" />
+            band's floor before the next section.
+            Half of what it was. Every section on this page sits in an
+            80px rhythm, so this floor plus the next section's own top
+            padding put 160px between the search field and "Publie
+            recemment" — the gap was being paid twice. The card is a
+            free-standing object, not a section of its own, and does not
+            need the full interval on both sides. 120px now. */}
+        <div aria-hidden className="pb-6 sm:pb-10" />
       </div>
     </section>
   )

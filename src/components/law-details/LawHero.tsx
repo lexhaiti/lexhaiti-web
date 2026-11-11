@@ -181,7 +181,7 @@ export function LawHero({
               </EditableHeroField>
             </h1>
 
-            <p className="animate-in fade-in duration-500 delay-200 fill-mode-both text-muted-foreground text-lg lg:text-xl leading-relaxed">
+            <p className="animate-in fade-in duration-500 delay-200 fill-mode-both max-w-3xl text-muted-foreground text-lg lg:text-xl leading-relaxed">
               {description}
             </p>
           </div>

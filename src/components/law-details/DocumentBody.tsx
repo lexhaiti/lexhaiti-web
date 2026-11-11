@@ -181,7 +181,7 @@ export function DocumentBody({
             // long citations; `max-w-none` was too loose — at 2560px
             // the column ran 212 characters, where 85 is the limit
             // past which the eye loses the line on the way back.
-            'prose prose-slate dark:prose-invert max-w-[75ch]',
+            'prose prose-slate dark:prose-invert max-w-[70ch]',
             'prose-p:leading-relaxed prose-p:text-slate-800 dark:prose-p:text-slate-200',
             'prose-strong:text-slate-900 dark:prose-strong:text-slate-100 prose-em:text-slate-700 dark:prose-em:text-slate-300',
             // Empty paragraphs (``<p></p>``, ``<p><br></p>``) lose
@@ -198,7 +198,7 @@ export function DocumentBody({
         />
       ) : (
         // Plain-text fallback — preserve line breaks, no markup.
-        <div className="prose prose-slate dark:prose-invert max-w-[75ch] whitespace-pre-wrap text-foreground leading-relaxed">
+        <div className="prose prose-slate dark:prose-invert max-w-[70ch] whitespace-pre-wrap text-foreground leading-relaxed">
           {value}
         </div>
       )}

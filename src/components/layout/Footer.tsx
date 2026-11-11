@@ -94,7 +94,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="group flex items-center gap-2 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
@@ -121,7 +121,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="group flex items-center gap-2 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
@@ -143,7 +143,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group flex items-center gap-2 py-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    className="group flex items-center gap-2 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
