@@ -274,7 +274,7 @@ export function BulkHeadingsDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="bulk-parent"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               Parent par défaut (optionnel)
             </label>
@@ -309,7 +309,7 @@ export function BulkHeadingsDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="bulk-headings-paste"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               JSON des blocs
             </label>

@@ -188,7 +188,7 @@ export default function EditorialJurisprudencePage() {
     return (
       <div className="container py-12">
         <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
-          <p className="text-sm text-slate-700 dark:text-slate-200">
+          <p className="text-sm text-foreground-secondary">
             {t('decisionEditor.list.requiresEditor')}
           </p>
           <Link
@@ -260,7 +260,7 @@ export default function EditorialJurisprudencePage() {
                   'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
                   active
                     ? 'bg-primary text-white'
-                    : 'bg-muted text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700',
+                    : 'bg-muted text-foreground-secondary hover:bg-slate-200 dark:hover:bg-slate-700',
                 )}
               >
                 {t(f.labelKey)}
@@ -292,7 +292,7 @@ export default function EditorialJurisprudencePage() {
               setPage(1)
             }}
             placeholder={t('decisionEditor.list.searchPlaceholder')}
-            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
           {query && (
             <button
@@ -382,7 +382,7 @@ export default function EditorialJurisprudencePage() {
                   <div className="flex items-center gap-1 flex-shrink-0">
                     <Link
                       href={`/editorial/jurisprudence/${d.slug}`}
-                      className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold text-foreground-secondary hover:bg-slate-100 dark:hover:bg-slate-800"
                       title={t('decisionEditor.list.edit')}
                     >
                       <Pencil className="w-3.5 h-3.5" />

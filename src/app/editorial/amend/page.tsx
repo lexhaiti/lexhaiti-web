@@ -196,7 +196,7 @@ export default function EditorialAmendPage() {
     return (
       <div className="container py-12">
         <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
-          <p className="text-sm text-slate-700 dark:text-slate-200">
+          <p className="text-sm text-foreground-secondary">
             {isFr
               ? 'Cette page est réservée aux éditeurs connectés.'
               : 'Paj sa a pou editè ki konekte sèlman.'}
@@ -513,7 +513,7 @@ function LawPicker({
             placeholder={
               isFr ? 'Rechercher par titre ou slug…' : 'Chèche pa tit oswa slug…'
             }
-            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
           {loading && (
             <Loader2 className="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 dark:text-slate-600 animate-spin" />
@@ -606,11 +606,11 @@ function ResultPanel({
             >
               {row.change_kind}
             </span>
-            <span className="text-slate-700 dark:text-slate-300">
+            <span className="text-foreground-secondary">
               art. {row.target_article_number}
             </span>
             <span className="text-muted-foreground">→</span>
-            <span className="text-slate-700 dark:text-slate-300">{row.target_status}</span>
+            <span className="text-foreground-secondary">{row.target_status}</span>
             {row.new_version_id && (
               <span className="text-[0.6875rem] text-muted-foreground">
                 (v#{row.new_version_id})

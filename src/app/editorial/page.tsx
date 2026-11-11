@@ -176,7 +176,7 @@ export default function EditorialDashboardPage() {
     return (
       <div className="container py-12">
         <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
-          <p className="text-sm text-slate-700 dark:text-slate-200">
+          <p className="text-sm text-foreground-secondary">
             {isFr
               ? 'Cette page est réservée aux éditeurs connectés.'
               : 'Paj sa a pou editè ki konekte sèlman.'}
@@ -438,7 +438,7 @@ export default function EditorialDashboardPage() {
                   >
                     {categoryLabel(law.category, isFr ? 'fr' : 'ht')}
                   </span>
-                  <span className="flex-1 min-w-0 text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-primary truncate transition-colors">
+                  <span className="flex-1 min-w-0 text-sm font-medium text-foreground-secondary group-hover:text-primary truncate transition-colors">
                     {title}
                   </span>
                   {date && (
@@ -577,7 +577,7 @@ export default function EditorialDashboardPage() {
                 ? 'Filtrer par titre ou slug…'
                 : 'Filtre pa tit oswa slug…'
             }
-            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+            className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
           {lawsQuery && (
             <button
@@ -661,7 +661,7 @@ export default function EditorialDashboardPage() {
                             >
                               <Link
                                 href={`/loi/${law.slug}`}
-                                className="text-slate-700 dark:text-slate-300 hover:text-primary hover:underline underline-offset-2"
+                                className="text-foreground-secondary hover:text-primary hover:underline underline-offset-2"
                               >
                                 {(isFr
                                   ? law.title_fr
@@ -824,7 +824,7 @@ function PipelineCard({
           <li key={law.id}>
             <Link
               href={`/loi/${law.slug}`}
-              className="text-sm text-slate-700 dark:text-slate-300 hover:text-primary hover:underline underline-offset-2 line-clamp-1"
+              className="text-sm text-foreground-secondary hover:text-primary hover:underline underline-offset-2 line-clamp-1"
             >
               {(lang === 'fr' ? law.title_fr : law.title_ht || law.title_fr) || law.slug}
             </Link>

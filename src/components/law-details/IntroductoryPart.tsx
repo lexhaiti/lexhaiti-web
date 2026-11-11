@@ -109,7 +109,7 @@ export function IntroductoryPart({
             expanded ? 'rotate-0 text-primary' : '-rotate-90',
           )}
         />
-        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-300 flex-shrink-0">
+        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary flex-shrink-0">
           {title}
         </span>
         {!expanded && (
@@ -124,7 +124,7 @@ export function IntroductoryPart({
           {/* Continuous flow — each part in reading order, no per-kind
               labels (we don't visually separate
               visas / considérants / mentions / formule). */}
-          <div className="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          <div className="space-y-3 text-sm text-foreground-secondary leading-relaxed">
             {visible.map((text, i) =>
               looksLikeHtml(text) ? (
                 <div

@@ -146,7 +146,7 @@ export default function DecisionDetailClient({ decision }: Props) {
                   </div>
                 )}
                 {hasSummary && (
-                  <p className="text-base leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">
+                  <p className="text-base leading-relaxed text-foreground-secondary whitespace-pre-line">
                     {summary}
                   </p>
                 )}

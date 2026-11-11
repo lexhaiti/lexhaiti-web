@@ -178,7 +178,7 @@ export function CiteArticleButton({
               <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">
                 {isFr ? 'Citation courte' : 'Sitasyon kout'}
               </p>
-              <p className="text-xs text-slate-700 dark:text-slate-200 font-mono truncate">
+              <p className="text-xs text-foreground-secondary font-mono truncate">
                 {formatShort(articleNumber, lawShortTitle)}
               </p>
             </div>
@@ -198,7 +198,7 @@ export function CiteArticleButton({
               <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">
                 {isFr ? 'Citation longue' : 'Sitasyon long'}
               </p>
-              <p className="text-xs text-slate-700 dark:text-slate-200 font-mono break-all">
+              <p className="text-xs text-foreground-secondary font-mono break-all">
                 {formatLong(articleNumber, lawShortTitle, versionDate, url)}
               </p>
             </div>

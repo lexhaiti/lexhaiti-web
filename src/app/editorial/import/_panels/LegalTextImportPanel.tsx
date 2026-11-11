@@ -294,7 +294,7 @@ export default function LegalTextImportPanel() {
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
             <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+              <p className="text-sm text-foreground-secondary leading-relaxed mb-4">
                 {t('editorial.import.legalText.requiresEditor')}
               </p>
               <Link
@@ -724,7 +724,7 @@ function PreviewState({
                     <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground dark:text-slate-500">
                       Alignement
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-muted text-slate-700 dark:text-slate-200">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-muted text-foreground-secondary">
                       <span className="text-foreground">{result.fr_article_count}</span>
                       <span className="text-muted-foreground">FR</span>
                       <span className="text-slate-300 dark:text-slate-600">·</span>
@@ -766,7 +766,7 @@ function PreviewState({
                     'flex items-baseline gap-2 text-sm',
                     h.level === 'book' && 'font-bold text-foreground',
                     h.level === 'title' && 'pl-0 font-semibold text-foreground',
-                    h.level === 'chapter' && 'pl-6 text-slate-700 dark:text-slate-200',
+                    h.level === 'chapter' && 'pl-6 text-foreground-secondary',
                     h.level === 'section' && 'pl-12 text-slate-600 dark:text-slate-300 dark:text-slate-600',
                     h.level === 'subsection' && 'pl-16 text-muted-foreground dark:text-slate-500',
                   )}
@@ -810,7 +810,7 @@ function PreviewState({
                             onChange={(e) =>
                               setEditHeadingKey(e.target.value || null)
                             }
-                            className="w-full h-9 pl-3 pr-8 rounded-md border border-border bg-card text-sm text-slate-700 dark:text-slate-200 appearance-none focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none"
+                            className="w-full h-9 pl-3 pr-8 rounded-md border border-border bg-card text-sm text-foreground-secondary appearance-none focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none"
                           >
                             <option value="">{t('editorial.import.legalText.noHeading')}</option>
                             {result.headings.map((h) => (
@@ -891,15 +891,15 @@ function PreviewState({
                     </div>
                     {a.content_ht ? (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-1">
-                        <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-3">
+                        <p className="text-sm text-foreground-secondary leading-relaxed line-clamp-3">
                           {a.content_fr}
                         </p>
-                        <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-3 md:border-l md:pl-5 md:border-slate-100 dark:border-slate-800">
+                        <p className="text-sm text-foreground-secondary leading-relaxed line-clamp-3 md:border-l md:pl-5 md:border-slate-100 dark:border-slate-800">
                           {a.content_ht}
                         </p>
                       </div>
                     ) : (
-                      <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed line-clamp-2">
+                      <p className="text-sm text-foreground-secondary leading-relaxed line-clamp-2">
                         {a.content_fr}
                       </p>
                     )}

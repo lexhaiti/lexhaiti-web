@@ -57,7 +57,7 @@ const REVIEW_PILL: Record<
   MoniteurEntryRead['review_status'],
   { cls: string; key: PillCopyKey }
 > = {
-  pending: { cls: 'bg-muted text-slate-700 border-border', key: 'pending' },
+  pending: { cls: 'bg-muted text-foreground-secondary border-border', key: 'pending' },
   accepted: {
     cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     key: 'promoted',
@@ -643,7 +643,7 @@ export function MoniteurIssueEditorPanel({
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`/moniteur/${moniteurIssueSlug(issue)}`}
-                className="inline-flex items-center gap-2 rounded-md border border-border text-slate-700 px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -870,7 +870,7 @@ export function MoniteurIssueEditorPanel({
                         type="button"
                         onClick={cancelEditFields}
                         disabled={savingFields}
-                        className="inline-flex items-center gap-2 rounded-md border border-border text-slate-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50"
                       >
                         <X className="w-4 h-4" />
                         {t('editorial.moniteur.review.cancel')}
@@ -948,7 +948,7 @@ export function MoniteurIssueEditorPanel({
                           )
                         }
                         rows={14}
-                        className="w-full text-xs text-slate-700 leading-relaxed font-mono bg-white border border-border rounded-md p-3 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                        className="w-full text-xs text-foreground-secondary leading-relaxed font-mono bg-white border border-border rounded-md p-3 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                         spellCheck={false}
                       />
                       <div className="flex items-center gap-2">
@@ -969,7 +969,7 @@ export function MoniteurIssueEditorPanel({
                           type="button"
                           onClick={cancelEditText}
                           disabled={savingText}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-slate-400 disabled:opacity-50"
                         >
                           {t('editorial.moniteur.review.cancelText')}
                         </button>
@@ -1051,7 +1051,7 @@ export function MoniteurIssueEditorPanel({
                           return (
                             <li
                               key={i}
-                              className="text-[0.75rem] text-slate-700 dark:text-slate-300"
+                              className="text-[0.75rem] text-foreground-secondary"
                             >
                               {field && (
                                 <span className="font-semibold">{field}: </span>
@@ -1112,7 +1112,7 @@ export function MoniteurIssueEditorPanel({
                           </button>
                         ))}
                       </div>
-                      <label className="flex items-center gap-2 text-[0.8125rem] text-slate-700 dark:text-slate-300">
+                      <label className="flex items-center gap-2 text-[0.8125rem] text-foreground-secondary">
                         <input
                           type="checkbox"
                           checked={editingOcr.needs_ocr_review}
@@ -1246,7 +1246,7 @@ export function MoniteurIssueEditorPanel({
                         <button
                           onClick={() => handleDefer(c)}
                           disabled={isBusy}
-                          className="inline-flex items-center gap-2 rounded-md border border-border text-slate-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 transition-colors"
+                          className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 transition-colors"
                         >
                           {t('editorial.moniteur.review.defer')}
                         </button>
@@ -1263,7 +1263,7 @@ export function MoniteurIssueEditorPanel({
                           <button
                             onClick={() => handleMarkReviewed(c)}
                             disabled={isBusy}
-                            className="inline-flex items-center gap-2 rounded-md border border-border text-slate-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 transition-colors"
+                            className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 transition-colors"
                             title={
                               lang === 'fr'
                                 ? 'Premier œil : valider sans publier (contrôle à quatre yeux des contenus à risque)'
@@ -1300,7 +1300,7 @@ export function MoniteurIssueEditorPanel({
                         onClick={() =>
                           setScanOpenId((cur) => (cur === c.id ? null : c.id))
                         }
-                        className="inline-flex items-center gap-2 rounded-md border border-border text-slate-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                        className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-colors"
                       >
                         <FileScan className="w-4 h-4" />
                         {scanOpenId === c.id
@@ -1389,7 +1389,7 @@ export function MoniteurIssueEditorPanel({
                       type="button"
                       onClick={() => handleDetachFromParent(c)}
                       disabled={isBusy}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-border text-slate-700 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border text-foreground-secondary bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50"
                     >
                       <X className="w-3.5 h-3.5" />
                       {lang === 'fr' ? 'Détacher' : 'Detache'}
@@ -1627,7 +1627,7 @@ function Detail({
       <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-primary/65 mb-1">
         {label}
       </p>
-      <div className="text-slate-700">{children}</div>
+      <div className="text-foreground-secondary">{children}</div>
     </div>
   )
 }

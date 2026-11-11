@@ -126,7 +126,7 @@ export function MoyenAccordion({ moyen, defaultOpen = false }: Props) {
                     <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
                       {t('jurisprudence.moyen.petitionerArgument')}
                     </p>
-                    <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">
+                    <p className="text-sm leading-relaxed text-foreground-secondary whitespace-pre-line">
                       {argument}
                     </p>
                   </div>

@@ -241,7 +241,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
                       </span>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      <span className="text-slate-700 dark:text-slate-300">{target.label}</span>
+                      <span className="text-foreground-secondary">{target.label}</span>
                       {target.versionNumber != null && (
                         <>
                           {' · '}

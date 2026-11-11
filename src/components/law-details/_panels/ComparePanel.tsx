@@ -162,7 +162,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
                 ? ` — ${fromVersion.effective_from}`
                 : ''}
             </div>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'old')}
             </p>
           </div>
@@ -173,7 +173,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
                 ? ` — ${toVersion.effective_from}`
                 : ''}
             </div>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'new')}
             </p>
           </div>

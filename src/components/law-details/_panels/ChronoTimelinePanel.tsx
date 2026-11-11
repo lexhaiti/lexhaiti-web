@@ -355,7 +355,7 @@ export function ChronoTimelinePanel({
     >
       <header className="flex items-center gap-2 mb-4">
         <CalendarClock className="w-4 h-4 text-primary" aria-hidden />
-        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-foreground-secondary">
           {isFr
             ? 'Les différentes versions dans le temps'
             : 'Diferan vèsyon yo nan tan'}
@@ -494,7 +494,7 @@ export function ChronoTimelinePanel({
                             </span>
                           </button>
                           {dateOpen && (
-                            <ul className="mt-1 ml-6 space-y-3 text-[0.8125rem] text-slate-700 dark:text-slate-300">
+                            <ul className="mt-1 ml-6 space-y-3 text-[0.8125rem] text-foreground-secondary">
                               {amendGroups
                                 .filter((g) => !g.isCreation)
                                 .map((g, idx) => {
@@ -554,7 +554,7 @@ export function ChronoTimelinePanel({
                                               : 'Tèks modifikatè enkoni'}
                                           </span>
                                         )}{' '}
-                                        <span className="font-semibold text-slate-700 dark:text-slate-300">
+                                        <span className="font-semibold text-foreground-secondary">
                                           {isFr ? 'a modifié :' : 'modifye :'}
                                         </span>
                                       </p>

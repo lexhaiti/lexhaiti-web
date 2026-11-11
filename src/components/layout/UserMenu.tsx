@@ -204,7 +204,7 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
   // Reuse the same Tailwind palette as the desktop UserMenu so the
   // header → drawer transition reads as the same control.
   const linkCls =
-    'flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-slate-700 hover:bg-red-50 hover:text-red-600 transition-colors'
+    'flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-foreground-secondary hover:bg-red-50 hover:text-red-600 transition-colors'
 
   return (
     <div className="border-b border-gray-100 pb-4 mb-4">

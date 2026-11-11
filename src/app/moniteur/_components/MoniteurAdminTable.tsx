@@ -41,7 +41,7 @@ const STATUS_PILL: Record<
 > = {
   uploaded: {
     labelKey: 'editorial.moniteur.list.statusUploaded',
-    cls: 'bg-muted text-slate-700 border-border',
+    cls: 'bg-muted text-foreground-secondary border-border',
     icon: FileText,
   },
   ocr_pending: {

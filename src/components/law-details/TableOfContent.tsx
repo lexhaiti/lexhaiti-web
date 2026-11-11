@@ -1395,7 +1395,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             <button
               onClick={onPreambleClick}
               aria-expanded={!!preambleExpanded}
-              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 transition-colors mb-1"
+              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-foreground-secondary hover:text-red-600 dark:hover:text-red-400 transition-colors mb-1"
             >
               {preambleExpanded ? (
                 <ChevronDown className="w-4 h-4 text-red-600 flex-shrink-0" />
@@ -1413,7 +1413,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             <button
               onClick={onIntroClick}
               aria-expanded={!!introExpanded}
-              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 transition-colors mb-1"
+              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-foreground-secondary hover:text-red-600 dark:hover:text-red-400 transition-colors mb-1"
             >
               {introExpanded ? (
                 <ChevronDown className="w-4 h-4 text-red-600 flex-shrink-0" />

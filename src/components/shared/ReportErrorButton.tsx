@@ -99,7 +99,7 @@ export function ReportErrorButton({
         className,
       )}
     >
-      <p className="text-[0.8125rem] font-semibold text-slate-700 dark:text-slate-200">
+      <p className="text-[0.8125rem] font-semibold text-foreground-secondary">
         {isFr ? 'Signaler une erreur' : 'Siyale yon erè'}
       </p>
       <textarea

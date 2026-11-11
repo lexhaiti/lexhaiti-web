@@ -618,7 +618,7 @@ const HeadingChip = memo(function HeadingChip({
         aria-expanded={!collapsed}
         className={cn(
           'inline-flex items-start gap-2 px-3 py-1.5 rounded-md max-w-full',
-          'text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors',
+          'text-foreground-secondary hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors',
         )}
       >
         <ChevronDown
@@ -635,7 +635,7 @@ const HeadingChip = memo(function HeadingChip({
             {numberLabel}
           </span>
           {title && (
-            <span className="text-[0.8125rem] font-medium text-slate-700 dark:text-slate-300">
+            <span className="text-[0.8125rem] font-medium text-foreground-secondary">
               <span className="hidden sm:inline">— </span>
               {title}
             </span>
@@ -822,7 +822,7 @@ const ArticleCard = memo(function ArticleCard({
                 </span>
               )}
               {title && (
-                <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">
+                <h3 className="text-sm font-semibold text-foreground-secondary truncate">
                   {title}
                 </h3>
               )}

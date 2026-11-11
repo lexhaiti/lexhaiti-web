@@ -186,7 +186,7 @@ export default function TranslateLegalTextPage() {
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
           <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm text-slate-700 dark:text-slate-300">
+            <p className="text-sm text-foreground-secondary">
               {isFr
                 ? 'Cette page est réservée aux éditeurs connectés.'
                 : 'Paj sa a pou editè ki konekte sèlman.'}
@@ -261,7 +261,7 @@ export default function TranslateLegalTextPage() {
         </div>
         <Link
           href={`/loi/${text.slug}`}
-          className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:border-slate-300"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground-secondary hover:border-slate-300"
         >
           <ArrowLeft className="w-4 h-4" />
           {isFr ? 'Retour au texte' : 'Retounen nan tèks la'}
@@ -353,7 +353,7 @@ export default function TranslateLegalTextPage() {
               <h2 className="text-base font-bold text-foreground">
                 {isFr ? 'Aperçu de l’alignement' : 'Apèsi alyman an'}
               </h2>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-muted text-slate-700 dark:text-slate-300">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-muted text-foreground-secondary">
                 <span className="text-foreground">{preview.fr_article_count}</span>
                 <span className="text-muted-foreground">FR</span>
                 <span className="text-slate-300">·</span>
@@ -478,7 +478,7 @@ export default function TranslateLegalTextPage() {
                       <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                         FR
                       </p>
-                      <p className="text-slate-700 dark:text-slate-300 line-clamp-6">
+                      <p className="text-foreground-secondary line-clamp-6">
                         {m.existing_text_fr ?? (
                           <em className="text-muted-foreground">{isFr ? '(vide)' : '(vid)'}</em>
                         )}
@@ -489,7 +489,7 @@ export default function TranslateLegalTextPage() {
                         HT
                       </p>
                       {hasHt ? (
-                        <p className="text-slate-700 dark:text-slate-300 line-clamp-6">
+                        <p className="text-foreground-secondary line-clamp-6">
                           {m.parsed_content_ht}
                         </p>
                       ) : (
@@ -568,7 +568,7 @@ export default function TranslateLegalTextPage() {
                     <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                       FR
                     </p>
-                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap line-clamp-[12]">
+                    <p className="text-foreground-secondary leading-relaxed whitespace-pre-wrap line-clamp-[12]">
                       {a.content_fr ?? (
                         <em className="text-muted-foreground">{isFr ? '(vide)' : '(vid)'}</em>
                       )}

@@ -42,7 +42,7 @@ export default function Error({
           </button>
           <Link
             href="/"
-            className="px-5 py-2.5 rounded-lg border border-border text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+            className="px-5 py-2.5 rounded-lg border border-border text-foreground-secondary font-semibold hover:bg-slate-50 transition-colors"
           >
             Accueil
           </Link>

@@ -157,7 +157,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
                 ? ` — ${fromVersion.effective_from}`
                 : ''}
             </div>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'old')}
             </p>
           </div>
@@ -168,7 +168,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
                 ? ` — ${toVersion.effective_from}`
                 : ''}
             </div>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'new')}
             </p>
           </div>

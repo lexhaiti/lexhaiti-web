@@ -194,7 +194,7 @@ export function TocSidebar({
                   <div className="p-1.5 bg-red-50 dark:bg-red-950/40 rounded-md">
                     <PanelLeft className="w-4 h-4 text-red-600 dark:text-red-400" />
                   </div>
-                  <span className="font-bold uppercase tracking-widest text-xs text-slate-700 dark:text-slate-300">
+                  <span className="font-bold uppercase tracking-widest text-xs text-foreground-secondary">
                     {currentLang === 'fr' ? 'Sommaire' : 'Somè'}
                   </span>
                 </div>
@@ -321,7 +321,7 @@ export function TocSidebar({
           'fixed z-40 right-20 sm:right-24',
           'bottom-6 sm:bottom-8',
           'h-12 w-12 lg:h-11 lg:w-11 rounded-full',
-          'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-border shadow-lg',
+          'bg-white dark:bg-slate-800 text-foreground-secondary border border-border shadow-lg',
           'hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2',
           'transition-opacity duration-200',

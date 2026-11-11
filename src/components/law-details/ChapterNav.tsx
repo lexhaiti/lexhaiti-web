@@ -46,7 +46,7 @@ export function ChapterNav({
   const btn =
     'inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[0.8125rem] font-semibold transition-colors min-w-0'
   const enabled =
-    'border-border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary'
+    'border-border bg-white dark:bg-slate-800 text-foreground-secondary hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary'
   const disabled =
     'border-slate-100 dark:border-slate-800 bg-muted text-slate-300 dark:text-slate-600 cursor-not-allowed'
 

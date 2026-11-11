@@ -48,7 +48,7 @@ export function IdentityMasthead({
 
   return (
     <div className="my-6 lg:my-8 flex justify-center">
-      <div className="flex flex-col items-center gap-3 lg:gap-4 text-slate-700 max-w-2xl">
+      <div className="flex flex-col items-center gap-3 lg:gap-4 text-foreground-secondary max-w-2xl">
         {/* Universal Haitian devise banner. Editor can hide
             when the source printing didn't carry it. */}
         {law.show_devise_banner !== false && (

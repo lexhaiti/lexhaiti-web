@@ -1435,7 +1435,7 @@ export default function ArticleViewer({
                   setAddArticleMode('correction')
                   setAddArticleOpen(true)
                 }}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-border hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-foreground-secondary border border-border hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                 title={
                   currentLang === 'fr'
                     ? 'Le parser a oublié un article du texte original ? Ajoutez-le ici.'
@@ -1594,7 +1594,7 @@ export default function ArticleViewer({
             </span>
           </Button>
 
-          <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+          <span className="text-sm font-semibold text-foreground-secondary tabular-nums">
             {(() => {
               // Strip any leading "Article" / "Atik" so we can re-prefix
               // consistently in the active language.
@@ -1772,7 +1772,7 @@ function AccordionTrigger({
           ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
             ? 'bg-primary text-white border-primary'
-            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-border hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary'
+            : 'bg-white dark:bg-slate-800 text-foreground-secondary border-border hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary'
       }`}
     >
       <Icon className="w-4 h-4" />

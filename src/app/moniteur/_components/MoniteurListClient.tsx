@@ -55,7 +55,7 @@ const STATUS_LABEL: Record<
   uploaded: {
     fr: 'Téléversé',
     ht: 'Telechaje',
-    cls: 'bg-muted text-slate-700 border-border',
+    cls: 'bg-muted text-foreground-secondary border-border',
     Icon: FileText,
   },
   ocr_pending: {

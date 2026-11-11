@@ -189,7 +189,7 @@ export function VersionsPanel({
             // newer one's date). Fall back to plain "En vigueur" so
             // we don't render a misleading green "depuis le" pill.
             pillLabel = isFr ? 'En vigueur' : 'An vigè'
-            pillCls = 'bg-muted text-slate-700 dark:text-slate-300 border-border'
+            pillCls = 'bg-muted text-foreground-secondary border-border'
           } else {
             pillLabel = isFr ? meta.label.fr : meta.label.ht
             pillCls = meta.pill

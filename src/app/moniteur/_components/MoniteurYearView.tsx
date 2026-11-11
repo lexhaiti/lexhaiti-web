@@ -219,7 +219,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                       e.target.value ? Number(e.target.value) : null,
                     )
                   }
-                  className="text-xs rounded-md border border-border bg-card px-2 py-1.5 text-slate-700 dark:text-slate-200 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
+                  className="text-xs rounded-md border border-border bg-card px-2 py-1.5 text-foreground-secondary hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
                 >
                   <option value="">
                     {isFr ? '— Assigner l’année…' : '— Bay ane a…'}
@@ -262,7 +262,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                               <span className="text-[0.6875rem] font-mono text-muted-foreground tabular-nums flex-shrink-0">
                                 {it.publication_date ?? '—'}
                               </span>
-                              <span className="text-sm text-slate-700 dark:text-slate-300 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                              <span className="text-sm text-foreground-secondary truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
                                 N° {it.number}
                                 {it.edition_label ? ` · ${it.edition_label}` : ''}
                               </span>

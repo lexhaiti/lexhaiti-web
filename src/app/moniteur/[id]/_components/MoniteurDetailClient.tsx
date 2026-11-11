@@ -177,7 +177,7 @@ const CATEGORY_META: Record<
   circulaire: {
     label: 'Circulaire',
     plural: 'Circulaires',
-    badge: 'bg-muted text-slate-700 dark:text-slate-300 border-border',
+    badge: 'bg-muted text-foreground-secondary border-border',
     bar: 'bg-slate-400',
     icon: 'text-muted-foreground',
   },
@@ -452,7 +452,7 @@ function SommaireCard({
                   transition={{ duration: 0.25 }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-4 ml-6 bg-slate-50 dark:bg-slate-800/60 rounded-lg p-5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap border border-slate-100 dark:border-slate-700">
+                  <div className="mt-4 ml-6 bg-slate-50 dark:bg-slate-800/60 rounded-lg p-5 text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap border border-slate-100 dark:border-slate-700">
                     {candidate.raw_text}
                   </div>
                 </motion.div>
@@ -569,7 +569,7 @@ function CompanionRow({
               )}
             </span>
             {subtitle && (
-              <span className="text-sm font-medium text-slate-700 dark:text-slate-300 leading-snug">
+              <span className="text-sm font-medium text-foreground-secondary leading-snug">
                 {subtitle}
               </span>
             )}
@@ -612,7 +612,7 @@ function CompanionRow({
           >
             {/* Inline text — no inner card chrome, just indented prose
                 under the row's label. */}
-            <div className="mt-2 ml-6 pr-2 text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <div className="mt-2 ml-6 pr-2 text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {candidate.raw_text}
             </div>
           </motion.div>
@@ -1028,7 +1028,7 @@ export default function MoniteurDetailClient({
                               {formatLongDate(issue.publication_date)} · PDF
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 shrink-0">
+                          <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-foreground-secondary border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 shrink-0">
                             <ExternalLink className="w-4 h-4" />
                             Voir le scan
                           </span>

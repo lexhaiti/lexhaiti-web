@@ -54,7 +54,7 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
         {reports.map((r) => (
           <div key={r.id} className="px-4 py-3 flex items-start gap-3">
             <div className="flex-1 min-w-0">
-              <p className="text-sm text-slate-700 dark:text-slate-200">
+              <p className="text-sm text-foreground-secondary">
                 {r.message}
               </p>
               <p className="mt-0.5 text-[0.6875rem] text-muted-foreground truncate">

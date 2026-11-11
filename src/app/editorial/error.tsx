@@ -42,7 +42,7 @@ export default function EditorialError({
           </button>
           <Link
             href="/editorial"
-            className="px-5 py-2.5 rounded-lg border border-border text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+            className="px-5 py-2.5 rounded-lg border border-border text-foreground-secondary font-semibold hover:bg-slate-50 transition-colors"
           >
             Tableau de bord
           </Link>

@@ -103,7 +103,7 @@ export function DocumentBody({
             type="button"
             onClick={cancel}
             disabled={saving}
-            className="inline-flex items-center gap-1 rounded-md border border-border bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-600 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-slate-400 dark:hover:border-slate-600 disabled:opacity-50"
           >
             <X className="w-3.5 h-3.5" />
             {lang === 'fr' ? 'Annuler' : 'Anile'}

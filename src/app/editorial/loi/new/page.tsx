@@ -331,7 +331,7 @@ function TabStrip({
               'text-left rounded-lg px-4 py-3 ring-1 transition',
               active === t.key
                 ? 'bg-slate-900 text-white ring-slate-900'
-                : 'bg-white text-slate-700 ring-slate-200 hover:ring-slate-400',
+                : 'bg-white text-foreground-secondary ring-slate-200 hover:ring-slate-400',
             )}
           >
             <div className="flex items-center justify-between">
@@ -703,7 +703,7 @@ function ReviewSection({
             </div>
           )}
           {draft.description_fr && (
-            <p className="text-sm text-slate-700 mt-2">
+            <p className="text-sm text-foreground-secondary mt-2">
               {draft.description_fr}
             </p>
           )}
@@ -777,7 +777,7 @@ function ActionBar({
             <button
               type="button"
               onClick={onPrev}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-foreground-secondary hover:border-slate-400"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Précédent

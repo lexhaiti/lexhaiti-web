@@ -25,7 +25,7 @@ const STATUS_TONE: Record<string, string> = {
 }
 
 const DEFAULT_TONE =
-  'border-slate-300 text-slate-700 bg-muted dark:text-slate-300 dark:border-slate-600'
+  'border-slate-300 text-foreground-secondary bg-muted dark:border-slate-600'
 
 interface Props {
   /** ``processing_status`` of the issue. */

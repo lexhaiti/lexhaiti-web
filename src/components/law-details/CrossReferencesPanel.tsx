@@ -224,7 +224,7 @@ function renderBody({
                   <li key={`cb-${i}`}>
                     <Link
                       href={ref.href}
-                      className="group inline-flex items-start gap-1.5 text-[0.8125rem] text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary"
+                      className="group inline-flex items-start gap-1.5 text-[0.8125rem] text-foreground-secondary hover:text-primary dark:hover:text-primary"
                     >
                       <Icon
                         className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-0.5"
@@ -258,7 +258,7 @@ function renderBody({
                   <li key={`ct-${i}`}>
                     <Link
                       href={ref.href}
-                      className="group inline-flex items-start gap-1.5 text-[0.8125rem] text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary"
+                      className="group inline-flex items-start gap-1.5 text-[0.8125rem] text-foreground-secondary hover:text-primary dark:hover:text-primary"
                     >
                       <Icon
                         className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-0.5"

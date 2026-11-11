@@ -256,7 +256,7 @@ function ArticleLinkDialogInner({
                 }
               }}
               placeholder={t('editor.articleLink.numberPlaceholder')}
-              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary"
+              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-foreground-secondary dark:bg-slate-800 outline-none focus:border-primary"
             />
           </div>
 
@@ -282,7 +282,7 @@ function ArticleLinkDialogInner({
                 }
               }}
               placeholder={t('editor.articleLink.displayPlaceholder')}
-              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary"
+              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-foreground-secondary dark:bg-slate-800 outline-none focus:border-primary"
             />
           </div>
 
@@ -418,7 +418,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-2 h-10 rounded-lg border border-border bg-white px-3 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary"
+        className="w-full flex items-center justify-between gap-2 h-10 rounded-lg border border-border bg-white px-3 text-sm text-foreground-secondary dark:bg-slate-800 outline-none focus:border-primary"
       >
         <span className="flex-1 min-w-0 truncate text-left">
           {triggerLabel}
@@ -529,7 +529,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
                         )}
                       />
                       <div className="flex-1 min-w-0">
-                        <div className="font-semibold truncate text-slate-700 dark:text-slate-200">
+                        <div className="font-semibold truncate text-foreground-secondary">
                           {it.title_fr}
                         </div>
                         <div className="font-mono text-[0.6875rem] text-muted-foreground truncate">

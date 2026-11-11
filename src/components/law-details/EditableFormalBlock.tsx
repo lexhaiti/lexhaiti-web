@@ -434,7 +434,7 @@ export function EditableFormalBlock({
             expanded ? 'rotate-0 text-primary' : '-rotate-90',
           )}
         />
-        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-300 flex-shrink-0">
+        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary flex-shrink-0">
           {title}
         </span>
         {/* "Pa tradwi" pill — shown when the page is in Kreyòl but
@@ -656,11 +656,11 @@ export function EditableFormalBlock({
                 // content reads as the primary body of the block.
                 looksLikeHtml(displayValue) ? (
                   <div
-                    className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed formal-block-html"
+                    className="text-sm text-foreground-secondary leading-relaxed formal-block-html"
                     dangerouslySetInnerHTML={{ __html: displayValue ?? '' }}
                   />
                 ) : (
-                  <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+                  <div className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
                     {displayValue}
                   </div>
                 )
@@ -749,7 +749,7 @@ export function EditableFormalBlock({
 
 const actionChipCls = cn(
   'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
-  'font-semibold border bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-border',
+  'font-semibold border bg-white dark:bg-slate-800 text-foreground-secondary border-border',
   'hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors',
 )
 const actionChipActiveCls = cn(
@@ -842,7 +842,7 @@ function BlockVersionsTimeline({
               >
                 v{v.version_number}
               </span>
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span className="text-xs font-semibold text-foreground-secondary">
                 {to
                   ? isFr ? `Du ${from} au ${to}` : `${from} – ${to}`
                   : isFr ? `Depuis le ${from}` : `Depi ${from}`}

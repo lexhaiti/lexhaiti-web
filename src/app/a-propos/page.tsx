@@ -117,7 +117,7 @@ export default async function Page() {
                 <p className="text-5xl lg:text-6xl font-black text-foreground leading-none tabular-nums">
                   {stat.value}
                 </p>
-                <p className="text-sm text-slate-700 dark:text-slate-300 mt-3 font-bold uppercase tracking-wider">
+                <p className="text-sm text-foreground-secondary mt-3 font-bold uppercase tracking-wider">
                   {stat.label}
                 </p>
                 {stat.hint && (

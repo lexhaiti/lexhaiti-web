@@ -272,7 +272,7 @@ export function BulkArticlesDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="bulk-heading"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               Bloc cible (titre / section)
             </label>
@@ -310,7 +310,7 @@ export function BulkArticlesDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="bulk-paste"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               JSON des articles
             </label>

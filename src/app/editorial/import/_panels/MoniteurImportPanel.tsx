@@ -535,7 +535,7 @@ export default function MoniteurImportPanel() {
                 type="button"
                 onClick={addSommaireRow}
                 disabled={phase !== 'review' && phase !== 'idle'}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-primary/40 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-primary/40 disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {t('editorial.import.moniteur.addEntry')}
@@ -559,7 +559,7 @@ export default function MoniteurImportPanel() {
                 type="button"
                 onClick={addSommaireRow}
                 disabled={phase !== 'review' && phase !== 'idle'}
-                className="self-start inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-primary/40 disabled:opacity-50"
+                className="self-start inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3.5 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-primary/40 disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {t('editorial.import.moniteur.addEntry')}
@@ -623,7 +623,7 @@ export default function MoniteurImportPanel() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-primary/40"
+                  className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground-secondary hover:border-primary/40"
                 >
                   {t('editorial.import.moniteur.reset')}
                 </button>

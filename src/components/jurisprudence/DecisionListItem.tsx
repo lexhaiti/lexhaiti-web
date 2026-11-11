@@ -111,7 +111,7 @@ export function DecisionListItem({ decision }: Props) {
                 return (
                   <span
                     key={s.key}
-                    className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300"
+                    className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-[0.6875rem] font-semibold text-foreground-secondary"
                   >
                     {label}
                   </span>
@@ -131,7 +131,7 @@ export function DecisionListItem({ decision }: Props) {
               {typeof decision.moyens_count === 'number' && (
                 <span className="inline-flex items-center gap-1.5">
                   <Gavel className="h-3.5 w-3.5 text-muted-foreground" />
-                  <span className="tabular-nums font-bold text-slate-700 dark:text-slate-200">
+                  <span className="tabular-nums font-bold text-foreground-secondary">
                     {decision.moyens_count}
                   </span>{' '}
                   {t('jurisprudence.rowStats.moyens')}
@@ -140,7 +140,7 @@ export function DecisionListItem({ decision }: Props) {
               {typeof decision.cited_articles_count === 'number' && (
                 <span className="inline-flex items-center gap-1.5">
                   <BookText className="h-3.5 w-3.5 text-muted-foreground" />
-                  <span className="tabular-nums font-bold text-slate-700 dark:text-slate-200">
+                  <span className="tabular-nums font-bold text-foreground-secondary">
                     {decision.cited_articles_count}
                   </span>{' '}
                   {t('jurisprudence.rowStats.citedArticles')}

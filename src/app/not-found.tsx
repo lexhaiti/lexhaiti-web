@@ -158,7 +158,7 @@ export default async function NotFound() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white transition-colors">
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 text-center group-hover:text-primary transition-colors">
+                <span className="text-sm font-semibold text-foreground-secondary text-center group-hover:text-primary transition-colors">
                   {t(labelKey)}
                 </span>
                 <ArrowRight

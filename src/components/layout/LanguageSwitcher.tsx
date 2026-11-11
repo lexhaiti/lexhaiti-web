@@ -120,7 +120,7 @@ export function LanguageSwitcher({
               // no pill; the bordered pill returns at sm+ where the
               // full language name shows alongside it.
               variant === 'responsive'
-                ? 'rounded-md text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400 sm:border sm:border-gray-200 sm:bg-white sm:shadow-sm sm:hover:bg-slate-50 sm:hover:border-red-200 dark:sm:bg-slate-900 dark:sm:border-slate-700'
+                ? 'rounded-md text-foreground-secondary hover:bg-slate-100 hover:text-red-600 dark:hover:bg-slate-800 dark:hover:text-red-400 sm:border sm:border-gray-200 sm:bg-white sm:shadow-sm sm:hover:bg-slate-50 sm:hover:border-red-200 dark:sm:bg-slate-900 dark:sm:border-slate-700'
                 : 'rounded-md border-border bg-card shadow-sm hover:bg-slate-50 hover:border-red-200 dark:hover:bg-slate-800',
               // Min 44x44 tap target on mobile (Apple/Google a11y guideline);
               // shrink to a tighter pill on sm+ where mouse users dominate.

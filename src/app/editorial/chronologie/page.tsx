@@ -56,7 +56,7 @@ const STATUS_PILL: Record<
   { cls: string; label_fr: string; label_ht: string }
 > = {
   unknown: {
-    cls: 'bg-muted text-slate-700 dark:text-slate-300 border-border',
+    cls: 'bg-muted text-foreground-secondary border-border',
     label_fr: 'Inconnu',
     label_ht: 'Pa konnen',
   },
@@ -319,7 +319,7 @@ export default function ChronologiePage() {
         {PageHeader}
         <div className="container py-12">
           <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
-            <p className="text-sm text-slate-700 dark:text-slate-200">
+            <p className="text-sm text-foreground-secondary">
               {isFr
                 ? 'Cette page est réservée aux éditeurs connectés.'
                 : 'Paj sa a pou editè ki konekte sèlman.'}
@@ -605,7 +605,7 @@ export default function ChronologiePage() {
                         </p>
                       )}
                     </td>
-                    <td className="px-3 py-2 align-top text-slate-700 dark:text-slate-300 whitespace-nowrap text-xs tabular-nums">
+                    <td className="px-3 py-2 align-top text-foreground-secondary whitespace-nowrap text-xs tabular-nums">
                       {it.act_date ? (
                         new Date(it.act_date).toLocaleDateString(
                           isFr ? 'fr-FR' : 'fr-FR',
@@ -767,7 +767,7 @@ function PaginationBar({
             disabled={atStart}
             aria-label={isFr ? 'Première page' : 'Premye paj'}
             className={cn(
-              'h-8 w-8 inline-flex items-center justify-center bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-border text-slate-700 dark:text-slate-200',
+              'h-8 w-8 inline-flex items-center justify-center bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-border text-foreground-secondary',
               'disabled:opacity-30 disabled:cursor-not-allowed',
             )}
           >
@@ -778,7 +778,7 @@ function PaginationBar({
             onClick={onPrev}
             disabled={atStart}
             className={cn(
-              'h-8 px-3 inline-flex items-center justify-center text-sm font-semibold bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-border text-slate-700 dark:text-slate-200',
+              'h-8 px-3 inline-flex items-center justify-center text-sm font-semibold bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-border text-foreground-secondary',
               'disabled:opacity-30 disabled:cursor-not-allowed',
             )}
           >
@@ -801,7 +801,7 @@ function PaginationBar({
             disabled={atEnd}
             aria-label={isFr ? 'Dernière page' : 'Dènye paj'}
             className={cn(
-              'h-8 w-8 inline-flex items-center justify-center bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-l border-border text-slate-700 dark:text-slate-200',
+              'h-8 w-8 inline-flex items-center justify-center bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-l border-border text-foreground-secondary',
               'disabled:opacity-30 disabled:cursor-not-allowed',
             )}
           >

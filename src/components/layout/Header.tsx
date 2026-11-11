@@ -311,7 +311,7 @@ export default function Header() {
                                     onClick={handleMegaMenuClose}
                                     className="group block py-1"
                                   >
-                                    <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 transition-colors group-hover:text-red-600 dark:group-hover:text-red-400">
+                                    <span className="text-sm font-semibold text-foreground-secondary transition-colors group-hover:text-red-600 dark:group-hover:text-red-400">
                                       {t(subItem.labelKey)}
                                     </span>
                                     {subItem.descriptionKey && (
@@ -386,7 +386,7 @@ export default function Header() {
               aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="xl:hidden h-12 w-12 rounded-md text-slate-700 transition-colors hover:bg-transparent hover:text-red-600 dark:text-slate-200 dark:hover:bg-transparent dark:hover:text-red-400"
+              className="xl:hidden h-12 w-12 rounded-md text-foreground-secondary transition-colors hover:bg-transparent hover:text-red-600 dark:hover:bg-transparent dark:hover:text-red-400"
               onClick={() => setMobileOpen(true)}
             >
               <MenuMark isOpen={mobileOpen} />
@@ -462,7 +462,7 @@ export default function Header() {
                   <Link
                     href="/recherche/avancee"
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-4 py-3 text-base font-bold text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                    className="block rounded-lg px-4 py-3 text-base font-bold text-foreground-secondary hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
                   >
                     {t('nav.advancedSearch')}
                   </Link>
@@ -480,7 +480,7 @@ export default function Header() {
                     variant="wide"
                     align="start"
                     className="block w-full"
-                    triggerClassName="w-full justify-between rounded-lg border-0 bg-transparent px-4 py-3 text-base font-bold text-slate-700 shadow-none hover:bg-red-50 hover:text-red-600 dark:bg-transparent dark:text-slate-200 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                    triggerClassName="w-full justify-between rounded-lg border-0 bg-transparent px-4 py-3 text-base font-bold text-foreground-secondary shadow-none hover:bg-red-50 hover:text-red-600 dark:bg-transparent dark:hover:bg-red-950/40 dark:hover:text-red-400"
                   />
 
                   {/* Display settings, moved off the bar. Given a label
@@ -491,7 +491,7 @@ export default function Header() {
                       label goes with it. */}
                   <ThemeToggle
                     label={t('theme.openSettings')}
-                    className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-base font-bold text-slate-700 hover:bg-red-50 hover:text-red-600 dark:text-slate-200 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                    className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-base font-bold text-foreground-secondary hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:text-red-400"
                   />
                 </div>
               </div>
@@ -615,7 +615,7 @@ function MobileMenuItem({
                         className={cn(
                           'flex items-center justify-between gap-2',
                           'py-2 px-2 rounded-md',
-                          'text-sm font-medium text-slate-700 dark:text-slate-300',
+                          'text-sm font-medium text-foreground-secondary',
                           'hover:bg-white dark:hover:bg-slate-800 hover:text-red-700 dark:hover:text-red-400',
                           'transition-colors duration-150',
                           'active:bg-red-50 dark:active:bg-red-950/40',

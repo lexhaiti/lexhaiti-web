@@ -158,6 +158,14 @@ button:focus-visible {
            this can go is set by the lightest text that lands on it,
            not by taste. */
         --panel: 232 38% 87%;
+        /* The second text weight. 426 places used `text-slate-700` with
+           `dark:text-slate-300` for text that is neither the heading nor
+           the aside — a step the token set had no name for, so it stayed
+           hand-written. Calibrated on contrast, not on taste: slate-700
+           measured 10.35:1 on white and this measures 10.59:1, which
+           keeps the ladder 19.8 / 10.6 / 6.7 from foreground down to
+           muted-foreground. */
+        --foreground-secondary: 240 6% 26%;
         --muted-foreground: 240 6% 38%;
 
         /* Accent - Soft Slate (dropdown hovers, interactive highlights) */
@@ -280,6 +288,11 @@ button:focus-visible {
         --panel: 232 30% 21%;
         /* 78%: 70% measured 4.15:1 against Ground, just under the 4.5:1
            small text needs. */
+        /* slate-300 measured 12.67:1 on the dark card; this measures
+           14.03:1, a little brighter so the dark ladder stays legible
+           at 18.8 / 14.0 / 10.6 rather than collapsing the gap between
+           the second weight and the muted one. */
+        --foreground-secondary: 240 8% 88%;
         --muted-foreground: 240 8% 78%;
 
         --accent: 240 15% 16%;

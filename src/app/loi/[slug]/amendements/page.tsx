@@ -215,13 +215,13 @@ function VersionBody({ text }: { text: string | null | undefined }) {
   if (looksLikeHtml(text)) {
     return (
       <div
-        className="article-html text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
+        className="article-html text-sm text-foreground-secondary leading-relaxed"
         dangerouslySetInnerHTML={{ __html: text }}
       />
     )
   }
   return (
-    <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+    <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-line">
       {text}
     </p>
   )
@@ -782,7 +782,7 @@ function ModifiedCard({
               v{oldest!.version_number} → v{latest!.version_number}
             </span>
           </div>
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+          <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
             {renderInlineDiff(diffOps)}
           </p>
         </div>
@@ -846,7 +846,7 @@ function ModifiedCard({
                   )}
                 </div>
                 {title && (
-                  <h4 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  <h4 className="text-sm font-bold text-foreground-secondary mb-1">
                     {title}
                   </h4>
                 )}
@@ -949,7 +949,7 @@ function CompactChangeCard({
         <span className="font-semibold text-slate-600 dark:text-slate-300">
           {t('amendments.amendedBy')}
         </span>{' '}
-        <span className="text-slate-700 dark:text-slate-200 hover:underline underline-offset-2">
+        <span className="text-foreground-secondary hover:underline underline-offset-2">
           {row.amending_text_title_fr}
         </span>
       </p>
@@ -965,7 +965,7 @@ function CompactChangeCard({
 function AmendingLine({ row, t }: { row: LegalChangeReceivedRead; t: Tr }) {
   return (
     <div className="px-6 py-3 border-b border-slate-100 dark:border-slate-800 bg-amber-50/30 dark:bg-amber-500/5">
-      <p className="text-xs text-slate-700 dark:text-slate-300">
+      <p className="text-xs text-foreground-secondary">
         <span className="font-semibold text-muted-foreground">
           {t('amendments.amendedBy')}
         </span>{' '}

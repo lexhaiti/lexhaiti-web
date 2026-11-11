@@ -300,7 +300,7 @@ function TabStrip({
               'text-left rounded-lg px-4 py-3 ring-1 transition',
               active === t.key
                 ? 'bg-slate-900 text-white ring-slate-900'
-                : 'bg-white text-slate-700 ring-slate-200 hover:ring-slate-400',
+                : 'bg-white text-foreground-secondary ring-slate-200 hover:ring-slate-400',
             )}
           >
             <div className="flex items-center justify-between">
@@ -458,7 +458,7 @@ function SommaireSection({
         <button
           type="button"
           onClick={add}
-          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-slate-400 shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-foreground-secondary hover:border-slate-400 shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           Ajouter une entrée
@@ -996,7 +996,7 @@ function QuickCreateLegalTextModal({
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-slate-400 disabled:opacity-50"
           >
             Annuler
           </button>
@@ -1079,12 +1079,12 @@ function ReviewSection({
               {nonEmpty.map((r, i) => (
                 <li
                   key={r.uid}
-                  className="flex items-start gap-2 text-slate-700"
+                  className="flex items-start gap-2 text-foreground-secondary"
                 >
                   <span className="text-muted-foreground font-mono text-xs mt-0.5">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-slate-200 text-[0.6875rem] uppercase tracking-wider font-bold text-slate-700 shrink-0">
+                  <span className="px-1.5 py-0.5 rounded bg-slate-200 text-[0.6875rem] uppercase tracking-wider font-bold text-foreground-secondary shrink-0">
                     {
                       DOC_TYPES.find((d) => d.value === r.detected_category)
                         ?.label
@@ -1163,7 +1163,7 @@ function ActionBar({
             <button
               type="button"
               onClick={onPrev}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-slate-400"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-foreground-secondary hover:border-slate-400"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Précédent

@@ -417,7 +417,7 @@ function SectionHeader({
   return (
     <div className="flex items-end justify-between gap-4">
       <div className="flex items-center gap-3">
-        <div className="p-2 rounded-lg bg-muted text-slate-700 dark:text-slate-200">
+        <div className="p-2 rounded-lg bg-muted text-foreground-secondary">
           <Icon className="w-4 h-4" />
         </div>
         <div>
@@ -469,7 +469,7 @@ function EmptyPrompt({ lang }: { lang: 'fr' | 'ht' }) {
             <Link
               key={ex}
               href={`/recherche?q=${encodeURIComponent(ex)}`}
-              className="px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-primary/30 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
+              className="px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-foreground-secondary hover:border-primary/30 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
             >
               {ex}
             </Link>
@@ -511,7 +511,7 @@ function NoResults({ query, lang }: { query: string; lang: 'fr' | 'ht' }) {
           </Link>
           <Link
             href="/recherche/avancee"
-            className="inline-flex items-center gap-2 rounded-full border border-border hover:border-slate-300 dark:hover:border-slate-600 bg-card text-slate-700 dark:text-slate-200 px-6 py-3 text-sm font-semibold transition"
+            className="inline-flex items-center gap-2 rounded-full border border-border hover:border-slate-300 dark:hover:border-slate-600 bg-card text-foreground-secondary px-6 py-3 text-sm font-semibold transition"
           >
             {lang === 'fr' ? 'Recherche avancée' : 'Rechèch avanse'}
           </Link>
@@ -527,7 +527,7 @@ function NoResults({ query, lang }: { query: string; lang: 'fr' | 'ht' }) {
               <Link
                 key={s}
                 href={`/recherche?q=${encodeURIComponent(s)}`}
-                className="px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-primary/30 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
+                className="px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-foreground-secondary hover:border-primary/30 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
               >
                 {s}
               </Link>

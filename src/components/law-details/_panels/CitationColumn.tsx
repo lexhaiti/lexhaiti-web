@@ -18,7 +18,7 @@ const RELATION_META: Record<
 > = {
   vise: {
     label: { fr: 'vise', ht: 'vize' },
-    cls: 'bg-muted text-slate-700 dark:text-slate-200',
+    cls: 'bg-muted text-foreground-secondary',
   },
   modifie: {
     label: { fr: 'modifie', ht: 'modifye' },

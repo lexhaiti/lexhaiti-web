@@ -282,7 +282,7 @@ export default function JurisprudenceListClient() {
                     'inline-flex items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
                     active
                       ? 'bg-primary dark:bg-slate-700 text-white'
-                      : 'bg-muted text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700',
+                      : 'bg-muted text-foreground-secondary hover:bg-slate-200 dark:hover:bg-slate-700',
                   )}
                 >
                   {t(f.labelKey)}

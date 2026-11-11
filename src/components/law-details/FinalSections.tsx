@@ -263,7 +263,7 @@ function SectionBlock({
               expanded ? 'rotate-0 text-primary' : '-rotate-90',
             )}
           />
-          <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-200 flex-shrink-0">
+          <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary flex-shrink-0">
             {title}
           </span>
           {!expanded && hasContent && (
@@ -340,11 +340,11 @@ function SectionBlock({
               {hasContent ? (
                 looksLikeHtml(content) ? (
                   <div
-                    className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed formal-block-html"
+                    className="text-sm text-foreground-secondary leading-relaxed formal-block-html"
                     dangerouslySetInnerHTML={{ __html: content }}
                   />
                 ) : (
-                  <div className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
+                  <div className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
                     {content}
                   </div>
                 )
@@ -484,7 +484,7 @@ function SectionFormDialog({
               value={type}
               disabled={saving}
               onChange={(e) => setType(e.target.value as SectionType)}
-              className="w-full h-10 rounded-lg border border-border bg-white px-3 text-sm font-semibold text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
+              className="w-full h-10 rounded-lg border border-border bg-white px-3 text-sm font-semibold text-foreground-secondary dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
             >
               {TYPE_ORDER.map((t) => (
                 <option key={t} value={t}>
@@ -508,7 +508,7 @@ function SectionFormDialog({
               disabled={saving}
               onChange={(e) => setLabel(e.target.value)}
               placeholder={SECTION_TYPE_LABELS[type][currentLang]}
-              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-slate-700 dark:text-slate-200 dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
+              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-foreground-secondary dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
             />
             <p className="text-[0.6875rem] text-muted-foreground">
               {isFr

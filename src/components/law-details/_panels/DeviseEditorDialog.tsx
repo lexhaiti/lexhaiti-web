@@ -141,7 +141,7 @@ export function DeviseEditorDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="devise-fr"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               Français (multi-ligne)
             </label>
@@ -159,7 +159,7 @@ export function DeviseEditorDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="devise-ht"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               Kreyòl (optionnel)
             </label>

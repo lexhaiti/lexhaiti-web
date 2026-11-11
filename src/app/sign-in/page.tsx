@@ -93,7 +93,7 @@ export default function SignInPage() {
 
       <form onSubmit={onSubmit} className="mt-6 sm:mt-8 space-y-4">
         <label className="block">
-          <span className="block text-xs font-semibold text-slate-700 mb-1.5">
+          <span className="block text-xs font-semibold text-foreground-secondary mb-1.5">
             {t('signIn.emailLabel')}
           </span>
           <input

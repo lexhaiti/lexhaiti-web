@@ -107,14 +107,14 @@ export default function ProfilePage() {
         {/* Back button — matches the editor import page style, same position */}
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:border-primary hover:text-primary transition-colors mb-8"
+          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-xs font-semibold text-foreground-secondary hover:border-primary hover:text-primary transition-colors mb-8"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t('profile.backHome')}
         </Link>
 
         <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
-          <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-700 mb-6">
+          <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground-secondary mb-6">
             <span className="flex h-7 w-7 items-center justify-center rounded-md bg-red-100 text-red-700">
               <IdCard className="w-3.5 h-3.5" />
             </span>
@@ -151,7 +151,7 @@ export default function ProfilePage() {
               onClick={() => signOut({ callbackUrl: '/' })}
               variant="outline"
               size="sm"
-              className="h-9 rounded-full border-border text-slate-700 hover:bg-red-50 hover:text-red-700 hover:border-red-200"
+              className="h-9 rounded-full border-border text-foreground-secondary hover:bg-red-50 hover:text-red-700 hover:border-red-200"
             >
               <LogOut className="mr-1.5 h-3.5 w-3.5" />
               {t('profile.signOut')}

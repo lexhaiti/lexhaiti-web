@@ -127,7 +127,7 @@ const STATUS_PILL_CLS: Record<string, string> = {
   in_force: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   abrogated: 'bg-red-50 text-red-700 border-red-200',
   partially_abrogated: 'bg-amber-50 text-amber-800 border-amber-200',
-  historique: 'bg-muted text-slate-700 border-border',
+  historique: 'bg-muted text-foreground-secondary border-border',
   signed: 'bg-amber-50 text-amber-800 border-amber-200',
   ratified: 'bg-sky-50 text-sky-700 border-sky-200',
   denounced: 'bg-red-50 text-red-700 border-red-200',
@@ -746,7 +746,7 @@ function FondsPicker({
                 <span
                   className={cn(
                     'text-sm font-medium',
-                    active ? 'text-primary' : 'text-slate-700 dark:text-slate-300',
+                    active ? 'text-primary' : 'text-foreground-secondary',
                   )}
                 >
                   {dropdownLabels[f.value]}

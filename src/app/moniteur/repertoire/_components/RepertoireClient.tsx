@@ -58,7 +58,7 @@ type Filters = {
 
 const PILL =
   'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-colors'
-const PILL_OFF = 'bg-white text-slate-700 border-border hover:border-slate-400'
+const PILL_OFF = 'bg-white text-foreground-secondary border-border hover:border-slate-400'
 const PILL_ON = 'bg-slate-900 text-white border-slate-900'
 
 /** Pill-style trigger for shadcn Select (matches /lois & /moniteur). */
@@ -67,7 +67,7 @@ const PILL_TRIGGER = (active: boolean) =>
     'w-auto rounded-full h-9 text-sm transition',
     active
       ? 'bg-primary text-white border-primary hover:bg-primary/90 shadow-sm [&_svg]:text-white/60'
-      : 'bg-card text-slate-700 border-border hover:border-slate-400 dark:text-slate-200',
+      : 'bg-card text-foreground-secondary border-border hover:border-slate-400',
   )
 
 const ACTE_TYPES = [
@@ -705,7 +705,7 @@ export default function RepertoireClient() {
                     </span>
                   )}
                 </div>
-                <p className="mt-1 text-sm leading-relaxed text-slate-700">
+                <p className="mt-1 text-sm leading-relaxed text-foreground-secondary">
                   {e.description}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
@@ -772,7 +772,7 @@ export default function RepertoireClient() {
               <button
                 onClick={loadMore}
                 disabled={loadingMore}
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2 text-sm font-medium text-slate-700 hover:border-slate-400 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-2 text-sm font-medium text-foreground-secondary hover:border-slate-400 disabled:opacity-50"
               >
                 {loadingMore && <Loader2 className="h-4 w-4 animate-spin" />}
                 {isFr ? 'Charger plus' : 'Chaje plis'} ({entries.length}/{total})

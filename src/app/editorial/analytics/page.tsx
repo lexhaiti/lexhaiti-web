@@ -78,7 +78,7 @@ export default function AnalyticsPage() {
     return (
       <div className="container py-12">
         <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
-          <p className="text-sm text-slate-700 dark:text-slate-200">
+          <p className="text-sm text-foreground-secondary">
             {L(
               'Cette page est réservée aux éditeurs connectés.',
               'Paj sa a pou editè ki konekte sèlman.',
@@ -267,7 +267,7 @@ export default function AnalyticsPage() {
                               <span className="text-xs text-muted-foreground">—</span>
                             )}
                           </td>
-                          <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-slate-700 dark:text-slate-200">
+                          <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-foreground-secondary">
                             {row.count}
                           </td>
                         </tr>
@@ -474,7 +474,7 @@ function SearchTable({
               <td className="px-5 py-3.5 font-medium text-slate-800 dark:text-slate-100 break-words">
                 {row.query}
               </td>
-              <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-slate-700 dark:text-slate-200">
+              <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-foreground-secondary">
                 {row.count}
               </td>
             </tr>

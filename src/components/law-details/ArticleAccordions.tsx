@@ -433,7 +433,7 @@ export function ArticleAccordions({
               setAddArticleMode('correction')
               setAddArticleOpen(true)
             }}
-            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-border hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-white dark:bg-slate-800 text-foreground-secondary border border-border hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
             title={
               isFr
                 ? 'Le parser a oublié un article du texte original ? Ajoutez-le ici.'
@@ -676,7 +676,7 @@ function PillTrigger({
           ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
             ? 'bg-primary dark:bg-slate-700 text-white border-primary dark:border-slate-600'
-            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-border hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary',
+            : 'bg-white dark:bg-slate-800 text-foreground-secondary border-border hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary',
       )}
     >
       <Icon className="w-4 h-4" />
@@ -798,7 +798,7 @@ function ModifiedByLine({
               : ''}
           </a>
         ) : (
-          <span className="font-medium text-slate-700 dark:text-slate-300">{title}</span>
+          <span className="font-medium text-foreground-secondary">{title}</span>
         )}
       </p>
     </div>

@@ -144,7 +144,7 @@ export function Dropzone({
               </span>
             </p>
           ) : (
-            <p className="text-sm font-semibold text-slate-700 text-center">
+            <p className="text-sm font-semibold text-foreground-secondary text-center">
               {prompt}
             </p>
           )}

@@ -563,7 +563,7 @@ export function DecisionEditor({
               />
             </Field>
 
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-foreground-secondary">
               <input
                 type="checkbox"
                 checked={form.parties_anonymized}
@@ -1314,7 +1314,7 @@ function ChipInput({
       {value.map((tag, idx) => (
         <span
           key={`${tag}-${idx}`}
-          className="inline-flex items-center gap-1 rounded-full bg-muted text-slate-700 text-xs px-2 py-0.5"
+          className="inline-flex items-center gap-1 rounded-full bg-muted text-foreground-secondary text-xs px-2 py-0.5"
         >
           {tag}
           <button
