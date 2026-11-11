@@ -3,7 +3,7 @@ export const revalidate = 3600
 import HeroSection from '@/components/home/HeroSection'
 import PublieRecemmentSection from '@/components/home/PublieRecemmentSection'
 import ExplorerSection from '@/components/home/ExplorerSection'
-import UnderstandingSection from '@/components/home/UnderstandingSection'
+import ActualitesSection from '@/components/home/ActualitesSection'
 import { HomePrefetch } from '@/components/home/HomePrefetch'
 import type { Metadata } from 'next'
 
@@ -27,22 +27,25 @@ export default function Page() {
           two bands in a row; they are one band with an aside now. */}
       <PublieRecemmentSection />
       <ExplorerSection />
-      {/* The page used to continue with AppelContribution and then
+      {/* The closing band, and one band rather than two: the
+          announcements and the orientation panel both answer "what
+          should I do next", so UnderstandingSection renders inside
+          ActualitesSection instead of beside it. The announcements
+          drop out on their own once the newest is over eighteen months
+          old — a news row that stops being fed does not go quiet, it
+          advertises an abandoned project — and the panel stays either
+          way.
+
+          The page used to continue with AppelContribution and then
           PartenairesSection. Both are cut at the owner's decision, and
           the reason is peak-end: the page spent ~2 400px building the
           case that these texts are citable, then closed on "Le projet
           est en construction." and a headline claiming it was built
           with the institutions of Haitian law directly above a subtitle
           conceding those partnerships were still being discussed. A
-          reader left on two hedges.
-
-          It now ends on the orientation panel — the last thing a
-          visitor sees is six ways into understanding the corpus, and
-          the routes to supporting the project and reporting an error
-          moved into that panel's own column, so nothing was lost but
-          the apology. Both components are still in
+          reader left on two hedges. Both components are still in
           components/home/ if they are ever wanted back. */}
-      <UnderstandingSection />
+      <ActualitesSection />
       {/* Invisible — warms the API cache with high-traffic content
           ~600ms after landing-page paint. */}
       <HomePrefetch />

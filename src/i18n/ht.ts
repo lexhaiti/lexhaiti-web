@@ -44,14 +44,15 @@ export const ht = {
 
       col3Title: 'Akt fondatè',
       col3Desc: 'Dokiman orijinèl nasyon an',
-      acteIndependance: "Akt Endepandans la",
+      acteIndependance: 'Akt Endepandans la',
       acteIndependanceDesc: '1ye janvye 1804 — Gonayiv',
       proclamationDessalines: 'Pwoklamasyon bay Dessalines',
-      proclamationDessalinesDesc: 'Gouvènè jeneral pou tout vi — 1ye janvye 1804',
+      proclamationDessalinesDesc:
+        'Gouvènè jeneral pou tout vi — 1ye janvye 1804',
       discoursDessalines: 'Diskou Dessalines',
       discoursDessalinesDesc: 'Adrès bay pèp Ayiti a — 1ye janvye 1804',
       c1805: 'Konstitisyon 1805',
-      c1805Desc: "Konstitisyon Enperyal Anpi Ayiti",
+      c1805Desc: 'Konstitisyon Enperyal Anpi Ayiti',
     },
 
     codes: {
@@ -194,6 +195,24 @@ export const ht = {
       brandSubtitle: 'Bibliyotèk nimerik lejislasyon ayisyèn nan',
       trustSources: 'Sous piblik verifye',
       trustAccess: 'Aksè lib pou tout moun',
+      // Mirrors the French keys added beside this block. Before these
+      // existed the hero fell back to French for a Kreyòl reader.
+      heroSubline:
+        'Konstitisyon an, kòd yo, lwa yo ak Le Moniteur — endekse, sitab, epi mare ak sous piblikasyon yo.',
+      corpusLabel: 'Chèche nan kòpis la',
+      corpusPlaceholder: 'Atik 1382 · Kòd sivil',
+      advancedSwitch: 'Ale nan rechèch avanse',
+      advancedSwitchShort: 'Rechèch avanse',
+      badgeOpen: 'Aksè lib',
+      badgeVerified: 'Sous verifye',
+      emptyHint: 'Antre yon mo, yon nimewo atik oswa yon referans Moniteur.',
+      entriesLead: 'Aksè rapid',
+      entries: {
+        constitution: 'Konstitisyon 1987',
+        civil: 'Kòd sivil',
+        penal: 'Kòd penal',
+        travail: 'Kòd travay',
+      },
     },
     search: {
       placeholder: 'Chèche yon lwa, yon atik...',
@@ -205,20 +224,15 @@ export const ht = {
     },
     actualites: {
       eyebrow: 'Aktyalite',
-      title: 'Sa ki ajoute oswa modifye dènyèman',
-      subtitle:
-        'Kòpis la vivan : nouvo tèks entegre, atik revize pa editè yo, sous mete ajou.',
-      seeAll: 'Wè tout tèks yo',
-      lead: 'Korpis la ap bouje. Men sa ki chanje.',
+      lead: 'Sa k ap chanje sou LexHaïti.',
       empty: 'Pa gen mizajou resan.',
       error: 'Lis mizajou yo pa disponib pou kounye a.',
     },
     publieRecemment: {
       eyebrow: 'Pibliye dènyèman',
-      lead: 'Nouvo dwa a parèt dabò nan Moniteur la.',
-      cta: 'Parkouri Le Moniteur',
-      asideTitle: 'Sa ki ajoute oswa modifye dènyèman',
-      asideCta: 'Tout istorik la',
+      lead: 'Le Moniteur — Jounal ofisyèl Repiblik d’Ayiti a.',
+      cta: 'Wè nimewo ki disponib yo',
+      asideTitle: 'Sa ki ajoute oswa modifye dènyèman sou LexHaïti',
       updatedOn: 'Mizajou nan dat',
     },
     understanding: {
@@ -231,6 +245,8 @@ export const ht = {
         moniteur: 'Sa Le Moniteur pibliye',
         editorial: 'Pratik editoryal nou ak delè mizajou nou yo',
         abrogated: 'Tèks abwoje ak vèsyon istorik',
+        faq: 'Kesyon moun poze souvan',
+        glossaire: 'Glosè tèm jiridik',
         advancedSearch: 'Rechèch avanse',
         report: 'Siyale yon erè',
       },
@@ -253,22 +269,17 @@ export const ht = {
         constitutions: {
           title: 'Tèks konstitisyonèl yo',
           description:
-            "Konsilte Konstitisyon Ayisyen yo — depi 1801 jiska Konstitisyon 1987 ak amandman li yo — ansanm ak lwa konstitisyonèl yo.",
+            'Konsilte Konstitisyon Ayisyen yo — depi 1801 jiska Konstitisyon 1987 ak amandman li yo — ansanm ak lwa konstitisyonèl yo.',
         },
         codes: {
           title: 'Kòd ayisyen yo',
           description:
-            "Kòd Sivil, Kòd Penal, Kòd Pwosedi Sivil, Kòd Travay, Kòd Komès, Kòd Riral — tèks aktyèl ak istorik.",
+            'Kòd Sivil, Kòd Penal, Kòd Pwosedi Sivil, Kòd Travay, Kòd Komès, Kòd Riral — tèks aktyèl ak istorik.',
         },
         lois: {
           title: 'Lwa ak dekrè',
           description:
-            "Lwa òdinè, dekrè-lwa, dekrè ak arete — ansanm ak Konstitisyon ak amandman konstitisyonèl yo — pibliye nan Moniteur Repiblik la.",
-        },
-        aide: {
-          title: 'Èd & glosè',
-          description:
-            "Kesyon yo poze pi souvan, glosè tèm jiridik, konsèy pou rechèch ak gid pou itilize pòtal la.",
+            'Lwa òdinè, dekrè-lwa, dekrè ak arete — ansanm ak Konstitisyon ak amandman konstitisyonèl yo — pibliye nan Moniteur Repiblik la.',
         },
       },
     },
@@ -277,7 +288,7 @@ export const ht = {
       desktop: {
         title: 'Yon enfrastrikti jiridik piblik. Pa yon pwodwi.',
         subtitle:
-          "LexHaïti se yon sòk nimerik pou dwa ayisyen an. Pa gen abònman, pa gen lojik komèsyal — sèlman yon egzijans : rann dwa a aksesib, fyab, epi sitable nan tan.",
+          'LexHaïti se yon sòk nimerik pou dwa ayisyen an. Pa gen abònman, pa gen lojik komèsyal — sèlman yon egzijans : rann dwa a aksesib, fyab, epi sitable nan tan.',
         pillars: {
           access: {
             label: 'Aksè inivèsèl',
@@ -299,7 +310,7 @@ export const ht = {
       mobile: {
         title: 'Dwa ayisyen an, kòm enfrastrikti piblik.',
         subtitle:
-          "Aksè lib. Done fyab. Estrikti dirab. LexHaïti se pa yon sèvis — se yon estanda.",
+          'Aksè lib. Done fyab. Estrikti dirab. LexHaïti se pa yon sèvis — se yon estanda.',
         pillars: {
           access: {
             label: 'Ouvè',
@@ -331,7 +342,7 @@ export const ht = {
       eyebrow: 'Patnè',
       title: 'Bati ansanm ak enstitisyon dwa ayisyen yo.',
       subtitle:
-        "LexHaïti se yon pwojè kolektif. Premye patenarya yo — inivèsite, baro, ONG jiridik — ap diskite kounye a.",
+        'LexHaïti se yon pwojè kolektif. Premye patenarya yo — inivèsite, baro, ONG jiridik — ap diskite kounye a.',
       types: {
         universities: 'Inivèsite ak fakilte dwa',
         bars: 'Baro ak òd pwofesyonèl',
@@ -421,7 +432,7 @@ export const ht = {
     eyebrow: 'Desizyon jidisyè',
     title: 'Jirispridans',
     intro:
-      "Arè ak jijman jiridiksyon ayisyen yo — Kou Kasasyon, Kou Apèl, tribinal premye enstans. Chèche pa jiridiksyon, ane oswa matyè.",
+      'Arè ak jijman jiridiksyon ayisyen yo — Kou Kasasyon, Kou Apèl, tribinal premye enstans. Chèche pa jiridiksyon, ane oswa matyè.',
     searchPlaceholder: 'Chèche pa pati, mo nan rezime, nimewo…',
     searchButton: 'Chèche',
     filtersLabel: 'Filt',
@@ -445,8 +456,7 @@ export const ht = {
     },
     notFound: {
       title: 'Desizyon pa jwenn',
-      subtitle:
-        'Desizyon sa a pa egziste oswa li poko pibliye.',
+      subtitle: 'Desizyon sa a pa egziste oswa li poko pibliye.',
       backToList: 'Retounen nan jirispridans',
     },
     rowStats: {
@@ -528,8 +538,7 @@ export const ht = {
       dispositifIntro: '« Pou motif sa yo, Kou a… »',
       magistratesTitle: 'Konpozisyon jiridiksyon an',
       citationsTitle: 'Atik site',
-      citationsIntro:
-        'Tèks ak atik envoke nan rezònman Kou a.',
+      citationsIntro: 'Tèks ak atik envoke nan rezònman Kou a.',
       fullTextTitle: 'Tèks konplè',
       fullTextToggleShow: 'Montre tèks konplè a',
       fullTextToggleHide: 'Kache tèks konplè a',
@@ -537,8 +546,7 @@ export const ht = {
       headnotesTitle: 'Somè',
     },
     viewLaw: 'Wè tèks la',
-    anonymized:
-      'Pati yo te anonimize selon politik piblikasyon an.',
+    anonymized: 'Pati yo te anonimize selon politik piblikasyon an.',
     caseNumberLabel: 'Nimewo pourvwa',
     chamberLabel: 'Seksyon',
     formationLabel: 'Fòmasyon',
@@ -575,8 +583,7 @@ export const ht = {
       tryAgain: 'Eseye ankò',
       NotAuthorized: {
         title: 'Adrès pa otorize',
-        body:
-          "Adrès imèl sa a pa rekonèt kòm yon kont editè. Aksè a se pou moun ki gen pèmisyon davans nan men administratè a.",
+        body: 'Adrès imèl sa a pa rekonèt kòm yon kont editè. Aksè a se pou moun ki gen pèmisyon davans nan men administratè a.',
       },
       Verification: {
         title: 'Lyen ekspire',
@@ -584,8 +591,7 @@ export const ht = {
       },
       Configuration: {
         title: 'Konfigirasyon enkòrèk',
-        body:
-          'Yon erè konfigirasyon anpeche koneksyon an. Kontakte administratè a.',
+        body: 'Yon erè konfigirasyon anpeche koneksyon an. Kontakte administratè a.',
       },
       AccessDenied: {
         title: 'Aksè refize',
@@ -614,8 +620,7 @@ export const ht = {
     pageTitle: 'Paj la pa jwenn',
     eyebrow: 'Erè 404',
     title: 'Paj sa a pa egziste (ankò).',
-    body:
-      'Lyen ou suiv la ka demode, oswa paj la pa janm pibliye. Eseye rechèch la oswa retounen sou paj akèy la.',
+    body: 'Lyen ou suiv la ka demode, oswa paj la pa janm pibliye. Eseye rechèch la oswa retounen sou paj akèy la.',
     searchPlaceholder: 'Chèche yon lwa, yon atik, yon Moniteur…',
     searchButton: 'Chèche',
     backHome: 'Retounen sou paj akèy',
@@ -665,8 +670,7 @@ export const ht = {
   },
   metadataEditor: {
     title: 'Modifye metadata',
-    desc:
-      'Chan an fransè ak an kreyòl. Slug ak estati editoryal pa modifye isit la.',
+    desc: 'Chan an fransè ak an kreyòl. Slug ak estati editoryal pa modifye isit la.',
     titleFr: 'Tit (FR) *',
     titleHt: 'Tit (KW)',
     officialTitleFr: 'Tit ofisyèl — Moniteur (FR)',
@@ -697,7 +701,7 @@ export const ht = {
       '« Le Moniteur » ajoute otomatikman lè y’ap afiche. Mete sèlman nimewo ak dat la — egz. « n° 47 du 4 jen 2014 ». Pa met URL ni lyen.',
     source: 'Sous / pwovenans',
     sourceHint:
-      "Sitasyon dokiman sous la. Fòma fich la rekonèt : « Source : <referans>. Voir <url>. ». Til « Sous » nan fich la ekstrè URL otomatikman.",
+      'Sitasyon dokiman sous la. Fòma fich la rekonèt : « Source : <referans>. Voir <url>. ». Til « Sous » nan fich la ekstrè URL otomatikman.',
     sourceHt: 'Sous / pwovenans (Kreyòl)',
     officialNumber: 'Nimewo ofisyèl',
     officialNumberHint:
@@ -708,10 +712,10 @@ export const ht = {
     officialFormula: 'Fòmil ofisyèl (vòt + pwomilgasyon)',
     officialFormulaHint:
       'Bloke fen tèks la jan li enprime : mansyon vòt nan Sena / Chanm Depite, deviz « LIBERTÉ ÉGALITÉ FRATERNITÉ », fòmil « Donné au Palais National… ». Mete vèbatim — pa reformile.',
-    enactingFormulaFr: "Fòmil adopsyon (FR)",
-    enactingFormulaHt: "Fòmil adopsyon (KW)",
+    enactingFormulaFr: 'Fòmil adopsyon (FR)',
+    enactingFormulaHt: 'Fòmil adopsyon (KW)',
     enactingFormulaHint:
-      "Ti fraz ki ouvè dispozitif la — egz. « Sou pwopozisyon… Sena a adopte lwa sa : ». Parèt jis anwo premye atik la sou paj piblik la.",
+      'Ti fraz ki ouvè dispozitif la — egz. « Sou pwopozisyon… Sena a adopte lwa sa : ». Parèt jis anwo premye atik la sou paj piblik la.',
     comment: 'Kòmantè (opsyonèl, jounalize)',
     cancel: 'Anile',
     save: 'Anrejistre',
@@ -749,7 +753,7 @@ export const ht = {
       deleteBody:
         'Tout done ki asosye yo (pati, jij, mwayen, dispozitif, tèks konplè) ap efase nèt. Aksyon sa pa ka anile.',
       apiUnavailable:
-        "API editoryal pa disponib — backend la poko ekspoze wout sa a.",
+        'API editoryal pa disponib — backend la poko ekspoze wout sa a.',
       failed: 'Echwe',
     },
     sheet: {
@@ -862,8 +866,7 @@ export const ht = {
     },
     json: {
       title: 'Enpòte / edite an JSON',
-      desc:
-        'Kole chaj JSON yon desizyon. Previzyon adwat la analize estriktè a anvan voye a.',
+      desc: 'Kole chaj JSON yon desizyon. Previzyon adwat la analize estriktè a anvan voye a.',
       placeholder: '{ "slug": "...", "court": "cassation", ... }',
       preview: 'Previzyon',
       previewEmpty: 'JSON an pral analize isit. Kole agòch pou kòmanse.',
@@ -912,7 +915,7 @@ export const ht = {
     },
     title: 'Atik amande yo',
     subtitle:
-      "Tout atik nan tèks sa a ki te modifye omwen yon fwa depi vèsyon orijinal yo. Vèsyon yo prezante depi pi resan jiska pi ansyen.",
+      'Tout atik nan tèks sa a ki te modifye omwen yon fwa depi vèsyon orijinal yo. Vèsyon yo prezante depi pi resan jiska pi ansyen.',
     countSingular: 'atik amande',
     countPlural: 'atik amande',
     versionLabel: 'Vèsyon',
@@ -963,30 +966,30 @@ export const ht = {
         crumbs: { home: 'Akèy', editor: 'Editoryal', import: 'Enpòte' },
         title: 'Enpòte nan kòpis la',
         subtitle:
-          "Chwazi tip kontni an. Jan w chwazi a ap detèmine kisa ki parèt anba a.",
+          'Chwazi tip kontni an. Jan w chwazi a ap detèmine kisa ki parèt anba a.',
         chooseType: 'Tip kontni',
         legalTab: 'Tèks legal',
         legalDesc:
           'Konstitisyon, kòd, lwa, dekrè, arete — yon sèl tèks ak atik li yo.',
         moniteurTab: 'Le Moniteur',
         moniteurDesc:
-          "Yon nimewo konplè jounal ofisyèl la — analiz + ekstraksyon lwa yo.",
+          'Yon nimewo konplè jounal ofisyèl la — analiz + ekstraksyon lwa yo.',
         jsonTab: 'JSON (dev)',
         jsonDesc:
-          "Bypass OCR / pasè — payload estriktire kole oswa enpòte. Idempotan sou (ane, nimewo).",
+          'Bypass OCR / pasè — payload estriktire kole oswa enpòte. Idempotan sou (ane, nimewo).',
         moniteurDashboard: 'Tablo Le Moniteur',
       },
       legalText: {
         pageTitle: 'Enpòte yon nouvo tèks',
         pageSubtitle:
-          "Telechaje yon tèks jiridik avèk sous ofisyèl li. Sistèm la analize kontni an, epi prezante li pou validasyon editoryal anvan piblikasyon.",
+          'Telechaje yon tèks jiridik avèk sous ofisyèl li. Sistèm la analize kontni an, epi prezante li pou validasyon editoryal anvan piblikasyon.',
         backToEditor: 'Retounen nan editoryal',
         requiresEditor:
-          "Paj sa a sèlman pou editè yo. Konekte avèk yon kont editoryal pou jwenn aksè a enpò a.",
+          'Paj sa a sèlman pou editè yo. Konekte avèk yon kont editoryal pou jwenn aksè a enpò a.',
         signIn: 'Konekte',
         sectionMeta: 'Metadata',
         sectionMetaHelp:
-          "Mete enfòmasyon bibliyografik yo. Slug la detèmine URL piblik tèks la.",
+          'Mete enfòmasyon bibliyografik yo. Slug la detèmine URL piblik tèks la.',
         sectionDocument: 'Dokiman sous',
         sectionDocumentHelp:
           'Telechaje fichye ki gen atik pou estriktire (PDF, DOCX oswa TXT). Analiz la ekstrè otomatikman tit, chapit, seksyon ak atik.',
@@ -1046,7 +1049,7 @@ export const ht = {
         warnings: 'Avètisman',
         saveDraft: 'Anrejistre kòm bouyon',
         discard: 'Anile',
-        successDraft: "Tèks enpòte kòm bouyon, ap tann validasyon.",
+        successDraft: 'Tèks enpòte kòm bouyon, ap tann validasyon.',
         requiredField: 'Chan obligatwa',
         editArticle: 'Modifye',
         deleteArticle: 'Efase',
@@ -1079,10 +1082,10 @@ export const ht = {
         directorHint: 'Direktè Monitè pou nimewo sa a',
         directorRole: 'Fonksyon direktè a (opsyonèl)',
         directorRoleHint:
-          "Tit enstitisyonèl ki ekri ant parantèz anba non an (egz. : Majò Fòs Lame Ayiti).",
+          'Tit enstitisyonèl ki ekri ant parantèz anba non an (egz. : Majò Fòs Lame Ayiti).',
         s3Title: 'Somè (opsyonèl)',
         s3Help:
-          "Pre-ranpli somè a pou bay OCR a estrikti egzakt nimewo a. Si non, analiz otomatik la ap eseye detekte yo pou kont li.",
+          'Pre-ranpli somè a pou bay OCR a estrikti egzakt nimewo a. Si non, analiz otomatik la ap eseye detekte yo pou kont li.',
         addEntry: 'Ajoute yon dokiman',
         skipSommaire: 'San somè — kite OCR a detekte',
         sommaireAutoFilled: 'Somè ranpli otomatikman',
@@ -1102,7 +1105,7 @@ export const ht = {
         parsing: 'Analiz an kou…',
         success: 'Enpòtasyon fini.',
         parsingHint:
-          "Analiz OCR la kontinye nan background. Kandida yo ap parèt sou paj revizyon an lè yo detekte.",
+          'Analiz OCR la kontinye nan background. Kandida yo ap parèt sou paj revizyon an lè yo detekte.',
         review: 'Wè kandida yo',
         reset: 'Enpòte yon lòt nimewo',
         chooseDifferent: 'Chwazi yon lòt fichye',
@@ -1138,7 +1141,7 @@ export const ht = {
         crumbs: { home: 'Akèy', editor: 'Editoryal', moniteur: 'Le Moniteur' },
         title: 'Pipeline Le Moniteur',
         subtitle:
-          "Tablo enjesyon : kreye yon nimewo, telechaje PDF la, lanse analiz la, epi pwomouvwa tèks yo nan kòpis piblik la.",
+          'Tablo enjesyon : kreye yon nimewo, telechaje PDF la, lanse analiz la, epi pwomouvwa tèks yo nan kòpis piblik la.',
         newIssue: 'Nouvo nimewo',
         columns: {
           issue: 'Nimewo',
@@ -1198,13 +1201,13 @@ export const ht = {
         cancelText: 'Anile',
         textSaved: 'Transkripsyon anrejistre.',
         textHelp:
-          "Korije erè OCR, retire ankèt / pye paj ki pa nesesè, ajoute sou liy ant atik yo. Tèks ki mete ajou ap itilize pandan pwomosyon an.",
+          'Korije erè OCR, retire ankèt / pye paj ki pa nesesè, ajoute sou liy ant atik yo. Tèks ki mete ajou ap itilize pandan pwomosyon an.',
         previewTitle: 'Apèsi estrikti a',
         previewHint:
-          "Kijan tèks la pral koupe an blòk jiridik pandan pwomosyon an. Itilize « Article 1. », « Vu… » oswa « Considérant que… » nan kòmansman yon liy pou ede koupe.",
+          'Kijan tèks la pral koupe an blòk jiridik pandan pwomosyon an. Itilize « Article 1. », « Vu… » oswa « Considérant que… » nan kòmansman yon liy pou ede koupe.',
         previewVisas: 'Viza',
         previewConsiderants: 'Konsiderasyon',
-        previewEnacting: "Fòmil adopsyon",
+        previewEnacting: 'Fòmil adopsyon',
         previewPreamble: 'Preambil',
         previewArticles: 'Atik',
         previewEmpty: 'Pa gen blòk estriktire detekte.',
@@ -1293,8 +1296,7 @@ export const ht = {
     loading: 'Ap chaje kòpis la…',
     error: 'Erè pandan chajman.',
     helpTitle: 'Èd LexHaïti',
-    helpIntro:
-      'Pou ede w sèvi ak sit la, gade nan èd ki disponib la.',
+    helpIntro: 'Pou ede w sèvi ak sit la, gade nan èd ki disponib la.',
     helpItems: [
       'Rechèch pa enpòtan aksan ni majiskil/miniskil.',
       'Pou yon ekspresyon egzak, chwazi « Ekspresyon egzak » nan mòd la.',

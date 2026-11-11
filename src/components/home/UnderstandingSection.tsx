@@ -19,12 +19,16 @@
 // not exist, and the citation guide already does: it is the explainer
 // in column one.
 //
-// It is "Plus d'aide" again, as on the reference, but carrying only
+// It is "Plus d'aide" again, as on the reference, carrying only
 // destinations that exist. "À propos", "Soutenir" and the rest moved
 // out because the header and the footer already hold them, and a third
-// copy on the same screen is not a third route, it is noise. The FAQ
-// and the glossary the reference has are not here: those two pages are
-// still to be written, and a link is a promise.
+// copy on the same screen is not a third route, it is noise.
+//
+// The FAQ and the glossary shipped as part of the same change that put
+// them back in this list, which is the only honest order to do it in:
+// the link and the page it promises arrive together. The citation
+// guide is still absent on purpose — it is the explainer in column
+// one, and listing it twice would be the original mistake again.
 
 import Link from 'next/link'
 import { getT } from '@/i18n/server'
@@ -68,6 +72,12 @@ const COLUMN_TWO: Entry[] = [
 ]
 
 const MORE_HELP: Entry[] = [
+  { key: 'faq', href: '/faq', fallback: 'Questions fréquentes' },
+  {
+    key: 'glossaire',
+    href: '/glossaire',
+    fallback: 'Glossaire des termes juridiques',
+  },
   {
     key: 'advancedSearch',
     href: '/recherche/avancee',
@@ -83,58 +93,64 @@ const MORE_HELP: Entry[] = [
 // white between the lines than the old 16px gap did. Calmer list,
 // bigger targets, same ink.
 const LINK_CLASS =
-  'block py-2.5 text-[15px] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  'block py-2.5 text-[0.9375rem] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 export default async function UnderstandingSection() {
   const t = await getT()
   const label = (e: Entry) =>
     t(`home.understanding.links.${e.key}`, { fallback: e.fallback })
 
+  // A panel, not a section. It shares the "Actualités" band now — both
+  // halves of that band answer "what should I do next", so two bands
+  // put a seam through one thought. The band, its container and its
+  // padding belong to ActualitesSection, which renders this.
   return (
-    <section className="w-full bg-background pb-16 lg:pb-20">
-      <div className="container">
-        <div className="flex flex-col overflow-hidden rounded-md border border-border lg:flex-row">
-          {/* Main — two link columns on paper */}
-          <div className="flex-1 bg-card px-7 py-9 sm:px-10 sm:py-11">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
-              {t('home.understanding.title', {
-                fallback: 'Comprendre le droit haïtien',
-              })}
-            </h2>
+    <div>
+      <div className="flex flex-col overflow-hidden rounded-md border border-border lg:flex-row">
+        {/* Main — two link columns on paper */}
+        <div className="flex-1 bg-card px-7 py-9 sm:px-10 sm:py-11">
+          <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
+            {t('home.understanding.title', {
+              fallback: 'Comprendre le droit haïtien',
+            })}
+          </h2>
 
-            <div className="mt-5 grid grid-cols-1 gap-x-12 gap-y-1 sm:grid-cols-2">
-              <div className="flex flex-col gap-0.5">
-                {COLUMN_ONE.map((e) => (
-                  <Link key={e.key} href={e.href} className={LINK_CLASS}>
-                    {label(e)}
-                  </Link>
-                ))}
-              </div>
-              <div className="flex flex-col gap-0.5">
-                {COLUMN_TWO.map((e) => (
-                  <Link key={e.key} href={e.href} className={LINK_CLASS}>
-                    {label(e)}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Aside — the grey "more help" column */}
-          <aside className="bg-muted px-7 py-9 sm:px-10 sm:py-11 lg:w-[22rem] lg:shrink-0">
-            <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
-              {t('home.understanding.moreHelp', { fallback: 'Plus d’aide' })}
-            </h2>
-            <div className="mt-5 flex flex-col gap-0.5">
-              {MORE_HELP.map((e) => (
+          <div className="mt-5 grid grid-cols-1 gap-x-12 gap-y-1 sm:grid-cols-2">
+            <div className="flex flex-col gap-0.5">
+              {COLUMN_ONE.map((e) => (
                 <Link key={e.key} href={e.href} className={LINK_CLASS}>
                   {label(e)}
                 </Link>
               ))}
             </div>
-          </aside>
+            <div className="flex flex-col gap-0.5">
+              {COLUMN_TWO.map((e) => (
+                <Link key={e.key} href={e.href} className={LINK_CLASS}>
+                  {label(e)}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
+
+        {/* Aside — the tinted "more help" column. `--panel`, the same
+            fill the "récemment ajouté ou modifié" aside uses, so the
+            two asides on the page are recognisably the same kind of
+            thing. Not `--band`: that is the surface underneath it now,
+            and the column would dissolve into it. */}
+        <aside className="bg-panel px-7 py-9 sm:px-10 sm:py-11 lg:w-[22rem] lg:shrink-0">
+          <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
+            {t('home.understanding.moreHelp', { fallback: 'Plus d’aide' })}
+          </h2>
+          <div className="mt-5 flex flex-col gap-0.5">
+            {MORE_HELP.map((e) => (
+              <Link key={e.key} href={e.href} className={LINK_CLASS}>
+                {label(e)}
+              </Link>
+            ))}
+          </div>
+        </aside>
       </div>
-    </section>
+    </div>
   )
 }

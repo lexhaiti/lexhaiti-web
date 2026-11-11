@@ -195,6 +195,32 @@ export const fr = {
       brandSubtitle: 'Bibliothèque numérique de la législation haïtienne',
       trustSources: 'Sources publiques vérifiées',
       trustAccess: 'Accès libre à tous',
+      // Everything below was living in a `fallback:` inside
+      // HeroSection and in no catalogue at all — so the Kreyòl hero
+      // rendered in French apart from the headline and the submit
+      // button. Keys, not fallbacks.
+      heroSubline:
+        'La Constitution, les codes, les lois et Le Moniteur — indexés, citables, et liés à leur source de publication.',
+      corpusLabel: 'Rechercher dans le corpus',
+      corpusPlaceholder: 'Article 1382 · Code civil',
+      advancedSwitch: 'Passer en recherche avancée',
+      advancedSwitchShort: 'Recherche avancée',
+      badgeOpen: 'Accès libre',
+      badgeVerified: 'Sources vérifiées',
+      // Names what the field wants, instead of the silent `return` an
+      // empty submit used to do.
+      emptyHint:
+        'Entrez un mot, un numéro d’article ou une référence du Moniteur.',
+      // Named texts, not categories: Constitution / Codes / Lois /
+      // Moniteur / Jurisprudence is the header navigation verbatim, and
+      // a shortcut that repeats the navigation is not a shortcut.
+      entriesLead: 'Accès rapides',
+      entries: {
+        constitution: 'Constitution de 1987',
+        civil: 'Code civil',
+        penal: 'Code pénal',
+        travail: 'Code du travail',
+      },
     },
     search: {
       placeholder: 'Rechercher une loi, un article...',
@@ -211,11 +237,10 @@ export const fr = {
     },
     actualites: {
       eyebrow: 'Actualités',
-      title: 'Récemment ajouté ou modifié',
-      subtitle:
-        'Le corpus est vivant : nouveaux textes intégrés, articles révisés par les éditeurs, sources mises à jour.',
-      seeAll: 'Voir tous les textes',
-      lead: 'Le corpus bouge. Voici ce qui a changé.',
+      // The announcement band's headline. `empty` and `error` below
+      // belong to the "récemment ajouté ou modifié" aside, which still
+      // lives in PublieRecemmentSection — one namespace, two consumers.
+      lead: 'Ce qui change sur LexHaïti.',
       empty: 'Pas de mise à jour récente.',
       // Failure, not emptiness: "pas de mise à jour récente" reads as
       // editorial stagnation when it is really a timeout.
@@ -223,12 +248,12 @@ export const fr = {
     },
     publieRecemment: {
       eyebrow: 'Publié récemment',
-      // Says why this band leads and why the gazette matters, in one
-      // line, to a reader who does not yet know what Le Moniteur is.
-      lead: 'Le droit nouveau paraît d’abord au Moniteur.',
-      cta: 'Parcourir Le Moniteur',
-      asideTitle: 'Récemment ajouté ou modifié',
-      asideCta: 'Tout l’historique',
+      // Names the source and nothing else. The line before it argued
+      // for the band ("Le droit nouveau paraît d'abord au Moniteur");
+      // leading the page, the band no longer needs arguing for.
+      lead: 'Le Moniteur — Journal officiel de la République d’Haïti.',
+      cta: 'Voir les numéros disponibles',
+      asideTitle: 'Récemment ajouté ou modifié sur LexHaïti',
       // Labels the date, which used to stand bare beside a 1987 text.
       updatedOn: 'Mis à jour le',
     },
@@ -242,6 +267,8 @@ export const fr = {
         moniteur: 'Ce que publie Le Moniteur',
         editorial: 'Notre pratique éditoriale et nos délais de mise à jour',
         abrogated: 'Textes abrogés et versions historiques',
+        faq: 'Questions fréquentes',
+        glossaire: 'Glossaire des termes juridiques',
         advancedSearch: 'Recherche avancée',
         report: 'Signaler une erreur',
       },
@@ -264,22 +291,17 @@ export const fr = {
         constitutions: {
           title: 'Textes constitutionnels',
           description:
-            "Consulter les Constitutions haïtiennes — de 1801 à la Constitution de 1987 amendée — ainsi que les amendements et lois constitutionnelles.",
+            'Consulter les Constitutions haïtiennes — de 1801 à la Constitution de 1987 amendée — ainsi que les amendements et lois constitutionnelles.',
         },
         codes: {
           title: 'Codes haïtiens',
           description:
-            "Code Civil, Code Pénal, Code de Procédure Civile, Code du Travail, Code de Commerce, Code Rural — accéder au texte courant et historique.",
+            'Code Civil, Code Pénal, Code de Procédure Civile, Code du Travail, Code de Commerce, Code Rural — accéder au texte courant et historique.',
         },
         lois: {
           title: 'Lois et décrets',
           description:
-            "Lois ordinaires, décrets-lois, décrets et arrêtés — y compris les Constitutions et amendements constitutionnels — publiés au Moniteur de la République.",
-        },
-        aide: {
-          title: 'Aide & glossaire',
-          description:
-            "Foire aux questions, glossaire des termes juridiques, conseils de recherche et notice d'utilisation du portail.",
+            'Lois ordinaires, décrets-lois, décrets et arrêtés — y compris les Constitutions et amendements constitutionnels — publiés au Moniteur de la République.',
         },
       },
     },
@@ -288,29 +310,29 @@ export const fr = {
       desktop: {
         title: 'Une infrastructure juridique publique. Pas un produit.',
         subtitle:
-          "LexHaïti est conçu comme un socle numérique du droit haïtien. Pas d’abonnement, pas de logique commerciale — uniquement une exigence : rendre le droit accessible, fiable et citable dans le temps.",
+          'LexHaïti est conçu comme un socle numérique du droit haïtien. Pas d’abonnement, pas de logique commerciale — uniquement une exigence : rendre le droit accessible, fiable et citable dans le temps.',
         pillars: {
           access: {
             label: 'Accès universel',
             lead: 'Ouvert. Gratuit. Permanent.',
-            desc: "Aucun compte. Aucun paywall. Chaque texte possède une adresse stable, conçue pour être citée et conservée.",
+            desc: 'Aucun compte. Aucun paywall. Chaque texte possède une adresse stable, conçue pour être citée et conservée.',
           },
           source: {
             label: 'Source vérifiable',
             lead: 'Chaque contenu a une origine.',
-            desc: "Textes reliés à leur source primaire : Le Moniteur, lois, décisions. Rien n’est publié sans ancrage documentaire clair.",
+            desc: 'Textes reliés à leur source primaire : Le Moniteur, lois, décisions. Rien n’est publié sans ancrage documentaire clair.',
           },
           bilingual: {
             label: 'Bilingue natif',
             lead: 'Deux langues. Une même autorité.',
-            desc: "Français et kreyòl ayisyen sont présentés côte à côte, à égalité. Pas une adaptation — une coexistence complète.",
+            desc: 'Français et kreyòl ayisyen sont présentés côte à côte, à égalité. Pas une adaptation — une coexistence complète.',
           },
         },
       },
       mobile: {
         title: 'Le droit haïtien, comme infrastructure publique.',
         subtitle:
-          "Accès libre. Données fiables. Structure durable. LexHaïti n’est pas un service — c’est un standard.",
+          'Accès libre. Données fiables. Structure durable. LexHaïti n’est pas un service — c’est un standard.',
         pillars: {
           access: {
             label: 'Ouvert',
@@ -318,7 +340,7 @@ export const fr = {
           },
           source: {
             label: 'Traçable',
-            desc: "Chaque contenu est relié à sa source officielle. Aucune ambiguïté sur l’origine.",
+            desc: 'Chaque contenu est relié à sa source officielle. Aucune ambiguïté sur l’origine.',
           },
           bilingual: {
             label: 'Bilingue',
@@ -467,8 +489,7 @@ export const fr = {
     },
     notFound: {
       title: 'Décision introuvable',
-      subtitle:
-        "Cette décision n'existe pas ou n'a pas encore été publiée.",
+      subtitle: "Cette décision n'existe pas ou n'a pas encore été publiée.",
       backToList: 'Retour à la jurisprudence',
     },
     rowStats: {
@@ -545,7 +566,8 @@ export const fr = {
       partiesTitle: 'Parties au litige',
       procedureTitle: 'Procédure et historique',
       moyensTitle: 'Moyens et motifs',
-      moyensIntro: 'Arguments soulevés par la pourvoyante et réponse de la Cour.',
+      moyensIntro:
+        'Arguments soulevés par la pourvoyante et réponse de la Cour.',
       dispositifTitle: 'Dispositif',
       dispositifIntro: '« Par ces motifs, la Cour… »',
       magistratesTitle: 'Composition de la juridiction',
@@ -591,24 +613,21 @@ export const fr = {
     submittingButton: 'Envoi…',
     note: 'Si votre adresse n’est pas autorisée, contactez l’administrateur.',
     alreadySignedInPrefix: 'Vous êtes déjà connecté en tant que',
-    goHome: "Aller à l’accueil",
+    goHome: 'Aller à l’accueil',
     error: {
       contact: 'Contacter un administrateur',
       tryAgain: 'Réessayer',
       NotAuthorized: {
         title: 'Adresse non autorisée',
-        body:
-          "Cette adresse e-mail n’est pas reconnue comme un compte éditeur. L’accès est réservé aux personnes pré-autorisées par l’administrateur.",
+        body: 'Cette adresse e-mail n’est pas reconnue comme un compte éditeur. L’accès est réservé aux personnes pré-autorisées par l’administrateur.',
       },
       Verification: {
         title: 'Lien expiré',
-        body:
-          'Ce lien magique a expiré ou a déjà été utilisé. Demandez-en un nouveau.',
+        body: 'Ce lien magique a expiré ou a déjà été utilisé. Demandez-en un nouveau.',
       },
       Configuration: {
         title: 'Configuration incorrecte',
-        body:
-          'Une erreur de configuration empêche la connexion. Contactez l’administrateur.',
+        body: 'Une erreur de configuration empêche la connexion. Contactez l’administrateur.',
       },
       AccessDenied: {
         title: 'Accès refusé',
@@ -638,8 +657,7 @@ export const fr = {
     pageTitle: 'Page introuvable',
     eyebrow: 'Erreur 404',
     title: 'Cette page n’existe pas (encore).',
-    body:
-      'Le lien que vous avez suivi est peut-être obsolète, ou la page n’a jamais été publiée. Essayez la recherche ou repartez de l’accueil.',
+    body: 'Le lien que vous avez suivi est peut-être obsolète, ou la page n’a jamais été publiée. Essayez la recherche ou repartez de l’accueil.',
     searchPlaceholder: 'Rechercher une loi, un article, un Moniteur…',
     searchButton: 'Rechercher',
     backHome: 'Retour à l’accueil',
@@ -689,8 +707,7 @@ export const fr = {
   },
   metadataEditor: {
     title: 'Modifier les métadonnées',
-    desc:
-      'Champs édités en français et en kreyòl. Le slug et le statut éditorial ne sont pas modifiables ici.',
+    desc: 'Champs édités en français et en kreyòl. Le slug et le statut éditorial ne sont pas modifiables ici.',
     titleFr: 'Titre (FR) *',
     titleHt: 'Titre (KW)',
     officialTitleFr: 'Titre officiel — Moniteur (FR)',
@@ -736,7 +753,7 @@ export const fr = {
     enactingFormulaFr: "Formule d'adoption (FR)",
     enactingFormulaHt: "Formule d'adoption (KW)",
     enactingFormulaHint:
-      "Courte phrase qui ouvre le dispositif — ex. « Sur proposition de… le Sénat a adopté la loi suivante : ». Affichée juste au-dessus du premier article sur la page publique.",
+      'Courte phrase qui ouvre le dispositif — ex. « Sur proposition de… le Sénat a adopté la loi suivante : ». Affichée juste au-dessus du premier article sur la page publique.',
     comment: 'Commentaire (optionnel, journalisé)',
     cancel: 'Annuler',
     save: 'Enregistrer',
@@ -772,7 +789,7 @@ export const fr = {
       deleteSuccess: 'Brouillon supprimé',
       deleteTitle: 'Supprimer ce brouillon ?',
       deleteBody:
-        "Toutes les données associées (parties, juges, moyens, dispositif, texte intégral) seront supprimées définitivement. Cette action est irréversible.",
+        'Toutes les données associées (parties, juges, moyens, dispositif, texte intégral) seront supprimées définitivement. Cette action est irréversible.',
       apiUnavailable:
         "API éditoriale indisponible — l'arrière-plan n'expose pas encore cette route.",
       failed: 'Échec',
@@ -826,11 +843,11 @@ export const fr = {
         procDate: 'Date',
         procCaseNumber: 'N° de dossier',
         procOutcome: 'Issue',
-        addProc: "Ajouter une étape procédurale",
+        addProc: 'Ajouter une étape procédurale',
         // Moyens
         moyenNumber: 'N°',
         moyenTitle: 'Intitulé',
-        moyenBodyFr: "Argument (FR)",
+        moyenBodyFr: 'Argument (FR)',
         moyenBodyHt: 'Argument (KW)',
         moyenResponseFr: 'Réponse de la Cour (FR)',
         moyenResponseHt: 'Réponse de la Cour (KW)',
@@ -893,11 +910,10 @@ export const fr = {
     },
     json: {
       title: 'Importer / éditer en JSON',
-      desc:
-        "Collez la charge utile JSON d'une décision. La prévisualisation à droite analyse la structure avant l'envoi.",
+      desc: "Collez la charge utile JSON d'une décision. La prévisualisation à droite analyse la structure avant l'envoi.",
       placeholder: '{ "slug": "...", "court": "cassation", ... }',
       preview: 'Prévisualisation',
-      previewEmpty: "Le JSON sera analysé ici. Collez à gauche pour démarrer.",
+      previewEmpty: 'Le JSON sera analysé ici. Collez à gauche pour démarrer.',
       invalid: 'JSON invalide',
       create: 'Créer un brouillon',
       update: 'Mettre à jour',
@@ -907,13 +923,14 @@ export const fr = {
       failed: 'Échec',
       slugMissing: 'Le champ ``slug`` est requis dans le JSON.',
       courtMissing: 'Le champ ``court`` est requis dans le JSON.',
-      decisionDateMissing: 'Le champ ``decision_date`` est requis dans le JSON.',
+      decisionDateMissing:
+        'Le champ ``decision_date`` est requis dans le JSON.',
       backToList: 'Retour à la liste',
     },
     list: {
       title: 'Jurisprudence — console éditoriale',
       subtitle:
-        "Toutes les décisions, tous statuts confondus. Filtrez par statut pour cibler une file (brouillons, en revue, publiées).",
+        'Toutes les décisions, tous statuts confondus. Filtrez par statut pour cibler une file (brouillons, en revue, publiées).',
       newDecision: 'Nouvelle décision',
       filters: 'Filtres',
       statusAll: 'Tous statuts',
@@ -930,8 +947,7 @@ export const fr = {
       searchPlaceholder: 'Filtrer par titre, numéro, juridiction…',
       pageSize: 'par page',
       total: '{n} décision(s)',
-      requiresEditor:
-        'Cette page est réservée aux éditeurs connectés.',
+      requiresEditor: 'Cette page est réservée aux éditeurs connectés.',
       signIn: 'Se connecter',
     },
   },
@@ -1002,10 +1018,10 @@ export const fr = {
           'Constitution, code, loi, décret, arrêté — un texte unique avec ses articles.',
         moniteurTab: 'Le Moniteur',
         moniteurDesc:
-          "Numéro complet du journal officiel — analyse + extraction des lois contenues.",
+          'Numéro complet du journal officiel — analyse + extraction des lois contenues.',
         jsonTab: 'JSON (dev)',
         jsonDesc:
-          "Bypass OCR / parser — payload structuré collé ou téléversé. Idempotent sur (année, numéro).",
+          'Bypass OCR / parser — payload structuré collé ou téléversé. Idempotent sur (année, numéro).',
         moniteurDashboard: 'Tableau de bord Le Moniteur',
       },
       legalText: {
@@ -1027,7 +1043,8 @@ export const fr = {
           'Téléversez le scan PDF ou l’image de la publication originale dans Le Moniteur. C’est la pièce de provenance.',
         fields: {
           slug: 'Slug (URL)',
-          slugPlaceholder: 'ex. : code-civil-1825 — auto-généré depuis le titre si vide',
+          slugPlaceholder:
+            'ex. : code-civil-1825 — auto-généré depuis le titre si vide',
           titleFr: 'Titre (français)',
           titleHt: 'Titre (kreyòl)',
           descFr: 'Description (français)',
@@ -1092,14 +1109,15 @@ export const fr = {
         step: 'Étape',
         s1Title: 'Fichiers du numéro',
         s1Help:
-          "Ajoutez le document source (PDF/DOCX transcrit) et/ou le scan du Moniteur. Au moins un fichier est requis.",
+          'Ajoutez le document source (PDF/DOCX transcrit) et/ou le scan du Moniteur. Au moins un fichier est requis.',
         s2Title: 'Vérifier les métadonnées',
         s2Help:
           "Corrigez les champs détectés automatiquement, puis lancez l'import.",
         dropPrompt: 'Déposez le fichier ou cliquez pour parcourir',
         dropHint: 'PDF ou DOCX',
         extracting: 'Lecture de la page de couverture…',
-        extractFailed: 'Extraction impossible — saisissez les champs manuellement.',
+        extractFailed:
+          'Extraction impossible — saisissez les champs manuellement.',
         autoFilled: 'Métadonnées détectées automatiquement',
         lowConfidence: 'Faible confiance — vérifiez',
         number: 'Numéro',
@@ -1168,7 +1186,11 @@ export const fr = {
     },
     moniteur: {
       list: {
-        crumbs: { home: 'Accueil', editor: 'Éditorial', moniteur: 'Le Moniteur' },
+        crumbs: {
+          home: 'Accueil',
+          editor: 'Éditorial',
+          moniteur: 'Le Moniteur',
+        },
         title: 'Pipeline Le Moniteur',
         subtitle:
           "Tableau de bord de l'ingestion : créez un numéro, téléversez le PDF, exécutez l'analyse, puis promouvez les textes détectés vers le corpus public.",
@@ -1201,8 +1223,10 @@ export const fr = {
           review: 'Revue',
         },
         title: 'Revue des candidats détectés',
-        subtitleNoFile: 'Aucun PDF téléversé. Retournez à l’étape de téléversement.',
-        subtitleNoCandidates: 'Aucun candidat détecté. Lancez ou relancez l’analyse.',
+        subtitleNoFile:
+          'Aucun PDF téléversé. Retournez à l’étape de téléversement.',
+        subtitleNoCandidates:
+          'Aucun candidat détecté. Lancez ou relancez l’analyse.',
         subtitlePending:
           'Validez chaque candidat — accepter le promeut en brouillon de texte légal ; rejeter le supprime.',
         runParseAgain: 'Relancer l’analyse',

@@ -30,15 +30,30 @@ const ENTRIES = [
     href: '/lois?category=constitution',
     count: '498 articles',
   },
-  { key: 'codes' as const, href: '/lois?category=code', count: '2 047 articles' },
+  {
+    key: 'codes' as const,
+    href: '/lois?category=code',
+    count: '2 047 articles',
+  },
   { key: 'lois' as const, href: '/lois?category=loi', count: '1 288 textes' },
-  { key: 'aide' as const, href: '/a-propos', count: 'Aide' },
+  // There was a fourth row, "Aide & glossaire", described as "Foire aux
+  // questions, glossaire des termes juridiques, conseils de recherche et
+  // notice d'utilisation" and pointing at /a-propos — four promises, one
+  // page, none of which that page kept. It is gone rather than
+  // re-pointed: this list is the corpus index, and the shelves it names
+  // are things you can count. Help is not a shelf; it lives in the
+  // orientation panel at the foot of the page, where the FAQ and the
+  // glossary now have pages of their own.
 ]
 
 export default async function ExplorerSection() {
   const t = await getT()
 
   return (
+    // White, because the two bands either side of it are tinted now.
+    // The page alternates below the hero — band, paper, band, paper —
+    // so each section is bounded by a change of surface rather than by
+    // a rule, and this ruled list reads cleanest on paper.
     <section className="relative w-full bg-band py-16 lg:py-20">
       <div className="container">
         <SectionHeading title={t('home.explorer.eyebrow')} />
@@ -89,6 +104,13 @@ export default async function ExplorerSection() {
                     the one getting the ellipsis, and worst in the
                     language least likely to know. Two lines, and the
                     count column gives back the 48px it was not using. */}
+                {/* No clamp at all any more. `sm:line-clamp-2` held at
+                    normal size but cut these three sentences off at 200%
+                    text zoom — content loss under WCAG 1.4.4, and on the
+                    one part of the landing page that explains what a
+                    décret-loi is. A row that grows by a line is cheaper
+                    than an explanation that disappears for the reader who
+                    enlarged the type because they needed to. */}
                 {/* No clamp on a phone. Two lines of 247px still cut these at
                     about 80 of 139 characters, and this sentence is the
                     only explanation of the taxonomy the landing page
@@ -96,14 +118,14 @@ export default async function ExplorerSection() {
                     not already know what a décret-loi is. Four rows grow
                     by ~70px each on a page that just lost 890. From sm
                     the three-track row has the width for two lines. */}
-                <span className="col-span-2 text-sm leading-6 text-muted-foreground sm:order-2 sm:line-clamp-2 sm:flex-1">
+                <span className="col-span-2 text-sm leading-6 text-muted-foreground sm:order-2 sm:flex-1">
                   {t(`home.explorer.cards.${entry.key}.description`)}
                 </span>
               </span>
 
               <ArrowRight
                 aria-hidden
-                className="shrink-0 self-center w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all"
+                className="shrink-0 self-center w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition"
               />
             </Link>
           ))}

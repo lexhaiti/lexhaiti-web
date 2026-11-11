@@ -83,7 +83,7 @@ export default async function PartenairesSection() {
                 // bright rectangles out of the slate-950 page.
                 // Slight inner ring in dark for definition against
                 // the page bg.
-                className="group flex h-24 sm:h-28 w-full max-w-xs items-center justify-center rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-100 px-6 py-4 shadow-sm dark:shadow-black/30 dark:ring-1 dark:ring-slate-800 transition-all hover:border-primary/40 hover:shadow-md"
+                className="group flex h-24 sm:h-28 w-full max-w-xs items-center justify-center rounded-md border border-border bg-white dark:bg-slate-100 px-6 py-4 shadow-sm dark:shadow-black/30 dark:ring-1 dark:ring-slate-800 transition hover:border-primary/40 hover:shadow-md"
               >
                 <Image
                   src={p.logo}
