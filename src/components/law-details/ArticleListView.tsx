@@ -755,9 +755,11 @@ const ArticleCard = memo(function ArticleCard({
         // not the list wrapper — so a collapsed heading (card not
         // rendered) reserves zero space instead of an intrinsic-size
         // placeholder, which was leaving big gaps between headings.
-        // Hairline rule, zero radius, no shadow — the reading unit is a
-        // record, not a card. Hover darkens the rule instead of lifting.
-        'article-cv group border border-border bg-card p-5 sm:p-6',
+        // Hairline rule, the system radius, no shadow. It read as a
+        // record rather than a card before; the owner asked for the
+        // radius so the reading view matches every other surface on the
+        // site. Hover darkens the rule instead of lifting.
+        'article-cv group rounded-md border border-border bg-card p-5 sm:p-6',
         'transition-colors hover:border-foreground/40',
         // Scroll-margin keeps the article title clear of the sticky
         // header + toolbar (~80px header + ~50px tools row = ~130px)
@@ -872,7 +874,7 @@ const ArticleCard = memo(function ArticleCard({
 
       {body ? (
         <div
-          className="prose prose-slate dark:prose-invert max-w-[70ch] font-[family-name:var(--font-source-serif-4)] text-[1.0625rem] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
+          className="prose prose-slate dark:prose-invert max-w-none font-[family-name:var(--font-source-serif-4)] text-[1.0625rem] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
           dangerouslySetInnerHTML={{ __html: body }}
         />
       ) : (
