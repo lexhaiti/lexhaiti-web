@@ -30,7 +30,20 @@ export default {
     },
     container: {
       center: true,
-      padding: '2rem',
+      // Pixels, not rem, and this one is deliberate.
+      //
+      // The gutter is layout, not type. In rem it scaled with the
+      // root font, so a reader who doubled their browser's text size
+      // paid 64px a side — 128px of a 375px phone, a third of the
+      // screen — and the header could no longer fit, which pushed the
+      // page sideways. Measured: 461px of content in a 375px viewport,
+      // WCAG 1.4.4 failed by the spacing rather than by the text.
+      //
+      // 32px renders identically to the old 2rem at the default font
+      // size, so nothing moves for most readers; it simply stops
+      // growing when the text does. Everything that carries type
+      // stays in rem — see the fluid root in globals.css.
+      padding: '32px',
       // No `screens` here any more. Every entry would become a
       // `@media (min-width: <value>) { max-width: <value> }` step in
       // Tailwind v4's compat layer, and steps are exactly what the
@@ -100,7 +113,16 @@ export default {
           DEFAULT: 'hsl(var(--gold))',
           surface: 'hsl(var(--gold-surface))',
           border: 'hsl(var(--gold-border))',
-          light: 'hsl(var(--gold-light))',
+          // Gold for a surface that is dark in BOTH themes — the navy
+          // header, the navy hero bands, the footer. It does not flip,
+          // because those surfaces do not. `gold` itself measured
+          // 2.4:1 on the navy /soutenir band in the light theme, where
+          // this measures 8.79:1.
+          // (`gold.light` stood here and had zero users across the
+          // whole codebase, with the same near-white value in both
+          // themes — it would have been invisible the first time
+          // anyone used it in the dark.)
+          ondark: 'hsl(var(--gold-ondark))',
         },
         // Brand: Haitian flag red, and the only red on the site.
         // `national` is the flag itself and stays a fixed hex in both
@@ -113,8 +135,14 @@ export default {
           text: 'hsl(var(--national-text))',
           surface: 'hsl(var(--national-surface))',
           border: 'hsl(var(--national-border))',
-          // Kept for the nine call sites that predate `national-text`.
-          ondark: '#EE5F79',
+          // The flag red for those same permanently dark surfaces, and
+          // the very variable the dark theme's `--national-text` now
+          // points at: one definition, two names, nothing to drift.
+          // It was a loose `#EE5F79` here — 2/255 away from the HSL
+          // triple it was meant to match, which is invisible to the
+          // eye and exactly how a palette comes apart.
+          // Three call sites, not the nine this comment used to claim.
+          ondark: 'hsl(var(--national-ondark))',
         },
         // Ayiti Dijital surface used for status and annotation. Replaces the
         // traffic-light green most legal sites reach for.

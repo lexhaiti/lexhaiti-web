@@ -87,7 +87,7 @@ export default function ProfilePage() {
               {initial}
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight mb-1">
+              <h1 className="text-3xl lg:text-4xl font-black tracking-tight leading-tight mb-1">
                 {session.user.name || session.user.email}
               </h1>
               <p className="text-sm text-slate-300 truncate">

@@ -31,6 +31,56 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary 
     max-width: 102rem;
 }
 
+/* ── Skip-to-content link ──
+   Written as real CSS, unlayered, and that is the whole point of this
+   block. Three Tailwind attempts failed in a row, each for the same
+   underlying reason — two utilities fighting over one declaration:
+
+     1. `sr-only focus:not-sr-only` — `not-sr-only` never won, so the
+        link stayed 1×1px with focus on it. A keyboard user hit the
+        first stop on the page and saw nothing: WCAG 2.4.7 failed by
+        the one control that exists to help them.
+     2. `-translate-y-[200%] focus:translate-y-0` — both write the
+        same custom property, so the winner is decided by stylesheet
+        order, not specificity. The same trap in a new coat.
+     3. `-top-24 focus:top-4` — `focus:top-4` generated no rule at
+        all; a scan of the loaded stylesheets found zero declarations
+        containing it.
+
+   Unlayered rules beat anything in `@layer utilities`, and `:focus`
+   beats the base selector on specificity, so this cannot be
+   out-ordered or out-specified. The colours stay on tokens. */
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -6rem;
+    z-index: 100;
+    max-width: calc(100vw - 2rem);
+    border-radius: var(--radius);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    transition: top 150ms ease-out;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.skip-link:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-link {
+        transition: none;
+    }
+}
+
 /* Breathing room from 14" up. The cap above lets the page grow with the
    viewport, which left the content 1433px wide inside a 40px margin on a
    1512px laptop — edge to edge. Widening the gutter rather than adding a
@@ -43,7 +93,12 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary 
    behaviour on a desktop display. */
 @media (min-width: 1280px) {
     .container {
-        padding-inline: 3.5rem;
+        /* 56px, not 3.5rem — the same reason the base gutter in
+           tailwind.config.ts is in pixels. A gutter that grows with
+           the reader's font size eats the layout instead of the type;
+           it cost a 375px phone 128px a side at 200% text zoom. At the
+           default font size this is byte-for-byte the old value. */
+        padding-inline: 56px;
     }
 }
 
@@ -235,7 +290,23 @@ button:focus-visible {
            their headroom. */
         --header: 229 70% 17%;
         --navy-dark: 229 70% 12%;
-        --gold-light: 45 100% 96%;
+
+        /* ── Type on permanently dark surfaces ──
+           The navy header, the navy hero bands and the footer are dark
+           in BOTH themes, so a token that flips with the theme is wrong
+           on them by construction: the light half is built for white
+           paper and lands on navy. That is how `text-gold` ended up at
+           2.4:1 on /soutenir — a migration moved an amber-300 chip onto
+           the gold token, whose light value sits at 30% lightness.
+
+           These two do not flip. They are the dark-theme values of
+           `--national-text` and `--gold`, named for the surface rather
+           than the theme, and the dark block below points those two at
+           these so there is ONE definition of each colour instead of a
+           hex here and an HSL triple there, free to drift apart.
+           Measured on the navy band: red 5.80:1, gold 8.79:1. */
+        --national-ondark: 349 81% 65%;
+        --gold-ondark: 45 85% 70%;
 
         /* Two brand families, finished. Before this they were half
            tokens — `national` had a mark colour and a dark-type tint,
@@ -344,16 +415,20 @@ button:focus-visible {
            still reads against the page behind it. */
         --header: 229 60% 11%;
         --navy-dark: 222 47% 6%;
-        --gold-light: 45 100% 96%;
 
-        /* The dark halves. `--national-text` is the flag hue lifted to
-           76% lightness (#EE5F79), which measures 7.42:1 on its own
-           surface; the flag red itself would be 3.46:1 there. Gold at
-           70% measures 9.65:1 on the dark gold surface. */
-        --national-text: 349 81% 65%;
+        /* The dark halves. The two type colours are not repeated here:
+           they ARE the on-dark values defined above, because a dark
+           card and a navy band want the same red and the same gold.
+           Written as references rather than copies so the pair cannot
+           drift — they already had, by 2/255, as a hex in the Tailwind
+           config against an HSL triple here.
+           `--national-text` measures 7.42:1 on its own dark surface
+           where the flag red itself would be 3.46:1; gold measures
+           9.65:1 on the dark gold surface. */
+        --national-text: var(--national-ondark);
         --national-surface: 349 45% 14%;
         --national-border: 349 40% 30%;
-        --gold: 45 85% 70%;
+        --gold: var(--gold-ondark);
         --gold-surface: 45 40% 14%;
         --gold-border: 45 35% 30%;
         --gradient-hero: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(229 60% 15%) 50%, hsl(174 50% 25%) 100%);
