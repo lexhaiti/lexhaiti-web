@@ -147,6 +147,20 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // Any navigation closes the drawer. Every link inside it used to
+  // carry its own `closeMenu`, which works right up until one doesn't
+  // — the logo in the drawer's own header was exactly that link, and
+  // it left the panel sitting over the page it had just opened. This
+  // makes closing a property of navigating rather than something each
+  // link has to remember. The logo also calls setMobileOpen(false)
+  // directly, because tapping it on `/` navigates to the route you
+  // are already on: the pathname never changes and this effect never
+  // fires.
+  useEffect(() => {
+    setMobileOpen(false)
+    setActiveMegaMenu(null)
+  }, [pathname, searchParams])
+
   const handleMegaMenuOpen = (labelKey: string) => setActiveMegaMenu(labelKey)
   const handleMegaMenuClose = () => setActiveMegaMenu(null)
 
@@ -170,9 +184,7 @@ export default function Header() {
           // Solid white avoids that boundary problem at the cost of a
           // touch less polish — worth the trade since the dark headers
           // are the most common landing surfaces.
-          scrolled
-            ? 'bg-card shadow-sm'
-            : 'bg-card',
+          scrolled ? 'bg-card shadow-sm' : 'bg-card',
         )}
         // No entrance animation. It used to slide in from y:-100,
         // which means the site's entire navigation sits off-screen
@@ -193,14 +205,23 @@ export default function Header() {
             a 1216px page. */}
         <div className="container h-full flex items-center justify-between">
           {/* 1. LOGO (Always Visible) */}
-          <div className="flex-shrink-0 z-20 relative">
+          {/* The shrink lock is back. It was lifted to buy room at
+              200% text zoom and restored within the hour: unlocked,
+              the wordmark overflowed its own box by 89px at normal
+              size. The zoom headroom came from the gutter and the
+              emblem instead, both now in pixels. */}
+          <div className="relative z-20 flex-shrink-0">
             <BrandLogo
-              titleClassName="text-foreground font-extrabold text-2xl tracking-tighter"
+              // `text-xl` until `xl`, where the emblem steps up to 56px
+              // and the nav row arrives beside it. The wordmark and the
+              // emblem have to change together: 28px lettering next to a
+              // 48px badge reads as two lockups fighting.
+              titleClassName="text-foreground font-black text-xl tracking-tighter xl:text-2xl"
               taglineClassName=" text-[0.75rem] font-bold uppercase tracking-widest mt-0.5"
-              // Uses the BrandLogo default size (48px mobile / 56px
-              // from sm+) — no override needed. Slightly bigger than
-              // the pre-emblem brand mark; gives the new engraved
-              // detail room to read at iPhone glance distance.
+              // Uses the BrandLogo default size (48px, 56px from xl) —
+              // no override needed. Slightly bigger than the pre-emblem
+              // brand mark; gives the new engraved detail room to read
+              // at iPhone glance distance.
               showTagline={true}
               taglineKey={t('nav.logoTagline')}
             />
@@ -275,7 +296,7 @@ export default function Header() {
                     <div className="flex gap-12">
                       {/* Left: Section Info */}
                       <div className="w-1/4 pr-8 border-r border-gray-100 dark:border-slate-800">
-                        <h2 className="text-2xl font-extrabold text-foreground mb-2">
+                        <h2 className="text-2xl font-black text-foreground mb-2">
                           {t(activeItem.labelKey)}
                         </h2>
                         {activeItem.descriptionKey && (
@@ -344,9 +365,11 @@ export default function Header() {
               <UserMenu />
             </div>
 
-            {/* Theme toggle — editorial-only (``ThemeToggle`` checks
-                ``useEditorMode`` itself and renders nothing for public
-                visitors) and, from here, desktop-only. On a phone the
+            {/* Theme toggle — desktop-only from here. (An older comment
+                called it editorial-only, claiming the component checks
+                ``useEditorMode`` and renders nothing for the public. It
+                does not: ThemeToggle.tsx has no such check, and display
+                settings are for every reader.) On a phone the
                 bar was carrying four controls; display settings are a
                 set-once preference, so it moves into the drawer and
                 leaves the language switcher — which a bilingual corpus
@@ -420,6 +443,7 @@ export default function Header() {
             >
               <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
                 <BrandLogo
+                  onClick={() => setMobileOpen(false)}
                   titleClassName="text-foreground font-bold text-lg"
                   taglineClassName="hidden"
                 />
@@ -458,17 +482,19 @@ export default function Header() {
                     (subagent audit found these gaps): advanced search +
                     editor sign-in. Both live in the footer/header on
                     desktop only. */}
-                <div className="mt-6 pt-6 border-t border-gray-100 dark:border-slate-800 space-y-2">
-                  <Link
-                    href="/recherche/avancee"
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-4 py-3 text-base font-bold text-foreground-secondary hover:bg-national-surface dark:hover:bg-red-950/40 hover:text-national-text transition-colors"
-                  >
-                    {t('nav.advancedSearch')}
-                  </Link>
-                  {/* The editor sign-in link was listed here too. Removed
-                      with the footer one at the owner's request — /sign-in
-                      still works for anyone who knows it. */}
+                {/* No rule above these two. They were fenced off as
+                    "settings", but they are rows of the same list in
+                    the same card, and the line only announced a
+                    section that isn't one. The parent's `space-y-2`
+                    gives them the same gap every other row gets. */}
+                <div className="space-y-2">
+                  {/* "Recherche avancée" was listed here and is gone at
+                      the owner's request: the hero already carries the
+                      search, one screen up, so this was the same door
+                      twice. /recherche/avancee still works for anyone
+                      who has the link. The editor sign-in link went the
+                      same way earlier; /sign-in is likewise unadvertised,
+                      not removed. */}
 
                   {/* Language. It sat in the bar for a while and is back
                       here: wherever there is a drawer, the bar is the
@@ -480,18 +506,37 @@ export default function Header() {
                     variant="wide"
                     align="start"
                     className="block w-full"
-                    triggerClassName="w-full justify-between rounded-lg border-0 bg-transparent px-4 py-3 text-base font-bold text-foreground-secondary shadow-none hover:bg-national-surface hover:text-national-text dark:bg-transparent dark:hover:bg-red-950/40"
+                    triggerClassName={cn(
+                      MOBILE_ROW_CARD,
+                      // `h-auto` undoes the variant's own `h-12 sm:h-12`,
+                      // which would otherwise hold this row 4px short of
+                      // the cards above it.
+                      'h-auto w-full justify-between px-4 py-3.5',
+                    )}
                   />
 
+                  {/* Both controls in this drawer open an overlay of
+                      their own — the language switcher a dropdown, the
+                      display settings a dialog — and both were
+                      unusable on a phone until now: every overlay
+                      primitive in components/ui sat at `z-50` while
+                      this drawer sits at `z-61`, so the menu and the
+                      dialog opened BEHIND the panel they were opened
+                      from. Measured: the menu rendered at 180×74 with
+                      `aria-expanded="true"`, invisible and untappable.
+                      The primitives are at `z-[70]` now. The layer
+                      order is header 50, drawer 60/61, overlays 70. */}
                   {/* Display settings, moved off the bar. Given a label
                       so it reads as a row among rows — an unlabelled icon
                       under a column of text links looks like something
                       that fell out of the bar, which is exactly what it
-                      is. Renders nothing for public visitors, and the
-                      label goes with it. */}
+                      is. It renders for every reader, signed in or not. */}
                   <ThemeToggle
                     label={t('theme.openSettings')}
-                    className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-base font-bold text-foreground-secondary hover:bg-national-surface hover:text-national-text dark:hover:bg-red-950/40"
+                    className={cn(
+                      MOBILE_ROW_CARD,
+                      'flex w-full items-center justify-between px-4 py-3.5',
+                    )}
                   />
                 </div>
               </div>
@@ -502,6 +547,24 @@ export default function Header() {
     </>
   )
 }
+
+/**
+ * The drawer's row look, in one place.
+ *
+ * The navigation cards (ACCUEIL, CONSTITUTION, …) and the two controls
+ * at the foot of the list — language and display settings — are rows of
+ * the same list, so they are rows of the same shape. The controls used
+ * to be borderless text, which read as leftovers that had fallen out of
+ * the toolbar rather than as entries a reader is meant to tap.
+ */
+const MOBILE_ROW_CARD = [
+  'rounded-md border border-slate-200/70 dark:border-slate-800 bg-card',
+  'shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
+  'text-base font-semibold text-foreground',
+  'hover:border-national-border dark:hover:border-red-900/50',
+  'hover:bg-red-50/50 dark:hover:bg-red-950/30 hover:text-national-text',
+  'transition duration-200 active:scale-[0.99]',
+].join(' ')
 
 // --- MOBILE SUB-COMPONENT ---
 function MobileMenuItem({
@@ -519,15 +582,7 @@ function MobileMenuItem({
       <Link
         href={item.href}
         onClick={closeMenu}
-        className={cn(
-          'group relative block rounded-md px-4 py-3.5',
-          'text-base font-semibold text-foreground',
-          'border border-slate-200/70 dark:border-slate-800 bg-card',
-          'shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
-          'hover:border-national-border dark:hover:border-red-900/50 hover:bg-red-50/50 dark:hover:bg-red-950/30 hover:text-national-text',
-          'transition duration-200',
-          'active:scale-[0.99]',
-        )}
+        className={cn('group relative block px-4 py-3.5', MOBILE_ROW_CARD)}
       >
         <span className="relative z-10">{t(item.labelKey)}</span>
         {/* Subtle red accent bar on hover — slides in from the left. */}
@@ -563,9 +618,7 @@ function MobileMenuItem({
         <span
           className={cn(
             'text-base font-semibold transition-colors',
-            isOpen
-              ? 'text-national-text'
-              : 'text-foreground',
+            isOpen ? 'text-national-text' : 'text-foreground',
           )}
         >
           {t(item.labelKey)}

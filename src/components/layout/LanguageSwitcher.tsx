@@ -173,23 +173,58 @@ export function LanguageSwitcher({
                 </span>
               )}
             </span>
-            <ChevronDown
-              className={cn(
-                // `size-3`, not `h-3 w-3`: Button's base class carries
-                // [&_svg:not([class*='size-'])]:size-4, which outranks a
-                // plain h-/w- pair on specificity — measured, this
-                // chevron was drawing at 16px no matter what it asked
-                // for. 12px is the nav's own megamenu chevron.
-                'size-3 opacity-60',
-                // Hide the chevron on mobile flag-only view to keep the button tight
-                variant === 'responsive' && 'hidden sm:inline-block',
-              )}
-            />
+            {variant === 'wide' ? (
+              // The drawer's own chevron: the 28px tinted square that
+              // CONSTITUTION, LÉGISLATION and THÉMATIQUES carry, not a
+              // bare 12px glyph. This row sits in that column and has
+              // to look like one of it — including the tint and the
+              // 180° flip while the menu is open, so the row says the
+              // same thing those do when they are expanded.
+              <span
+                className={cn(
+                  'inline-flex items-center justify-center w-7 h-7 rounded-md shrink-0',
+                  'transition duration-300',
+                  open
+                    ? 'bg-national-surface dark:bg-red-900/40 text-national-text'
+                    : 'bg-muted text-muted-foreground',
+                )}
+              >
+                <ChevronDown
+                  className={cn(
+                    'size-4 transition-transform duration-300',
+                    open && 'rotate-180',
+                  )}
+                />
+              </span>
+            ) : (
+              <ChevronDown
+                className={cn(
+                  // `size-3`, not `h-3 w-3`: Button's base class carries
+                  // [&_svg:not([class*='size-'])]:size-4, which outranks a
+                  // plain h-/w- pair on specificity — measured, this
+                  // chevron was drawing at 16px no matter what it asked
+                  // for. 12px is the nav's own megamenu chevron.
+                  'size-3 opacity-60',
+                  // Hide the chevron on mobile flag-only view to keep the button tight
+                  variant === 'responsive' && 'hidden sm:inline-block',
+                )}
+              />
+            )}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align={align}
-          className="min-w-[180px]"
+          className={cn(
+            'min-w-[180px]',
+            // In the drawer the menu takes the row's own width. A
+            // 180px panel hanging under a 343px card read as a
+            // tooltip that had come loose, and it covered half of
+            // the row below it while saying nothing about where it
+            // came from. Radix publishes the trigger's width on the
+            // content as this custom property.
+            variant === 'wide' &&
+              'w-[var(--radix-dropdown-menu-trigger-width)] min-w-0',
+          )}
           // Keep open while the cursor is over the menu items; close when it
           // leaves them. This pairs with the wrapper's mouse handlers above.
           onMouseEnter={clearTimers}
@@ -206,7 +241,14 @@ export function LanguageSwitcher({
                   e.preventDefault()
                   handleSelect(lang.value)
                 }}
-                className="flex items-center gap-2.5 cursor-pointer"
+                className={cn(
+                  'flex items-center gap-2.5 cursor-pointer',
+                  // 32px is a mouse target. In the drawer these are
+                  // the only two things on the page a thumb has to
+                  // hit, so they get the 44px the platform guidelines
+                  // ask for — the same height as the rows around them.
+                  variant === 'wide' && 'py-3 text-base',
+                )}
                 // The tick is gone, so the current language has to be
                 // legible some other way — it is the red that the nav
                 // already uses for "you are here", plus the weight.

@@ -32,6 +32,14 @@ type BrandLogoProps = {
 
   /** optional override if you want different tagline key */
   taglineKey?: string
+
+  /**
+   * Fired when the logo is followed. The mobile drawer needs it: its
+   * header carries this logo, and a Link alone left the drawer open
+   * over the page it had just navigated to. On `/` it was worse —
+   * same route, so nothing happened at all and the logo looked dead.
+   */
+  onClick?: () => void
 }
 
 export default function BrandLogo({
@@ -41,12 +49,14 @@ export default function BrandLogo({
   iconWrapperClassName,
   showTagline = true,
   taglineKey = 'nav.logoTagline',
+  onClick,
 }: BrandLogoProps) {
   const { t } = useT()
 
   return (
     <Link
       href={href}
+      onClick={onClick}
       className="group flex items-center gap-2 cursor-pointer min-h-[44px] -my-0.5"
       aria-label="LexHaiti"
     >
@@ -60,27 +70,62 @@ export default function BrandLogo({
           detail. Master SVG + 2000px PNG stay around for share-card
           / print contexts.
 
-          Sizing: 48px mobile (bumped from 40 so the gold ring +
-          ``IURIS FUNDAMENTUM`` legend read at iPhone glance distance),
-          56px on ``sm+``. Header / Footer can grow further via
-          ``iconWrapperClassName``. */}
+          Sizing: 48px up to ``xl``, 56px from there. The step used to
+          be at ``sm`` (640px), which made a tablet carry the same
+          emblem a 1440px desk does. Measured at 820x1180: the header
+          held a 209px logo, a 48px menu button and 483px of empty bar
+          between them — the lockup was the only thing in the row and
+          read as oversized because nothing balanced it. ``xl`` is
+          where the nav links appear, so the logo now grows at the
+          moment there is something beside it. Header / Footer can
+          still grow further via ``iconWrapperClassName``. */}
       <picture className="contents">
         <source srcSet="/lexhaiti-logo-192.webp" type="image/webp" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/lexhaiti-logo-192.png"
-          alt="LexHaiti"
+          // Empty on purpose. The emblem sits inside a link whose own
+          // text already reads "LexHaïti — Portail juridique", so a
+          // filled `alt` made a screen reader announce the name twice
+          // in a row. An image that repeats its neighbour's text is
+          // decorative by definition.
+          alt=""
           loading="eager"
           decoding="async"
+          // Pixels, not rem: the emblem is decoration, not type, and
+          // the reader who enlarges text is asking for larger words,
+          // not a larger badge. In rem it doubled to 96px at 200% and
+          // was half the reason the header no longer fitted a 375px
+          // phone. Same pixels as the old h-12 / sm:h-14 at the
+          // default font size.
           className={cn(
-            'h-12 w-12 sm:h-14 sm:w-14 shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.05]',
+            'h-[48px] w-[48px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.05] xl:h-[56px] xl:w-[56px]',
             iconWrapperClassName,
           )}
         />
       </picture>
 
+      {/* No `min-w-0` here, and that is a decision, not an omission.
+          It was added to let the column shrink at 200% text zoom and
+          removed again the same hour: letting it shrink made the
+          wordmark overflow its own box by 89px at normal size, which
+          the detector caught. A flex child that refuses to go below
+          its content is the correct behaviour for a brand lockup —
+          the gutter and the emblem are where the zoom headroom comes
+          from, and both are now in pixels. */}
       <div className="flex flex-col">
-        <span className={`text-xl font-bold tracking-tight ${titleClassName}`}>
+        {/* cn, not a template string — the same reason the tagline
+            below gives, and this is the line that got missed. The
+            header passes `font-black text-2xl tracking-tighter`
+            and the footer `font-black text-2xl tracking-tight`,
+            so a raw string left two sizes, two weights and two
+            trackings on one element. Order in the attribute decides
+            nothing; stylesheet order does, and it was picking the
+            base — the wordmark rendered at 20px while both call sites
+            asked for 28px. twMerge drops the loser instead. */}
+        <span
+          className={cn('text-xl font-bold tracking-tight', titleClassName)}
+        >
           Lex<span className="text-national-text">Haïti</span>
         </span>
 
