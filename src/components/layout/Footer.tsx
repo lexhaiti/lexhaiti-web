@@ -13,7 +13,14 @@ import BrandLogo from '@/components/shared/BrandLogo'
 
 export default function Footer() {
   const { t } = useT()
-  const currentYear = new Date().getFullYear()
+  // `getUTCFullYear`, not `getFullYear`. This is a client component,
+  // so the line runs twice — once while the server renders the HTML
+  // and again when React hydrates it in the reader's browser — and
+  // the local year is not the same number in both places. A reader in
+  // Haiti (UTC−5) on 31 December still sees 2026 while a server in
+  // UTC has moved to 2027, and React reports the difference as a
+  // hydration mismatch. UTC is the one clock both sides share.
+  const currentYear = new Date().getUTCFullYear()
 
   return (
     <footer className="relative overflow-hidden border-t border-transparent bg-header text-muted-foreground dark:border-slate-800 [--border:229_28%_28%] [--foreground:0_0%_100%] [--muted-foreground:229_32%_78%] [--ring:0_0%_100%]">
@@ -31,9 +38,25 @@ export default function Footer() {
             lg+. With `2fr 1fr 1fr 1fr` the link columns stay equal among
             themselves and the brand column gets room to breathe — the
             standard Stripe / Linear / Vercel pattern. */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-2 sm:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:gap-10 items-start">
+        {/* Three breakpoints, three shapes.
+
+            Phone: two columns. One link group is hidden, so the two
+            that remain sit side by side and the back-to-top drops
+            into the spare height beside the taller of them.
+
+            Tablet portrait (md): three equal link columns under a
+            full-width brand block. It was two columns here as well,
+            which cannot hold three link groups — the third was left
+            alone on a row of its own with the back-to-top stranded
+            beside it, and the footer measured 1024px at 820x1180,
+            87% of the screen. Three short link lists are comfortable
+            at ~250px each.
+
+            Desktop (lg): the brand takes double width and the
+            back-to-top becomes the vertical rail on the right. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-8 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:gap-10 items-start">
           {/* COL 1: Brand & Contact */}
-          <div className="col-span-2 space-y-6 lg:col-span-1 lg:space-y-8">
+          <div className="col-span-2 space-y-6 md:col-span-3 lg:col-span-1 lg:space-y-8">
             <div className="flex flex-col items-start">
               {/* The emblem's own navy disc would merge into the
                   footer's navy background — we wrap the image in a
@@ -43,7 +66,7 @@ export default function Footer() {
                   role). Tiny padding keeps the emblem from touching
                   the badge edge. */}
               <BrandLogo
-                titleClassName="text-white font-extrabold text-2xl tracking-tight"
+                titleClassName="text-white font-black text-2xl tracking-tight"
                 taglineClassName=" text-[0.75rem] font-bold uppercase tracking-widest mt-1"
                 iconWrapperClassName="bg-white rounded-full p-0.5 ring-1 ring-white/20 shadow-md"
                 showTagline={true}
@@ -133,8 +156,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* COL 4: À propos */}
-          <div className="order-1 sm:order-none">
+          {/* COL 4: À propos. `row-span-2` on a phone only: this is the
+              longest of the two visible groups, so letting it span the
+              link row AND the row under it opens a cell in column two
+              for the back-to-top, level with this column's last link.
+              From sm the grid has a row per band again. */}
+          <div className="order-1 row-span-2 sm:row-span-1 sm:order-none">
             <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2 sm:mb-6">
               {t('footer.about')}
             </h3>
@@ -165,14 +192,22 @@ export default function Footer() {
               live in. Below lg it takes the cell the third link group
               leaves empty in the two-column grid, right-aligned, rather
               than adding a band of its own below everything. */}
-          {/* `order-3` below sm only. In source order this cell is
-              last, but the two link groups carry order-1 and order-2 to
-              trade places on a phone, which left this one — at the
-              default 0 — sitting ABOVE them, floating to the right of
-              nothing. It belongs under the last link in the last
-              column, where a reader arrives having finished the lists.
-              From sm the grid is wide enough that nothing reorders. */}
-          <div className="order-3 col-span-2 justify-self-end sm:order-none sm:col-span-1 lg:justify-self-end">
+          {/* Placed, not ordered, on a phone. It used to be
+              `order-3 col-span-2`: a full-width row of its own under
+              both columns, carrying one 44px button and a whole
+              row-gap. It now takes column two of the row the À propos
+              group spans, which is the empty space beside that
+              group's last link — the owner pointed at exactly that
+              gap. Explicit placement beats `order` here, because
+              `order` only decides the sequence auto-placement walks
+              in; it cannot put an item in a named cell.
+
+              From sm it goes back to flowing with the rest, and at
+              md it is the one item on the row below the three link
+              columns, right-aligned. At lg it becomes the vertical
+              rail. The DOM position never changes, so the visual
+              order and the tab order stay the same everywhere. */}
+          <div className="col-start-2 row-start-3 justify-self-end self-start sm:col-start-auto sm:row-start-auto sm:order-none md:col-span-3 lg:col-span-1 lg:justify-self-end">
             <button
               type="button"
               onClick={smoothScrollToTop}
