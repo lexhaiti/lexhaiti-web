@@ -85,11 +85,11 @@ export default async function ActualitesSection() {
                   href={item.href}
                   className="group flex h-full flex-col justify-between rounded-md border border-border bg-card px-6 py-6 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span className="block text-[1.0625rem] font-bold leading-6 text-primary underline-offset-4 group-hover:underline">
+                  <span className="block text-[1rem] font-bold leading-6 text-primary underline-offset-4 group-hover:underline">
                     {item.title[lang]}
                   </span>
 
-                  <span className="mt-6 flex items-center justify-between gap-3 text-[0.8125rem] text-muted-foreground">
+                  <span className="mt-6 flex items-center justify-between gap-3 text-[0.75rem] text-muted-foreground">
                     <time dateTime={item.date}>
                       {formatDate(item.date, lang)}
                     </time>

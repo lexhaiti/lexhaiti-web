@@ -209,7 +209,7 @@ export default function HeroSection() {
               placeholder={t('home.hero.corpusPlaceholder', {
                 fallback: 'Article 1382 · Code civil',
               })}
-              className="h-14 w-full min-w-0 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:flex-1 sm:text-[1.0625rem]"
+              className="h-14 w-full min-w-0 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:flex-1 sm:text-[1rem]"
             />
             <button
               type="submit"
@@ -280,11 +280,11 @@ export default function HeroSection() {
             </Link>
 
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              <span className="inline-flex items-center gap-2 text-[0.8125rem] font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-2 text-[0.75rem] font-medium text-muted-foreground">
                 <Unlock className="h-4 w-4 shrink-0" aria-hidden />
                 {t('home.hero.badgeOpen', { fallback: 'Accès libre' })}
               </span>
-              <span className="inline-flex items-center gap-2 text-[0.8125rem] font-medium text-muted-foreground">
+              <span className="inline-flex items-center gap-2 text-[0.75rem] font-medium text-muted-foreground">
                 <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden />
                 {t('home.hero.badgeVerified', {
                   fallback: 'Sources vérifiées',

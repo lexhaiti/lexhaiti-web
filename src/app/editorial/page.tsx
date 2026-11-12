@@ -218,7 +218,7 @@ export default function EditorialDashboardPage() {
                 {user?.name ?? user?.email?.split('@')[0] ?? ''}
               </h1>
               <div className="mt-2 flex items-center gap-3 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider">
                   <ShieldCheck className="w-3 h-3" />
                   {role ?? 'editor'}
                 </span>
@@ -434,7 +434,7 @@ export default function EditorialDashboardPage() {
                   className="flex items-center gap-4 px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group"
                 >
                   <span
-                    className={`inline-flex items-center px-2 py-0.5 rounded-md text-[0.6875rem] font-bold uppercase tracking-wider flex-shrink-0 ${categoryBadgeClass(law.category)}`}
+                    className={`inline-flex items-center px-2 py-0.5 rounded-md text-[0.75rem] font-bold uppercase tracking-wider flex-shrink-0 ${categoryBadgeClass(law.category)}`}
                   >
                     {categoryLabel(law.category, isFr ? 'fr' : 'ht')}
                   </span>
@@ -442,7 +442,7 @@ export default function EditorialDashboardPage() {
                     {title}
                   </span>
                   {date && (
-                    <span className="text-[0.6875rem] text-muted-foreground tabular-nums flex-shrink-0">
+                    <span className="text-[0.75rem] text-muted-foreground tabular-nums flex-shrink-0">
                       {new Date(date).toLocaleDateString(isFr ? 'fr-FR' : 'fr-FR', {
                         day: 'numeric',
                         month: 'short',
@@ -559,7 +559,7 @@ export default function EditorialDashboardPage() {
             {isFr ? 'Tous les textes par année' : 'Tout tèks pa ane'}
           </h2>
           {allLaws && (
-            <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
+            <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
               {allLaws.length}
             </span>
           )}
@@ -633,7 +633,7 @@ export default function EditorialDashboardPage() {
                     <span className="text-xl font-black text-slate-300 dark:text-slate-600 tabular-nums leading-none">
                       {year}
                     </span>
-                    <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
+                    <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
                       {items.length}{' '}
                       {items.length === 1
                         ? isFr
@@ -736,7 +736,7 @@ function StatCard({
       )}
     >
       <div className="flex items-center justify-between gap-2 mb-2">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground leading-tight">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground leading-tight">
           {label}
         </p>
         {Icon && <Icon className="w-3.5 h-3.5 text-slate-300 dark:text-slate-600 flex-shrink-0" />}
@@ -775,7 +775,7 @@ function OverviewStat({
 }) {
   return (
     <div className="rounded-lg bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-3">
-      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
         {label}
       </p>
       <div className="flex items-baseline gap-2">
@@ -815,7 +815,7 @@ function PipelineCard({
       <div className="flex items-center gap-2 mb-3">
         <Icon className="w-4 h-4 text-muted-foreground" />
         <h3 className="text-sm font-bold text-foreground">{title}</h3>
-        <span className={cn('ml-auto text-[0.6875rem] font-bold rounded-full px-2 py-0.5 tabular-nums', countCls)}>
+        <span className={cn('ml-auto text-[0.75rem] font-bold rounded-full px-2 py-0.5 tabular-nums', countCls)}>
           {count}
         </span>
       </div>

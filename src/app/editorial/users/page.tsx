@@ -335,7 +335,7 @@ export default function AdminUsersPage() {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <label className="flex flex-col gap-1">
-                <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-primary/70">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-primary/70">
                   {isFr ? 'Email' : 'Imèl'} *
                 </span>
                 <input
@@ -349,7 +349,7 @@ export default function AdminUsersPage() {
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-primary/70">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-primary/70">
                   {isFr ? 'Nom' : 'Non'}
                 </span>
                 <input
@@ -361,7 +361,7 @@ export default function AdminUsersPage() {
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-primary/70">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-primary/70">
                   {isFr ? 'Rôle' : 'Wòl'}
                 </span>
                 <select
@@ -432,7 +432,7 @@ export default function AdminUsersPage() {
         ) : (
           <div className="rounded-lg border border-border bg-card overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50/60 dark:bg-slate-800/60 text-left text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+              <thead className="bg-slate-50/60 dark:bg-slate-800/60 text-left text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                 <tr>
                   <th className="px-4 py-3 font-bold">{isFr ? 'Utilisateur' : 'Itilizatè'}</th>
                   <th className="px-4 py-3 font-bold">{isFr ? 'Rôle' : 'Wòl'}</th>
@@ -458,7 +458,7 @@ export default function AdminUsersPage() {
                             </span>
                           )}
                           {!u.email_verified && (
-                            <span className="mt-1 inline-flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-wider text-gold">
+                            <span className="mt-1 inline-flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-wider text-gold">
                               <AlertTriangle className="w-3 h-3" />
                               {isFr ? 'Email non vérifié' : 'Imèl pa verifye'}
                             </span>
@@ -470,7 +470,7 @@ export default function AdminUsersPage() {
                           value={u.role}
                           onChange={(e) => changeRole(u, e.target.value as Role)}
                           className={cn(
-                            'text-[0.6875rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border outline-none cursor-pointer',
+                            'text-[0.75rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border outline-none cursor-pointer',
                             meta.cls,
                           )}
                         >

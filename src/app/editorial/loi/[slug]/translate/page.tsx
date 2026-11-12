@@ -440,20 +440,20 @@ export default function TranslateLegalTextPage() {
                       Art. {m.article_number}
                     </span>
                     {isApplied ? (
-                      <span className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-emerald-100 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-emerald-100 text-emerald-700 border border-emerald-200">
                         <CheckCircle2 className="w-2.5 h-2.5" />
                         {isFr ? 'Appliqué' : 'Aplike'}
                       </span>
                     ) : !hasHt ? (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border">
                         {isFr ? 'Pas de HT' : 'Pa gen HT'}
                       </span>
                     ) : willOverwrite ? (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border">
                         {isFr ? 'Écrasera' : 'Ranplase'}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-blue-50 text-blue-700 border border-blue-200">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-blue-50 text-blue-700 border border-blue-200">
                         {isFr ? 'Nouveau HT' : 'Nouvo HT'}
                       </span>
                     )}
@@ -462,7 +462,7 @@ export default function TranslateLegalTextPage() {
                         type="button"
                         onClick={() => applyRow(m)}
                         disabled={applyingId === m.article_id}
-                        className="ml-auto inline-flex items-center gap-1 rounded-md bg-slate-900 text-white px-2.5 py-1 text-[0.6875rem] font-semibold hover:bg-slate-800 disabled:opacity-50"
+                        className="ml-auto inline-flex items-center gap-1 rounded-md bg-slate-900 text-white px-2.5 py-1 text-[0.75rem] font-semibold hover:bg-slate-800 disabled:opacity-50"
                       >
                         {applyingId === m.article_id ? (
                           <Loader2 className="w-3 h-3 animate-spin" />
@@ -475,7 +475,7 @@ export default function TranslateLegalTextPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
                     <div>
-                      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+                      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                         FR
                       </p>
                       <p className="text-foreground-secondary line-clamp-6">
@@ -485,7 +485,7 @@ export default function TranslateLegalTextPage() {
                       </p>
                     </div>
                     <div className="md:border-l md:pl-4 md:border-slate-100">
-                      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+                      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                         HT
                       </p>
                       {hasHt ? (
@@ -533,16 +533,16 @@ export default function TranslateLegalTextPage() {
                     Art. {a.number}
                   </span>
                   {initial && initial.trim() ? (
-                    <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-200">
                       {isFr ? 'Traduit' : 'Tradui'}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-muted text-slate-600 dark:text-slate-300 border border-border">
+                    <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-muted text-slate-600 dark:text-slate-300 border border-border">
                       {isFr ? 'À traduire' : 'Pou tradui'}
                     </span>
                   )}
                   {d.saved && !dirty && (
-                    <span className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-emerald-600">
+                    <span className="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-emerald-600">
                       <CheckCircle2 className="w-3 h-3" />
                       {isFr ? 'Enregistré' : 'Sove'}
                     </span>
@@ -552,7 +552,7 @@ export default function TranslateLegalTextPage() {
                       type="button"
                       onClick={() => saveInline(a.id)}
                       disabled={d.saving}
-                      className="ml-auto inline-flex items-center gap-1 rounded-md bg-slate-900 text-white px-2.5 py-1 text-[0.6875rem] font-semibold hover:bg-slate-800 disabled:opacity-50"
+                      className="ml-auto inline-flex items-center gap-1 rounded-md bg-slate-900 text-white px-2.5 py-1 text-[0.75rem] font-semibold hover:bg-slate-800 disabled:opacity-50"
                     >
                       {d.saving ? (
                         <Loader2 className="w-3 h-3 animate-spin" />
@@ -565,7 +565,7 @@ export default function TranslateLegalTextPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                       FR
                     </p>
                     <p className="text-foreground-secondary leading-relaxed whitespace-pre-wrap line-clamp-[12]">
@@ -575,7 +575,7 @@ export default function TranslateLegalTextPage() {
                     </p>
                   </div>
                   <div className="md:border-l md:pl-4 md:border-slate-100">
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                       HT
                     </p>
                     <textarea

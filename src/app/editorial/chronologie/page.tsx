@@ -600,7 +600,7 @@ export default function ChronologiePage() {
                     <td className="px-3 py-2 align-top">
                       <p className="text-slate-800">{it.description_fr}</p>
                       {it.section && (
-                        <p className="text-[0.6875rem] uppercase tracking-widest text-muted-foreground mt-1">
+                        <p className="text-[0.75rem] uppercase tracking-widest text-muted-foreground mt-1">
                           {it.section}
                         </p>
                       )}
@@ -833,7 +833,7 @@ function StatTile({
     <div className="rounded-lg border border-border bg-card p-3">
       <div className={cn('flex items-center gap-1.5', tones[tone])}>
         <Icon className="w-3.5 h-3.5" />
-        <span className="text-[0.6875rem] font-bold uppercase tracking-widest">
+        <span className="text-[0.75rem] font-bold uppercase tracking-widest">
           {label}
         </span>
       </div>

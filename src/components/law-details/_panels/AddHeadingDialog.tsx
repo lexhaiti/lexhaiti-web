@@ -215,7 +215,7 @@ export function AddHeadingDialog({
               placeholder="chapter-iii"
               className="font-mono"
             />
-            <p className="mt-1 text-[0.6875rem] text-muted-foreground leading-relaxed">
+            <p className="mt-1 text-[0.75rem] text-muted-foreground leading-relaxed">
               {lang === 'fr'
                 ? 'Identifiant interne — généré automatiquement depuis le niveau + numéro.'
                 : 'Idantifyan entèn — kreye otomatikman depi nivo + nimewo.'}

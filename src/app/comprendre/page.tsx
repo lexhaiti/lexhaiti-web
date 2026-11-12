@@ -49,7 +49,7 @@ export default async function Page() {
               >
                 <span
                   aria-hidden
-                  className="shrink-0 text-[0.6875rem] font-bold tabular-nums tracking-widest text-muted-foreground"
+                  className="shrink-0 text-[0.75rem] font-bold tabular-nums tracking-widest text-muted-foreground"
                 >
                   {String(i + 1).padStart(2, '0')}
                 </span>

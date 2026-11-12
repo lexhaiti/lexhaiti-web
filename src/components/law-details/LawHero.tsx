@@ -113,7 +113,7 @@ export function LawHero({
               const StatusIcon = meta.icon
               return (
                 <Badge
-                  className={`border ${meta.cls} px-4 py-1.5 font-bold uppercase tracking-wider text-[0.6875rem]`}
+                  className={`border ${meta.cls} px-4 py-1.5 font-bold uppercase tracking-wider text-[0.75rem]`}
                 >
                   <StatusIcon className="w-3 h-3 mr-1.5" />
                   {meta.label[currentLang]}
@@ -148,7 +148,7 @@ export function LawHero({
                     lang={currentLang}
                   />
                 ) : (
-                  <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground italic">
+                  <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground italic">
                     {currentLang === 'fr'
                       ? '+ Ajouter un numéro'
                       : '+ Ajoute yon nimewo'}
@@ -195,7 +195,7 @@ export function LawHero({
                   <Calendar className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
-                  <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
+                  <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
                     {t('lawDetail.meta.year')}
                   </p>
                   <p className="text-foreground font-bold">
@@ -239,7 +239,7 @@ export function LawHero({
                   <FileText className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
-                  <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
+                  <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
                     {t('lawDetail.meta.content')}
                   </p>
                   <p className="text-foreground font-bold inline-flex items-center gap-1.5">
@@ -271,7 +271,7 @@ export function LawHero({
                     <Ban className="w-5 h-5 text-national-text" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-red-300/80 mb-0.5">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-red-300/80 mb-0.5">
                       {currentLang === 'fr' ? 'Abrogée par' : 'Abwoje pa'}
                     </p>
                     <Link
@@ -303,7 +303,7 @@ export function LawHero({
                   <PenLine className="w-5 h-5 text-gold" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-rose-300 mb-0.5">
+                  <p className="text-[0.75rem] font-bold uppercase tracking-widest text-rose-300 mb-0.5">
                     {currentLang === 'fr' ? 'Amendements' : 'Amandman yo'}
                   </p>
                   <p className="text-foreground font-bold inline-flex items-center gap-1.5 group-hover:underline">
@@ -332,7 +332,7 @@ export function LawHero({
               className="animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both flex flex-wrap items-center gap-2"
               style={{ animationDelay: '350ms' }}
             >
-              <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mr-1">
+              <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mr-1">
                 <Tags className="w-3.5 h-3.5" />
                 {currentLang === 'fr' ? 'Thématiques' : 'Tèm'}
               </span>
@@ -408,7 +408,7 @@ function ArticleCountBreakdown({
           {showSplit ? (
             <>
               <span className="flex flex-col">
-                <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-emerald-700">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-emerald-700">
                   {currentLang === 'fr' ? 'En vigueur' : 'An vigè'}
                 </span>
                 <span className="text-lg font-black text-foreground tabular-nums">
@@ -416,7 +416,7 @@ function ArticleCountBreakdown({
                 </span>
               </span>
               <span className="flex flex-col">
-                <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-rose-700">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-rose-700">
                   {currentLang === 'fr' ? 'Abrogés' : 'Abwoje'}
                 </span>
                 <span className="text-lg font-black text-foreground tabular-nums">
@@ -424,7 +424,7 @@ function ArticleCountBreakdown({
                 </span>
               </span>
               <span className="flex flex-col">
-                <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                   {currentLang === 'fr' ? 'Total' : 'Total'}
                 </span>
                 <span className="text-lg font-black text-foreground tabular-nums">
@@ -434,7 +434,7 @@ function ArticleCountBreakdown({
             </>
           ) : (
             <span className="flex flex-col">
-              <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+              <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                 {currentLang === 'fr' ? 'Articles' : 'Atik'}
               </span>
               <span className="text-lg font-black text-foreground tabular-nums">
@@ -568,7 +568,7 @@ function MoniteurReference({
           <Newspaper className="w-5 h-5 text-muted-foreground" />
         </div>
         <div className="min-w-0">
-          <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
+          <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
             {currentLang === 'fr' ? 'Publié dans' : 'Pibliye nan'}
           </p>
           <p className="text-foreground font-medium truncate max-w-[24rem]">
@@ -585,7 +585,7 @@ function MoniteurReference({
           {slugHt && (
             <Link
               href={`/moniteur/${slugHt}`}
-              className="block py-1 text-[0.6875rem] text-muted-foreground hover:text-foreground hover:underline"
+              className="block py-1 text-[0.75rem] text-muted-foreground hover:text-foreground hover:underline"
             >
               {prettyNum(law.moniteur_issue_number_ht)}{' '}
               <span className="opacity-80">
@@ -616,7 +616,7 @@ function MoniteurReference({
         <Newspaper className="w-5 h-5 text-muted-foreground" />
       </div>
       <div className="min-w-0">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {currentLang === 'fr' ? 'Référence' : 'Referans'}
         </p>
         <p className="text-foreground font-medium truncate max-w-[24rem]">
@@ -644,7 +644,7 @@ function AmendedByChip({
         <PenLine className="w-5 h-5 text-muted-foreground" />
       </div>
       <div className="min-w-0">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {currentLang === 'fr' ? 'Amendée par' : 'Modifye pa'}
         </p>
         <DropdownMenu>
@@ -686,7 +686,7 @@ function AmendedByChip({
                       {aTitle}
                     </span>
                     {a.publication_date && (
-                      <span className="text-[0.6875rem] text-muted-foreground">
+                      <span className="text-[0.75rem] text-muted-foreground">
                         {formatLongDate(
                           a.publication_date,
                           currentLang,

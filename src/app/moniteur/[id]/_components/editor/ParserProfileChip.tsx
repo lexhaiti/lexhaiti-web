@@ -68,7 +68,7 @@ export function ParserProfileChip({ entry, onSaved, disabled }: Props) {
 
   return (
     <div className="inline-flex items-center gap-1.5">
-      <span className="text-[0.6875rem] uppercase tracking-wider font-bold text-muted-foreground">
+      <span className="text-[0.75rem] uppercase tracking-wider font-bold text-muted-foreground">
         {t('editorial.moniteur.review.parserProfile', {
           fallback: 'Profil',
         })}
@@ -84,7 +84,7 @@ export function ParserProfileChip({ entry, onSaved, disabled }: Props) {
             fallback: 'Choisir le profil de parseur',
           })}
           className={cn(
-            'h-7 pl-2 pr-7 rounded-md border bg-white text-[0.6875rem] font-semibold uppercase tracking-wider',
+            'h-7 pl-2 pr-7 rounded-md border bg-white text-[0.75rem] font-semibold uppercase tracking-wider',
             'cursor-pointer transition-colors',
             effective === null
               ? 'border-border text-muted-foreground'
@@ -119,7 +119,7 @@ export function ParserProfileChip({ entry, onSaved, disabled }: Props) {
         />
       )}
       {error && (
-        <span className="text-[0.6875rem] text-national-text ml-1">{error}</span>
+        <span className="text-[0.75rem] text-national-text ml-1">{error}</span>
       )}
     </div>
   )

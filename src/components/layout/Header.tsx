@@ -196,7 +196,7 @@ export default function Header() {
           <div className="flex-shrink-0 z-20 relative">
             <BrandLogo
               titleClassName="text-foreground font-extrabold text-2xl tracking-tighter"
-              taglineClassName=" text-[0.6875rem] font-bold uppercase tracking-widest mt-0.5"
+              taglineClassName=" text-[0.75rem] font-bold uppercase tracking-widest mt-0.5"
               // Uses the BrandLogo default size (48px mobile / 56px
               // from sm+) — no override needed. Slightly bigger than
               // the pre-emblem brand mark; gives the new engraved
@@ -603,7 +603,7 @@ function MobileMenuItem({
             <div className="px-4 pb-4 pt-3 space-y-5 border-t border-red-100/60 dark:border-red-900/40 bg-gradient-to-b from-red-50/30 dark:from-red-950/20 to-transparent">
               {item.columns?.map((column: any, colIndex: number) => (
                 <div key={colIndex}>
-                  <h4 className="mb-2 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-red-600/80">
+                  <h4 className="mb-2 text-[0.75rem] font-bold uppercase tracking-[0.18em] text-red-600/80">
                     {t(column.titleKey)}
                   </h4>
                   <div className="space-y-0.5">

@@ -148,7 +148,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
                 : 'Modifikasyon yo te fè'}
             </h2>
             {rows && rows.length > 0 && (
-              <span className="text-[0.6875rem] font-bold px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground">
+              <span className="text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground">
                 {rows.length}
               </span>
             )}
@@ -230,7 +230,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
                     <div className="flex items-center gap-2 flex-wrap mb-0.5">
                       <span
                         className={cn(
-                          'inline-flex items-center px-2 py-0.5 rounded border text-[0.6875rem] font-bold uppercase tracking-wider',
+                          'inline-flex items-center px-2 py-0.5 rounded border text-[0.75rem] font-bold uppercase tracking-wider',
                           kindMeta.cls,
                         )}
                       >

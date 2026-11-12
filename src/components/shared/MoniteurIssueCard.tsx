@@ -101,7 +101,7 @@ export function MoniteurIssueCard({
       >
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-national dark:text-national-ondark mb-0.5">
+            <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-national dark:text-national-ondark mb-0.5">
               Le Moniteur
             </p>
             <p
@@ -141,7 +141,7 @@ export function MoniteurIssueCard({
       <div
         className={cn('flex-1 min-h-0', isCompact ? 'px-5 py-3' : 'px-6 py-4')}
       >
-        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-2">
+        <p className="text-[0.75rem] font-bold uppercase tracking-[0.15em] text-muted-foreground mb-2">
           {lang === 'fr' ? 'Sommaire' : 'Somè'}
         </p>
         {visible.length > 0 ? (
@@ -150,12 +150,12 @@ export function MoniteurIssueCard({
               <li key={idx} className="text-sm leading-snug">
                 <span className="line-clamp-2">
                   {s.category && (
-                    <span className="font-bold text-foreground text-[0.6875rem] uppercase tracking-wide mr-1">
+                    <span className="font-bold text-foreground text-[0.75rem] uppercase tracking-wide mr-1">
                       {categoryLabel(s.category, lang)}
                     </span>
                   )}
                   {s.number && (
-                    <span className="font-mono text-[0.6875rem] text-muted-foreground mr-1">
+                    <span className="font-mono text-[0.75rem] text-muted-foreground mr-1">
                       N° <HighlightText text={s.number} query={query} />
                     </span>
                   )}

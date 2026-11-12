@@ -67,7 +67,7 @@ export function CitedArticleLink({ citation, className }: Props) {
           </div>
         </div>
         {isLinked && (
-          <span className="inline-flex items-center gap-1 flex-shrink-0 text-[0.6875rem] font-semibold uppercase tracking-wider text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+          <span className="inline-flex items-center gap-1 flex-shrink-0 text-[0.75rem] font-semibold uppercase tracking-wider text-primary opacity-0 group-hover:opacity-100 transition-opacity">
             {t('jurisprudence.viewLaw')}
             <ArrowUpRight className="h-3 w-3" />
           </span>

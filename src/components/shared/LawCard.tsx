@@ -341,7 +341,7 @@ export function LawCard(props: Props) {
 
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider border',
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider border',
                 badgeClass(tone),
                 badgeVariant === 'outline' && 'bg-transparent shadow-none',
               )}
@@ -381,7 +381,7 @@ export function LawCard(props: Props) {
                   return (
                     <div
                       key={si}
-                      className="text-[0.6875rem] px-2 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-md italic text-gray-600 dark:text-slate-300 line-clamp-2"
+                      className="text-[0.75rem] px-2 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-md italic text-gray-600 dark:text-slate-300 line-clamp-2"
                     >
                       &quot;
                       <HighlightText
@@ -403,7 +403,7 @@ export function LawCard(props: Props) {
                   <div key={i} className="flex flex-col">
                     {/* ANNÉE / TYPE / STATUT name the value under them, so they are
     content, not decoration. At gray-400 they measured 2.6:1. */}
-                  <span className="text-[0.6875rem] uppercase text-gray-500 dark:text-slate-400 font-semibold tracking-wide leading-tight">
+                  <span className="text-[0.75rem] uppercase text-gray-500 dark:text-slate-400 font-semibold tracking-wide leading-tight">
                       {stat.label}
                     </span>
                     <span className="text-sm font-bold text-gray-700 dark:text-slate-200 leading-tight font-mono">

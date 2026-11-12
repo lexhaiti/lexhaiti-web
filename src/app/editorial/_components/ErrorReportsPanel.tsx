@@ -46,7 +46,7 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
         <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
           {isFr ? 'Signalements de lecteurs' : 'Siyalman lektè'}
         </h2>
-        <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-national-surface text-national-text text-[0.6875rem] font-bold">
+        <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-national-surface text-national-text text-[0.75rem] font-bold">
           {reports.length}
         </span>
       </header>
@@ -57,7 +57,7 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
               <p className="text-sm text-foreground-secondary">
                 {r.message}
               </p>
-              <p className="mt-0.5 text-[0.6875rem] text-muted-foreground truncate">
+              <p className="mt-0.5 text-[0.75rem] text-muted-foreground truncate">
                 {r.target_type}
                 {r.location ? ` · ${r.location}` : ''}
                 {r.reporter_email ? ` · ${r.reporter_email}` : ''}

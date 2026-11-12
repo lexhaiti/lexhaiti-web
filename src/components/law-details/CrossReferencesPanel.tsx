@@ -214,7 +214,7 @@ function renderBody({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
         {hasCitedBy && (
           <div>
-            <h4 className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">
+            <h4 className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">
               {isFr ? 'Cité par' : 'Site pa'}
             </h4>
             <ul className="space-y-1.5">
@@ -224,7 +224,7 @@ function renderBody({
                   <li key={`cb-${i}`}>
                     <Link
                       href={ref.href}
-                      className="group inline-flex items-start gap-1.5 text-[0.8125rem] text-foreground-secondary hover:text-primary dark:hover:text-primary"
+                      className="group inline-flex items-start gap-1.5 text-[0.75rem] text-foreground-secondary hover:text-primary dark:hover:text-primary"
                     >
                       <Icon
                         className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-0.5"
@@ -234,7 +234,7 @@ function renderBody({
                         {ref.title}
                       </span>
                       {ref.note && (
-                        <span className="ml-1 text-[0.6875rem] italic text-muted-foreground">
+                        <span className="ml-1 text-[0.75rem] italic text-muted-foreground">
                           {ref.note}
                         </span>
                       )}
@@ -248,7 +248,7 @@ function renderBody({
 
         {hasCites && (
           <div>
-            <h4 className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">
+            <h4 className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-muted-foreground mb-2">
               {isFr ? 'Cite' : 'Site'}
             </h4>
             <ul className="space-y-1.5">
@@ -258,7 +258,7 @@ function renderBody({
                   <li key={`ct-${i}`}>
                     <Link
                       href={ref.href}
-                      className="group inline-flex items-start gap-1.5 text-[0.8125rem] text-foreground-secondary hover:text-primary dark:hover:text-primary"
+                      className="group inline-flex items-start gap-1.5 text-[0.75rem] text-foreground-secondary hover:text-primary dark:hover:text-primary"
                     >
                       <Icon
                         className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-0.5"

@@ -144,7 +144,7 @@ export function LanguageSwitcher({
                 // phone it is the only thing that does — an icon-only
                 // switcher would leave a reader no way to tell what
                 // they are currently reading.
-                <span className="sm:hidden text-[0.8125rem] font-bold uppercase tracking-[0.1em] leading-none">
+                <span className="sm:hidden text-[0.75rem] font-bold uppercase tracking-[0.1em] leading-none">
                   {current.code}
                 </span>
               )}
@@ -214,7 +214,7 @@ export function LanguageSwitcher({
                 // reader, which the tick never did.
                 aria-current={active ? 'true' : undefined}
               >
-                <span className="w-6 text-[0.8125rem] font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
+                <span className="w-6 text-[0.75rem] font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
                   {lang.code}
                 </span>
                 <span

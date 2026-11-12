@@ -937,7 +937,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                       }
                     }}
                     className={`w-20 rounded border border-amber-300 bg-amber-50/50 px-1.5 py-0.5 font-black uppercase tracking-widest text-slate-800 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary ${
-                      isTopLevel ? 'text-xs' : 'text-[0.6875rem]'
+                      isTopLevel ? 'text-xs' : 'text-[0.75rem]'
                     }`}
                     placeholder={currentLang === 'fr' ? 'II' : 'II'}
                   />
@@ -971,7 +971,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
               ) : (heading.number || isEditor) ? (
                 <span
                   className={`group/num inline-flex items-center gap-1 font-black uppercase tracking-widest transition-colors flex-shrink-0 ${
-                    isTopLevel ? 'text-xs' : 'text-[0.6875rem]'
+                    isTopLevel ? 'text-xs' : 'text-[0.75rem]'
                   } ${
                     isOnActivePath
                       ? 'text-national-text'
@@ -1058,7 +1058,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
               })()}
               {heading.number && (headingLabel || isEditor) && (
                 <span
-                  className="text-gray-300 flex-shrink-0 text-[0.6875rem]"
+                  className="text-gray-300 flex-shrink-0 text-[0.75rem]"
                   aria-hidden
                 >
                   ·
@@ -1139,7 +1139,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                           and readers know it isn't translated yet. */}
                       {currentLang === 'ht' && !heading.title_ht && heading.title_fr && (
                         <span
-                          className="ml-1.5 inline-flex align-middle text-[0.6875rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-sm px-1 py-0 cursor-help"
+                          className="ml-1.5 inline-flex align-middle text-[0.75rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-sm px-1 py-0 cursor-help"
                           title="Poko tradwi an kreyòl"
                         >
                           FR
@@ -1285,14 +1285,14 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
           </div>
 
           {headingError && editingHeadingId === heading.id && (
-            <p className="text-[0.6875rem] text-national-text ml-6">{headingError}</p>
+            <p className="text-[0.75rem] text-national-text ml-6">{headingError}</p>
           )}
           {numberError && editingNumberHeadingId === heading.id && (
-            <p className="text-[0.6875rem] text-national-text ml-6">{numberError}</p>
+            <p className="text-[0.75rem] text-national-text ml-6">{numberError}</p>
           )}
 
           {headingContent && isExpanded && (
-            <p className="ml-6 text-[0.6875rem] text-gray-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+            <p className="ml-6 text-[0.75rem] text-gray-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
               {headingContent}
             </p>
           )}

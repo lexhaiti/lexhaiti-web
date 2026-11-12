@@ -87,7 +87,7 @@ export function JudgesList({ judges, className }: Props) {
         >
           {/* Group eyebrow + thin rule */}
           <div className="mb-4">
-            <p className="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-gold">
+            <p className="font-mono text-[0.75rem] font-bold uppercase tracking-[0.18em] text-gold">
               {GROUP_TITLES[groupKey][lang]}
             </p>
             <div className="mt-2 h-px bg-gradient-to-r from-amber-200 via-slate-200 to-transparent dark:from-amber-500/40 dark:via-slate-700 dark:to-transparent"></div>
@@ -103,7 +103,7 @@ export function JudgesList({ judges, className }: Props) {
                 <span className="font-serif text-base font-medium text-foreground leading-snug">
                   {judge.name}
                 </span>
-                <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-muted-foreground whitespace-nowrap">
+                <span className="font-mono text-[0.75rem] uppercase tracking-wider text-muted-foreground whitespace-nowrap">
                   {judgeRoleLabel(t, judge.role)}
                 </span>
               </li>

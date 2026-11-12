@@ -308,7 +308,7 @@ function TabStrip({
               {hasErr && (
                 <span
                   className={cn(
-                    'text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
+                    'text-[0.75rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
                     active === t.key
                       ? 'bg-amber-300 text-foreground'
                       : 'bg-gold-surface text-gold',
@@ -784,7 +784,7 @@ function LegalTextPicker({
                         <div className="text-sm font-medium text-slate-800 truncate">
                           {it.title_fr}
                         </div>
-                        <div className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 flex items-center gap-2">
+                        <div className="text-[0.75rem] text-muted-foreground font-mono mt-0.5 flex items-center gap-2">
                           <span className="px-1 py-px rounded bg-muted uppercase">
                             {it.category}
                           </span>
@@ -1084,7 +1084,7 @@ function ReviewSection({
                   <span className="text-muted-foreground font-mono text-xs mt-0.5">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-slate-200 text-[0.6875rem] uppercase tracking-wider font-bold text-foreground-secondary shrink-0">
+                  <span className="px-1.5 py-0.5 rounded bg-slate-200 text-[0.75rem] uppercase tracking-wider font-bold text-foreground-secondary shrink-0">
                     {
                       DOC_TYPES.find((d) => d.value === r.detected_category)
                         ?.label

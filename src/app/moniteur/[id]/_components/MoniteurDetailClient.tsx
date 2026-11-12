@@ -341,14 +341,14 @@ function SommaireCard({
           {/* Header strip: index + category badge + page range */}
           <div className="flex items-center justify-between gap-3 px-5 sm:px-6 pt-4 pb-2">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="text-[0.6875rem] font-mono font-semibold text-slate-300 tabular-nums">
+              <span className="text-[0.75rem] font-mono font-semibold text-slate-300 tabular-nums">
                 {String(index + 1).padStart(2, '0')}
               </span>
               {meta && (
                 <span
                   className={cn(
                     'inline-flex items-center px-2 py-0.5 rounded border',
-                    'text-[0.6875rem] font-bold uppercase tracking-wider',
+                    'text-[0.75rem] font-bold uppercase tracking-wider',
                     meta.badge,
                   )}
                 >
@@ -358,7 +358,7 @@ function SommaireCard({
             </div>
 
             {candidate.page_from != null && (
-              <span className="hidden sm:inline-flex items-center gap-1 text-[0.6875rem] font-mono text-muted-foreground tabular-nums whitespace-nowrap">
+              <span className="hidden sm:inline-flex items-center gap-1 text-[0.75rem] font-mono text-muted-foreground tabular-nums whitespace-nowrap">
                 <BookOpen className="w-3 h-3" />
                 p. {candidate.page_from}
                 {candidate.page_to != null && candidate.page_to !== candidate.page_from
@@ -420,7 +420,7 @@ function SommaireCard({
                   </span>
                 )}
                 {candidate.detected_number && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-muted text-slate-600 dark:text-slate-300 font-mono text-[0.6875rem]">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded bg-muted text-slate-600 dark:text-slate-300 font-mono text-[0.75rem]">
                     N° {candidate.detected_number}
                   </span>
                 )}
@@ -556,14 +556,14 @@ function CompanionRow({
             <span className="inline-flex items-center gap-2 flex-wrap">
               <span
                 className={cn(
-                  'text-[0.6875rem] font-bold uppercase tracking-widest',
+                  'text-[0.75rem] font-bold uppercase tracking-widest',
                   meta?.icon ?? 'text-muted-foreground',
                 )}
               >
                 {label}
               </span>
               {candidate.detected_number && (
-                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-muted text-slate-600 dark:text-slate-300 font-mono text-[0.6875rem]">
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-muted text-slate-600 dark:text-slate-300 font-mono text-[0.75rem]">
                   N° {candidate.detected_number}
                 </span>
               )}
@@ -576,7 +576,7 @@ function CompanionRow({
           </span>
         </span>
         {candidate.page_from != null && (
-          <span className="inline-flex items-center gap-1 text-[0.6875rem] font-mono text-muted-foreground tabular-nums whitespace-nowrap flex-shrink-0 mt-0.5">
+          <span className="inline-flex items-center gap-1 text-[0.75rem] font-mono text-muted-foreground tabular-nums whitespace-nowrap flex-shrink-0 mt-0.5">
             <BookOpen className="w-3 h-3" />
             p. {candidate.page_from}
             {candidate.page_to != null && candidate.page_to !== candidate.page_from
@@ -856,7 +856,7 @@ export default function MoniteurDetailClient({
             {/* "LE MONITEUR" wordmark */}
             <div className="animate-in fade-in duration-500 flex items-center gap-3">
               <Newspaper className="w-4 h-4 text-national-text" />
-              <span className="text-[0.6875rem] font-bold uppercase tracking-[0.3em] text-white/60">
+              <span className="text-[0.75rem] font-bold uppercase tracking-[0.3em] text-white/60">
                 Le Moniteur · Journal Officiel
               </span>
             </div>
@@ -954,7 +954,7 @@ export default function MoniteurDetailClient({
                     <Download className="w-5 h-5 text-amber-200" />
                   </div>
                   <div>
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
                       Télécharger
                     </p>
                     <p className="text-white font-bold inline-flex items-center gap-1.5">
@@ -991,7 +991,7 @@ export default function MoniteurDetailClient({
                             <span className="text-sm font-semibold text-blue-900 dark:text-blue-100">
                               Édition LexHaïti — PDF
                             </span>
-                            <span className="text-[0.6875rem] font-medium text-blue-900 dark:text-blue-100 bg-white dark:bg-slate-800 rounded-full px-2 py-0.5">
+                            <span className="text-[0.75rem] font-medium text-blue-900 dark:text-blue-100 bg-white dark:bg-slate-800 rounded-full px-2 py-0.5">
                               recommandé
                             </span>
                           </div>
@@ -999,7 +999,7 @@ export default function MoniteurDetailClient({
                             Texte structuré et recherchable
                           </p>
                         </div>
-                        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-white bg-blue-600 rounded-lg px-3 py-2 shrink-0">
+                        <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-semibold text-white bg-blue-600 rounded-lg px-3 py-2 shrink-0">
                           <Download className="w-4 h-4" />
                           Télécharger
                         </span>
@@ -1018,7 +1018,7 @@ export default function MoniteurDetailClient({
                               <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                                 Source officielle — Le Moniteur {numberDisplay}
                               </span>
-                              <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-full px-2 py-0.5">
+                              <span className="inline-flex items-center gap-1 text-[0.75rem] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700 rounded-full px-2 py-0.5">
                                 <CircleCheck className="w-3 h-3" />
                                 fait foi
                               </span>
@@ -1028,7 +1028,7 @@ export default function MoniteurDetailClient({
                               {formatLongDate(issue.publication_date)} · PDF
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-foreground-secondary border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 shrink-0">
+                          <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-foreground-secondary border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-2 shrink-0">
                             <ExternalLink className="w-4 h-4" />
                             Voir le scan
                           </span>
@@ -1093,7 +1093,7 @@ export default function MoniteurDetailClient({
         {/* Category breakdown chips */}
         {sortedCategoryEntries.length > 0 && (
           <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 mb-10 flex flex-wrap items-center gap-2">
-            <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mr-2">
+            <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mr-2">
               Composition
             </span>
             {sortedCategoryEntries.map(([cat, n]) => {
@@ -1227,7 +1227,7 @@ function HeroChip({
         <Icon className="w-5 h-5 text-muted-foreground" />
       </div>
       <div>
-        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {label}
         </p>
         <p className="text-white font-bold">{value}</p>

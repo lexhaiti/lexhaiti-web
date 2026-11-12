@@ -339,7 +339,7 @@ function TabStrip({
               {hasErr && (
                 <span
                   className={cn(
-                    'text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
+                    'text-[0.75rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
                     active === t.key
                       ? 'bg-amber-300 text-foreground'
                       : 'bg-gold-surface text-gold',
@@ -642,7 +642,7 @@ function BlockField({
     <FieldGroup label={label} help={hint}>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
-          <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+          <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
             🇫🇷 Français
           </div>
           <RichArticleEditor
@@ -653,7 +653,7 @@ function BlockField({
           />
         </div>
         <div>
-          <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+          <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
             🇭🇹 Kreyòl
           </div>
           <RichArticleEditor
@@ -861,7 +861,7 @@ function BilingualInput({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
       <div>
-        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+        <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
           🇫🇷 Français
         </div>
         <InputTag
@@ -873,7 +873,7 @@ function BilingualInput({
         />
       </div>
       <div>
-        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+        <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
           🇭🇹 Kreyòl
         </div>
         <InputTag
@@ -903,7 +903,7 @@ function Pair({
       <dd
         className={cn(
           'text-slate-800 font-semibold truncate',
-          mono && 'font-mono text-[0.6875rem]',
+          mono && 'font-mono text-[0.75rem]',
         )}
       >
         {value}

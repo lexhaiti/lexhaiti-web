@@ -380,7 +380,7 @@ export default function AmendementsPage() {
                 <button
                   type="button"
                   onClick={() => setFilter(null)}
-                  className="text-[0.6875rem] font-semibold uppercase tracking-widest text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
+                  className="text-[0.75rem] font-semibold uppercase tracking-widest text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
                 >
                   ← {t('amendments.showAll')}
                 </button>
@@ -543,7 +543,7 @@ function StatTile({
         <div className="text-2xl font-black text-white leading-none tabular-nums">
           {count}
         </div>
-        <div className="text-[0.6875rem] font-bold uppercase tracking-widest mt-1 truncate">
+        <div className="text-[0.75rem] font-bold uppercase tracking-widest mt-1 truncate">
           {t(labelKey)}
         </div>
       </div>
@@ -756,7 +756,7 @@ function ModifiedCard({
             <span
               className={cn(
                 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md',
-                'border text-[0.6875rem] font-bold uppercase tracking-wider',
+                'border text-[0.75rem] font-bold uppercase tracking-wider',
                 pill.cls,
               )}
             >
@@ -775,7 +775,7 @@ function ModifiedCard({
 
       {diffOps && (
         <div className="px-6 py-5 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-3 mb-3 text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+          <div className="flex items-center gap-3 mb-3 text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
             <span>{t('amendments.diffLabel')}</span>
             <span className="text-slate-300 dark:text-slate-600">·</span>
             <span>
@@ -834,13 +834,13 @@ function ModifiedCard({
                     article. So we drop the per-row pill and keep just
                     Version N sur M · date. */}
                 <div className="flex items-center flex-wrap gap-2 mb-3">
-                  <span className="text-[0.6875rem] font-semibold uppercase tracking-widest text-muted-foreground tabular-nums">
+                  <span className="text-[0.75rem] font-semibold uppercase tracking-widest text-muted-foreground tabular-nums">
                     {t('amendments.versionLabel')} {v.version_number}{' '}
                     <span className="text-slate-300 dark:text-slate-600">{t('amendments.of')}</span>{' '}
                     {versions.length}
                   </span>
                   {dateLabel && (
-                    <span className="text-[0.6875rem] text-muted-foreground italic">
+                    <span className="text-[0.75rem] text-muted-foreground italic">
                       {dateLabel}
                     </span>
                   )}
@@ -873,7 +873,7 @@ function ModifiedCard({
                   </p>
                 )}
                 {idx === 0 && versions.length > 1 && (
-                  <div className="mt-3 inline-flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
+                  <div className="mt-3 inline-flex items-center gap-1.5 text-[0.75rem] text-muted-foreground">
                     <FileText className="w-3 h-3" />
                     {t('amendments.currentlyApplicable')}
                   </div>
@@ -940,7 +940,7 @@ function CompactChangeCard({
           {articleLabel}
         </h3>
         {row.effective_on && (
-          <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-muted-foreground flex-shrink-0">
+          <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground flex-shrink-0">
             {formatDate(row.effective_on)}
           </span>
         )}

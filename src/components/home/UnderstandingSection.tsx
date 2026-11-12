@@ -93,7 +93,7 @@ const MORE_HELP: Entry[] = [
 // white between the lines than the old 16px gap did. Calmer list,
 // bigger targets, same ink.
 const LINK_CLASS =
-  'block py-2.5 text-[0.9375rem] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  'block py-2.5 text-[0.875rem] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 export default async function UnderstandingSection() {
   const t = await getT()

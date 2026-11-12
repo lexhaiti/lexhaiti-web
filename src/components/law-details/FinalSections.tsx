@@ -263,7 +263,7 @@ function SectionBlock({
               expanded ? 'rotate-0 text-primary' : '-rotate-90',
             )}
           />
-          <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary flex-shrink-0">
+          <span className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary flex-shrink-0">
             {title}
           </span>
           {!expanded && hasContent && (
@@ -510,7 +510,7 @@ function SectionFormDialog({
               placeholder={SECTION_TYPE_LABELS[type][currentLang]}
               className="w-full h-10 rounded-lg border border-border px-3 text-sm text-foreground-secondary dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
             />
-            <p className="text-[0.6875rem] text-muted-foreground">
+            <p className="text-[0.75rem] text-muted-foreground">
               {isFr
                 ? 'Laissez vide pour utiliser l’intitulé par défaut du type.'
                 : 'Kite vid pou itilize tit pa defo a.'}

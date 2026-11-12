@@ -144,7 +144,7 @@ export function CiteArticleButton({
             aria-label={isFr ? 'Citer cet article' : 'Site atik sa a'}
             className={cn(
               'inline-flex items-center gap-1 rounded-md px-2 py-1.5',
-              'text-[0.6875rem] font-semibold text-muted-foreground hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800',
+              'text-[0.75rem] font-semibold text-muted-foreground hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800',
               'transition-colors',
             )}
           >
@@ -175,7 +175,7 @@ export function CiteArticleButton({
             className="w-full text-left px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-start justify-between gap-3 group"
           >
             <div className="min-w-0">
-              <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">
+              <p className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">
                 {isFr ? 'Citation courte' : 'Sitasyon kout'}
               </p>
               <p className="text-xs text-foreground-secondary font-mono truncate">
@@ -195,7 +195,7 @@ export function CiteArticleButton({
             className="w-full text-left px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-start justify-between gap-3 border-t border-slate-100 dark:border-slate-700 group"
           >
             <div className="min-w-0">
-              <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">
+              <p className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">
                 {isFr ? 'Citation longue' : 'Sitasyon long'}
               </p>
               <p className="text-xs text-foreground-secondary font-mono break-all">

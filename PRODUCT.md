@@ -80,9 +80,14 @@ not "we have the laws" but "you can check where each one came from".
 ## Brand Commitments
 
 - Name: **LexHaïti**. Operator: **Ayiti Dijital**.
-- Palette is built on the Haitian flag: navy as the single action colour, flag
-  red used sparingly as an accent. Typography: DM Sans with Source Serif 4 for
-  legal text.
+- Palette is built on the Haitian flag: **navy** is the single action colour,
+  **flag red (#D21034)** is the identity colour and the only red on the site,
+  **gold** carries status and annotation (drafts, unreviewed Kreyol, editorial
+  notices). Written down in `docs/DESIGN_SYSTEM.md`.
+- Typography: **Albert Sans** for the interface, **Source Serif 4** for legal
+  text. (An earlier version of this file said DM Sans; that was wrong, written
+  from assumption rather than from `app/layout.tsx`.) Six sizes:
+  12 / 14 / 16 / 20 / 28, plus display sizes above them.
 - **No coloured left-border accents.** A standing instruction from the owner,
   given twice.
 

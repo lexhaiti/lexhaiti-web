@@ -433,7 +433,7 @@ export function ChronoTimelinePanel({
                     <span className="text-sm font-bold text-primary">
                       {yg.year}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider text-emerald-800 border border-emerald-200">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-emerald-800 border border-emerald-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden />
                       {isFr ? 'Version initiale' : 'Vèsyon inisyal'}
                     </span>
@@ -494,7 +494,7 @@ export function ChronoTimelinePanel({
                             </span>
                           </button>
                           {dateOpen && (
-                            <ul className="mt-1 ml-6 space-y-3 text-[0.8125rem] text-foreground-secondary">
+                            <ul className="mt-1 ml-6 space-y-3 text-[0.75rem] text-foreground-secondary">
                               {amendGroups
                                 .filter((g) => !g.isCreation)
                                 .map((g, idx) => {

@@ -194,17 +194,17 @@ export default async function PublieRecemmentSection() {
                             10px tracked caps is the smallest functional
                             text on the page and the one that tells a
                             reader what kind of text they are looking at. */}
-                        <span className="block text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                        <span className="block text-[0.75rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
                           {categoryLabel(it.category, lang)}
                         </span>
-                        <span className="mt-1 block text-[0.9375rem] font-medium leading-6 text-foreground transition-colors group-hover:text-primary">
+                        <span className="mt-1 block text-[0.875rem] font-medium leading-6 text-foreground transition-colors group-hover:text-primary">
                           {title}
                         </span>
                         {date && (
                           // Labelled, because an unlabelled 2026 date
                           // beside a 1987 Constitution reads as an
                           // amendment date to a legal reader.
-                          <span className="mt-0.5 block text-[0.8125rem] text-muted-foreground">
+                          <span className="mt-0.5 block text-[0.75rem] text-muted-foreground">
                             {t('home.publieRecemment.updatedOn')} {date}
                           </span>
                         )}

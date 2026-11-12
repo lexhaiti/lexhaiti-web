@@ -97,7 +97,7 @@ export function DecisionListItem({ decision }: Props) {
               {decision.outcome && (
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider',
+                    'inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[0.75rem] font-bold uppercase tracking-wider',
                     outcomeBadgeClass(decision.outcome),
                   )}
                 >
@@ -111,14 +111,14 @@ export function DecisionListItem({ decision }: Props) {
                 return (
                   <span
                     key={s.key}
-                    className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-[0.6875rem] font-semibold text-foreground-secondary"
+                    className="inline-flex items-center rounded-md bg-muted px-2.5 py-1 text-[0.75rem] font-semibold text-foreground-secondary"
                   >
                     {label}
                   </span>
                 )
               })}
               {subjects.length > 4 && (
-                <span className="text-[0.6875rem] font-semibold text-muted-foreground">
+                <span className="text-[0.75rem] font-semibold text-muted-foreground">
                   +{subjects.length - 4}
                 </span>
               )}

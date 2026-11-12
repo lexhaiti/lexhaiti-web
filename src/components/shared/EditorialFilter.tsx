@@ -90,7 +90,7 @@ export function EditorialFilter({
             {typeof count === 'number' && (
               <span
                 className={cn(
-                  'ml-0.5 rounded-full px-1.5 py-0.5 text-[0.6875rem] tabular-nums leading-none',
+                  'ml-0.5 rounded-full px-1.5 py-0.5 text-[0.75rem] tabular-nums leading-none',
                   active
                     ? 'bg-white/20 text-white'
                     : 'bg-gold-surface text-gold',

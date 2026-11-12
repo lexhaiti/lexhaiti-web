@@ -211,12 +211,12 @@ export function VersionsPanel({
 
               <div className="flex items-baseline gap-3 flex-wrap mb-1">
                 <span
-                  className={`text-[0.6875rem] font-bold uppercase tracking-widest ${meta.versionText}`}
+                  className={`text-[0.75rem] font-bold uppercase tracking-widest ${meta.versionText}`}
                 >
                   v{v.version}
                 </span>
                 <span
-                  className={`text-[0.6875rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${pillCls}`}
+                  className={`text-[0.75rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${pillCls}`}
                 >
                   {pillLabel}
                 </span>

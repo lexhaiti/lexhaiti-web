@@ -267,7 +267,7 @@ export default function JurisprudenceListClient() {
             surface them on the same public surface they edit on. */}
         {isEditor && (
           <div className="mb-4 flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-widest text-gold">
+            <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-widest text-gold">
               <ShieldCheck className="h-3.5 w-3.5" />
               {isFr ? 'Vue éditeur' : 'Vi editè'}
             </span>
@@ -396,7 +396,7 @@ export default function JurisprudenceListClient() {
                     {showBadge && (
                       <span
                         className={cn(
-                          'absolute -top-2 left-4 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider shadow-sm',
+                          'absolute -top-2 left-4 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider shadow-sm',
                           EDITOR_STATUS_TONE[status],
                         )}
                       >
@@ -494,7 +494,7 @@ interface FilterSelectProps {
 function FilterSelect({ label, value, onChange, options }: FilterSelectProps) {
   return (
     <label className="flex flex-shrink-0 items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5">
-      <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+      <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
         {label}
       </span>
       <select

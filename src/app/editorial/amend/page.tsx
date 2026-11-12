@@ -297,7 +297,7 @@ export default function EditorialAmendPage() {
           {parsed && (
             <div
               className={cn(
-                'inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-widest',
+                'inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.75rem] font-bold uppercase tracking-widest',
                 parsed.ok
                   ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                   : 'bg-gold-surface dark:bg-amber-500/20 text-gold',
@@ -482,7 +482,7 @@ function LawPicker({
               {(isFr ? value.title_fr : value.title_ht || value.title_fr) ||
                 value.slug}
             </p>
-            <p className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 truncate">
+            <p className="text-[0.75rem] text-muted-foreground font-mono mt-0.5 truncate">
               {value.slug}
             </p>
           </div>
@@ -541,7 +541,7 @@ function LawPicker({
                           {(isFr ? r.title_fr : r.title_ht || r.title_fr) ||
                             r.slug}
                         </p>
-                        <p className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 truncate">
+                        <p className="text-[0.75rem] text-muted-foreground font-mono mt-0.5 truncate">
                           {r.slug}
                         </p>
                       </button>
@@ -598,7 +598,7 @@ function ResultPanel({
           >
             <span
               className={cn(
-                'inline-flex items-center justify-center text-[0.6875rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full',
+                'inline-flex items-center justify-center text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full',
                 row.already_applied
                   ? 'bg-gold-surface dark:bg-amber-500/20 text-gold'
                   : 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300',
@@ -612,7 +612,7 @@ function ResultPanel({
             <span className="text-muted-foreground">→</span>
             <span className="text-foreground-secondary">{row.target_status}</span>
             {row.new_version_id && (
-              <span className="text-[0.6875rem] text-muted-foreground">
+              <span className="text-[0.75rem] text-muted-foreground">
                 (v#{row.new_version_id})
               </span>
             )}

@@ -635,7 +635,7 @@ const HeadingChip = memo(function HeadingChip({
             {numberLabel}
           </span>
           {title && (
-            <span className="text-[0.8125rem] font-medium text-foreground-secondary">
+            <span className="text-[0.75rem] font-medium text-foreground-secondary">
               <span className="hidden sm:inline">— </span>
               {title}
             </span>
@@ -819,7 +819,7 @@ const ArticleCard = memo(function ArticleCard({
           {(isAbrogated || title) && (
             <div className="mt-1.5 flex items-center gap-2 flex-wrap">
               {isAbrogated && (
-                <span className="inline-flex items-center rounded-full bg-national-surface dark:bg-red-950/40 px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider text-national-text border border-national-border">
+                <span className="inline-flex items-center rounded-full bg-national-surface dark:bg-red-950/40 px-2 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-national-text border border-national-border">
                   {isFr ? 'Abrogé' : 'Abwoje'}
                 </span>
               )}
@@ -854,7 +854,7 @@ const ArticleCard = memo(function ArticleCard({
           )}
           <Link
             href={`/loi/${lawSlug}?view=article&article=${encodeURIComponent(numStr)}`}
-            className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-muted-foreground hover:text-primary dark:hover:text-primary px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"
+            className="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-muted-foreground hover:text-primary dark:hover:text-primary px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"
             aria-label={
               isFr
                 ? `Vue article unique — ${numStr}`
@@ -874,7 +874,7 @@ const ArticleCard = memo(function ArticleCard({
 
       {body ? (
         <div
-          className="prose prose-slate dark:prose-invert max-w-none font-[family-name:var(--font-source-serif-4)] text-[1.0625rem] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
+          className="prose prose-slate dark:prose-invert max-w-none font-[family-name:var(--font-source-serif-4)] text-[1rem] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
           dangerouslySetInnerHTML={{ __html: body }}
         />
       ) : (

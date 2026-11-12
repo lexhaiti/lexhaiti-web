@@ -59,13 +59,13 @@ export function PlainExplainerBox({
           className="w-4 h-4 text-gold flex-shrink-0"
           aria-hidden
         />
-        <h4 className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-gold">
+        <h4 className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-gold">
           {isFr ? 'En clair' : 'Sa li vle di'}
         </h4>
-        <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">
+        <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">
           ·
         </span>
-        <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">
+        <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">
           {isFr ? 'Note de la rédaction' : 'Nòt redaksyon an'}
         </span>
       </header>
@@ -80,7 +80,7 @@ export function PlainExplainerBox({
           </p>
         )}
         {(isFr ? hasHt : hasFr) && (
-          <p className="text-[0.8125rem] leading-relaxed italic text-slate-600 dark:text-slate-400">
+          <p className="text-[0.75rem] leading-relaxed italic text-slate-600 dark:text-slate-400">
             {isFr ? explainerHt : explainerFr}
           </p>
         )}

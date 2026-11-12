@@ -613,7 +613,7 @@ function ShapeBadge({
   }
   if (detected.shape === 'legal_text') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-emerald-700">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-emerald-700">
         <Braces className="w-3 h-3" />
         {isFr ? 'Texte légal détecté' : 'Tèks legal detekte'}
       </span>
@@ -621,14 +621,14 @@ function ShapeBadge({
   }
   if (detected.shape === 'moniteur') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-blue-700">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-blue-700">
         <Newspaper className="w-3 h-3" />
         {isFr ? 'Numéro du Moniteur détecté' : 'Nimewo Moniteur detekte'}
       </span>
     )
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-surface border border-gold-border px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-gold">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-surface border border-gold-border px-2.5 py-1 text-[0.75rem] font-bold uppercase tracking-wider text-gold">
       <AlertTriangle className="w-3 h-3" />
       {isFr ? 'Forme non reconnue' : 'Fòm pa rekonèt'}
     </span>

@@ -113,7 +113,7 @@ export function DecisionTOC({ entries }: Props) {
                 {typeof entry.count === 'number' && entry.count > 0 && (
                   <span
                     className={cn(
-                      'flex-shrink-0 rounded-full px-1.5 py-0.5 text-[0.6875rem] font-bold tabular-nums',
+                      'flex-shrink-0 rounded-full px-1.5 py-0.5 text-[0.75rem] font-bold tabular-nums',
                       isActive
                         ? 'bg-primary/15 text-primary'
                         : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300',
@@ -143,7 +143,7 @@ export function DecisionTOC({ entries }: Props) {
         aria-label={t('jurisprudence.toc.summary')}
       >
         <nav className="sticky top-28">
-          <p className="mb-3 flex items-center gap-2 px-3 text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+          <p className="mb-3 flex items-center gap-2 px-3 text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
             <ListOrdered className="h-3.5 w-3.5" />
             {t('jurisprudence.toc.summary')}
           </p>

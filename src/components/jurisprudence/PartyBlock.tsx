@@ -35,7 +35,7 @@ export function PartyBlock({ party, compact = false, className }: Props) {
       </div>
       <div className="min-w-0 flex-1">
         {role && (
-          <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
+          <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
             {role}
           </p>
         )}

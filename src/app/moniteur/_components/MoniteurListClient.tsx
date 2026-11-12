@@ -540,7 +540,7 @@ export default function MoniteurListClient() {
                     <span
                       className={cn(
                         'absolute top-3 right-12 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md',
-                        'bg-white/15 text-white text-[0.6875rem] font-bold uppercase tracking-wider backdrop-blur-sm',
+                        'bg-white/15 text-white text-[0.75rem] font-bold uppercase tracking-wider backdrop-blur-sm',
                       )}
                     >
                       <Icon

@@ -454,7 +454,7 @@ export function MetadataEditor({
               spellCheck={false}
             />
             {form.slug !== text.slug && (
-              <p className="mt-1 text-[0.6875rem] text-gold">
+              <p className="mt-1 text-[0.75rem] text-gold">
                 {t('metadataEditor.slugChangedWarning')}
               </p>
             )}
@@ -578,7 +578,7 @@ export function MetadataEditor({
               })}
             </div>
             {selectedThemes.size > 0 && (
-              <p className="mt-2 text-[0.6875rem] text-muted-foreground">
+              <p className="mt-2 text-[0.75rem] text-muted-foreground">
                 {isFr
                   ? `${selectedThemes.size} thématique${selectedThemes.size > 1 ? 's' : ''} sélectionnée${selectedThemes.size > 1 ? 's' : ''}.`
                   : `${selectedThemes.size} tèm chwazi.`}
@@ -727,7 +727,7 @@ function Field({
       </span>
       {children}
       {hint && (
-        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-muted-foreground">
+        <span className="mt-1 block text-[0.75rem] leading-relaxed text-muted-foreground">
           {hint}
         </span>
       )}
@@ -826,7 +826,7 @@ function AbrogatingLawPicker({
               {(isFr ? value.title_fr : value.title_ht || value.title_fr) ||
                 value.slug}
             </p>
-            <p className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 truncate">
+            <p className="text-[0.75rem] text-muted-foreground font-mono mt-0.5 truncate">
               {value.slug}
             </p>
           </div>
@@ -890,7 +890,7 @@ function AbrogatingLawPicker({
                     <p className="text-sm text-slate-800 leading-tight line-clamp-2">
                       {(isFr ? r.title_fr : r.title_ht || r.title_fr) || r.slug}
                     </p>
-                    <p className="text-[0.6875rem] text-muted-foreground font-mono mt-0.5 truncate">
+                    <p className="text-[0.75rem] text-muted-foreground font-mono mt-0.5 truncate">
                       {r.slug}
                     </p>
                   </button>

@@ -148,7 +148,7 @@ export function DocumentBody({
     <div className="group/doc relative">
       {/* FR fallback pill — only on HT page when ht is empty */}
       {fallbackToFr && (
-        <p className="mb-3 text-[0.6875rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-sm px-2 py-0.5 inline-flex">
+        <p className="mb-3 text-[0.75rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-sm px-2 py-0.5 inline-flex">
           {lang === 'ht' ? 'Vèsyon franse' : 'Version française'}
         </p>
       )}

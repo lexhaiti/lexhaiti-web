@@ -63,7 +63,7 @@ export default async function Page() {
       />
 
       <div className="container max-w-4xl py-14 lg:py-20">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           {isFr ? 'Mis à jour le' : 'Mizajou nan dat'}{' '}
           <time dateTime={GLOSSARY_UPDATED}>
             {formatUpdated(GLOSSARY_UPDATED, isFr)}
@@ -72,7 +72,7 @@ export default async function Page() {
         </p>
 
         {!isFr && !GLOSSARY_HT_REVIEWED && (
-          <aside className="mt-6 rounded-md border border-border bg-muted/60 px-5 py-4 text-[0.9375rem] leading-[1.65] text-foreground">
+          <aside className="mt-6 rounded-md border border-border bg-muted/60 px-5 py-4 text-[0.875rem] leading-[1.65] text-foreground">
             Tradiksyon kreyòl sa a se yon bouyon: yon moun ki pale kreyòl poko
             reli l. Vèsyon fransè a se li ki referans pou kounye a.
           </aside>
@@ -118,7 +118,7 @@ export default async function Page() {
                     id={entry.slug}
                     className="scroll-mt-28 border-t border-border py-6"
                   >
-                    <dt className="text-[1.0625rem] font-bold leading-6 text-foreground sm:text-[1.125rem]">
+                    <dt className="text-[1rem] font-bold leading-6 text-foreground sm:text-[1rem]">
                       {entry.term[lang]}
                     </dt>
                     {/* Capped in `ch`: at the container's width these
@@ -144,7 +144,7 @@ export default async function Page() {
           </section>
         ))}
 
-        <p className="mt-12 max-w-[56ch] border-t border-border pt-8 text-[0.9375rem] leading-[1.7] text-muted-foreground">
+        <p className="mt-12 max-w-[56ch] border-t border-border pt-8 text-[0.875rem] leading-[1.7] text-muted-foreground">
           {isFr
             ? 'Ce glossaire est une aide à la lecture, pas une autorité : il décrit l’usage de ces termes dans les textes publiés ici, et ne remplace ni les textes eux-mêmes ni un avis professionnel.'
             : 'Glosè sa a se yon èd pou li, se pa yon otorite : li dekri kijan tèm sa yo itilize nan tèks ki pibliye isit yo, epi li pa ranplase ni tèks yo menm ni konsèy yon pwofesyonèl.'}{' '}

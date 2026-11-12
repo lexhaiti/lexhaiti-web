@@ -109,7 +109,7 @@ function MoniteurCard({
         <Newspaper className="w-6 h-6" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+        <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
           {lang === 'fr' ? 'Le Moniteur' : 'Moniteur'} ·{' '}
           {highlightMatches(String(issue.year), query)}
         </div>
@@ -166,7 +166,7 @@ function ArticleHitCard({
         <Hash className="w-6 h-6" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1 truncate">
+        <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1 truncate">
           {textTitle}
         </div>
         <div className="text-base font-bold text-foreground truncate">
@@ -519,7 +519,7 @@ function NoResults({ query, lang }: { query: string; lang: 'fr' | 'ht' }) {
       }
       suggestions={
         <div className="flex flex-col items-center gap-3">
-          <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground">
             {lang === 'fr' ? 'Essayer plutôt' : 'Eseye olye'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">

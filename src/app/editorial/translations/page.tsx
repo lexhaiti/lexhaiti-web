@@ -147,11 +147,11 @@ export default function TranslationWorklistPage() {
               <div className="flex items-center gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+                    <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                       {it.category}
                     </span>
                     {it.editorial_status !== 'published' && (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-gold-surface dark:bg-amber-500/10 text-gold border border-gold-border dark:border-amber-500/30">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-gold-surface dark:bg-amber-500/10 text-gold border border-gold-border dark:border-amber-500/30">
                         {isFr ? 'Brouillon' : 'Bouyon'}
                       </span>
                     )}
@@ -179,7 +179,7 @@ export default function TranslationWorklistPage() {
                       </span>
                       <span className="text-muted-foreground"> / {it.total_articles}</span>
                     </p>
-                    <p className="text-[0.6875rem] text-muted-foreground tabular-nums">
+                    <p className="text-[0.75rem] text-muted-foreground tabular-nums">
                       {it.pct}%
                     </p>
                   </div>

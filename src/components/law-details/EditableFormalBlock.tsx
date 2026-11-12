@@ -434,7 +434,7 @@ export function EditableFormalBlock({
             expanded ? 'rotate-0 text-primary' : '-rotate-90',
           )}
         />
-        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary flex-shrink-0">
+        <span className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary flex-shrink-0">
           {title}
         </span>
         {/* "Pa tradwi" pill — shown when the page is in Kreyòl but
@@ -444,7 +444,7 @@ export function EditableFormalBlock({
         {fallbackToFr && hasContent && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-full px-1.5 py-0.5 flex-shrink-0 cursor-help">
+              <span className="text-[0.75rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-full px-1.5 py-0.5 flex-shrink-0 cursor-help">
                 {isFr ? 'FR' : 'FR'}
               </span>
             </TooltipTrigger>
@@ -474,7 +474,7 @@ export function EditableFormalBlock({
             at the in-force text. Otherwise it's the green live-version
             pill. */}
         {showingInitial ? (
-          <span className="flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-md px-2 py-0.5 flex-shrink-0">
+          <span className="flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-md px-2 py-0.5 flex-shrink-0">
             <span>v1</span>
             <span className="text-gold">·</span>
             <span className="font-medium normal-case tracking-normal text-muted-foreground">
@@ -483,7 +483,7 @@ export function EditableFormalBlock({
           </span>
         ) : (
           currentVersionPill && (
-            <span className="flex items-center gap-1 rounded-md text-[0.6875rem] font-bold uppercase tracking-wider text-lavender-foreground bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
+            <span className="flex items-center gap-1 rounded-md text-[0.75rem] font-bold uppercase tracking-wider text-lavender-foreground bg-lavender border border-primary/30 px-2 py-0.5 flex-shrink-0">
               <span>v{currentVersionPill.number}</span>
               {currentVersionPill.from && (
                 <>
@@ -554,7 +554,7 @@ export function EditableFormalBlock({
                       {versions.length > 0 && (
                         <span
                           className={cn(
-                            'text-[0.6875rem] font-bold px-1 rounded',
+                            'text-[0.75rem] font-bold px-1 rounded',
                             versionsExpanded
                               ? 'bg-white/20 text-white'
                               : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
@@ -748,7 +748,7 @@ export function EditableFormalBlock({
 // ── Action-row chip styles ──────────────────────────────────────────────
 
 const actionChipCls = cn(
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem]',
   'font-semibold border bg-white dark:bg-slate-800 text-foreground-secondary border-border',
   'hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary transition-colors',
 )
@@ -760,12 +760,12 @@ const actionChipDisabledCls = cn(
   'hover:border-slate-200 dark:hover:border-slate-800 hover:text-slate-400 dark:hover:text-slate-600',
 )
 const addVersionChipCls = cn(
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem]',
   'font-semibold bg-gold-surface text-gold border border-gold-border',
   'hover:bg-gold-surface hover:border-gold-border transition-colors',
 )
 const editChipCls = cn(
-  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
+  'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem]',
   'font-semibold bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-300 border border-border',
   'hover:text-primary hover:border-primary dark:hover:text-primary dark:hover:border-primary transition-colors',
 )
@@ -836,7 +836,7 @@ function BlockVersionsTimeline({
             <div className="flex items-baseline gap-3 flex-wrap">
               <span
                 className={cn(
-                  'text-[0.6875rem] font-bold uppercase tracking-widest',
+                  'text-[0.75rem] font-bold uppercase tracking-widest',
                   isCurrent ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground',
                 )}
               >
@@ -848,12 +848,12 @@ function BlockVersionsTimeline({
                   : isFr ? `Depuis le ${from}` : `Depi ${from}`}
               </span>
               {isCurrent && (
-                <span className="text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">
+                <span className="text-[0.75rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">
                   {isFr ? 'En vigueur' : 'An vigè'}
                 </span>
               )}
               {v.editorial_status === 'draft' && !isCurrent && (
-                <span className="text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-gold-surface text-gold">
+                <span className="text-[0.75rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-gold-surface text-gold">
                   {isFr ? 'Brouillon' : 'Brouyon'}
                 </span>
               )}

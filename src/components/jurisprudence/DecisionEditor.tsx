@@ -1097,7 +1097,7 @@ function Field({
       </span>
       {children}
       {hint && (
-        <span className="mt-1 block text-[0.6875rem] leading-relaxed text-muted-foreground">
+        <span className="mt-1 block text-[0.75rem] leading-relaxed text-muted-foreground">
           {hint}
         </span>
       )}
@@ -1220,7 +1220,7 @@ function PartyRow({
       )}
 
       <div className="space-y-2 rounded-md border border-border bg-white p-3">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
           {t('decisionEditor.sheet.fields.lawyers')}
         </p>
         {party.lawyers.map((lawyer, lidx) => (

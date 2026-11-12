@@ -56,7 +56,7 @@ export default async function Page() {
       />
 
       <div className="container max-w-4xl py-14 lg:py-20">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           {isFr ? 'Mis à jour le' : 'Mizajou nan dat'}{' '}
           <time dateTime={FAQ_UPDATED}>{formatUpdated(FAQ_UPDATED, isFr)}</time>
         </p>
@@ -64,7 +64,7 @@ export default async function Page() {
         {/* Said in Kreyòl only, because it is the Kreyòl reader who needs
             to know — the same notice the explainers carry. */}
         {!isFr && !FAQ_HT_REVIEWED && (
-          <aside className="mt-6 rounded-md border border-border bg-muted/60 px-5 py-4 text-[0.9375rem] leading-[1.65] text-foreground">
+          <aside className="mt-6 rounded-md border border-border bg-muted/60 px-5 py-4 text-[0.875rem] leading-[1.65] text-foreground">
             Tradiksyon kreyòl sa a se yon bouyon: yon moun ki pale kreyòl poko
             reli l. Vèsyon fransè a se li ki referans pou kounye a.
           </aside>
@@ -83,7 +83,7 @@ export default async function Page() {
               <li key={entry.slug}>
                 <a
                   href={`#${entry.slug}`}
-                  className="block py-2.5 text-[0.9375rem] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="block py-2.5 text-[0.875rem] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {entry.question[lang]}
                 </a>
@@ -99,7 +99,7 @@ export default async function Page() {
               id={entry.slug}
               className="scroll-mt-28 border-t border-border py-9"
             >
-              <h2 className="text-[1.25rem] font-black leading-7 tracking-[-0.01em] text-foreground sm:text-[1.4375rem] sm:leading-8">
+              <h2 className="text-[1.25rem] font-black leading-7 tracking-[-0.01em] text-foreground sm:text-[1.25rem] sm:leading-8">
                 {entry.question[lang]}
               </h2>
 
@@ -110,7 +110,7 @@ export default async function Page() {
                   // container's own width these answers ran ~107
                   // characters a line, which is where the eye starts
                   // losing the return sweep.
-                  className="mt-4 max-w-[56ch] text-[1rem] leading-[1.75] text-foreground sm:text-[1.0625rem] sm:leading-[1.7]"
+                  className="mt-4 max-w-[56ch] text-[1rem] leading-[1.75] text-foreground sm:text-[1rem] sm:leading-[1.7]"
                 >
                   {para}
                 </p>
@@ -122,7 +122,7 @@ export default async function Page() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="group inline-flex items-baseline gap-2 py-1.5 text-[0.9375rem] font-semibold text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="group inline-flex items-baseline gap-2 py-1.5 text-[0.875rem] font-semibold text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {link.label[lang]}
                         <ArrowRight
@@ -138,7 +138,7 @@ export default async function Page() {
           ))}
         </div>
 
-        <p className="max-w-[56ch] border-t border-border pt-8 text-[0.9375rem] leading-[1.7] text-muted-foreground">
+        <p className="max-w-[56ch] border-t border-border pt-8 text-[0.875rem] leading-[1.7] text-muted-foreground">
           {isFr
             ? 'Une question qui n’est pas ici ?'
             : 'Yon kesyon ki pa isit la ?'}{' '}

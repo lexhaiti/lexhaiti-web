@@ -106,7 +106,7 @@ export function CitationColumn({
             <li key={relation}>
               <div className="mb-1.5">
                 <span
-                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.6875rem] font-bold uppercase tracking-wider ${
+                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-bold uppercase tracking-wider ${
                     RELATION_META[relation as CitationEntry['relation']].cls
                   }`}
                 >

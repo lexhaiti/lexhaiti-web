@@ -172,7 +172,7 @@ export default async function Page() {
                       <h3 className="text-lg font-bold text-foreground">
                         {isFr ? 'Virement bancaire' : 'Vìreman bankè'}
                       </h3>
-                      <span className="text-[0.6875rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                      <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                         {isFr ? 'Disponible' : 'Disponib'}
                       </span>
                     </div>
@@ -203,7 +203,7 @@ export default async function Page() {
                       <h3 className="text-lg font-bold text-foreground">
                         {isFr ? 'Carte bancaire' : 'Kat bankè'}
                       </h3>
-                      <span className="text-[0.6875rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
+                      <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
                         {isFr ? 'Bientôt' : 'Byento'}
                       </span>
                     </div>

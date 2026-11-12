@@ -89,7 +89,7 @@ export default function BrandLogo({
           // taglineClassName="hidden" to opt out, and `block` vs `hidden`
           // in a raw string resolves by stylesheet order rather than by
           // intent. tailwind-merge lets the caller's display class win.
-          <span className={cn('block text-[0.6875rem]', taglineClassName)}>
+          <span className={cn('block text-[0.75rem]', taglineClassName)}>
             {t(taglineKey)}
           </span>
         )}

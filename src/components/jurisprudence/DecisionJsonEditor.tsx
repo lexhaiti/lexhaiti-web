@@ -241,7 +241,7 @@ function PreviewView({ payload }: { payload: DecisionCreatePayload }) {
               {payload.subject_matter.map((s) => (
                 <span
                   key={s}
-                  className="inline-block rounded-md bg-slate-200 px-2 py-0.5 text-[0.6875rem] font-mono"
+                  className="inline-block rounded-md bg-slate-200 px-2 py-0.5 text-[0.75rem] font-mono"
                 >
                   {s}
                 </span>
@@ -353,10 +353,10 @@ function Row({
 }) {
   return (
     <div className="grid grid-cols-[8rem_1fr] gap-3 border-b border-border pb-1.5">
-      <dt className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground pt-0.5">
+      <dt className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground pt-0.5">
         {label}
       </dt>
-      <dd className={cn('text-slate-800', mono && 'font-mono text-[0.6875rem]')}>
+      <dd className={cn('text-slate-800', mono && 'font-mono text-[0.75rem]')}>
         {value}
       </dd>
     </div>

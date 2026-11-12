@@ -267,7 +267,7 @@ export default function EditorialJurisprudencePage() {
                 {count > 0 && (
                   <span
                     className={cn(
-                      'rounded-full text-[0.6875rem] px-1.5 py-0.5 tabular-nums',
+                      'rounded-full text-[0.75rem] px-1.5 py-0.5 tabular-nums',
                       active
                         ? 'bg-white/20 text-white'
                         : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300',
@@ -355,7 +355,7 @@ export default function EditorialJurisprudencePage() {
                 >
                   <span
                     className={cn(
-                      'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider flex-shrink-0',
+                      'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider flex-shrink-0',
                       STATUS_TONE[status],
                     )}
                   >
@@ -374,7 +374,7 @@ export default function EditorialJurisprudencePage() {
                     <p className="text-sm font-semibold text-foreground truncate">
                       {title}
                     </p>
-                    <p className="text-[0.6875rem] text-muted-foreground truncate">
+                    <p className="text-[0.75rem] text-muted-foreground truncate">
                       {courtLabel} · {dateStr}
                       {d.case_number ? ` · N° ${d.case_number}` : ''}
                     </p>

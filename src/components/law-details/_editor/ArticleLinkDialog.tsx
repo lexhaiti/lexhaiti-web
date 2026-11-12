@@ -441,7 +441,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
       </button>
 
       {value.kind === 'text' && (
-        <div className="mt-1 flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
+        <div className="mt-1 flex items-center gap-1.5 text-[0.75rem] text-muted-foreground">
           <span className="font-mono">{value.slug}</span>
         </div>
       )}
@@ -532,7 +532,7 @@ function TargetCombobox({ value, onChange }: TargetComboboxProps) {
                         <div className="font-semibold truncate text-foreground-secondary">
                           {it.title_fr}
                         </div>
-                        <div className="font-mono text-[0.6875rem] text-muted-foreground truncate">
+                        <div className="font-mono text-[0.75rem] text-muted-foreground truncate">
                           {it.slug}
                         </div>
                       </div>

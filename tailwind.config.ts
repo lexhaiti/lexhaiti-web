@@ -135,6 +135,30 @@ export default {
         md: 'var(--radius)',
         sm: 'var(--radius)',
       },
+      // Six steps, not seventeen. The site rendered eleven different
+      // sizes on the landing page alone, eight of them between 11 and
+      // 18px in one-pixel increments — a collection, not a scale.
+      //   12 / 14 / 16 / 20 / 28 / 40
+      // `lg` and `xl` both land on 20, `2xl` and `3xl` both on 28: two
+      // names for one step is the price of having a step at all. The
+      // three display sizes above the ladder (48, 60, 72) are untouched;
+      // a page title cannot live inside a text scale.
+      // Line heights come with each step because overriding fontSize
+      // without them drops Tailwind's defaults and every block inherits
+      // its parent's leading.
+      fontSize: {
+        xs: ['0.75rem', { lineHeight: '1rem' }],
+        sm: ['0.875rem', { lineHeight: '1.25rem' }],
+        base: ['1rem', { lineHeight: '1.5rem' }],
+        lg: ['1.25rem', { lineHeight: '1.75rem' }],
+        xl: ['1.25rem', { lineHeight: '1.75rem' }],
+        '2xl': ['1.75rem', { lineHeight: '2.25rem' }],
+        '3xl': ['1.75rem', { lineHeight: '2.25rem' }],
+        '4xl': ['2.5rem', { lineHeight: '2.75rem' }],
+        '5xl': ['3rem', { lineHeight: '1' }],
+        '6xl': ['3.75rem', { lineHeight: '1' }],
+        '7xl': ['4.5rem', { lineHeight: '1' }],
+      },
       fontFamily: {
         // CSS variables set by next/font in app/layout.tsx — see
         // ``dmSans`` and ``sourceSerif4`` declarations there. Falls

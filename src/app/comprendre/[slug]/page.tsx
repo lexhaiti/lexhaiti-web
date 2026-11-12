@@ -41,14 +41,14 @@ function BlockView({ block, lang }: { block: Block; lang: 'fr' | 'ht' }) {
   switch (block.kind) {
     case 'h2':
       return (
-        <h2 className="mt-11 flex items-center gap-3 text-[0.75rem] font-bold uppercase tracking-[0.18em] text-foreground sm:mt-12 sm:text-[0.8125rem] sm:tracking-[0.2em]">
+        <h2 className="mt-11 flex items-center gap-3 text-[0.75rem] font-bold uppercase tracking-[0.18em] text-foreground sm:mt-12 sm:text-[0.75rem] sm:tracking-[0.2em]">
           <span aria-hidden className="h-2.5 w-2.5 shrink-0 bg-national" />
           {block[lang]}
         </h2>
       )
     case 'p':
       return (
-        <p className="mt-5 text-[1rem] leading-[1.75] text-foreground sm:text-[1.0625rem] sm:leading-[1.7]">
+        <p className="mt-5 text-[1rem] leading-[1.75] text-foreground sm:text-[1rem] sm:leading-[1.7]">
           {block[lang]}
         </p>
       )
@@ -58,7 +58,7 @@ function BlockView({ block, lang }: { block: Block; lang: 'fr' | 'ht' }) {
           {block[lang].map((item, i) => (
             <li
               key={i}
-              className="relative pl-6 text-[1rem] leading-[1.75] text-foreground sm:text-[1.0625rem] sm:leading-[1.7]"
+              className="relative pl-6 text-[1rem] leading-[1.75] text-foreground sm:text-[1rem] sm:leading-[1.7]"
             >
               <span
                 aria-hidden
@@ -76,7 +76,7 @@ function BlockView({ block, lang }: { block: Block; lang: 'fr' | 'ht' }) {
       return (
         <figure className="mt-7 bg-lavender/60 px-5 py-5 sm:px-7 sm:py-6">
           <Quote aria-hidden className="h-4 w-4 text-primary" />
-          <blockquote className="mt-3 font-serif text-[1rem] italic leading-[1.65] text-foreground sm:text-[1.0625rem]">
+          <blockquote className="mt-3 font-serif text-[1rem] italic leading-[1.65] text-foreground sm:text-[1rem]">
             « {block[lang]} »
           </blockquote>
           <figcaption className="mt-3 text-sm">
@@ -91,7 +91,7 @@ function BlockView({ block, lang }: { block: Block; lang: 'fr' | 'ht' }) {
       )
     case 'note':
       return (
-        <aside className="mt-7 border border-border bg-muted/60 px-5 py-4 text-[0.9375rem] leading-[1.65] text-foreground">
+        <aside className="mt-7 border border-border bg-muted/60 px-5 py-4 text-[0.875rem] leading-[1.65] text-foreground">
           {block[lang]}
         </aside>
       )
@@ -128,7 +128,7 @@ export default async function Page({ params }: Params) {
           gets harder on long paragraphs. Narrow this one value back to
           max-w-3xl to trade the width for the measure. */}
       <article className="container max-w-6xl py-14 lg:py-20">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
           {isFr ? 'Mis à jour le' : 'Mizajou nan dat'}{' '}
           <time dateTime={explainer.updated}>
             {formatUpdated(explainer.updated, isFr)}
@@ -139,7 +139,7 @@ export default async function Page({ params }: Params) {
             to know. Passing an unreviewed translation off as settled on a
             legal corpus would be worse than the inconvenience of saying so. */}
         {!isFr && !explainer.htReviewed && (
-          <aside className="mt-6 border border-border bg-muted/60 px-5 py-4 text-[0.9375rem] leading-[1.65] text-foreground">
+          <aside className="mt-6 border border-border bg-muted/60 px-5 py-4 text-[0.875rem] leading-[1.65] text-foreground">
             Tradiksyon kreyòl sa a se yon bouyon: yon moun ki pale kreyòl poko
             reli l. Vèsyon fransè a se li ki referans pou kounye a.
           </aside>
@@ -156,7 +156,7 @@ export default async function Page({ params }: Params) {
             aria-label={isFr ? 'À lire ensuite' : 'Pou li apre'}
             className="mt-16 border-t border-border pt-8"
           >
-            <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            <h2 className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-muted-foreground">
               {isFr ? 'À lire ensuite' : 'Pou li apre'}
             </h2>
             <ul className="mt-5 space-y-3">
@@ -164,7 +164,7 @@ export default async function Page({ params }: Params) {
                 <li key={r.slug}>
                   <Link
                     href={`/comprendre/${r.slug}`}
-                    className="group inline-flex items-baseline gap-2 text-[1.0625rem] font-semibold text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="group inline-flex items-baseline gap-2 text-[1rem] font-semibold text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {r.title[lang]}
                     <ArrowRight

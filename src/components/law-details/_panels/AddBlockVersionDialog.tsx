@@ -189,7 +189,7 @@ export function AddBlockVersionDialog({
                   <p className="text-sm font-semibold text-foreground truncate">
                     {picked.title_fr}
                   </p>
-                  <p className="text-[0.6875rem] text-muted-foreground">
+                  <p className="text-[0.75rem] text-muted-foreground">
                     {picked.publication_date
                       ? new Date(picked.publication_date).toLocaleDateString(
                           'fr-FR',
@@ -266,7 +266,7 @@ export function AddBlockVersionDialog({
                               <span className="font-semibold text-foreground truncate">
                                 {t.title_fr}
                               </span>
-                              <span className="text-[0.6875rem] text-muted-foreground">
+                              <span className="text-[0.75rem] text-muted-foreground">
                                 {t.publication_date
                                   ? new Date(
                                       t.publication_date,
@@ -297,7 +297,7 @@ export function AddBlockVersionDialog({
               value={effectiveFrom}
               onChange={(e) => setEffectiveFrom(e.target.value)}
             />
-            <p className="mt-1 text-[0.6875rem] text-muted-foreground leading-relaxed">
+            <p className="mt-1 text-[0.75rem] text-muted-foreground leading-relaxed">
               {lang === 'fr'
                 ? 'Optionnel — par défaut, la date de promulgation/publication du texte modificateur.'
                 : 'Opsyonèl — pa default, dat pwomilgasyon/piblikasyon tèks modifikatè a.'}

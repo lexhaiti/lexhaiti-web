@@ -148,7 +148,7 @@ export function IdentityMasthead({
               }
             }}
             className={cn(
-              'inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-widest',
+              'inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-widest',
               'px-2.5 py-1 rounded-md',
               'bg-muted hover:bg-slate-200 text-muted-foreground hover:text-slate-700',
               'transition-colors',
@@ -266,7 +266,7 @@ export function IdentityMasthead({
               }
             }}
             className={cn(
-              'mt-2 inline-flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-slate-700',
+              'mt-2 inline-flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-slate-700',
               'transition-colors',
             )}
           >

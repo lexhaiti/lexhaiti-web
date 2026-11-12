@@ -44,7 +44,7 @@ export function ChapterNav({
   const hasNext = nextLabel !== null
 
   const btn =
-    'inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[0.8125rem] font-semibold transition-colors min-w-0'
+    'inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[0.75rem] font-semibold transition-colors min-w-0'
   const enabled =
     'border-border bg-white dark:bg-slate-800 text-foreground-secondary hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary'
   const disabled =
@@ -69,7 +69,7 @@ export function ChapterNav({
         <span className="sm:hidden">{isFr ? 'Préc.' : 'Avan'}</span>
       </button>
 
-      <span className="text-[0.6875rem] font-medium uppercase tracking-wider text-muted-foreground tabular-nums whitespace-nowrap">
+      <span className="text-[0.75rem] font-medium uppercase tracking-wider text-muted-foreground tabular-nums whitespace-nowrap">
         {index + 1} / {total}
       </span>
 

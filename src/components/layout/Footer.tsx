@@ -44,14 +44,14 @@ export default function Footer() {
                   the badge edge. */}
               <BrandLogo
                 titleClassName="text-white font-extrabold text-2xl tracking-tight"
-                taglineClassName=" text-[0.6875rem] font-bold uppercase tracking-widest mt-1"
+                taglineClassName=" text-[0.75rem] font-bold uppercase tracking-widest mt-1"
                 iconWrapperClassName="bg-white rounded-full p-0.5 ring-1 ring-white/20 shadow-md"
                 showTagline={true}
                 taglineKey={t('nav.logoTagline')}
               />
               {/* Credit line — LexHaïti is an Ayiti Dijital project, and
                   the footer is where that provenance belongs. */}
-              <p className="mt-4 text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-national-ondark">
+              <p className="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.18em] text-national-ondark">
                 {t('footer.initiative', {
                   fallback: 'Une initiative d\u2019Ayiti Dijital',
                 })}
@@ -188,7 +188,7 @@ export default function Footer() {
                   the reading direction and the arrow agree. `sideways-lr`
                   would say the same thing in one declaration, but Safari
                   still does not take it. */}
-              <span className="whitespace-nowrap text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-foreground sm:tracking-[0.3em] lg:rotate-180 lg:[writing-mode:vertical-rl]">
+              <span className="whitespace-nowrap text-[0.75rem] font-bold uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-foreground sm:tracking-[0.3em] lg:rotate-180 lg:[writing-mode:vertical-rl]">
                 {t('footer.backToTop')}
               </span>
             </button>

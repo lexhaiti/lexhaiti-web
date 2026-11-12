@@ -90,7 +90,7 @@ export function MoyenAccordion({ moyen, defaultOpen = false }: Props) {
           {moyen.outcome && (
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider',
+                'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider',
                 moyenOutcomeClass(moyen.outcome),
               )}
             >
@@ -123,7 +123,7 @@ export function MoyenAccordion({ moyen, defaultOpen = false }: Props) {
               <div className="grid gap-5 md:grid-cols-2">
                 {argument && (
                   <div>
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
                       {t('jurisprudence.moyen.petitionerArgument')}
                     </p>
                     <p className="text-sm leading-relaxed text-foreground-secondary whitespace-pre-line">
@@ -133,7 +133,7 @@ export function MoyenAccordion({ moyen, defaultOpen = false }: Props) {
                 )}
                 {response && (
                   <div>
-                    <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-primary dark:text-primary mb-2">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-primary dark:text-primary mb-2">
                       {t('jurisprudence.moyen.courtResponse')}
                     </p>
                     <p className="text-sm leading-relaxed text-foreground whitespace-pre-line">

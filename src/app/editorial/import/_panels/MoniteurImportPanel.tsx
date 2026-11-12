@@ -673,7 +673,7 @@ const inputCls =
 // don't drift between columns — "N° (facultatif)" used to wrap and
 // pushed its input below the others.
 const labelCls =
-  'text-[0.6875rem] font-bold uppercase tracking-widest text-primary/65 whitespace-nowrap'
+  'text-[0.75rem] font-bold uppercase tracking-widest text-primary/65 whitespace-nowrap'
 
 /**
  * One row of the sommaire pre-fill editor — type, title, optional N°,
@@ -708,7 +708,7 @@ function SommaireRowEditor({
   return (
     <div className="rounded-lg border border-border bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between mb-4">
-        <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
+        <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
           #{String(index + 1).padStart(2, '0')}
         </span>
         <button
@@ -924,7 +924,7 @@ function FileSlot({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-primary/65">
+      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-primary/65">
         {label}
       </p>
       <p className="text-xs text-muted-foreground dark:text-slate-500 leading-relaxed">{help}</p>
@@ -939,7 +939,7 @@ function FileSlot({
         >
           <Upload className="w-5 h-5 text-muted-foreground" />
           <span className="text-sm text-slate-600 dark:text-slate-300 dark:text-slate-600">{dropPrompt}</span>
-          <span className="text-[0.6875rem] text-muted-foreground uppercase tracking-wide">{formatHint}</span>
+          <span className="text-[0.75rem] text-muted-foreground uppercase tracking-wide">{formatHint}</span>
           <input
             ref={inputRef}
             type="file"
@@ -1022,7 +1022,7 @@ function StepCard({
           {done ? '✓' : n}
         </span>
         <div className="flex-1 min-w-0">
-          <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+          <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
             {stepLabel} {n}
           </span>
           <h2 className="text-base lg:text-lg font-bold text-primary leading-tight">

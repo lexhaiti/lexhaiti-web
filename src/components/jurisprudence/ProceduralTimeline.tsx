@@ -45,7 +45,7 @@ export function ProceduralTimeline({ steps }: Props) {
               <Landmark className="h-2.5 w-2.5 text-primary" />
             </span>
             <div className="rounded-lg border border-border bg-card p-4">
-              <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+              <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                 {courtLabel(t, step.court)}
               </p>
               <p className="text-sm font-bold text-foreground">

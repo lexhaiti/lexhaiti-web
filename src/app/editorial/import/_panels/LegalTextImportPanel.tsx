@@ -440,7 +440,7 @@ export default function LegalTextImportPanel() {
                       setField('slug', toSlug(e.target.value))
                     }}
                     placeholder={t('editorial.import.legalText.fields.slugPlaceholder')}
-                    className="formInput font-mono text-[0.8125rem]"
+                    className="formInput font-mono text-[0.75rem]"
                   />
                 </Field>
               </div>
@@ -771,7 +771,7 @@ function PreviewState({
                     h.level === 'subsection' && 'pl-16 text-muted-foreground dark:text-slate-500',
                   )}
                 >
-                  <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
+                  <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
                     {LEVEL_LABELS[h.level] ?? h.level} {h.number}
                   </span>
                   <span>· {h.title_fr}</span>
@@ -801,7 +801,7 @@ function PreviewState({
                     {/* Heading reassignment */}
                     {result.headings.length > 0 && (
                       <label className="block">
-                        <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-1 block">
+                        <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1 block">
                           {t('editorial.import.legalText.reassignHeading')}
                         </span>
                         <div className="relative">
@@ -855,16 +855,16 @@ function PreviewState({
                       <span className="text-sm font-bold text-primary tabular-nums">
                         Art. {a.number}
                       </span>
-                      <span className="text-[0.6875rem] text-muted-foreground">
+                      <span className="text-[0.75rem] text-muted-foreground">
                         {a.heading_path.join(' › ')}
                       </span>
                       {result.ht_article_count > 0 && (
                         a.content_ht ? (
-                          <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-200">
+                          <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-200">
                             HT
                           </span>
                         ) : (
-                          <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border" title="Traduction Kreyòl manquante pour cet article">
+                          <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border" title="Traduction Kreyòl manquante pour cet article">
                             HT manquant
                           </span>
                         )
@@ -874,7 +874,7 @@ function PreviewState({
                         <button
                           type="button"
                           onClick={() => startEdit(i)}
-                          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground dark:text-slate-500 hover:text-primary hover:bg-primary/5"
+                          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.75rem] font-semibold text-muted-foreground dark:text-slate-500 hover:text-primary hover:bg-primary/5"
                         >
                           <Pencil className="w-3 h-3" />
                           {t('editorial.import.legalText.editArticle')}
@@ -882,7 +882,7 @@ function PreviewState({
                         <button
                           type="button"
                           onClick={() => removeArticle(i)}
-                          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground dark:text-slate-500 hover:text-national-text hover:bg-national-surface"
+                          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.75rem] font-semibold text-muted-foreground dark:text-slate-500 hover:text-national-text hover:bg-national-surface"
                         >
                           <Trash2 className="w-3 h-3" />
                           {t('editorial.import.legalText.deleteArticle')}

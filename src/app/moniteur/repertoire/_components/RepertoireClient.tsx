@@ -689,7 +689,7 @@ export default function RepertoireClient() {
                   {isEditor && (
                     <span
                       className={cn(
-                        'rounded-full px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wide',
+                        'rounded-full px-2 py-0.5 text-[0.75rem] font-bold uppercase tracking-wide',
                         e.editorial_status === 'published'
                           ? 'bg-emerald-100 text-emerald-700'
                           : 'bg-gold-surface text-gold',

@@ -112,7 +112,7 @@ export default async function Page() {
                 description on the right. No icon, no card. Reads
                 like a magazine section divider. */}
             <header className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-x-12 gap-y-3 items-baseline mb-10 lg:mb-12 pb-5 border-b border-border">
-              <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-muted-foreground">
+              <h2 className="text-[0.75rem] font-bold uppercase tracking-[0.22em] text-muted-foreground">
                 <span className="inline-block tabular-nums text-muted-foreground mr-3">
                   {String(sectionIdx + 1).padStart(2, '0')}
                 </span>
@@ -137,11 +137,11 @@ export default async function Page() {
                       className="group block"
                     >
                       <div className="flex items-baseline gap-4">
-                        <span className="text-[0.6875rem] font-bold tabular-nums tracking-widest text-muted-foreground group-hover:text-national-text transition-colors">
+                        <span className="text-[0.75rem] font-bold tabular-nums tracking-widest text-muted-foreground group-hover:text-national-text transition-colors">
                           {String(seq).padStart(2, '0')}
                         </span>
                         <span className="flex-1 min-w-0">
-                          <h3 className="text-2xl lg:text-[1.65rem] font-bold leading-[1.2] text-foreground group-hover:text-national-text transition-colors">
+                          <h3 className="text-2xl lg:text-[1.75rem] font-bold leading-[1.2] text-foreground group-hover:text-national-text transition-colors">
                             <span className="bg-[length:0%_1px] group-hover:bg-[length:100%_1px] bg-gradient-to-r from-national to-national bg-no-repeat bg-left-bottom transition-[background-size] duration-300">
                               {t(item.labelKey)}
                             </span>

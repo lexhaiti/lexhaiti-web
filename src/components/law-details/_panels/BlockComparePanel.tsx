@@ -151,7 +151,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-lg border border-border p-4 bg-card">
-            <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
+            <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
               v{fromVersion?.version_number}
               {fromVersion?.effective_from
                 ? ` — ${fromVersion.effective_from}`
@@ -162,7 +162,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
             </p>
           </div>
           <div className="rounded-lg border border-border p-4 bg-card">
-            <div className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
+            <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
               v{toVersion?.version_number}
               {toVersion?.effective_from
                 ? ` — ${toVersion.effective_from}`

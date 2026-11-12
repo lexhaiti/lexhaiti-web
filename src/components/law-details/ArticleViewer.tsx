@@ -946,7 +946,7 @@ export default function ArticleViewer({
                     currentLang === 'fr' ? "Statut de l'article" : 'Estati atik la'
                   }
                   className={cn(
-                    'h-7 px-2.5 py-0 rounded-md text-[0.6875rem] font-bold uppercase tracking-wider border',
+                    'h-7 px-2.5 py-0 rounded-md text-[0.75rem] font-bold uppercase tracking-wider border',
                     statusMeta.cls,
                     'min-w-0 w-auto gap-1',
                   )}
@@ -964,7 +964,7 @@ export default function ArticleViewer({
             ) : (
               <Badge
                 variant="outline"
-                className={`px-2.5 py-0.5 rounded-md text-[0.6875rem] font-bold uppercase tracking-wider border ${statusMeta.cls}`}
+                className={`px-2.5 py-0.5 rounded-md text-[0.75rem] font-bold uppercase tracking-wider border ${statusMeta.cls}`}
               >
                 {statusMeta.label[currentLang]}
               </Badge>
@@ -1161,7 +1161,7 @@ export default function ArticleViewer({
                 {isBilingualEdit ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-gold mb-1.5">
+                      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-gold mb-1.5">
                         Français (FR)
                       </p>
                       <RichArticleEditor
@@ -1178,7 +1178,7 @@ export default function ArticleViewer({
                       />
                     </div>
                     <div>
-                      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-blue-700 mb-1.5">
+                      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-blue-700 mb-1.5">
                         Kreyòl (HT)
                       </p>
                       <RichArticleEditor
@@ -1264,7 +1264,7 @@ export default function ArticleViewer({
             ) : (
               <div
                 className={cn(
-                  'max-w-none font-[family-name:var(--font-source-serif-4)] text-[1.0625rem] lg:text-lg leading-[1.7] legal-article',
+                  'max-w-none font-[family-name:var(--font-source-serif-4)] text-[1rem] lg:text-lg leading-[1.7] legal-article',
                   strikeThrough
                     ? 'text-muted-foreground line-through decoration-slate-400/70'
                     : 'text-gray-800 dark:text-slate-200',
@@ -1779,7 +1779,7 @@ function AccordionTrigger({
       <span className="font-medium">{label}</span>
       {typeof count === 'number' && count > 0 && (
         <span
-          className={`text-[0.6875rem] font-bold px-1.5 py-0.5 rounded-full ${
+          className={`text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full ${
             open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'
           }`}
         >

@@ -178,7 +178,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                 {/* Review progress */}
                 <span
                   className={cn(
-                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold',
+                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.75rem] font-semibold',
                     done
                       ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
                       : 'bg-muted text-slate-600 dark:text-slate-300',
@@ -190,7 +190,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                 </span>
                 {/* Assignee chips */}
                 {assignees.length > 0 && (
-                  <span className="hidden sm:inline-flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
+                  <span className="hidden sm:inline-flex items-center gap-1 text-[0.75rem] text-muted-foreground">
                     <Users className="w-3 h-3" />
                     {assignees
                       .map((a) => `${a.name || a.email || `#${a.reviewer_id}`} (${a.count})`)
@@ -259,7 +259,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                             className="flex-1 min-w-0 group"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="text-[0.6875rem] font-mono text-muted-foreground tabular-nums flex-shrink-0">
+                              <span className="text-[0.75rem] font-mono text-muted-foreground tabular-nums flex-shrink-0">
                                 {it.publication_date ?? '—'}
                               </span>
                               <span className="text-sm text-foreground-secondary truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
@@ -270,7 +270,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                           </Link>
                           {(it.ocr_flagged_count ?? 0) > 0 && (
                             <span
-                              className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-gold flex-shrink-0"
+                              className="inline-flex items-center gap-1 text-[0.75rem] font-medium text-gold flex-shrink-0"
                               title={
                                 isFr
                                   ? `${it.ocr_flagged_count} texte(s) à vérifier (OCR)`
@@ -282,7 +282,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                             </span>
                           )}
                           {it.assigned_reviewer_email && (
-                            <span className="hidden sm:inline text-[0.6875rem] text-muted-foreground truncate max-w-[140px]">
+                            <span className="hidden sm:inline text-[0.75rem] text-muted-foreground truncate max-w-[140px]">
                               {it.assigned_reviewer_name ||
                                 it.assigned_reviewer_email}
                             </span>

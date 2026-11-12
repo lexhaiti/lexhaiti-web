@@ -226,7 +226,7 @@ export default function AnalyticsPage() {
               ) : (
                 <div className="overflow-hidden rounded-lg border border-border">
                   <table className="w-full text-sm">
-                    <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-border text-left text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+                    <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-border text-left text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                       <tr>
                         <th className="px-5 py-3 w-10">#</th>
                         <th className="px-5 py-3">{L('Document', 'Dokiman')}</th>
@@ -349,7 +349,7 @@ function StatTile({
   return (
     <div className="rounded-lg border border-border bg-card p-4">
       <div className="flex items-center justify-between">
-        <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+        <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
           {label}
         </span>
         <Icon className="w-4 h-4 text-muted-foreground" />
@@ -455,7 +455,7 @@ function SearchTable({
       }`}
     >
       <table className="w-full text-sm">
-        <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-border text-left text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground">
+        <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-border text-left text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
           <tr>
             <th className="px-5 py-3 w-10">#</th>
             <th className="px-5 py-3">{queryLabel}</th>

@@ -684,7 +684,7 @@ function PillTrigger({
       {typeof count === 'number' && count > 0 && (
         <span
           className={cn(
-            'text-[0.6875rem] font-bold px-1.5 py-0.5 rounded-sm',
+            'text-[0.75rem] font-bold px-1.5 py-0.5 rounded-sm',
             open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
           )}
         >
@@ -777,7 +777,7 @@ function ModifiedByLine({
         // Status pill — mirrors the VersionsPanel green "Version en
         // vigueur depuis le X" chip so the in-force date reads as a
         // status, not a footnote.
-        <span className="inline-flex items-center rounded-md bg-lavender px-2.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider text-lavender-foreground border border-primary/30">
+        <span className="inline-flex items-center rounded-md bg-lavender px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-lavender-foreground border border-primary/30">
           {isFr
             ? `En vigueur depuis le ${formattedDate}`
             : `An vigè depi ${formattedDate}`}

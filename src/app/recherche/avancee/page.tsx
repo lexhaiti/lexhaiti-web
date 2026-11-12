@@ -925,13 +925,13 @@ function ResultCard({ text, lang, t, query = '' }: ResultCardProps) {
     <div className="group flex flex-col h-full rounded-lg border border-border bg-card p-5 transition hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md">
       <div className="flex items-center gap-2 mb-3 flex-wrap">
         <span
-          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.6875rem] font-bold uppercase tracking-wider ${catCls}`}
+          className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-bold uppercase tracking-wider ${catCls}`}
         >
           {catLabel}
         </span>
         {stat && (
           <span
-            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.6875rem] font-bold uppercase tracking-wider border ${stat.cls}`}
+            className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-bold uppercase tracking-wider border ${stat.cls}`}
           >
             {stat.label}
           </span>
@@ -969,7 +969,7 @@ function ResultCard({ text, lang, t, query = '' }: ResultCardProps) {
                   href={`/loi/${text.slug}?article=${encodeURIComponent(s.article_number)}`}
                   className="block rounded-md hover:bg-amber-50/60 dark:hover:bg-amber-500/10 -mx-2 px-2 py-1 transition-colors"
                 >
-                  <span className="block text-[0.6875rem] font-bold uppercase tracking-widest text-muted-foreground group-hover/snippet:text-primary mb-0.5">
+                  <span className="block text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground group-hover/snippet:text-primary mb-0.5">
                     Art. {s.article_number}
                   </span>
                   <span
@@ -987,14 +987,14 @@ function ResultCard({ text, lang, t, query = '' }: ResultCardProps) {
 
       <div className="mt-auto flex items-center justify-between gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
         {year && (
-          <span className="flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
+          <span className="flex items-center gap-1.5 text-[0.75rem] text-muted-foreground">
             <Calendar className="w-3 h-3" />
             {year}
           </span>
         )}
         <Link
           href={`/loi/${text.slug}`}
-          className="inline-flex items-center gap-1 text-[0.6875rem] font-semibold text-primary hover:underline underline-offset-4"
+          className="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-primary hover:underline underline-offset-4"
         >
           {t('searchAdvanced.viewText')}
           <ArrowRight className="w-3 h-3" />
