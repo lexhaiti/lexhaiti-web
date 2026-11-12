@@ -1,6 +1,7 @@
 export const revalidate = 3600
 
 import HeroSection from '@/components/home/HeroSection'
+import AccesRapidesSection from '@/components/home/AccesRapidesSection'
 import PublieRecemmentSection from '@/components/home/PublieRecemmentSection'
 import ExplorerSection from '@/components/home/ExplorerSection'
 import ActualitesSection from '@/components/home/ActualitesSection'
@@ -17,6 +18,11 @@ export default function Page() {
   return (
     <div className="bg-white dark:bg-slate-950 min-h-screen">
       <HeroSection />
+      {/* Straight after the hero, because a shortcut you reach by
+          scrolling past two sections is not one. These four links
+          were inside the search card until now; they are the same
+          four, in the same order, one rung lower on the page. */}
+      <AccesRapidesSection />
       {/* What is new comes first, as it does on legislation.gov.uk —
           the reader with a reason to return has one question, and the
           page should not make them scroll past the shelves to reach

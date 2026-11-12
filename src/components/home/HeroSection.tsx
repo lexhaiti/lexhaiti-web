@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
-import { BadgeCheck, Sparkles, Unlock } from 'lucide-react'
+import { BadgeCheck, Search, Sparkles, Unlock } from 'lucide-react'
+import { ACCES_RAPIDES_ENTRIES } from '@/components/home/acces-rapides-entries'
 import { useT } from '@/i18n/useT'
 
 /**
@@ -39,32 +40,6 @@ import { useT } from '@/i18n/useT'
  * the navigation is not a shortcut.
  */
 
-/** Four named texts, not the five categories the header already lists.
- *  Only the Constitution is a single document; the three codes are
- *  bodies of law, so they resolve to their filtered list. */
-const ENTRIES = [
-  {
-    key: 'constitution',
-    href: '/loi/constitution-1987',
-    fallback: 'Constitution de 1987',
-  },
-  {
-    key: 'civil',
-    href: '/lois?category=code&code_subcategory=code_civil',
-    fallback: 'Code civil',
-  },
-  {
-    key: 'penal',
-    href: '/lois?category=code&code_subcategory=code_penal',
-    fallback: 'Code pénal',
-  },
-  {
-    key: 'travail',
-    href: '/lois?category=code&code_subcategory=code_travail',
-    fallback: 'Code du travail',
-  },
-]
-
 export default function HeroSection() {
   const { t } = useT()
   const router = useRouter()
@@ -96,27 +71,85 @@ export default function HeroSection() {
           band's edge lands near the card's midline and the card sits
           half on tint, half on paper. */}
       <div className="relative overflow-hidden bg-band">
-        {/* A CSS background, not an <img>: the layer is `display:none`
-            below md, and a background-image is never fetched when its
-            element does not render, whereas an <img> downloads even
-            inside a hidden parent. Phones get none of this file. */}
+        {/* Two artworks, one per shape, and never both fetched. These
+            are CSS backgrounds rather than <img>: a background image
+            is not requested when its element does not render, whereas
+            an <img> downloads even inside a hidden parent. The phone
+            fetches only the portrait file and the desk only the strip
+            — art direction without a wasted byte.
+
+            Why two rather than one: the skyline is 2000×621, a 3.22:1
+            strip built for a band. A phone band is about 375×300,
+            which is 1.25:1, and the strip cropped to that keeps a
+            third of the drawing. The court drawing is cut to 1.25:1
+            exactly, so on a phone `cover` crops nothing at all; the
+            same drawing across a desk-width band would show its sky
+            and little else.
+
+            Both now show in dark mode too, as the same file and with
+            no treatment of any kind — the owner's call, made against
+            a preview of the alternative.
+
+            The note here used to say they stayed light-only because
+            no dark variant of either file exists. True, and the wrong
+            conclusion: dark mode got an empty 312px band at every
+            width. An inversion was tried in between (both files are
+            monochrome blue line drawings, RGB 112-208, so
+            `invert(1) hue-rotate(180deg)` turned them into pale line
+            on dark without wrecking them) and rejected. The drawing
+            is the drawing; it keeps its own field colour in both
+            themes and reads as a plate laid on the dark band. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 hidden select-none md:block"
+          className="pointer-events-none absolute inset-x-0 bottom-0 select-none"
         >
-          <div className="dark:hidden">
-            <div className="h-[min(31.05vw,35rem)] w-full bg-[url('/hero-skyline.webp')] bg-cover bg-bottom bg-no-repeat" />
-            {/* The artwork carries its own field colour, so its top
-                edge would otherwise cut a line across the band. */}
-            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-band to-transparent" />
+          {/* No `dark:hidden` and no filter. The mask below stays a
+              sibling rather than a child: it was moved out when this
+              wrapper briefly carried a filter, and it belongs out
+              here anyway — a mask is not part of the artwork. */}
+          <div>
+            {/* Phone: the Cour de cassation with Justitia before it.
+                The box is 80vw so the drawing grows with the viewport,
+                capped at 19rem so it cannot run away on a 600–767px
+                tablet where 80vw would be 490px of band.
+                The file is 950×760, cut to the band's own 1.25:1 and
+                large enough that a 375px phone at 2x (750×600) is
+                served without upscaling.
+                It is cropped close on purpose. The full drawing is a
+                wide architectural scene, and at 204px of visible band
+                — what is left once the card covers its lower half —
+                the building and the figure were thumbnails. This crop
+                drops the outer palms, most of the sky and the
+                lettering beneath the drawing, and brings the portico
+                and the figure up to a size that reads at arm's
+                length. */}
+            {/* `bg-top`, not `bg-center`. At 375px the band and the
+                file share the same 1.25:1, so nothing is cropped and
+                the choice does not show. It shows from about 400px up,
+                where the band grows wider than the file and `cover`
+                has to trim 40px of height: centred, it took 20 of
+                those off the top and cut into her raised arm and the
+                scales. Anchored to the top it takes them all off the
+                bottom instead — which the card covers anyway. */}
+            <div className="h-[min(80vw,19rem)] w-full bg-[url('/hero-justice.webp')] bg-cover bg-top bg-no-repeat md:hidden" />
+            {/* Desk. 31.05vw is the strip's own ratio, so the box
+                matches the artwork and `cover` crops nothing below the
+                35rem cap. */}
+            <div className="hidden h-[min(31.05vw,35rem)] w-full bg-[url('/hero-skyline.webp')] bg-cover bg-bottom bg-no-repeat md:block" />
           </div>
+          {/* Each artwork carries its own field colour, so its top
+              edge would otherwise cut a line across the band. It
+              earns its keep twice over in dark mode, where that edge
+              is pale artwork meeting a near-black band: the fade
+              from `--band` is what keeps it from reading as a hard
+              rule across the hero. */}
+          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-band to-transparent" />
         </div>
 
-        {/* Mobile padding is much tighter than the desktop figure: the
-            skyline is hidden below md, so the band only has to clear
-            the title plus the card's pull-up. Left at the desktop
-            values the hero measured 110% of a 812px viewport and put
-            the Moniteur band 80px below the fold. */}
+        {/* The band's bottom padding is what makes room for the
+            artwork: the art is anchored to the band's floor, so the
+            padding has to equal its height. Below md that is
+            Justitia's box less 12px, from md the strip's own. */}
         {/* The bottom padding tracks the artwork instead of being a
             fixed figure. The strip is 2000×621 and spans the full
             width, so its height is always 31.05vw — a fixed rem value
@@ -134,10 +167,23 @@ export default function HeroSection() {
             of the box below. Swap the artwork and both have to be
             recomputed from its real dimensions — the previous strip
             was 2000×496 and used 24.8vw.
-            Below lg the artwork is hidden, so those paddings stay
-            tight. */}
-        <div className="container relative z-10 pb-[6.5rem] pt-6 sm:pb-[12rem] sm:pt-16 lg:pb-[calc(min(31.05vw,35rem)+1.75rem)] lg:pt-8">
-          {/* No headline. The owner's call, after Legifrance: the band
+            Between md and lg the strip shows but the lg padding has
+            not kicked in, so that range keeps the old fixed 12rem. */}
+        <div className="container relative z-10 pb-[calc(min(80vw,19rem)-0.75rem)] pt-6 md:pb-[12rem] md:pt-16 lg:pb-[calc(min(31.05vw,35rem)+1.75rem)] lg:pt-8">
+          {/* The h1, carried by assistive tech only — the restore the
+              note below predicted, taken after an audit found the page
+              had no `h1` at all and its outline opened on the `h2` of
+              Accès rapides. `sr-only` costs nothing visually: the
+              owner's decision was about the headline's pixels, and
+              those are unchanged. A screen-reader user and a search
+              engine get the page's subject; a sighted reader sees the
+              band exactly as before. */}
+          <h1 className="sr-only">
+            {t('home.hero.tagline', {
+              fallback: 'Le droit haïtien, en accès libre.',
+            })}
+          </h1>
+          {/* No visible headline. The owner's call, after Legifrance: the band
               carries the artwork, and the search field states the
               purpose better than a sentence above it does. Dropping it
               takes another ~73px off the hero at desktop and ~76px on
@@ -162,13 +208,19 @@ export default function HeroSection() {
 
       {/* ── The card, straddling the band's edge ── */}
       <div className="container">
-        {/* `lg:-mt-32` is half the card's rendered height (256px), which
-            is what puts the band's edge on its midline. The pull is a
-            fixed value, so it has to be re-checked whenever the card's
-            contents change — moving the link and claims inside grew it
-            by 8px and the straddle drifted to 101/155. On phones the
-            card is far taller and a true midline would drag it over the
-            headline, so the smaller overlap there is deliberate.
+        {/* Half the card sits on the artwork — the owner's rule — and
+            that is two numbers because the card is two heights. Below
+            md it holds the field and the claims and measures 190px on
+            a 375px phone (216px at 320, where the claims wrap), so
+            96px is the half. From md the Accès-rapides row is back
+            inside it and it measures 256px, so 128px is.
+
+            THE NUMBERS ARE FIXED AND THE CARD IS NOT. Re-measure both
+            whenever its contents change. They have drifted twice
+            already: moving the link and claims inside grew the card by
+            8px, and taking the Accès-rapides row out shrank it from
+            256px to 188px — which silently turned `-mt-32` into 68% of
+            the card rather than the half it was written to be.
             From xl up the card is a share of the page rather than a
             width: 85.69% of the container's content box — the
             container minus its own padding, not its border box. The
@@ -186,10 +238,13 @@ export default function HeroSection() {
             each side, and the search field stopped reading as an
             object sitting on the band. The inset is what lets the
             artwork frame it. */}
-        <div className="relative z-10 mx-auto -mt-20 max-w-[61.75rem] xl:max-w-[85.69%] rounded-md border border-border bg-card px-5 py-5 sm:-mt-24 sm:px-10 sm:py-8 lg:-mt-32">
+        <div className="relative z-10 mx-auto -mt-24 max-w-[61.75rem] xl:max-w-[85.69%] rounded-md border border-border bg-card px-5 py-5 sm:px-10 sm:py-8 md:-mt-32">
+          {/* One row at every width. It used to stack below sm, which
+              put a full-width button under the field and cost 56px of
+              a phone hero for a word the magnifier already says. */}
           <form
             onSubmit={onSubmit}
-            className="flex flex-col overflow-hidden rounded-md border border-foreground/45 bg-card transition-shadow focus-within:ring-2 focus-within:ring-ring sm:flex-row sm:items-stretch"
+            className="flex flex-row items-stretch overflow-hidden rounded-md border border-foreground/45 bg-card transition-shadow focus-within:ring-2 focus-within:ring-ring"
           >
             <label htmlFor="hero-search" className="sr-only">
               {t('home.hero.corpusLabel', {
@@ -209,16 +264,34 @@ export default function HeroSection() {
               placeholder={t('home.hero.corpusPlaceholder', {
                 fallback: 'Article 1382 · Code civil',
               })}
-              className="h-14 w-full min-w-0 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:flex-1 sm:text-[1rem]"
+              className="h-14 min-w-0 flex-1 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:text-[1rem]"
             />
             <button
               type="submit"
               // `ring-primary-foreground`: --ring is byte-identical to
               // --primary, so an inset ring in it measured 1.00:1
               // against this button's own fill.
-              className="inline-flex h-14 w-full shrink-0 items-center justify-center border-t border-foreground/20 bg-primary px-7 text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground sm:h-[60px] sm:w-auto sm:border-l sm:border-t-0"
+              //
+              // A 56px square below sm, the word from sm up. The
+              // square is above the 44px touch minimum, and the word
+              // is kept rather than dropped: a magnifier is one of the
+              // few icons a reader does not have to learn, but it
+              // tells a screen reader nothing, so `sr-only` carries
+              // the label where the glyph stands alone.
+              className="inline-flex h-14 w-14 shrink-0 items-center justify-center border-l border-foreground/20 bg-primary text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground sm:h-[60px] sm:w-auto sm:px-7"
             >
-              {t('home.hero.searchButton', { fallback: 'Rechercher' })}
+              {/* Two spans rather than `sr-only sm:not-sr-only`. That
+                  pair was tried and measured: `not-sr-only` did not
+                  win over `sr-only`, so from sm up the icon was hidden
+                  AND the label stayed off-screen, leaving an empty
+                  57px box where the primary action should be. */}
+              <Search className="size-5 shrink-0 sm:hidden" aria-hidden />
+              <span className="sr-only sm:hidden">
+                {t('home.hero.searchButton', { fallback: 'Rechercher' })}
+              </span>
+              <span className="hidden sm:inline">
+                {t('home.hero.searchButton', { fallback: 'Rechercher' })}
+              </span>
             </button>
           </form>
 
@@ -293,16 +366,26 @@ export default function HeroSection() {
             </div>
           </div>
 
+          {/* Accès rapides, from md up only.
+              On a desk this row is fine and stays exactly as it was:
+              a label and four links on one line inside the card. On a
+              phone it wrapped into a centred 1/2/1 pyramid — four
+              links, four different widths, no shared edge, 269px of
+              content in a 335px card — and it cost 182px, which is
+              30% of the hero. Below md it therefore renders as
+              `AccesRapidesSection` instead, from the same list.
+              `hidden md:flex`, matching the artwork's breakpoint, so
+              the phone layout is one story and not two. */}
           <nav
             aria-label={t('home.hero.entriesLead', {
               fallback: 'Accès rapides',
             })}
-            className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 sm:mt-6"
+            className="mt-5 hidden flex-wrap items-center justify-center gap-x-4 gap-y-2.5 sm:mt-6 md:flex"
           >
             <span className="text-sm text-muted-foreground">
               {t('home.hero.entriesLead', { fallback: 'Accès rapides' })}
             </span>
-            {ENTRIES.map((entry) => (
+            {ACCES_RAPIDES_ENTRIES.map((entry) => (
               <Link
                 key={entry.key}
                 href={entry.href}

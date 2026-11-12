@@ -31,6 +31,22 @@ import {
 import { getT } from '@/i18n/server'
 import { categoryLabel } from '@/lib/legal/labels'
 
+/**
+ * `timeZone: 'UTC'`, as ActualitesSection already does — this copy was
+ * missing it and drifted by a day.
+ *
+ * A bare `2025-08-12` parses as midnight UTC, and formatting that in
+ * whatever zone the renderer happens to sit in turns it into
+ * 11 August anywhere west of Greenwich. Haiti is UTC−5, so the dates
+ * on this band were a day early for the readers they are written for,
+ * and the number depended on where the page was rendered rather than
+ * on what the issue says.
+ *
+ * That matters more here than almost anywhere else on the site: a
+ * Moniteur issue IS its date, the scans' own filenames are already
+ * unreliable, and a date that moves with the server is exactly the
+ * kind of error this corpus exists to rule out.
+ */
 function formatDate(iso: string | null | undefined, lang: 'fr' | 'ht'): string {
   if (!iso) return ''
   const d = new Date(iso)
@@ -39,6 +55,7 @@ function formatDate(iso: string | null | undefined, lang: 'fr' | 'ht'): string {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
+    timeZone: 'UTC',
   })
 }
 
