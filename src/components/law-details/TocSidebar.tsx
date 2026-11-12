@@ -2,7 +2,13 @@
 
 import React, { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { Maximize2, Minimize2, PanelLeft, PanelLeftClose, X } from 'lucide-react'
+import {
+  Maximize2,
+  Minimize2,
+  PanelLeft,
+  PanelLeftClose,
+  X,
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useReaderChrome } from '@/components/layout/ReaderChromeContext'
 import { useFooterAvoidance } from '@/lib/hooks/useFooterAvoidance'
@@ -89,14 +95,30 @@ export function TocSidebar({
   // (typical mobile webview behaviour), which makes finding entries
   // feel unsteady. The lock is mobile-only — desktop sidebar is
   // inline and the body should keep scrolling.
+  // The media query is watched, not sampled once. Reading it only at
+  // open time left the lock stranded on a tablet: open the sommaire
+  // in portrait, turn the iPad to landscape, and the sidebar became
+  // an in-flow column while `body` kept the `overflow: hidden` set
+  // for a drawer that no longer existed — the page could not be
+  // scrolled until you closed and reopened the sommaire. Listening
+  // means the handler runs again on the rotation and hands scrolling
+  // back on the way past 1024px.
   useEffect(() => {
-    if (typeof document === 'undefined') return
+    if (typeof document === 'undefined' || !window.matchMedia) return
     if (!isSidebarOpen) return
-    // Skip on lg+ — desktop sidebar is in-flow, not an overlay.
-    if (window.matchMedia?.('(min-width: 1024px)').matches) return
+
+    const mq = window.matchMedia('(min-width: 1024px)')
     const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+
+    // Lock only while the drawer is an overlay, i.e. below lg.
+    const apply = () => {
+      document.body.style.overflow = mq.matches ? prev : 'hidden'
+    }
+    apply()
+    mq.addEventListener('change', apply)
+
     return () => {
+      mq.removeEventListener('change', apply)
       document.body.style.overflow = prev
     }
   }, [isSidebarOpen])
@@ -134,8 +156,7 @@ export function TocSidebar({
     },
     onAddSiblingHeading: (after: HeadingAnchorRow) =>
       onAddHeading({ kind: 'after', heading: after }),
-    onAddRootHeading: () =>
-      onAddHeading({ kind: 'root' }),
+    onAddRootHeading: () => onAddHeading({ kind: 'root' }),
     onReorderHeadings: async (parentId: number | null, order: number[]) => {
       await reorderHeadings(law.slug, { parent_id: parentId, order })
       refetch()
@@ -161,7 +182,9 @@ export function TocSidebar({
           <>
             <motion.button
               type="button"
-              aria-label={currentLang === 'fr' ? 'Fermer le sommaire' : 'Fèmen somè a'}
+              aria-label={
+                currentLang === 'fr' ? 'Fermer le sommaire' : 'Fèmen somè a'
+              }
               onClick={() => setIsSidebarOpen(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -207,9 +230,7 @@ export function TocSidebar({
                     aria-label={
                       currentLang === 'fr' ? 'Tout ouvrir' : 'Ouvri tout'
                     }
-                    title={
-                      currentLang === 'fr' ? 'Tout ouvrir' : 'Ouvri tout'
-                    }
+                    title={currentLang === 'fr' ? 'Tout ouvrir' : 'Ouvri tout'}
                     className="inline-flex items-center justify-center w-9 h-9 rounded-md text-muted-foreground hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                   >
                     <Maximize2 className="w-4 h-4" />
@@ -220,9 +241,7 @@ export function TocSidebar({
                     aria-label={
                       currentLang === 'fr' ? 'Tout fermer' : 'Fèmen tout'
                     }
-                    title={
-                      currentLang === 'fr' ? 'Tout fermer' : 'Fèmen tout'
-                    }
+                    title={currentLang === 'fr' ? 'Tout fermer' : 'Fèmen tout'}
                     className="inline-flex items-center justify-center w-9 h-9 rounded-md text-muted-foreground hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                   >
                     <Minimize2 className="w-4 h-4" />
