@@ -51,3 +51,6 @@ next-env.d.ts
 # Local-only raw data — Le Moniteur scans fetched by the download server
 # (multi-GB historical PDFs/JSON). Never ship to the repo.
 /download/
+
+# Scratch output from the design-taste skill — not part of the app.
+/.taste-skill/
