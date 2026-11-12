@@ -318,7 +318,7 @@ function SectionBlock({
               disabled={busy}
               aria-label={isFr ? 'Supprimer la section' : 'Efase seksyon'}
               title={isFr ? 'Supprimer' : 'Efase'}
-              className="p-1.5 text-muted-foreground hover:text-red-600 disabled:opacity-30 transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-national-text disabled:opacity-30 transition-colors"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -352,7 +352,7 @@ function SectionBlock({
                 <button
                   type="button"
                   onClick={onEdit}
-                  className="inline-flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50/40 px-4 py-2 text-sm italic text-amber-800 hover:bg-amber-50 hover:border-amber-400 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-md border border-dashed border-gold-border bg-amber-50/40 px-4 py-2 text-sm italic text-gold hover:bg-gold-surface hover:border-gold transition-colors"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   {isFr
@@ -539,7 +539,7 @@ function SectionFormDialog({
             />
           </div>
 
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          {error && <p className="text-xs text-national-text">{error}</p>}
         </div>
 
         <DialogFooter className="gap-2">

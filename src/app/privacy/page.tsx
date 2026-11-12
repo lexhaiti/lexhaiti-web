@@ -90,7 +90,7 @@ export default async function Page() {
                 </span>
                 <span className="pt-1">{policy.title}</span>
               </h2>
-              <div className="h-[3px] w-12 bg-amber-400 mb-5 ml-13 lg:ml-14" />
+              <div className="h-[3px] w-12 bg-gold mb-5 ml-13 lg:ml-14" />
               <p className="text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
                 {policy.content}
               </p>

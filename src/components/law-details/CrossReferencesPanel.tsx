@@ -158,7 +158,7 @@ export function CrossReferencesPanel({
           </div>
         )}
         {open && error && (
-          <p className="text-xs text-red-600 py-2 px-2">{error}</p>
+          <p className="text-xs text-national-text py-2 px-2">{error}</p>
         )}
         {open && loaded && !hasCitedBy && !hasCites && (
           <p className="text-xs italic text-muted-foreground py-2 px-2">

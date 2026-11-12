@@ -191,8 +191,8 @@ export function TocSidebar({
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-border">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-1.5 bg-red-50 dark:bg-red-950/40 rounded-md">
-                    <PanelLeft className="w-4 h-4 text-red-600 dark:text-red-400" />
+                  <div className="p-1.5 bg-national-surface dark:bg-red-950/40 rounded-md">
+                    <PanelLeft className="w-4 h-4 text-national-text" />
                   </div>
                   <span className="font-bold uppercase tracking-widest text-xs text-foreground-secondary">
                     {currentLang === 'fr' ? 'Sommaire' : 'Somè'}

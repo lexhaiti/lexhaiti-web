@@ -268,7 +268,7 @@ export function LawHero({
               {law.abrogated_by && (
                 <div className="flex items-center gap-4 min-w-0 max-w-full">
                   <div className="p-3 bg-red-500/10 rounded-full border border-red-400/20">
-                    <Ban className="w-5 h-5 text-red-300" />
+                    <Ban className="w-5 h-5 text-national-text" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-red-300/80 mb-0.5">
@@ -300,7 +300,7 @@ export function LawHero({
                 }
               >
                 <div className="p-3 bg-amber-500/10 rounded-full border border-amber-400/20 group-hover:bg-amber-500/15 group-hover:border-amber-400/30 transition-colors">
-                  <PenLine className="w-5 h-5 text-amber-300" />
+                  <PenLine className="w-5 h-5 text-gold" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-rose-300 mb-0.5">

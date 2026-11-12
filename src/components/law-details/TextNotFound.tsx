@@ -34,7 +34,7 @@ export function TextNotFound() {
               { label: isFr ? 'Texte non trouvé' : 'Tèks pa jwenn' },
             ]}
           />
-          <p className="text-xs font-bold uppercase tracking-widest text-red-300 mb-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-national-text mb-2">
             {isFr ? 'Page introuvable' : 'Paj pa jwenn'}
           </p>
           <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-3xl lg:text-5xl font-black tracking-tight text-white">

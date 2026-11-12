@@ -307,7 +307,7 @@ export function EditableFormalBlock({
             tone="amber"
             disabled={saving}
           />
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          {error && <p className="text-xs text-national-text">{error}</p>}
           <div className="flex items-center justify-end gap-2">
             <button type="button" onClick={cancel} disabled={saving} className={cancelBtnCls}>
               <X className="w-3 h-3" /> {isFr ? 'Annuler' : 'Anile'}
@@ -382,7 +382,7 @@ export function EditableFormalBlock({
             setDraft('')
             setError(null)
           }}
-          className="inline-flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50/40 px-4 py-1.5 text-xs italic text-amber-800 hover:bg-amber-50 hover:border-amber-400 transition-colors"
+          className="inline-flex items-center gap-2 rounded-md border border-dashed border-gold-border bg-amber-50/40 px-4 py-1.5 text-xs italic text-gold hover:bg-gold-surface hover:border-gold transition-colors"
         >
           <PenLine className="w-3 h-3" />
           {isFr ? `Ajouter — ${title.toLowerCase()}` : `Ajoute — ${title.toLowerCase()}`}
@@ -444,7 +444,7 @@ export function EditableFormalBlock({
         {fallbackToFr && hasContent && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-1.5 py-0.5 flex-shrink-0 cursor-help">
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-full px-1.5 py-0.5 flex-shrink-0 cursor-help">
                 {isFr ? 'FR' : 'FR'}
               </span>
             </TooltipTrigger>
@@ -474,9 +474,9 @@ export function EditableFormalBlock({
             at the in-force text. Otherwise it's the green live-version
             pill. */}
         {showingInitial ? (
-          <span className="flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-0.5 flex-shrink-0">
+          <span className="flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-md px-2 py-0.5 flex-shrink-0">
             <span>v1</span>
-            <span className="text-amber-300">·</span>
+            <span className="text-gold">·</span>
             <span className="font-medium normal-case tracking-normal text-muted-foreground">
               {isFr ? 'initiale' : 'inisyal'}
             </span>
@@ -623,7 +623,7 @@ export function EditableFormalBlock({
 
               {/* Content / editor / empty-state slot. */}
               {editing ? (
-                <div className="px-5 py-5 bg-amber-50/40 border border-amber-300 rounded-lg space-y-3">
+                <div className="px-5 py-5 bg-amber-50/40 border border-gold-border rounded-lg space-y-3">
                   <RichArticleEditor
                     value={draft}
                     onChange={setDraft}
@@ -636,7 +636,7 @@ export function EditableFormalBlock({
                     tone="amber"
                     disabled={saving}
                   />
-                  {error && <p className="text-xs text-red-600">{error}</p>}
+                  {error && <p className="text-xs text-national-text">{error}</p>}
                   <div className="flex items-center justify-end gap-2">
                     <button type="button" onClick={cancel} disabled={saving} className={cancelBtnCls}>
                       <X className="w-3 h-3" /> {isFr ? 'Annuler' : 'Anile'}
@@ -672,7 +672,7 @@ export function EditableFormalBlock({
                     setDraft('')
                     setError(null)
                   }}
-                  className="inline-flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50/40 px-4 py-2 text-sm italic text-amber-800 hover:bg-amber-50 hover:border-amber-400 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-md border border-dashed border-gold-border bg-amber-50/40 px-4 py-2 text-sm italic text-gold hover:bg-gold-surface hover:border-gold transition-colors"
                 >
                   <PenLine className="w-3.5 h-3.5" />
                   {isFr ? `Ajouter — ${title.toLowerCase()}` : `Ajoute — ${title.toLowerCase()}`}
@@ -761,8 +761,8 @@ const actionChipDisabledCls = cn(
 )
 const addVersionChipCls = cn(
   'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
-  'font-semibold bg-amber-50 text-amber-800 border border-amber-200',
-  'hover:bg-amber-100 hover:border-amber-300 transition-colors',
+  'font-semibold bg-gold-surface text-gold border border-gold-border',
+  'hover:bg-gold-surface hover:border-gold-border transition-colors',
 )
 const editChipCls = cn(
   'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem]',
@@ -853,7 +853,7 @@ function BlockVersionsTimeline({
                 </span>
               )}
               {v.editorial_status === 'draft' && !isCurrent && (
-                <span className="text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-gold-surface text-gold">
                   {isFr ? 'Brouillon' : 'Brouyon'}
                 </span>
               )}

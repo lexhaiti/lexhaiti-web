@@ -384,7 +384,7 @@ export default function JsonImportPanel() {
     <div className="py-2 lg:py-4 w-full">
       <div className="space-y-6">
         {/* Help block — covers BOTH shapes + the detection rule. */}
-        <div className="rounded-lg border border-amber-200 bg-amber-50/40 px-5 py-4 text-sm text-amber-900">
+        <div className="rounded-lg border border-gold-border bg-amber-50/40 px-5 py-4 text-sm text-gold">
           <p className="font-semibold mb-2 flex items-center gap-2">
             <Braces className="w-4 h-4" />
             {isFr ? 'Mode développeur — deux formes acceptées' : 'Mòd devlopè — de fòm aksepte'}
@@ -628,7 +628,7 @@ function ShapeBadge({
     )
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-surface border border-gold-border px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-gold">
       <AlertTriangle className="w-3 h-3" />
       {isFr ? 'Forme non reconnue' : 'Fòm pa rekonèt'}
     </span>

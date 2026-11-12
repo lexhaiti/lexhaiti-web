@@ -280,7 +280,7 @@ export default function NewLegalTextPage() {
         </div>
 
         {error && (
-          <div className="mt-4 rounded-md bg-red-50 ring-1 ring-red-200 px-4 py-3 text-sm text-red-700">
+          <div className="mt-4 rounded-md bg-national-surface ring-1 ring-red-200 px-4 py-3 text-sm text-national-text">
             {error}
           </div>
         )}
@@ -342,7 +342,7 @@ function TabStrip({
                     'text-[0.6875rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
                     active === t.key
                       ? 'bg-amber-300 text-foreground'
-                      : 'bg-amber-100 text-amber-800',
+                      : 'bg-gold-surface text-gold',
                   )}
                 >
                   À compléter
@@ -533,7 +533,7 @@ function IdentitySection({
       </FieldGroup>
 
       {errors.length > 0 && (
-        <ul className="rounded-md bg-amber-50 ring-1 ring-amber-200 px-4 py-3 text-sm text-amber-800 list-disc list-inside space-y-1">
+        <ul className="rounded-md bg-gold-surface ring-1 ring-amber-200 px-4 py-3 text-sm text-gold list-disc list-inside space-y-1">
           {errors.map((e) => (
             <li key={e}>{e}</li>
           ))}
@@ -723,7 +723,7 @@ function ReviewSection({
       </div>
 
       {errors.length > 0 ? (
-        <div className="rounded-md bg-amber-50 ring-1 ring-amber-200 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-md bg-gold-surface ring-1 ring-amber-200 px-4 py-3 text-sm text-gold">
           <p className="font-semibold mb-1">À compléter avant création :</p>
           <ul className="list-disc list-inside space-y-1">
             {errors.map((e) => (
@@ -832,7 +832,7 @@ function FieldGroup({
     <div>
       <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
         {label}
-        {required && <span className="text-amber-600">*</span>}
+        {required && <span className="text-gold">*</span>}
       </label>
       <div className="mt-1.5">{children}</div>
       {help && <p className="mt-1 text-xs text-muted-foreground dark:text-slate-500">{help}</p>}

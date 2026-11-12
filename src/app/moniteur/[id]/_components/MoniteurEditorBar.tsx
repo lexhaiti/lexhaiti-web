@@ -19,9 +19,9 @@ const STATUS_TONE: Record<string, string> = {
   reviewed:
     'border-blue-300 text-blue-800 bg-blue-50 dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800',
   parsed:
-    'border-amber-300 text-amber-800 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-800',
+    'border-gold-border text-gold bg-gold-surface dark:bg-amber-950/40',
   failed:
-    'border-red-300 text-red-800 bg-red-50 dark:bg-red-950/40 dark:text-red-200 dark:border-red-800',
+    'border-national-border text-national-text bg-national-surface dark:bg-red-950/40',
 }
 
 const DEFAULT_TONE =

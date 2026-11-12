@@ -62,8 +62,8 @@ const REVIEW_PILL: Record<
     cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     key: 'promoted',
   },
-  rejected: { cls: 'bg-red-50 text-red-700 border-red-200', key: 'rejected' },
-  deferred: { cls: 'bg-amber-50 text-amber-800 border-amber-200', key: 'deferred' },
+  rejected: { cls: 'bg-national-surface text-national-text border-national-border', key: 'rejected' },
+  deferred: { cls: 'bg-gold-surface text-gold border-gold-border', key: 'deferred' },
 }
 
 /** Entry categories that can be promoted to a full LegalText. */
@@ -100,8 +100,8 @@ function ocrBadgeCls(score: number): string {
   if (score >= 0.85)
     return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300'
   if (score >= 0.7)
-    return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300'
-  return 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300'
+    return 'bg-gold-surface text-gold border-gold-border dark:bg-amber-950/40'
+  return 'bg-national-surface text-national-text border-national-border dark:bg-red-950/40'
 }
 
 /** Risk-based review (Phase 2): badge styling + bilingual label for the
@@ -109,8 +109,8 @@ function ocrBadgeCls(score: number): string {
 const RISK_BADGE: Record<'low' | 'medium' | 'high', string> = {
   low: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300',
   medium:
-    'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300',
-  high: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300',
+    'bg-gold-surface text-gold border-gold-border dark:bg-amber-950/40',
+  high: 'bg-national-surface text-national-text border-national-border dark:bg-red-950/40',
 }
 function riskLabel(r: 'low' | 'medium' | 'high', lang: 'fr' | 'ht'): string {
   const fr = { low: 'risque faible', medium: 'risque moyen', high: 'risque élevé' }
@@ -604,7 +604,7 @@ export function MoniteurIssueEditorPanel({
                   {
                     key: 'pending',
                     label: lang === 'fr' ? 'En attente' : 'Annatant',
-                    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+                    cls: 'bg-gold-surface text-gold border-gold-border',
                   },
                   {
                     key: 'accepted',
@@ -614,7 +614,7 @@ export function MoniteurIssueEditorPanel({
                   {
                     key: 'rejected',
                     label: lang === 'fr' ? 'Rejetés' : 'Rejete',
-                    cls: 'bg-red-50 text-red-700 border-red-200',
+                    cls: 'bg-national-surface text-national-text border-national-border',
                   },
                   {
                     key: 'deferred',
@@ -671,7 +671,7 @@ export function MoniteurIssueEditorPanel({
                 type="button"
                 onClick={() => setDeleteOpen(true)}
                 disabled={parsing}
-                className="inline-flex items-center gap-2 rounded-md border border-red-200 text-red-700 px-4 py-2 text-sm font-semibold hover:bg-red-50 disabled:opacity-50 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-national-border text-national-text px-4 py-2 text-sm font-semibold hover:bg-national-surface disabled:opacity-50 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
                 {lang === 'fr' ? 'Supprimer ce numéro' : 'Efase nimewo sa'}
@@ -761,7 +761,7 @@ export function MoniteurIssueEditorPanel({
                       </span>
                     )}
                     {c.needs_ocr_review && (
-                      <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-amber-700 dark:text-amber-400">
+                      <span className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-gold">
                         <Flag className="w-3 h-3" aria-hidden="true" /> à vérifier
                       </span>
                     )}
@@ -796,7 +796,7 @@ export function MoniteurIssueEditorPanel({
                 </header>
 
                 {editingFields?.candidateId === c.id ? (
-                  <div className="rounded-lg border border-amber-200 bg-amber-50/40 p-4 mb-4 space-y-3">
+                  <div className="rounded-lg border border-gold-border bg-amber-50/40 p-4 mb-4 space-y-3">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
                       <label className="flex flex-col gap-1.5">
                         <span className="text-xs font-bold uppercase tracking-widest text-primary/65">
@@ -1032,8 +1032,8 @@ export function MoniteurIssueEditorPanel({
                       always need a human eye, which is why a non-empty list
                       forces the high-risk tier + four-eyes. */}
                   {c.critical_flags && c.critical_flags.length > 0 && (
-                    <div className="rounded-md border border-red-200 dark:border-red-500/30 bg-red-50/60 dark:bg-red-950/30 px-2.5 py-2 mb-2">
-                      <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-red-700 dark:text-red-300 mb-1">
+                    <div className="rounded-md border border-national-border dark:border-red-500/30 bg-red-50/60 dark:bg-red-950/30 px-2.5 py-2 mb-2">
+                      <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-national-text mb-1">
                         <Flag className="w-3 h-3" aria-hidden="true" />
                         {lang === 'fr'
                           ? 'À vérifier manuellement'
@@ -1104,7 +1104,7 @@ export function MoniteurIssueEditorPanel({
                             className={cn(
                               'text-[0.6875rem] px-2 py-0.5 rounded-full border transition-colors',
                               editingOcr.ocr_issues.includes(v)
-                                ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/50 dark:text-amber-200'
+                                ? 'bg-gold-surface text-gold border-gold-border dark:bg-amber-900/50'
                                 : 'bg-card text-muted-foreground border-border',
                             )}
                           >
@@ -1124,7 +1124,7 @@ export function MoniteurIssueEditorPanel({
                             )
                           }
                         />
-                        <Flag className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
+                        <Flag className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
                         Marquer pour révision OCR
                       </label>
                       <div className="flex items-center gap-3">
@@ -1155,7 +1155,7 @@ export function MoniteurIssueEditorPanel({
                       {(c.ocr_issues ?? []).map((v) => (
                         <span
                           key={v}
-                          className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200"
+                          className="text-[0.6875rem] px-2 py-0.5 rounded-full bg-gold-surface text-gold dark:bg-amber-900/50"
                         >
                           {OCR_ISSUE_LABEL[v] ?? v}
                         </span>
@@ -1238,7 +1238,7 @@ export function MoniteurIssueEditorPanel({
                         <button
                           onClick={() => handleReject(c)}
                           disabled={isBusy}
-                          className="inline-flex items-center gap-2 rounded-md border border-red-200 text-red-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-red-50 disabled:opacity-50 transition-colors"
+                          className="inline-flex items-center gap-2 rounded-md border border-national-border text-national-text bg-white px-4 py-2 text-sm font-semibold hover:bg-national-surface disabled:opacity-50 transition-colors"
                         >
                           <X className="w-4 h-4" />
                           {t('editorial.moniteur.review.reject')}
@@ -1286,7 +1286,7 @@ export function MoniteurIssueEditorPanel({
                       type="button"
                       onClick={() => startEditFields(c)}
                       disabled={isBusy}
-                      className="ml-auto inline-flex items-center gap-2 rounded-md border border-amber-200 text-amber-800 bg-amber-50/50 px-4 py-2 text-sm font-semibold hover:bg-amber-50 disabled:opacity-50 transition-colors"
+                      className="ml-auto inline-flex items-center gap-2 rounded-md border border-gold-border text-gold bg-amber-50/50 px-4 py-2 text-sm font-semibold hover:bg-gold-surface disabled:opacity-50 transition-colors"
                     >
                       <Pencil className="w-4 h-4" />
                       {t('editorial.moniteur.review.edit')}

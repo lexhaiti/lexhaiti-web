@@ -174,7 +174,7 @@ export function DeviseEditorDialog({
           </div>
 
           {error && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900 inline-flex items-start gap-2">
+            <div className="rounded-md border border-national-border bg-national-surface px-3 py-2 text-sm text-national-text inline-flex items-start gap-2">
               <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
               <span>{error}</span>
             </div>

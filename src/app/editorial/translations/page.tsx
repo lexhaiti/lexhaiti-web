@@ -60,7 +60,7 @@ export default function TranslationWorklistPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-foreground-secondary">
             {isFr
               ? 'Cette page est réservée aux éditeurs connectés.'
@@ -151,7 +151,7 @@ export default function TranslationWorklistPage() {
                       {it.category}
                     </span>
                     {it.editorial_status !== 'published' && (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-gold-surface dark:bg-amber-500/10 text-gold border border-gold-border dark:border-amber-500/30">
                         {isFr ? 'Brouillon' : 'Bouyon'}
                       </span>
                     )}
@@ -171,7 +171,7 @@ export default function TranslationWorklistPage() {
                           it.pct === 100
                             ? 'text-emerald-700 dark:text-emerald-400'
                             : it.pct === 0
-                              ? 'text-amber-700 dark:text-amber-400'
+                              ? 'text-gold'
                               : 'text-foreground',
                         )}
                       >
@@ -193,7 +193,7 @@ export default function TranslationWorklistPage() {
                         it.pct === 100
                           ? 'bg-emerald-500'
                           : it.pct === 0
-                            ? 'bg-amber-400'
+                            ? 'bg-gold'
                             : 'bg-primary',
                       )}
                       style={{ width: `${it.pct}%` }}

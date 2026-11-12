@@ -109,7 +109,7 @@ const FONDS = [
 // resolved from i18n at render time via `t('searchAdvanced.categoryPills.*')`
 // — only the colour classes live here.
 const CATEGORY_PILL_CLS: Record<string, string> = {
-  constitution: 'bg-amber-100 text-amber-800',
+  constitution: 'bg-gold-surface text-gold',
   code: 'bg-blue-100 text-blue-800',
   loi: 'bg-indigo-100 text-indigo-800',
   decret: 'bg-emerald-100 text-emerald-800',
@@ -125,12 +125,12 @@ const CATEGORY_PILL_CLS: Record<string, string> = {
 // ``_helpers/textStatus.ts``.
 const STATUS_PILL_CLS: Record<string, string> = {
   in_force: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  abrogated: 'bg-red-50 text-red-700 border-red-200',
-  partially_abrogated: 'bg-amber-50 text-amber-800 border-amber-200',
+  abrogated: 'bg-national-surface text-national-text border-national-border',
+  partially_abrogated: 'bg-gold-surface text-gold border-gold-border',
   historique: 'bg-muted text-foreground-secondary border-border',
-  signed: 'bg-amber-50 text-amber-800 border-amber-200',
+  signed: 'bg-gold-surface text-gold border-gold-border',
   ratified: 'bg-sky-50 text-sky-700 border-sky-200',
-  denounced: 'bg-red-50 text-red-700 border-red-200',
+  denounced: 'bg-national-surface text-national-text border-national-border',
 }
 
 // =============================================================================
@@ -565,7 +565,7 @@ export default function AdvancedSearchPage() {
               <p className="text-sm text-muted-foreground italic">{t('searchAdvanced.loading')}</p>
             )}
             {!loading && errored && (
-              <p className="text-sm text-red-500 italic">{t('searchAdvanced.error')}</p>
+              <p className="text-sm text-national-text italic">{t('searchAdvanced.error')}</p>
             )}
             {!loading && !errored && results.length === 0 && (
               <p className="text-sm text-muted-foreground italic">{t('searchAdvanced.noResults')}</p>
@@ -880,7 +880,7 @@ function CriteriaRowEditor({
               onClick={onDelete}
               aria-label={t('searchAdvanced.deleteCriterion')}
               title={t('searchAdvanced.deleteCriterion')}
-              className="w-11 h-11 inline-flex items-center justify-center rounded-md border border-transparent text-muted-foreground hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 hover:border-red-100 dark:hover:border-red-900/40 transition-colors"
+              className="w-11 h-11 inline-flex items-center justify-center rounded-md border border-transparent text-muted-foreground hover:text-national-text hover:bg-national-surface dark:hover:bg-red-950/40 hover:border-national-border dark:hover:border-red-900/40 transition-colors"
             >
               <Trash2 className="w-4 h-4" />
             </button>

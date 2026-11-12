@@ -819,7 +819,7 @@ const ArticleCard = memo(function ArticleCard({
           {(isAbrogated || title) && (
             <div className="mt-1.5 flex items-center gap-2 flex-wrap">
               {isAbrogated && (
-                <span className="inline-flex items-center rounded-full bg-red-50 dark:bg-red-950/40 px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900">
+                <span className="inline-flex items-center rounded-full bg-national-surface dark:bg-red-950/40 px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider text-national-text border border-national-border">
                   {isFr ? 'Abrogé' : 'Abwoje'}
                 </span>
               )}

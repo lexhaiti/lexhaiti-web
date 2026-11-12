@@ -284,7 +284,7 @@ export function AllLawsUI({
               {editorialSlot}
               <Link
                 href="/editorial/import?type=legal_text"
-                className="inline-flex items-center gap-1.5 rounded-md bg-amber-400 text-foreground px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md bg-gold text-foreground px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {t?.('allLaws.importButton') ??

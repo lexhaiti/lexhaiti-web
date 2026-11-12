@@ -1129,7 +1129,7 @@ function RepeatingList<T extends RowKey>({
           <button
             type="button"
             onClick={() => onRemove(idx)}
-            className="absolute top-2 right-2 p-1 text-muted-foreground hover:text-red-600 rounded-md hover:bg-red-50"
+            className="absolute top-2 right-2 p-1 text-muted-foreground hover:text-national-text rounded-md hover:bg-national-surface"
             aria-label={t('decisionEditor.sheet.removeRow')}
             title={t('decisionEditor.sheet.removeRow')}
           >
@@ -1261,7 +1261,7 @@ function PartyRow({
                   lawyers: party.lawyers.filter((_, i) => i !== lidx),
                 })
               }
-              className="col-span-1 flex items-center justify-center text-muted-foreground hover:text-red-600"
+              className="col-span-1 flex items-center justify-center text-muted-foreground hover:text-national-text"
               aria-label={t('decisionEditor.sheet.removeRow')}
             >
               <X className="w-4 h-4" />
@@ -1320,7 +1320,7 @@ function ChipInput({
           <button
             type="button"
             onClick={() => onChange(value.filter((_, i) => i !== idx))}
-            className="text-muted-foreground hover:text-red-600"
+            className="text-muted-foreground hover:text-national-text"
             aria-label="Remove tag"
           >
             <X className="w-3 h-3" />

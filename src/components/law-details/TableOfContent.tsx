@@ -891,13 +891,13 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
               className="flex-shrink-0 -ml-1 p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
             >
               {isExpanded ? (
-                <ChevronDown className="w-4 h-4 text-red-600" />
+                <ChevronDown className="w-4 h-4 text-national-text" />
               ) : (
                 <ChevronRight
                   className={`w-4 h-4 transition-colors ${
                     isOnActivePath
-                      ? 'text-red-600'
-                      : 'text-gray-400 group-hover:text-red-600'
+                      ? 'text-national-text'
+                      : 'text-gray-400 group-hover:text-national-text'
                   }`}
                 />
               )}
@@ -974,8 +974,8 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                     isTopLevel ? 'text-xs' : 'text-[0.6875rem]'
                   } ${
                     isOnActivePath
-                      ? 'text-red-600 dark:text-red-400'
-                      : 'text-gray-900 dark:text-slate-200 group-hover:text-red-600 dark:group-hover:text-red-400'
+                      ? 'text-national-text'
+                      : 'text-gray-900 dark:text-slate-200 group-hover:text-national-text'
                   }`}
                 >
                   {heading.number ? (
@@ -1093,7 +1093,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         cancelEditHeading()
                       }
                     }}
-                    className="flex-1 min-w-0 rounded-md border border-amber-300 bg-amber-50/50 px-2 py-1 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                    className="flex-1 min-w-0 rounded-md border border-gold-border bg-amber-50/50 px-2 py-1 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                     placeholder={
                       currentLang === 'fr'
                         ? 'Titre de la section…'
@@ -1117,7 +1117,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                     type="button"
                     onClick={cancelEditHeading}
                     disabled={headingSaving}
-                    className="text-muted-foreground hover:text-red-600 disabled:opacity-50"
+                    className="text-muted-foreground hover:text-national-text disabled:opacity-50"
                     aria-label={currentLang === 'fr' ? 'Annuler' : 'Anile'}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1129,8 +1129,8 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                     <span
                       className={`text-sm font-semibold transition-colors line-clamp-2 min-w-0 ${
                         isOnActivePath
-                          ? 'text-red-600 dark:text-red-400'
-                          : 'text-gray-700 dark:text-slate-300 group-hover:text-red-600 dark:group-hover:text-red-400'
+                          ? 'text-national-text'
+                          : 'text-gray-700 dark:text-slate-300 group-hover:text-national-text'
                       }`}
                     >
                       {headingLabel}
@@ -1139,7 +1139,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                           and readers know it isn't translated yet. */}
                       {currentLang === 'ht' && !heading.title_ht && heading.title_fr && (
                         <span
-                          className="ml-1.5 inline-flex align-middle text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-sm px-1 py-0 cursor-help"
+                          className="ml-1.5 inline-flex align-middle text-[0.6875rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-sm px-1 py-0 cursor-help"
                           title="Poko tradwi an kreyòl"
                         >
                           FR
@@ -1201,7 +1201,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         setPendingDelete(heading)
                       }}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-red-600 flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-national-text flex-shrink-0"
                       aria-label={
                         currentLang === 'fr'
                           ? 'Supprimer cette section'
@@ -1285,10 +1285,10 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
           </div>
 
           {headingError && editingHeadingId === heading.id && (
-            <p className="text-[0.6875rem] text-red-600 ml-6">{headingError}</p>
+            <p className="text-[0.6875rem] text-national-text ml-6">{headingError}</p>
           )}
           {numberError && editingNumberHeadingId === heading.id && (
-            <p className="text-[0.6875rem] text-red-600 ml-6">{numberError}</p>
+            <p className="text-[0.6875rem] text-national-text ml-6">{numberError}</p>
           )}
 
           {headingContent && isExpanded && (
@@ -1395,12 +1395,12 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             <button
               onClick={onPreambleClick}
               aria-expanded={!!preambleExpanded}
-              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-foreground-secondary hover:text-red-600 dark:hover:text-red-400 transition-colors mb-1"
+              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-foreground-secondary hover:text-national-text transition-colors mb-1"
             >
               {preambleExpanded ? (
-                <ChevronDown className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <ChevronDown className="w-4 h-4 text-national-text flex-shrink-0" />
               ) : (
-                <ChevronRight className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-national-text flex-shrink-0" />
               )}
               {/* Kreyòl: "Premye koze" is the canonical translation
                   used in N° 36-A — keep them aligned. The previous
@@ -1413,12 +1413,12 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             <button
               onClick={onIntroClick}
               aria-expanded={!!introExpanded}
-              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-foreground-secondary hover:text-red-600 dark:hover:text-red-400 transition-colors mb-1"
+              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-foreground-secondary hover:text-national-text transition-colors mb-1"
             >
               {introExpanded ? (
-                <ChevronDown className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <ChevronDown className="w-4 h-4 text-national-text flex-shrink-0" />
               ) : (
-                <ChevronRight className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-national-text flex-shrink-0" />
               )}
               <span>
                 {currentLang === 'fr'

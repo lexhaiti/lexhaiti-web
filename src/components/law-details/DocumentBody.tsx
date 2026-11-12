@@ -97,7 +97,7 @@ export function DocumentBody({
               : 'Tèks konplè dokiman an…'
           }
         />
-        {error && <p className="text-xs text-red-600">{error}</p>}
+        {error && <p className="text-xs text-national-text">{error}</p>}
         <div className="flex items-center justify-end gap-2">
           <button
             type="button"
@@ -134,7 +134,7 @@ export function DocumentBody({
       <button
         type="button"
         onClick={startEdit}
-        className="inline-flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50/40 px-4 py-2 text-sm italic text-amber-800 hover:bg-amber-50 hover:border-amber-400 transition-colors"
+        className="inline-flex items-center gap-2 rounded-md border border-dashed border-gold-border bg-amber-50/40 px-4 py-2 text-sm italic text-gold hover:bg-gold-surface hover:border-gold transition-colors"
       >
         <PenLine className="w-4 h-4" />
         {lang === 'fr'
@@ -148,7 +148,7 @@ export function DocumentBody({
     <div className="group/doc relative">
       {/* FR fallback pill — only on HT page when ht is empty */}
       {fallbackToFr && (
-        <p className="mb-3 text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-sm px-2 py-0.5 inline-flex">
+        <p className="mb-3 text-[0.6875rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-sm px-2 py-0.5 inline-flex">
           {lang === 'ht' ? 'Vèsyon franse' : 'Version française'}
         </p>
       )}

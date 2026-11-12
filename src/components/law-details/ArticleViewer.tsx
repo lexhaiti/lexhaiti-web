@@ -146,11 +146,11 @@ const STATUS_PILL: Record<
   },
   abrogated: {
     label: { fr: 'Abrogé', ht: 'Abwoje' },
-    cls: 'bg-red-50 text-red-700 border-red-200',
+    cls: 'bg-national-surface text-national-text border-national-border',
   },
   suspended: {
     label: { fr: 'Suspendu', ht: 'Sispann' },
-    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+    cls: 'bg-gold-surface text-gold border-gold-border',
   },
   transferred: {
     label: { fr: 'Transféré', ht: 'Transfere' },
@@ -1088,7 +1088,7 @@ export default function ArticleViewer({
                 }
                 placeholder="Titre (FR) — facultatif"
                 aria-label="Titre français"
-                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-amber-300 focus:border-amber-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
+                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-gold-border focus:border-gold focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
               />
               <input
                 type="text"
@@ -1124,7 +1124,7 @@ export default function ArticleViewer({
                   ? `Titre (${currentLang.toUpperCase()}) — facultatif`
                   : `Tit (${currentLang.toUpperCase()}) — opsyonèl`
               }
-              className="w-full text-2xl lg:text-3xl font-bold text-gray-900 dark:text-slate-100 mb-3 leading-tight tracking-tight border-0 border-b-2 border-amber-300 focus:border-amber-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
+              className="w-full text-2xl lg:text-3xl font-bold text-gray-900 dark:text-slate-100 mb-3 leading-tight tracking-tight border-0 border-b-2 border-gold-border focus:border-gold focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
             />
           )
         ) : (
@@ -1161,7 +1161,7 @@ export default function ArticleViewer({
                 {isBilingualEdit ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-amber-700 mb-1.5">
+                      <p className="text-[0.6875rem] font-bold uppercase tracking-widest text-gold mb-1.5">
                         Français (FR)
                       </p>
                       <RichArticleEditor
@@ -1278,7 +1278,7 @@ export default function ArticleViewer({
                 article has no Kreyòl body yet, so we showed French
                 instead. Keeps the substitution honest. */}
             {contentFallback && (
-              <p className="mt-3 text-xs italic text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-1.5 inline-flex items-center gap-1.5">
+              <p className="mt-3 text-xs italic text-gold bg-gold-surface border border-gold-border rounded-md px-3 py-1.5 inline-flex items-center gap-1.5">
                 <Languages className="w-3.5 h-3.5" />
                 {currentLang === 'fr'
                   ? "Affiché en français — version créole pas encore disponible."
@@ -1384,7 +1384,7 @@ export default function ArticleViewer({
               <button
                 type="button"
                 onClick={() => setAddVersionOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-gold-surface text-gold border border-gold-border hover:bg-gold-surface hover:border-gold-border transition-colors"
                 title={
                   currentLang === 'fr'
                     ? 'Créer une nouvelle version anchored à une loi modifiante'
@@ -1410,7 +1410,7 @@ export default function ArticleViewer({
                   setAddArticleMode('amendment')
                   setAddArticleOpen(true)
                 }}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-gold-surface text-gold border border-gold-border hover:bg-gold-surface hover:border-gold-border transition-colors"
                 title={
                   currentLang === 'fr'
                     ? 'Insérer un nouvel article via amendement (ex. Article 9-1, 9 bis…)'

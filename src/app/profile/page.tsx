@@ -32,7 +32,7 @@ function FieldCard({ icon: Icon, label, children }: FieldCardProps) {
   return (
     <div className="rounded-lg border border-border bg-slate-50/40 p-5 hover:border-slate-300 hover:bg-slate-50/80 transition-colors">
       <div className="inline-flex items-center gap-2 rounded-full bg-white border border-border px-3 py-1.5 mb-3">
-        <Icon className="w-3.5 h-3.5 text-red-600" />
+        <Icon className="w-3.5 h-3.5 text-national-text" />
         <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-slate-600">
           {label}
         </span>
@@ -83,7 +83,7 @@ export default function ProfilePage() {
 
         <div className="relative z-10 container py-12 lg:py-16 pt-28 lg:pt-32">
           <div className="flex items-end gap-5 flex-wrap">
-            <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white text-3xl font-bold shadow-xl shadow-red-900/40 ring-4 ring-white/10">
+            <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-national to-red-700 text-white text-3xl font-bold shadow-xl shadow-red-900/40 ring-4 ring-white/10">
               {initial}
             </div>
             <div className="flex-1 min-w-0">
@@ -115,7 +115,7 @@ export default function ProfilePage() {
 
         <section className="rounded-lg border border-border bg-white p-6 sm:p-8">
           <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground-secondary mb-6">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-red-100 text-red-700">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-national-surface text-national-text">
               <IdCard className="w-3.5 h-3.5" />
             </span>
             {t('profile.accountSection')}
@@ -151,7 +151,7 @@ export default function ProfilePage() {
               onClick={() => signOut({ callbackUrl: '/' })}
               variant="outline"
               size="sm"
-              className="h-9 rounded-full border-border text-foreground-secondary hover:bg-red-50 hover:text-red-700 hover:border-red-200"
+              className="h-9 rounded-full border-border text-foreground-secondary hover:bg-national-surface hover:text-national-text hover:border-national-border"
             >
               <LogOut className="mr-1.5 h-3.5 w-3.5" />
               {t('profile.signOut')}

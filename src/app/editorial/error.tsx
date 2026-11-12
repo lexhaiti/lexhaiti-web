@@ -12,9 +12,9 @@ export default function EditorialError({
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4 pt-20">
       <div className="text-center max-w-md">
-        <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center">
+        <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-gold-surface flex items-center justify-center">
           <svg
-            className="w-6 h-6 text-amber-600"
+            className="w-6 h-6 text-gold"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={1.5}

@@ -106,7 +106,7 @@ export function Dropzone({
             <button
               type="button"
               onClick={() => onSelect(null)}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 transition-colors"
+              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:text-national-text hover:bg-national-surface transition-colors"
             >
               <X className="w-3.5 h-3.5" />
               {removeLabel}
@@ -131,7 +131,7 @@ export function Dropzone({
             dragOver
               ? 'border-primary bg-primary/5'
               : error
-                ? 'border-red-300 bg-red-50/40'
+                ? 'border-national-border bg-red-50/40'
                 : 'border-border bg-slate-50/40 hover:border-slate-400 hover:bg-slate-50',
           )}
         >
@@ -160,7 +160,7 @@ export function Dropzone({
         </label>
       )}
       {error && (
-        <p className="mt-1 text-[0.6875rem] text-red-600">{error}</p>
+        <p className="mt-1 text-[0.6875rem] text-national-text">{error}</p>
       )}
     </div>
   )

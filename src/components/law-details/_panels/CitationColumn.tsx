@@ -22,11 +22,11 @@ const RELATION_META: Record<
   },
   modifie: {
     label: { fr: 'modifie', ht: 'modifye' },
-    cls: 'bg-amber-100 text-amber-800',
+    cls: 'bg-gold-surface text-gold',
   },
   abroge: {
     label: { fr: 'abroge', ht: 'abwoje' },
-    cls: 'bg-red-100 text-red-700',
+    cls: 'bg-national-surface text-national-text',
   },
   applique: {
     label: { fr: 's’applique à', ht: 'aplike a' },
@@ -46,7 +46,7 @@ const RELATION_META: Record<
   },
   annulation: {
     label: { fr: 'annulation', ht: 'anilasyon' },
-    cls: 'bg-red-100 text-red-700',
+    cls: 'bg-national-surface text-national-text',
   },
 }
 

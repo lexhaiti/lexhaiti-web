@@ -484,7 +484,7 @@ export function AddArticleDialog({
                     setPicked(null)
                     setPickerQuery('')
                   }}
-                  className="text-muted-foreground hover:text-red-600 flex-shrink-0"
+                  className="text-muted-foreground hover:text-national-text flex-shrink-0"
                   aria-label={lang === 'fr' ? 'Changer' : 'Chanje'}
                 >
                   <X className="w-4 h-4" />
@@ -637,7 +637,7 @@ export function AddArticleDialog({
             />
           </div>
 
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          {error && <p className="text-xs text-national-text">{error}</p>}
         </div>
 
         <DialogFooter className="mt-4">

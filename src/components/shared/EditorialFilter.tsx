@@ -54,7 +54,7 @@ export function EditorialFilter({
     <div
       className={cn(
         'inline-flex items-center rounded-full',
-        'border border-amber-200 bg-amber-50/70 backdrop-blur-sm',
+        'border border-gold-border bg-amber-50/70 backdrop-blur-sm',
         'p-0.5 shadow-sm h-9',
       )}
       role="group"
@@ -93,7 +93,7 @@ export function EditorialFilter({
                   'ml-0.5 rounded-full px-1.5 py-0.5 text-[0.6875rem] tabular-nums leading-none',
                   active
                     ? 'bg-white/20 text-white'
-                    : 'bg-amber-100 text-amber-900',
+                    : 'bg-gold-surface text-gold',
                 )}
               >
                 {count}

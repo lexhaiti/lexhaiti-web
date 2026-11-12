@@ -31,8 +31,8 @@ export default function SignInError() {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-16 bg-white">
       <div className="w-full max-w-sm">
-        <div className="mx-auto w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center mb-5">
-          <AlertCircle className="w-6 h-6 text-amber-700" />
+        <div className="mx-auto w-12 h-12 rounded-full bg-gold-surface flex items-center justify-center mb-5">
+          <AlertCircle className="w-6 h-6 text-gold" />
         </div>
         <h1 className="text-center text-2xl font-bold text-foreground tracking-tight">
           {t(`signIn.error.${code}.title`)}

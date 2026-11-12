@@ -120,9 +120,9 @@ export function UserMenu({ className }: { className?: string }) {
           aria-label={`${name} (${role})`}
           className={cn(
             'inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full',
-            'bg-gradient-to-br from-red-500 to-red-700 text-sm font-bold text-white',
+            'bg-gradient-to-br from-national to-red-700 text-sm font-bold text-white',
             'shadow-sm hover:shadow-md hover:ring-2 hover:ring-red-200',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-national focus-visible:ring-offset-2',
             'transition',
             className,
           )}
@@ -162,7 +162,7 @@ export function UserMenu({ className }: { className?: string }) {
             setOpen(false)
             void signOut({ callbackUrl: '/' })
           }}
-          className="cursor-pointer text-red-600 focus:text-red-700 focus:bg-red-50"
+          className="cursor-pointer text-national-text focus:text-national-text focus:bg-national-surface"
         >
           <LogOut className="mr-2 h-4 w-4" />
           {t('userMenu.signOut')}
@@ -204,13 +204,13 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
   // Reuse the same Tailwind palette as the desktop UserMenu so the
   // header → drawer transition reads as the same control.
   const linkCls =
-    'flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-foreground-secondary hover:bg-red-50 hover:text-red-600 transition-colors'
+    'flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-foreground-secondary hover:bg-national-surface hover:text-national-text transition-colors'
 
   return (
     <div className="border-b border-gray-100 pb-4 mb-4">
       {/* Identity card — mirrors the avatar dropdown header on desktop. */}
       <div className="flex items-center gap-3 rounded-lg px-4 py-3 bg-muted">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-bold shadow-sm">
+        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-national to-red-700 text-white text-sm font-bold shadow-sm">
           {initial}
         </div>
         <div className="min-w-0 flex-1">
@@ -283,7 +283,7 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
           onItemClick()
           void signOut({ callbackUrl: '/' })
         }}
-        className="mt-3 w-full flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-red-600 hover:bg-red-50 transition-colors"
+        className="mt-3 w-full flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-national-text hover:bg-national-surface transition-colors"
       >
         <LogOut className="h-4 w-4" />
         {t('userMenu.signOut')}

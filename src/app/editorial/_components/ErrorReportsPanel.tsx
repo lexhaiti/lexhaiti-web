@@ -42,11 +42,11 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
   return (
     <section className="space-y-3">
       <header className="flex items-center gap-2">
-        <Flag className="w-4 h-4 text-red-500" />
+        <Flag className="w-4 h-4 text-national-text" />
         <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
           {isFr ? 'Signalements de lecteurs' : 'Siyalman lektè'}
         </h2>
-        <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 text-[0.6875rem] font-bold">
+        <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-national-surface text-national-text text-[0.6875rem] font-bold">
           {reports.length}
         </span>
       </header>

@@ -370,7 +370,7 @@ export function ChronoTimelinePanel({
       )}
 
       {error && (
-        <p className="text-xs text-red-600 py-2">{error}</p>
+        <p className="text-xs text-national-text py-2">{error}</p>
       )}
 
       {loaded && !loading && events.length === 0 && (

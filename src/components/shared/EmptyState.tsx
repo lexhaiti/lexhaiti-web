@@ -61,7 +61,7 @@ export function EmptyState({
           <p
             className={cn(
               'text-xs font-bold uppercase tracking-widest mb-4',
-              isAttention ? 'text-red-500 dark:text-red-400' : 'text-muted-foreground',
+              isAttention ? 'text-national-text' : 'text-muted-foreground',
             )}
           >
             {eyebrow}

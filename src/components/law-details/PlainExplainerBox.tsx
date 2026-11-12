@@ -56,10 +56,10 @@ export function PlainExplainerBox({
     >
       <header className="flex items-center gap-2 mb-3">
         <Sparkles
-          className="w-4 h-4 text-amber-600 flex-shrink-0"
+          className="w-4 h-4 text-gold flex-shrink-0"
           aria-hidden
         />
-        <h4 className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-amber-800 dark:text-amber-300">
+        <h4 className="text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-gold">
           {isFr ? 'En clair' : 'Sa li vle di'}
         </h4>
         <span className="text-[0.6875rem] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">

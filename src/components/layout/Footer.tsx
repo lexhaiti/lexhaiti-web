@@ -96,7 +96,7 @@ export default function Footer() {
                     href={link.href}
                     className="group flex items-center gap-2 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
+                    <span className="h-px w-0 bg-national transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
                       {t(link.labelKey)}
                     </span>
@@ -123,7 +123,7 @@ export default function Footer() {
                     href={link.href}
                     className="group flex items-center gap-2 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
+                    <span className="h-px w-0 bg-national transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
                       {t(link.labelKey)}
                     </span>
@@ -145,7 +145,7 @@ export default function Footer() {
                     href={link.href}
                     className="group flex items-center gap-2 py-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    <span className="h-px w-0 bg-red-500 transition-all group-hover:w-2" />
+                    <span className="h-px w-0 bg-national transition-all group-hover:w-2" />
                     <span className="transition-transform group-hover:translate-x-1">
                       {t(link.labelKey)}
                     </span>

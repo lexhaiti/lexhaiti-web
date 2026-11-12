@@ -93,18 +93,27 @@ export default {
         navy: {
           dark: 'hsl(var(--navy-dark))',
         },
+        // Status and annotation: drafts, unreviewed Kreyol, editorial
+        // notices. Never an action — that is navy's job — and never an
+        // error, which is red. See docs/DESIGN_SYSTEM.md.
         gold: {
+          DEFAULT: 'hsl(var(--gold))',
+          surface: 'hsl(var(--gold-surface))',
+          border: 'hsl(var(--gold-border))',
           light: 'hsl(var(--gold-light))',
         },
-        // Brand: Haitian flag red. Reserved for national-identity moments
-        // (search-active icon, page-header subtitle quote-bar, header orb).
-        // Never use as a default accent — that's amber-400's job. See
-        // docs/DESIGN_SYSTEM.md §2.
+        // Brand: Haitian flag red, and the only red on the site.
+        // `national` is the flag itself and stays a fixed hex in both
+        // themes — marks, fills, the wordmark. `national-text` is the
+        // theme-aware value for type, because #D21034 measures 3.46:1
+        // on the dark card and cannot carry a sentence there.
+        // See docs/DESIGN_SYSTEM.md.
         national: {
           DEFAULT: '#D21034',
-          // Drapo red is 3.6:1 on Ground — unusable as text there. This
-          // tint of the same hue measures ~6:1 and is for type on the
-          // dark surfaces only, never for the marks or fills.
+          text: 'hsl(var(--national-text))',
+          surface: 'hsl(var(--national-surface))',
+          border: 'hsl(var(--national-border))',
+          // Kept for the nine call sites that predate `national-text`.
           ondark: '#EE5F79',
         },
         // Ayiti Dijital surface used for status and annotation. Replaces the

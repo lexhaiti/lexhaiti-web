@@ -195,7 +195,7 @@ export default function EditorialAmendPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-foreground-secondary">
             {isFr
               ? 'Cette page est réservée aux éditeurs connectés.'
@@ -300,7 +300,7 @@ export default function EditorialAmendPage() {
                 'inline-flex items-center gap-2 rounded-full px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-widest',
                 parsed.ok
                   ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
-                  : 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300',
+                  : 'bg-gold-surface dark:bg-amber-500/20 text-gold',
               )}
             >
               {parsed.ok ? (
@@ -493,7 +493,7 @@ function LawPicker({
               setQuery('')
               setResults([])
             }}
-            className="text-muted-foreground hover:text-red-600 dark:hover:text-red-400 flex-shrink-0"
+            className="text-muted-foreground hover:text-national-text flex-shrink-0"
             aria-label={isFr ? 'Changer' : 'Chanje'}
           >
             <X className="w-4 h-4" />
@@ -582,7 +582,7 @@ function ResultPanel({
             ? `${appliedFresh.length} amendement(s) appliqué(s)`
             : `${appliedFresh.length} amandman aplike`}
           {appliedDup.length > 0 && (
-            <span className="ml-2 text-xs font-semibold text-amber-700 dark:text-amber-400">
+            <span className="ml-2 text-xs font-semibold text-gold">
               {isFr
                 ? `+ ${appliedDup.length} déjà appliqué(s)`
                 : `+ ${appliedDup.length} deja aplike`}
@@ -600,7 +600,7 @@ function ResultPanel({
               className={cn(
                 'inline-flex items-center justify-center text-[0.6875rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full',
                 row.already_applied
-                  ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300'
+                  ? 'bg-gold-surface dark:bg-amber-500/20 text-gold'
                   : 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300',
               )}
             >

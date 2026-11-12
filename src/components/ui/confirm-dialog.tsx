@@ -70,8 +70,8 @@ export function ConfirmDialog({
             <div className="flex items-start gap-3">
               {destructive && (
                 <div className="flex-shrink-0 mt-0.5">
-                  <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center">
-                    <AlertTriangle className="w-4 h-4 text-red-600" />
+                  <div className="w-9 h-9 rounded-full bg-national-surface flex items-center justify-center">
+                    <AlertTriangle className="w-4 h-4 text-national-text" />
                   </div>
                 </div>
               )}
@@ -116,7 +116,7 @@ export function ConfirmDialog({
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold text-white transition-colors',
                   destructive
-                    ? 'bg-red-600 hover:bg-red-700'
+                    ? 'bg-national hover:bg-national'
                     : 'bg-primary hover:bg-primary/90',
                   'disabled:opacity-50 disabled:cursor-not-allowed',
                 )}

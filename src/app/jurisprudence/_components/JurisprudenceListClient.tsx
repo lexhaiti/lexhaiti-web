@@ -44,10 +44,10 @@ const EDITOR_STATUS_FILTERS: Array<{
 ]
 
 const EDITOR_STATUS_TONE: Record<EditorialStatus, string> = {
-  draft: 'bg-amber-100 text-amber-900 border-amber-200',
+  draft: 'bg-gold-surface text-gold border-gold-border',
   pending_review: 'bg-sky-100 text-sky-900 border-sky-200',
   published: 'bg-emerald-100 text-emerald-900 border-emerald-200',
-  rejected: 'bg-red-100 text-red-900 border-red-200',
+  rejected: 'bg-national-surface text-national-text border-national-border',
 }
 
 /**
@@ -267,7 +267,7 @@ export default function JurisprudenceListClient() {
             surface them on the same public surface they edit on. */}
         {isEditor && (
           <div className="mb-4 flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-widest text-amber-700">
+            <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-widest text-gold">
               <ShieldCheck className="h-3.5 w-3.5" />
               {isFr ? 'Vue éditeur' : 'Vi editè'}
             </span>

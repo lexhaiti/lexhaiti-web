@@ -73,7 +73,7 @@ export default function EditorialJsonEditClient({ slug }: Props) {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-foreground-secondary">
             {t('decisionEditor.list.requiresEditor')}
           </p>
@@ -120,7 +120,7 @@ export default function EditorialJsonEditClient({ slug }: Props) {
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-6 lg:py-8 space-y-4">
         <BackToListLink />
         {error && (
-          <div className="rounded-lg border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-300">
+          <div className="rounded-lg border border-national-border dark:border-red-500/30 bg-national-surface dark:bg-red-500/10 p-4 text-sm text-national-text">
             {error}
           </div>
         )}

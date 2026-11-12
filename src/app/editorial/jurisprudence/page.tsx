@@ -47,10 +47,10 @@ import { formatLongDate } from '@/lib/format/date'
 const PAGE_SIZE = 25
 
 const STATUS_TONE: Record<EditorialStatus, string> = {
-  draft: 'bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
+  draft: 'bg-gold-surface dark:bg-amber-500/20 text-gold border-gold-border dark:border-amber-500/30',
   pending_review: 'bg-blue-100 dark:bg-blue-500/20 text-blue-900 dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
   published: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
-  rejected: 'bg-red-100 dark:bg-red-500/20 text-red-900 dark:text-red-300 border-red-200 dark:border-red-500/30',
+  rejected: 'bg-national-surface dark:bg-red-500/20 text-national-text border-national-border dark:border-red-500/30',
 }
 
 const STATUS_FILTERS: Array<{ value: 'all' | EditorialStatus; labelKey: string }> = [
@@ -187,7 +187,7 @@ export default function EditorialJurisprudencePage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-foreground-secondary">
             {t('decisionEditor.list.requiresEditor')}
           </p>
@@ -221,7 +221,7 @@ export default function EditorialJurisprudencePage() {
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div className="min-w-0">
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white flex items-center gap-3">
-                <Gavel className="w-7 h-7 lg:w-8 lg:h-8 text-amber-300" />
+                <Gavel className="w-7 h-7 lg:w-8 lg:h-8 text-gold" />
                 {t('decisionEditor.list.title')}
               </h1>
               <p className="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed">
@@ -230,7 +230,7 @@ export default function EditorialJurisprudencePage() {
             </div>
             <Link
               href="/editorial/jurisprudence/new"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white text-primary px-4 py-2 text-sm font-bold hover:bg-amber-50 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white text-primary px-4 py-2 text-sm font-bold hover:bg-gold-surface transition-colors"
             >
               <Plus className="w-4 h-4" />
               {t('decisionEditor.list.newDecision')}
@@ -311,7 +311,7 @@ export default function EditorialJurisprudencePage() {
 
         {/* Error / loading / empty */}
         {error && (
-          <div className="rounded-lg border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-300">
+          <div className="rounded-lg border border-national-border dark:border-red-500/30 bg-national-surface dark:bg-red-500/10 p-4 text-sm text-national-text">
             {error}
           </div>
         )}
@@ -406,7 +406,7 @@ export default function EditorialJurisprudencePage() {
                       <button
                         type="button"
                         onClick={() => setDeleteTarget(d)}
-                        className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
+                        className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold text-national-text hover:bg-national-surface dark:hover:bg-red-500/10"
                         title={t('decisionEditor.list.delete')}
                       >
                         <Trash2 className="w-3.5 h-3.5" />

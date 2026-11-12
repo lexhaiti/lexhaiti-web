@@ -132,9 +132,9 @@ const CATEGORY_META: Record<
   constitution: {
     label: 'Constitution',
     plural: 'Constitutions',
-    badge: 'bg-amber-50 text-amber-800 border-amber-200',
-    bar: 'bg-amber-500',
-    icon: 'text-amber-600',
+    badge: 'bg-gold-surface text-gold border-gold-border',
+    bar: 'bg-gold',
+    icon: 'text-gold',
   },
   code: {
     label: 'Code',
@@ -220,9 +220,9 @@ const CATEGORY_META: Record<
     // "Errata" is invariable in French (already plural of erratum).
     label: 'Errata',
     plural: 'Errata',
-    badge: 'bg-red-50 text-red-700 border-red-200',
-    bar: 'bg-red-500',
-    icon: 'text-red-600',
+    badge: 'bg-national-surface text-national-text border-national-border',
+    bar: 'bg-national',
+    icon: 'text-national-text',
   },
   note: {
     // Editorial note attached to a sommaire row. Sky palette keeps it
@@ -594,7 +594,7 @@ function CompanionRow({
           onClick={() => setConfirmDelete(true)}
           aria-label="Supprimer cette entrée"
           title="Supprimer cette entrée"
-          className="opacity-0 group-hover/companion:opacity-100 focus:opacity-100 transition-opacity mt-2 mr-1 p-1.5 rounded-md text-muted-foreground hover:text-red-600 hover:bg-red-50"
+          className="opacity-0 group-hover/companion:opacity-100 focus:opacity-100 transition-opacity mt-2 mr-1 p-1.5 rounded-md text-muted-foreground hover:text-national-text hover:bg-national-surface"
         >
           <Trash2 className="w-3.5 h-3.5" />
         </button>
@@ -855,7 +855,7 @@ export default function MoniteurDetailClient({
           <div className="flex flex-col gap-6">
             {/* "LE MONITEUR" wordmark */}
             <div className="animate-in fade-in duration-500 flex items-center gap-3">
-              <Newspaper className="w-4 h-4 text-red-400" />
+              <Newspaper className="w-4 h-4 text-national-text" />
               <span className="text-[0.6875rem] font-bold uppercase tracking-[0.3em] text-white/60">
                 Le Moniteur · Journal Officiel
               </span>
@@ -1070,7 +1070,7 @@ export default function MoniteurDetailClient({
                   setView(view === 'editor' ? 'public' : 'editor')
                 }
                 aria-pressed={view === 'editor'}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-amber-400 text-foreground text-sm font-bold border border-amber-300 hover:bg-amber-300 transition"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-gold text-foreground text-sm font-bold border border-gold-border hover:bg-amber-300 transition"
               >
                 <Pencil className="w-4 h-4" />
                 {view === 'editor' ? 'Vue publique' : 'Vue éditeur'}

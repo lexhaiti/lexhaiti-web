@@ -39,12 +39,12 @@ const CHANGE_KIND_LABEL: Record<
   amend: {
     fr: 'Modifié',
     ht: 'Modifye',
-    cls: 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
+    cls: 'bg-gold-surface dark:bg-amber-500/10 text-gold border-gold-border dark:border-amber-500/30',
   },
   abrogate: {
     fr: 'Abrogé',
     ht: 'Abwoje',
-    cls: 'bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-300 border-red-200 dark:border-red-500/30',
+    cls: 'bg-national-surface dark:bg-red-500/10 text-national-text border-national-border dark:border-red-500/30',
   },
   replace: {
     fr: 'Remplacé',
@@ -141,7 +141,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
       >
         <div className="flex items-baseline justify-between mb-5 gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <FileEdit className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            <FileEdit className="w-4 h-4 text-gold" />
             <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-slate-600 dark:text-slate-300">
               {lang === 'fr'
                 ? 'Modifications apportées'
@@ -179,7 +179,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
       )}
 
       {error && (
-        <p className="text-xs text-red-600">
+        <p className="text-xs text-national-text">
           {lang === 'fr'
             ? `Erreur de chargement : ${error}`
             : `Erè chaje : ${error}`}

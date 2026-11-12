@@ -67,7 +67,7 @@ const STATUS_LABEL: Record<
   parsed: {
     fr: 'Analysé',
     ht: 'Analize',
-    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+    cls: 'bg-gold-surface text-gold border-gold-border',
     Icon: Clock,
   },
   reviewed: {
@@ -85,7 +85,7 @@ const STATUS_LABEL: Record<
   failed: {
     fr: 'Échec',
     ht: 'Echèk',
-    cls: 'bg-red-50 text-red-700 border-red-200',
+    cls: 'bg-national-surface text-national-text border-national-border',
     Icon: AlertTriangle,
   },
 }
@@ -375,7 +375,7 @@ export default function MoniteurListClient() {
                 /moniteur page stays clean. */}
             <Link
               href="/editorial/import?type=moniteur"
-              className="inline-flex items-center gap-1.5 rounded-md bg-amber-400 text-foreground px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-md bg-gold text-foreground px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               {t('moniteurList.importButton', {
@@ -528,7 +528,7 @@ export default function MoniteurListClient() {
                     sommaireLimit={4}
                     className={
                       isEditor && isDraft
-                        ? 'border-amber-500 dark:border-amber-500'
+                        ? 'border-gold'
                         : undefined
                     }
                   />

@@ -65,17 +65,17 @@ const STATUS_META: Record<
   },
   abrogated: {
     label: { fr: 'Abrogé', ht: 'Abwoje' },
-    pill: 'bg-red-100 text-red-700',
-    dotBorder: 'border-red-500',
-    dotCenter: 'bg-red-500',
-    versionText: 'text-red-700',
+    pill: 'bg-national-surface text-national-text',
+    dotBorder: 'border-national',
+    dotCenter: 'bg-national',
+    versionText: 'text-national-text',
   },
   suspended: {
     label: { fr: 'Suspendu', ht: 'Sispann' },
-    pill: 'bg-amber-100 text-amber-800',
-    dotBorder: 'border-amber-500',
-    dotCenter: 'bg-amber-500',
-    versionText: 'text-amber-700',
+    pill: 'bg-gold-surface text-gold',
+    dotBorder: 'border-gold',
+    dotCenter: 'bg-gold',
+    versionText: 'text-gold',
   },
   transferred: {
     label: { fr: 'Transféré', ht: 'Transfere' },
@@ -183,7 +183,7 @@ export function VersionsPanel({
             pillLabel = isFr
               ? `Version en vigueur du ${fromDisplay} au ${toDisplay}`
               : `Vèsyon an vigè ${fromDisplay} – ${toDisplay}`
-            pillCls = 'bg-red-50 text-red-700 border-red-200'
+            pillCls = 'bg-national-surface text-national-text border-national-border'
           } else if (v.status === 'in_force') {
             // Historical but no inferred end (only version, missing
             // newer one's date). Fall back to plain "En vigueur" so
@@ -231,7 +231,7 @@ export function VersionsPanel({
                     onClick={() => setPendingDelete(v)}
                     aria-label={isFr ? 'Supprimer cette version' : 'Efase vèsyon sa a'}
                     title={isFr ? 'Supprimer cette version' : 'Efase vèsyon sa a'}
-                    className="ml-auto opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity text-muted-foreground hover:text-red-600"
+                    className="ml-auto opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity text-muted-foreground hover:text-national-text"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

@@ -100,7 +100,7 @@ export function InlineCompareDisclosure({
               {isFr ? 'Chargement…' : 'Chajman…'}
             </div>
           )}
-          {error && <p className="text-xs text-red-600 py-2">{error}</p>}
+          {error && <p className="text-xs text-national-text py-2">{error}</p>}
           {!loading && !error && loaded && rows.length >= 2 && (
             <ComparePanel versions={rows} currentLang={lang} />
           )}

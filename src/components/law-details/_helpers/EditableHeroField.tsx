@@ -121,7 +121,7 @@ export function EditableHeroField({
       ? 'text-muted-foreground hover:text-slate-700'
       : 'text-white/60 hover:text-white')
   const _errorClassName =
-    errorClassName ?? (isLight ? 'text-red-600' : 'text-red-300')
+    errorClassName ?? (isLight ? 'text-national-text' : 'text-national-text')
   const _inputClassNameDefault = isLight
     ? cn(
         'rounded-md border border-border bg-white',

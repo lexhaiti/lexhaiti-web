@@ -87,7 +87,7 @@ export default async function Page() {
             ]}
           />
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-widest text-amber-300 mb-6 animate-in fade-in duration-500">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-widest text-gold mb-6 animate-in fade-in duration-500">
             <Heart className="w-3.5 h-3.5" />
             {isFr ? 'Soutenir' : 'Sipòte'}
           </div>

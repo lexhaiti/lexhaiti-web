@@ -40,7 +40,7 @@ const PAGE = 50
 const ACTE_LABEL: Record<string, { fr: string; cls: string }> = {
   loi: { fr: 'Loi', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
   decret: { fr: 'Décret', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
-  arrete: { fr: 'Arrêté', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+  arrete: { fr: 'Arrêté', cls: 'bg-gold-surface text-gold border-gold-border' },
   convention: { fr: 'Convention', cls: 'bg-teal-50 text-teal-700 border-teal-200' },
   ordonnance: { fr: 'Ordonnance', cls: 'bg-purple-50 text-purple-700 border-purple-200' },
   circulaire: { fr: 'Circulaire', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
@@ -231,7 +231,7 @@ function EntryEditForm({
               type="button"
               onClick={() => setLinked(null)}
               title={isFr ? 'Délier' : 'Delye'}
-              className="shrink-0 text-emerald-700 hover:text-red-600"
+              className="shrink-0 text-emerald-700 hover:text-national-text"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -286,7 +286,7 @@ function EntryEditForm({
               d.editorial_status === s
                 ? s === 'published'
                   ? 'border-emerald-600 bg-emerald-600 text-white'
-                  : 'border-amber-500 bg-amber-500 text-white'
+                  : 'border-gold bg-gold text-white'
                 : 'border-border bg-white text-slate-600 hover:border-slate-400',
             )}
           >
@@ -302,7 +302,7 @@ function EntryEditForm({
       </div>
 
       {error && (
-        <p className="text-xs text-red-600">
+        <p className="text-xs text-national-text">
           {isFr ? "Échec de l'enregistrement." : 'Echèk anrejistreman.'}
         </p>
       )}
@@ -692,7 +692,7 @@ export default function RepertoireClient() {
                         'rounded-full px-2 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wide',
                         e.editorial_status === 'published'
                           ? 'bg-emerald-100 text-emerald-700'
-                          : 'bg-amber-100 text-amber-700',
+                          : 'bg-gold-surface text-gold',
                       )}
                     >
                       {e.editorial_status === 'published'
@@ -740,7 +740,7 @@ export default function RepertoireClient() {
                   {typeof e.ocr_confidence === 'number' &&
                     e.ocr_confidence < 0.6 && (
                       <span
-                        className="text-amber-600"
+                        className="text-gold"
                         title={
                           isFr
                             ? 'Confiance OCR faible — vérifier sur le scan'

@@ -71,7 +71,7 @@ const STATUS_PILL: Record<
     label_ht: 'Aboli',
   },
   superseded: {
-    cls: 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
+    cls: 'bg-gold-surface dark:bg-amber-500/10 text-gold border-gold-border dark:border-amber-500/30',
     label_fr: 'Remplacé',
     label_ht: 'Ranplase',
   },
@@ -318,7 +318,7 @@ export default function ChronologiePage() {
       <Fragment>
         {PageHeader}
         <div className="container py-12">
-          <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+          <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
             <p className="text-sm text-foreground-secondary">
               {isFr
                 ? 'Cette page est réservée aux éditeurs connectés.'
@@ -336,9 +336,9 @@ export default function ChronologiePage() {
       <div className="container py-8 lg:py-10 space-y-6">
 
       {/* In-force status caveat — central to the editorial brief. */}
-      <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4 flex items-start gap-3">
-        <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-        <div className="text-sm text-amber-900 dark:text-amber-200">
+      <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4 flex items-start gap-3">
+        <AlertTriangle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
+        <div className="text-sm text-gold">
           <p className="font-semibold mb-1">
             {isFr
               ? 'Statut « en vigueur » : vérification éditoriale en cours.'
@@ -827,7 +827,7 @@ function StatTile({
   const tones = {
     slate: 'text-muted-foreground',
     emerald: 'text-emerald-600',
-    amber: 'text-amber-600',
+    amber: 'text-gold',
   } as const
   return (
     <div className="rounded-lg border border-border bg-card p-3">

@@ -46,7 +46,7 @@ export default async function CheckEmail() {
               href="http://localhost:8025"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:text-red-700"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-national-text hover:text-national-text"
             >
               {t('signIn.checkEmail.openMailpit')}
               <ArrowRight className="w-4 h-4" />

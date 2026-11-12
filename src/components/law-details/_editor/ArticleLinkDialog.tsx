@@ -293,7 +293,7 @@ function ArticleLinkDialogInner({
             <TargetCombobox value={target} onChange={setTarget} />
           </div>
 
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          {error && <p className="text-xs text-national-text">{error}</p>}
         </div>
 
         <DialogFooter className="gap-2">

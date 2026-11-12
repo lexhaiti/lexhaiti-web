@@ -29,7 +29,7 @@ export function EditorPreviewBanner({
       className={cn(
         'sticky top-20 z-30 border-b backdrop-blur-md',
         isPublicPreview
-          ? 'bg-amber-50/95 border-amber-200'
+          ? 'bg-amber-50/95 border-gold-border'
           : 'bg-emerald-50/95 border-emerald-200',
       )}
     >
@@ -37,7 +37,7 @@ export function EditorPreviewBanner({
         <span
           className={cn(
             'text-xs font-bold uppercase tracking-widest inline-flex items-center gap-2',
-            isPublicPreview ? 'text-amber-800' : 'text-emerald-800',
+            isPublicPreview ? 'text-gold' : 'text-emerald-800',
           )}
         >
           {isPublicPreview ? (
@@ -73,7 +73,7 @@ export function EditorPreviewBanner({
           className={cn(
             'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors',
             isPublicPreview
-              ? 'bg-amber-900 text-white hover:bg-amber-950'
+              ? 'bg-gold-surface text-white hover:bg-gold-surface'
               : 'bg-emerald-900 text-white hover:bg-emerald-950',
           )}
         >

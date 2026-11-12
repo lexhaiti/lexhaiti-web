@@ -221,7 +221,7 @@ export function LanguageSwitcher({
                   className={cn(
                     'flex-1',
                     active
-                      ? 'font-bold text-red-600 dark:text-red-400'
+                      ? 'font-bold text-national-text'
                       : 'font-medium',
                   )}
                 >

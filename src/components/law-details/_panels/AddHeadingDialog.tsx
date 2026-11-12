@@ -244,7 +244,7 @@ export function AddHeadingDialog({
             />
           </div>
 
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          {error && <p className="text-xs text-national-text">{error}</p>}
         </div>
 
         <DialogFooter className="mt-4">

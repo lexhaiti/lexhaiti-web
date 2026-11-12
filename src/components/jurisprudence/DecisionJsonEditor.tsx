@@ -189,13 +189,13 @@ export function DecisionJsonEditor({ initialJson, existingSlug }: Props) {
             'w-full min-h-[60vh] rounded-lg border border-border bg-white p-4',
             'font-mono text-xs leading-relaxed text-slate-800',
             'focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary',
-            !parsed.ok && 'border-red-300 focus:ring-red-300/20 focus:border-red-400',
+            !parsed.ok && 'border-national-border focus:ring-red-300/20 focus:border-red-400',
           )}
           spellCheck={false}
           placeholder={t('decisionEditor.json.placeholder')}
         />
         {!parsed.ok && (
-          <p className="text-xs text-red-600">{parsed.error}</p>
+          <p className="text-xs text-national-text">{parsed.error}</p>
         )}
       </div>
 

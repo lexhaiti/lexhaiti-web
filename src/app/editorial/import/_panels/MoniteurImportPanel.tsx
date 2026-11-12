@@ -397,7 +397,7 @@ export default function MoniteurImportPanel() {
           done={phase === 'done'}
         >
           {metadata && (
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1.5 text-xs font-semibold text-amber-800">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-gold-surface border border-gold-border px-3 py-1.5 text-xs font-semibold text-gold">
               <Sparkles className="w-3.5 h-3.5" />
               {t('editorial.import.moniteur.autoFilled')}
             </div>
@@ -520,7 +520,7 @@ export default function MoniteurImportPanel() {
           done={phase === 'done'}
         >
           {sommaireAutoFilled && sommaireRows.length > 0 && (
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-3 py-1.5 text-xs font-semibold text-amber-800">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-gold-surface border border-gold-border px-3 py-1.5 text-xs font-semibold text-gold">
               <Sparkles className="w-3.5 h-3.5" />
               {t('editorial.import.moniteur.sommaireAutoFilled')}
             </div>
@@ -716,7 +716,7 @@ function SommaireRowEditor({
           onClick={onRemove}
           disabled={disabled}
           aria-label={t('editorial.import.moniteur.removeEntry')}
-          className="text-muted-foreground hover:text-red-600 disabled:opacity-50 transition-colors"
+          className="text-muted-foreground hover:text-national-text disabled:opacity-50 transition-colors"
         >
           <Trash2 className="w-3.5 h-3.5" />
         </button>
@@ -969,7 +969,7 @@ function FileSlot({
             <button
               type="button"
               onClick={onRemove}
-              className="text-muted-foreground hover:text-red-600 ml-2"
+              className="text-muted-foreground hover:text-national-text ml-2"
             >
               <X className="w-3.5 h-3.5" />
             </button>

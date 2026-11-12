@@ -82,7 +82,7 @@ export function ReportErrorButton({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          'inline-flex items-center gap-1.5 py-1 text-[0.8125rem] font-medium text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors',
+          'inline-flex items-center gap-1.5 py-1 text-[0.8125rem] font-medium text-muted-foreground hover:text-national-text transition-colors',
           className,
         )}
       >
@@ -131,7 +131,7 @@ export function ReportErrorButton({
         }
         className="w-full rounded-md border border-border bg-white dark:bg-slate-950 px-2.5 py-1.5 text-[0.8125rem] focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
       />
-      {error && <p className="text-[0.75rem] text-red-600">{error}</p>}
+      {error && <p className="text-[0.75rem] text-national-text">{error}</p>}
       <div className="flex items-center gap-2">
         <button
           type="button"

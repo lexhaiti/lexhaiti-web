@@ -119,7 +119,7 @@ export default function SignInPage() {
           />
         </label>
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-sm text-national-text">{error}</p>}
 
         <Button
           type="submit"

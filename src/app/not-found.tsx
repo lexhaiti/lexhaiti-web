@@ -88,7 +88,7 @@ export default async function NotFound() {
             {t('notFound.title')}
           </h1>
 
-          <div className="mx-auto h-[3px] w-12 bg-amber-400 mb-6" />
+          <div className="mx-auto h-[3px] w-12 bg-gold mb-6" />
 
           <p className="text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto">
             {t('notFound.body')}

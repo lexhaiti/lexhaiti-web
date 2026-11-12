@@ -46,10 +46,10 @@ type Status = 'draft' | 'pending_review' | 'published' | 'rejected'
 // Copy lives at `editorBar.*` in i18n/{fr,ht}.ts.
 
 const STATUS_TONE: Record<Status, string> = {
-  draft: 'bg-amber-100 text-amber-900 border-amber-200',
+  draft: 'bg-gold-surface text-gold border-gold-border',
   pending_review: 'bg-blue-100 text-blue-900 border-blue-200',
   published: 'bg-emerald-100 text-emerald-900 border-emerald-200',
-  rejected: 'bg-red-100 text-red-900 border-red-200',
+  rejected: 'bg-national-surface text-national-text border-national-border',
 }
 
 interface EditorBarProps {
@@ -283,7 +283,7 @@ export function EditorBar({
               variant="outline"
               disabled={pending}
               onClick={() => setDeleteOpen(true)}
-              className="h-8 px-3 sm:px-4 flex-shrink-0 text-red-600 hover:text-red-700 hover:border-red-300 hover:bg-red-50"
+              className="h-8 px-3 sm:px-4 flex-shrink-0 text-national-text hover:text-national-text hover:border-national-border hover:bg-national-surface"
               title={t('editorBar.deleteDraft', { fallback: 'Supprimer le brouillon' })}
             >
               <Trash2 className="h-3.5 w-3.5 sm:mr-1.5" />
@@ -311,7 +311,7 @@ export function EditorBar({
             variant="ghost"
             disabled={pending}
             onClick={() => signOut({ callbackUrl: '/' })}
-            className="text-muted-foreground hover:text-red-600 h-8 px-2 sm:px-3 flex-shrink-0"
+            className="text-muted-foreground hover:text-national-text h-8 px-2 sm:px-3 flex-shrink-0"
             title={t('editorBar.signOut')}
           >
             <LogOut className="h-3.5 w-3.5 sm:mr-1.5" />

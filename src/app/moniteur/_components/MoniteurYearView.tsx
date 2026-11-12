@@ -270,7 +270,7 @@ export function MoniteurYearView({ lang }: { lang: 'fr' | 'ht' }) {
                           </Link>
                           {(it.ocr_flagged_count ?? 0) > 0 && (
                             <span
-                              className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-amber-700 dark:text-amber-400 flex-shrink-0"
+                              className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-gold flex-shrink-0"
                               title={
                                 isFr
                                   ? `${it.ocr_flagged_count} texte(s) à vérifier (OCR)`

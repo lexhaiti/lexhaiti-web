@@ -51,7 +51,7 @@ const STATUS_PILL: Record<
   },
   parsed: {
     labelKey: 'editorial.moniteur.list.statusParsed',
-    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+    cls: 'bg-gold-surface text-gold border-gold-border',
     icon: Clock,
   },
   reviewed: {
@@ -66,7 +66,7 @@ const STATUS_PILL: Record<
   },
   failed: {
     labelKey: 'editorial.moniteur.list.statusFailed',
-    cls: 'bg-red-50 text-red-700 border-red-200',
+    cls: 'bg-national-surface text-national-text border-national-border',
     icon: AlertTriangle,
   },
 }
@@ -302,7 +302,7 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
                               setError(String(e))
                             }
                           }}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-600 transition-colors"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-national-surface hover:text-national-text transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

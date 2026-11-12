@@ -391,7 +391,7 @@ export function ArticleAccordions({
           <button
             type="button"
             onClick={() => setAddVersionOpen(true)}
-            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-gold-surface text-gold border border-gold-border hover:bg-gold-surface hover:border-gold-border transition-colors"
             title={
               isFr
                 ? 'Créer une nouvelle version ancrée à une loi modifiante'
@@ -411,7 +411,7 @@ export function ArticleAccordions({
               setAddArticleMode('amendment')
               setAddArticleOpen(true)
             }}
-            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-gold-surface text-gold border border-gold-border hover:bg-gold-surface hover:border-gold-border transition-colors"
             title={
               isFr
                 ? 'Insérer un nouvel article via amendement (ex. Article 9-1, 9 bis…)'

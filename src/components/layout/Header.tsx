@@ -184,7 +184,7 @@ export default function Header() {
       >
         {/* Permanent red gradient — visual brand spine that anchors the header
             and merges seamlessly with the megamenu's own top accent when open. */}
-        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-red-500 via-red-600 to-red-500" />
+        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-national via-national to-national" />
 
         {/* Same `container` as every page body (globals.css caps it at
             max-w-7xl). The bar used to be full-bleed with its own
@@ -229,8 +229,8 @@ export default function Header() {
                       ? // The active item had no dark variant, so it stayed
                         // red-600 on slate-900 at 3.74:1 — the one nav state
                         // that never got the dark pass its own hover rule did.
-                        'text-red-600 dark:text-red-400'
-                      : 'text-foreground hover:text-red-600 dark:hover:text-red-400',
+                        'text-national-text'
+                      : 'text-foreground hover:text-national-text',
                   )}
                 >
                   {t(item.labelKey)}
@@ -269,7 +269,7 @@ export default function Header() {
                   onMouseLeave={handleMegaMenuClose}
                 >
                   {/* Red Accent Line at top of menu */}
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-500" />
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-national via-national to-national" />
 
                   <div className="container mx-auto px-4 py-8">
                     <div className="flex gap-12">
@@ -287,7 +287,7 @@ export default function Header() {
                           <Link
                             href="/lois"
                             onClick={handleMegaMenuClose}
-                            className="inline-flex items-center text-sm font-bold text-red-600 hover:text-red-700 hover:underline"
+                            className="inline-flex items-center text-sm font-bold text-national-text hover:text-national-text hover:underline"
                           >
                             {t('menu.footer.viewAllTexts')}{' '}
                             <ArrowRight className="ml-1 h-4 w-4" />
@@ -300,7 +300,7 @@ export default function Header() {
                         {activeItem.columns?.map((column, colIndex) => (
                           <div key={colIndex} className="space-y-4">
                             <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-national" />
                               {t(column.titleKey)}
                             </h3>
                             <ul className="space-y-2">
@@ -311,7 +311,7 @@ export default function Header() {
                                     onClick={handleMegaMenuClose}
                                     className="group block py-1"
                                   >
-                                    <span className="text-sm font-semibold text-foreground-secondary transition-colors group-hover:text-red-600 dark:group-hover:text-red-400">
+                                    <span className="text-sm font-semibold text-foreground-secondary transition-colors group-hover:text-national-text">
                                       {t(subItem.labelKey)}
                                     </span>
                                     {subItem.descriptionKey && (
@@ -386,7 +386,7 @@ export default function Header() {
               aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="xl:hidden h-12 w-12 rounded-md text-foreground-secondary transition-colors hover:bg-transparent hover:text-red-600 dark:hover:bg-transparent dark:hover:text-red-400"
+              className="xl:hidden h-12 w-12 rounded-md text-foreground-secondary transition-colors hover:bg-transparent hover:text-national-text dark:hover:bg-transparent"
               onClick={() => setMobileOpen(true)}
             >
               <MenuMark isOpen={mobileOpen} />
@@ -428,7 +428,7 @@ export default function Header() {
                   size="icon"
                   aria-label={t('nav.menuClose')}
                   onClick={() => setMobileOpen(false)}
-                  className="h-12 w-12 rounded-md transition-colors hover:bg-transparent hover:text-red-600 dark:hover:bg-transparent dark:hover:text-red-400"
+                  className="h-12 w-12 rounded-md transition-colors hover:bg-transparent hover:text-national-text dark:hover:bg-transparent"
                 >
                   {/* Same `size-` spelling and same 32px as the bar's
                       mark: the drawer header carries the same 48px
@@ -462,7 +462,7 @@ export default function Header() {
                   <Link
                     href="/recherche/avancee"
                     onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-4 py-3 text-base font-bold text-foreground-secondary hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                    className="block rounded-lg px-4 py-3 text-base font-bold text-foreground-secondary hover:bg-national-surface dark:hover:bg-red-950/40 hover:text-national-text transition-colors"
                   >
                     {t('nav.advancedSearch')}
                   </Link>
@@ -480,7 +480,7 @@ export default function Header() {
                     variant="wide"
                     align="start"
                     className="block w-full"
-                    triggerClassName="w-full justify-between rounded-lg border-0 bg-transparent px-4 py-3 text-base font-bold text-foreground-secondary shadow-none hover:bg-red-50 hover:text-red-600 dark:bg-transparent dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                    triggerClassName="w-full justify-between rounded-lg border-0 bg-transparent px-4 py-3 text-base font-bold text-foreground-secondary shadow-none hover:bg-national-surface hover:text-national-text dark:bg-transparent dark:hover:bg-red-950/40"
                   />
 
                   {/* Display settings, moved off the bar. Given a label
@@ -491,7 +491,7 @@ export default function Header() {
                       label goes with it. */}
                   <ThemeToggle
                     label={t('theme.openSettings')}
-                    className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-base font-bold text-foreground-secondary hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                    className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-base font-bold text-foreground-secondary hover:bg-national-surface hover:text-national-text dark:hover:bg-red-950/40"
                   />
                 </div>
               </div>
@@ -524,7 +524,7 @@ function MobileMenuItem({
           'text-base font-semibold text-foreground',
           'border border-slate-200/70 dark:border-slate-800 bg-card',
           'shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
-          'hover:border-red-200 dark:hover:border-red-900/50 hover:bg-red-50/50 dark:hover:bg-red-950/30 hover:text-red-700 dark:hover:text-red-400',
+          'hover:border-national-border dark:hover:border-red-900/50 hover:bg-red-50/50 dark:hover:bg-red-950/30 hover:text-national-text',
           'transition duration-200',
           'active:scale-[0.99]',
         )}
@@ -532,7 +532,7 @@ function MobileMenuItem({
         <span className="relative z-10">{t(item.labelKey)}</span>
         {/* Subtle red accent bar on hover — slides in from the left. */}
         <span
-          className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-0.5 rounded-r-full bg-red-500 opacity-0 transition-opacity group-hover:opacity-100"
+          className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-0.5 rounded-r-full bg-national opacity-0 transition-opacity group-hover:opacity-100"
           aria-hidden
         />
       </Link>
@@ -545,7 +545,7 @@ function MobileMenuItem({
         'rounded-md border bg-card overflow-hidden',
         'transition duration-200',
         isOpen
-          ? 'border-red-200 dark:border-red-900/50 shadow-[0_6px_16px_-8px_rgba(220,38,38,0.18)]'
+          ? 'border-national-border dark:border-red-900/50 shadow-[0_6px_16px_-8px_rgba(220,38,38,0.18)]'
           : 'border-slate-200/70 dark:border-slate-800 shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
       )}
     >
@@ -564,7 +564,7 @@ function MobileMenuItem({
           className={cn(
             'text-base font-semibold transition-colors',
             isOpen
-              ? 'text-red-700 dark:text-red-400'
+              ? 'text-national-text'
               : 'text-foreground',
           )}
         >
@@ -575,7 +575,7 @@ function MobileMenuItem({
             'inline-flex items-center justify-center w-7 h-7 rounded-md',
             'transition duration-300',
             isOpen
-              ? 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400'
+              ? 'bg-national-surface dark:bg-red-900/40 text-national-text'
               : 'bg-muted text-muted-foreground',
           )}
         >
@@ -618,7 +618,7 @@ function MobileMenuItem({
                           'text-sm font-medium text-foreground-secondary',
                           'hover:bg-white dark:hover:bg-slate-800 hover:text-red-700 dark:hover:text-red-400',
                           'transition-colors duration-150',
-                          'active:bg-red-50 dark:active:bg-red-950/40',
+                          'active:bg-national-surface dark:active:bg-red-950/40',
                         )}
                       >
                         <span>{t(subItem.labelKey)}</span>

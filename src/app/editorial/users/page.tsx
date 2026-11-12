@@ -58,7 +58,7 @@ const ROLE_META: Record<
   reviewer: {
     fr: 'Réviseur',
     ht: 'Revize',
-    cls: 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
+    cls: 'bg-gold-surface dark:bg-amber-500/10 text-gold border-gold-border dark:border-amber-500/30',
     Icon: Shield,
   },
   editor: {
@@ -229,7 +229,7 @@ export default function AdminUsersPage() {
   if (!isEditor || !isAdmin) {
     return (
       <div className="container py-12">
-        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-2xl">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-2xl">
           <p className="text-sm text-foreground-secondary font-semibold mb-1">
             {isFr ? 'Accès restreint' : 'Aksè limite'}
           </p>
@@ -328,9 +328,9 @@ export default function AdminUsersPage() {
         {inviting && (
           <form
             onSubmit={submitInvite}
-            className="animate-in fade-in slide-in-from-top-2 duration-300 rounded-lg border border-amber-300 dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/10 p-5 space-y-3"
+            className="animate-in fade-in slide-in-from-top-2 duration-300 rounded-lg border border-gold-border dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/10 p-5 space-y-3"
           >
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300">
+            <p className="text-xs font-bold uppercase tracking-widest text-gold">
               {isFr ? 'Nouvel éditeur' : 'Nouvo editè'}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -458,7 +458,7 @@ export default function AdminUsersPage() {
                             </span>
                           )}
                           {!u.email_verified && (
-                            <span className="mt-1 inline-flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                            <span className="mt-1 inline-flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-wider text-gold">
                               <AlertTriangle className="w-3 h-3" />
                               {isFr ? 'Email non vérifié' : 'Imèl pa verifye'}
                             </span>
@@ -492,7 +492,7 @@ export default function AdminUsersPage() {
                         <button
                           type="button"
                           onClick={() => setPendingDelete(u)}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-500/10 px-2 py-1 rounded-md transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-national-text hover:text-national-text hover:bg-national-surface dark:hover:bg-red-500/10 px-2 py-1 rounded-md transition-colors"
                           aria-label={isFr ? 'Supprimer' : 'Efase'}
                         >
                           <Trash2 className="w-3.5 h-3.5" />

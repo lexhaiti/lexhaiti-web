@@ -291,8 +291,8 @@ export default function LegalTextImportPanel() {
   if (!isEditor) {
     return (
       <div className="py-12">
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
-            <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+        <div className="rounded-lg border border-gold-border bg-gold-surface p-6 flex items-start gap-4 max-w-3xl">
+            <AlertCircle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm text-foreground-secondary leading-relaxed mb-4">
                 {t('editorial.import.legalText.requiresEditor')}
@@ -455,7 +455,7 @@ export default function LegalTextImportPanel() {
               <div className="space-y-4">
                 <div>
                   <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-foreground dark:text-slate-500">
-                    Version française <span className="text-red-500">*</span>
+                    Version française <span className="text-national-text">*</span>
                   </p>
                   <Dropzone
                     file={form.document_file}
@@ -506,7 +506,7 @@ export default function LegalTextImportPanel() {
             </FormSection>
 
             {submitError && (
-              <p className="text-sm text-red-600">{submitError}</p>
+              <p className="text-sm text-national-text">{submitError}</p>
             )}
 
             <div className="flex items-center justify-end gap-3 border-t border-border pt-6">
@@ -708,8 +708,8 @@ function PreviewState({
                       result.parser_confidence >= 0.85
                         ? 'bg-emerald-100 text-emerald-700'
                         : result.parser_confidence >= 0.7
-                          ? 'bg-amber-100 text-amber-700'
-                          : 'bg-red-100 text-red-700',
+                          ? 'bg-gold-surface text-gold'
+                          : 'bg-national-surface text-national-text',
                     )}
                   >
                     {Math.round(result.parser_confidence * 100)}%
@@ -735,7 +735,7 @@ function PreviewState({
                         className={cn(
                           result.matched_count === result.fr_article_count
                             ? 'text-emerald-700'
-                            : 'text-amber-700',
+                            : 'text-gold',
                         )}
                       >
                         {result.matched_count}
@@ -748,7 +748,7 @@ function PreviewState({
             </div>
           </div>
           {error && (
-            <p className="mt-4 text-sm text-red-600">{error}</p>
+            <p className="mt-4 text-sm text-national-text">{error}</p>
           )}
         </div>
 
@@ -864,7 +864,7 @@ function PreviewState({
                             HT
                           </span>
                         ) : (
-                          <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-amber-50 text-amber-700 border border-amber-200" title="Traduction Kreyòl manquante pour cet article">
+                          <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border" title="Traduction Kreyòl manquante pour cet article">
                             HT manquant
                           </span>
                         )
@@ -882,7 +882,7 @@ function PreviewState({
                         <button
                           type="button"
                           onClick={() => removeArticle(i)}
-                          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground dark:text-slate-500 hover:text-red-600 hover:bg-red-50"
+                          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground dark:text-slate-500 hover:text-national-text hover:bg-national-surface"
                         >
                           <Trash2 className="w-3 h-3" />
                           {t('editorial.import.legalText.deleteArticle')}
@@ -912,15 +912,15 @@ function PreviewState({
 
         {/* Warnings */}
         {result.warnings.length > 0 && (
-          <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-6">
-            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-800 mb-3">
+          <div className="rounded-lg border border-gold-border bg-amber-50/60 p-6">
+            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold mb-3">
               <AlertCircle className="w-3.5 h-3.5" />
               {t('editorial.import.legalText.warnings')}
             </h3>
-            <ul className="space-y-1.5 text-sm text-amber-900">
+            <ul className="space-y-1.5 text-sm text-gold">
               {result.warnings.map((w, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="mt-1.5 h-1 w-1 rounded-full bg-amber-700 flex-shrink-0" />
+                  <span className="mt-1.5 h-1 w-1 rounded-full bg-gold flex-shrink-0" />
                   <span>{w}</span>
                 </li>
               ))}

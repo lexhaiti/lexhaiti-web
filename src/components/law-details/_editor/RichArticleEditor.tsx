@@ -287,11 +287,11 @@ const TONE: Record<
   { border: string; ring: string; bg: string; toolbar: string; active: string }
 > = {
   amber: {
-    border: 'border-amber-200 focus-within:border-amber-500',
+    border: 'border-gold-border focus-within:border-gold',
     ring: 'focus-within:ring-2 focus-within:ring-amber-100',
     bg: 'bg-amber-50/30',
-    toolbar: 'border-amber-200 bg-amber-50/40',
-    active: 'bg-amber-200 text-amber-900',
+    toolbar: 'border-gold-border bg-amber-50/40',
+    active: 'bg-gold-surface text-gold',
   },
   blue: {
     border: 'border-blue-200 focus-within:border-blue-500',

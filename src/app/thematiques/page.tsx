@@ -137,17 +137,17 @@ export default async function Page() {
                       className="group block"
                     >
                       <div className="flex items-baseline gap-4">
-                        <span className="text-[0.6875rem] font-bold tabular-nums tracking-widest text-muted-foreground group-hover:text-red-600 transition-colors">
+                        <span className="text-[0.6875rem] font-bold tabular-nums tracking-widest text-muted-foreground group-hover:text-national-text transition-colors">
                           {String(seq).padStart(2, '0')}
                         </span>
                         <span className="flex-1 min-w-0">
-                          <h3 className="text-2xl lg:text-[1.65rem] font-bold leading-[1.2] text-foreground group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
-                            <span className="bg-[length:0%_1px] group-hover:bg-[length:100%_1px] bg-gradient-to-r from-red-600 to-red-600 bg-no-repeat bg-left-bottom transition-[background-size] duration-300">
+                          <h3 className="text-2xl lg:text-[1.65rem] font-bold leading-[1.2] text-foreground group-hover:text-national-text transition-colors">
+                            <span className="bg-[length:0%_1px] group-hover:bg-[length:100%_1px] bg-gradient-to-r from-national to-national bg-no-repeat bg-left-bottom transition-[background-size] duration-300">
                               {t(item.labelKey)}
                             </span>
                           </h3>
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-red-600 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition flex-shrink-0 mt-1.5" />
+                        <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-national-text opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition flex-shrink-0 mt-1.5" />
                       </div>
                       <p className="mt-2 ml-9 text-sm text-muted-foreground leading-relaxed max-w-prose">
                         {t(item.descKey)}
@@ -171,7 +171,7 @@ export default async function Page() {
           </p>
           <Link
             href="/lois"
-            className="text-sm font-semibold text-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors inline-flex items-center gap-1.5"
+            className="text-sm font-semibold text-foreground hover:text-national-text transition-colors inline-flex items-center gap-1.5"
           >
             {isFr ? 'Tous les textes' : 'Tout tèks yo'}
             <ArrowUpRight className="w-4 h-4" />

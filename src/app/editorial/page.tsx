@@ -175,7 +175,7 @@ export default function EditorialDashboardPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
           <p className="text-sm text-foreground-secondary">
             {isFr
               ? 'Cette page est réservée aux éditeurs connectés.'
@@ -209,7 +209,7 @@ export default function EditorialDashboardPage() {
             ]}
           />
           <div className="flex items-end gap-5 flex-wrap animate-in fade-in slide-in-from-top-2 duration-500">
-            <div className="inline-flex h-16 w-16 lg:h-20 lg:w-20 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white text-2xl lg:text-3xl font-bold shadow-xl shadow-red-900/40 ring-4 ring-white/10 flex-shrink-0">
+            <div className="inline-flex h-16 w-16 lg:h-20 lg:w-20 items-center justify-center rounded-full bg-gradient-to-br from-national to-red-700 text-white text-2xl lg:text-3xl font-bold shadow-xl shadow-red-900/40 ring-4 ring-white/10 flex-shrink-0">
               {(user?.name?.[0] ?? user?.email?.[0] ?? 'E').toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">
@@ -524,13 +524,13 @@ export default function EditorialDashboardPage() {
 
       {/* Pending pointers callout — only when there are entries to fix */}
       {stats && stats.moniteur_entries_pending_translation > 0 && (
-        <section className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-5">
+        <section className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-5">
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300 mb-1">
+              <p className="text-xs font-bold uppercase tracking-widest text-gold mb-1">
                 {isFr ? 'En attente d’une source HT' : 'Ap tann sous HT'}
               </p>
-              <p className="text-sm text-amber-900 dark:text-amber-200">
+              <p className="text-sm text-gold">
                 {isFr
                   ? `${stats.moniteur_entries_pending_translation} entrée(s) du Moniteur ont été promues mais n'ont pas encore de source de traduction.`
                   : `${stats.moniteur_entries_pending_translation} antre Moniteur pwomòte san sous tradiksyon.`}
@@ -538,7 +538,7 @@ export default function EditorialDashboardPage() {
             </div>
             <Link
               href="/editorial/moniteur"
-              className="inline-flex items-center gap-1.5 rounded-md bg-amber-700 text-white px-3 py-1.5 text-xs font-semibold hover:bg-amber-800"
+              className="inline-flex items-center gap-1.5 rounded-md bg-gold text-white px-3 py-1.5 text-xs font-semibold hover:bg-amber-800"
             >
               {isFr ? 'Voir les numéros' : 'Wè nimewo yo'}
               <ArrowRight className="w-3.5 h-3.5" />
@@ -731,7 +731,7 @@ function StatCard({
         accent === 'emerald'
           ? 'border-emerald-100 dark:border-emerald-500/20'
           : accent === 'amber'
-            ? 'border-amber-100 dark:border-amber-500/20'
+            ? 'border-gold-border dark:border-amber-500/20'
             : 'border-border',
       )}
     >
@@ -748,7 +748,7 @@ function StatCard({
             accent === 'emerald'
               ? 'text-emerald-700 dark:text-emerald-400'
               : accent === 'amber'
-                ? 'text-amber-700 dark:text-amber-400'
+                ? 'text-gold'
                 : 'text-foreground',
           )}
         >
@@ -807,9 +807,9 @@ function PipelineCard({
   items: LegalTextListItem[]
   lang: 'fr' | 'ht'
 }) {
-  const borderCls = accent === 'amber' ? 'border-amber-200 dark:border-amber-500/30' : 'border-blue-200 dark:border-blue-500/30'
+  const borderCls = accent === 'amber' ? 'border-gold-border dark:border-amber-500/30' : 'border-blue-200 dark:border-blue-500/30'
   const bgCls = accent === 'amber' ? 'bg-amber-50/60 dark:bg-amber-500/10' : 'bg-blue-50/60 dark:bg-blue-500/10'
-  const countCls = accent === 'amber' ? 'text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-500/20' : 'text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-500/20'
+  const countCls = accent === 'amber' ? 'text-gold bg-gold-surface dark:bg-amber-500/20' : 'text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-500/20'
   return (
     <div className={cn('rounded-lg border p-5', borderCls, bgCls)}>
       <div className="flex items-center gap-2 mb-3">

@@ -183,8 +183,8 @@ export default function TranslateLegalTextPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
-          <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+        <div className="rounded-lg border border-gold-border bg-gold-surface p-6 flex items-start gap-4 max-w-3xl">
+          <AlertTriangle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm text-foreground-secondary">
               {isFr
@@ -240,7 +240,7 @@ export default function TranslateLegalTextPage() {
 
       <header className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-red-500 mb-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-national-text mb-2">
             {isFr ? 'Éditeur de traduction' : 'Editè tradiksyon'}
           </p>
           <h1 className="text-2xl lg:text-3xl font-black text-foreground leading-tight">
@@ -325,7 +325,7 @@ export default function TranslateLegalTextPage() {
               removeLabel={isFr ? 'Retirer' : 'Retire'}
             />
           </div>
-          {parseError && <p className="text-sm text-red-600">{parseError}</p>}
+          {parseError && <p className="text-sm text-national-text">{parseError}</p>}
           <div className="flex justify-end">
             <button
               type="button"
@@ -364,7 +364,7 @@ export default function TranslateLegalTextPage() {
                   className={cn(
                     preview.matched_count === preview.fr_article_count
                       ? 'text-emerald-700'
-                      : 'text-amber-700',
+                      : 'text-gold',
                   )}
                 >
                   {preview.matched_count}
@@ -373,17 +373,17 @@ export default function TranslateLegalTextPage() {
               </span>
             </div>
             {preview.warnings.length > 0 && (
-              <ul className="space-y-1 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md p-3 mb-3">
+              <ul className="space-y-1 text-xs text-gold bg-gold-surface border border-gold-border rounded-md p-3 mb-3">
                 {preview.warnings.map((w, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="mt-1 h-1 w-1 rounded-full bg-amber-700 flex-shrink-0" />
+                    <span className="mt-1 h-1 w-1 rounded-full bg-gold flex-shrink-0" />
                     <span>{w}</span>
                   </li>
                 ))}
               </ul>
             )}
             {applyError && (
-              <p className="text-sm text-red-600 mb-2">{applyError}</p>
+              <p className="text-sm text-national-text mb-2">{applyError}</p>
             )}
             <div className="flex items-center justify-between gap-3">
               <button
@@ -429,9 +429,9 @@ export default function TranslateLegalTextPage() {
                     isApplied
                       ? 'border-emerald-200 bg-emerald-50/30'
                       : !hasHt
-                        ? 'border-amber-200 bg-amber-50/30'
+                        ? 'border-gold-border bg-amber-50/30'
                         : willOverwrite
-                          ? 'border-amber-200'
+                          ? 'border-gold-border'
                           : 'border-border',
                   )}
                 >
@@ -445,11 +445,11 @@ export default function TranslateLegalTextPage() {
                         {isFr ? 'Appliqué' : 'Aplike'}
                       </span>
                     ) : !hasHt ? (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-amber-50 text-amber-700 border border-amber-200">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border">
                         {isFr ? 'Pas de HT' : 'Pa gen HT'}
                       </span>
                     ) : willOverwrite ? (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-amber-50 text-amber-700 border border-amber-200">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.6875rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border">
                         {isFr ? 'Écrasera' : 'Ranplase'}
                       </span>
                     ) : (
@@ -592,7 +592,7 @@ export default function TranslateLegalTextPage() {
                       className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-800 leading-relaxed outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                     />
                     {d.error && (
-                      <p className="mt-1 text-xs text-red-600">{d.error}</p>
+                      <p className="mt-1 text-xs text-national-text">{d.error}</p>
                     )}
                   </div>
                 </div>

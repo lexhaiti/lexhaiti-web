@@ -454,7 +454,7 @@ export function MetadataEditor({
               spellCheck={false}
             />
             {form.slug !== text.slug && (
-              <p className="mt-1 text-[0.6875rem] text-amber-700">
+              <p className="mt-1 text-[0.6875rem] text-gold">
                 {t('metadataEditor.slugChangedWarning')}
               </p>
             )}
@@ -566,7 +566,7 @@ export function MetadataEditor({
                     className={cn(
                       'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition border',
                       isSelected
-                        ? 'bg-amber-100 text-amber-900 border-amber-300 ring-1 ring-amber-300/50 hover:bg-amber-200'
+                        ? 'bg-gold-surface text-gold border-gold-border ring-1 ring-amber-300/50 hover:bg-gold-surface'
                         : 'bg-white text-slate-600 border-border hover:bg-slate-50 hover:border-slate-300 hover:text-slate-900',
                     )}
                     aria-pressed={isSelected}
@@ -818,9 +818,9 @@ function AbrogatingLawPicker({
 
   if (value) {
     return (
-      <div className="flex items-start justify-between gap-3 rounded-lg border border-red-200 bg-red-50/40 p-3">
+      <div className="flex items-start justify-between gap-3 rounded-lg border border-national-border bg-red-50/40 p-3">
         <div className="flex items-start gap-2 min-w-0">
-          <Ban className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
+          <Ban className="w-4 h-4 text-national-text flex-shrink-0 mt-0.5" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-foreground leading-tight">
               {(isFr ? value.title_fr : value.title_ht || value.title_fr) ||
@@ -838,7 +838,7 @@ function AbrogatingLawPicker({
             setQuery('')
             setResults([])
           }}
-          className="text-muted-foreground hover:text-red-600 flex-shrink-0"
+          className="text-muted-foreground hover:text-national-text flex-shrink-0"
           aria-label={isFr ? 'Effacer' : 'Efase'}
         >
           <X className="w-4 h-4" />

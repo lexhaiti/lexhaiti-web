@@ -12,9 +12,9 @@ export default function Error({
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4 pt-20">
       <div className="text-center max-w-md">
-        <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-red-50 flex items-center justify-center">
+        <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-national-surface flex items-center justify-center">
           <svg
-            className="w-6 h-6 text-red-500"
+            className="w-6 h-6 text-national-text"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={1.5}
