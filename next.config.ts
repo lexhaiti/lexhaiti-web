@@ -25,6 +25,17 @@ const DEV_ORIGINS = ["192.168.178.68", "*.local"]
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: DEV_ORIGINS,
+  // No dev badge. It is a fixed 32x36 button in the BOTTOM-LEFT corner,
+  // which on a 375px phone is exactly where the drawer's last rows sit
+  // and where the language dropdown opens. Measured on the dev server:
+  // the "Kreyol" option rendered with aria-expanded="true" and
+  // pointer-events:auto, yet elementFromPoint at its centre returned the
+  // badge's shadow-DOM div, so every tap went to the badge. That is the
+  // whole of "the language and dark-mode switchers don't work on my
+  // phone" — a dev-only overlay, never present in production, but this
+  // app IS tested from a phone over the LAN, which is what
+  // allowedDevOrigins above exists for.
+  devIndicators: false,
   reactCompiler: true,
   output: "standalone",
   // Builds are now type-checked. The codebase passes ``npx tsc
