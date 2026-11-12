@@ -11,6 +11,7 @@ export default function Providers({
   children,
   initialLanguage,
   initialMessages,
+  nonce,
 }: {
   children: React.ReactNode
   /**
@@ -26,10 +27,20 @@ export default function Providers({
    * per-language dynamic import the LanguageProvider does on toggle.
    */
   initialMessages?: MessagesDict | null
+  /**
+   * The per-request CSP nonce from middleware.ts. next-themes injects
+   * an inline script that must run before hydration to put `class="dark"`
+   * on <html>; without this nonce that script is a CSP violation —
+   * merely reported today, blocked the moment the policy is enforced,
+   * and a blocked script means the theme arrives after mount and React
+   * reports a hydration mismatch it will not patch up.
+   */
+  nonce?: string
 }) {
   return (
     <SessionProvider>
       <ThemeProvider
+        nonce={nonce}
         attribute="class"
         defaultTheme="system"
         enableSystem
