@@ -31,13 +31,18 @@ const sourceSerif4 = Source_Serif_4({
 
 const SITE = 'https://www.lexhaiti.org'
 const SITE_NAME = 'LexHaiti'
+const SITE_TITLE = 'LexHaiti - Bibliothèque numérique du droit haïtien'
 const DEFAULT_DESC =
   "Plateforme de numérisation et d'accès public à la législation haïtienne. Recherchez les lois, décrets, codes et textes juridiques d'Haïti."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: 'LexHaiti — Législation Haïtienne',
+    // The owner's own wording, 16.12.2026, and her own punctuation:
+    // "the titel is LexHaiti - Bibliothèque numérique du droit haïtien.
+    // ohne emdash". It is the line the home page already carries under
+    // the welcome, so the tab now says what the page says.
+    default: SITE_TITLE,
     template: '%s | LexHaiti',
   },
   description: DEFAULT_DESC,
@@ -64,13 +69,13 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: SITE_NAME,
     locale: 'fr_FR',
-    title: 'LexHaiti — Législation Haïtienne',
+    title: SITE_TITLE,
     description: DEFAULT_DESC,
     url: SITE,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'LexHaiti — Législation Haïtienne',
+    title: SITE_TITLE,
     description: DEFAULT_DESC,
     site: '@lexhaiti',
   },
