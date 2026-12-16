@@ -146,6 +146,13 @@ export function CiteArticleButton({
               'inline-flex items-center gap-1 rounded-md px-2 py-1.5',
               'text-[0.75rem] font-semibold text-muted-foreground hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800',
               'transition-colors',
+              // Without this the button has no focus indicator at all:
+              // `globals.css` strips the outline from every button, on
+              // the assumption that the component brings a ring of its
+              // own. This one did not, and a long text renders it once
+              // per article — 130 of them on the Code civil, invisible
+              // to anyone reading with the keyboard (WCAG 2.4.7).
+              'focus-visible:ring-2 focus-visible:ring-ring',
             )}
           >
             <Quote className="w-3 h-3" aria-hidden />

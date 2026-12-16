@@ -201,8 +201,55 @@ export const fr = {
       // button. Keys, not fallbacks.
       heroSubline:
         'La Constitution, les codes, les lois et Le Moniteur — indexés, citables, et liés à leur source de publication.',
+      // The headline the picture variants carry. `tagline` is left
+      // alone on purpose: the production hero shows it, and a proposal
+      // you cannot hold against the current page is not a proposal.
+      corpusTitle:
+        'Bienvenue sur LexHaïti, bibliothèque numérique du droit haïtien.',
+      // The same sentence in two halves, for the heroes that set the
+      // welcome over a line of its own. Nothing new was written: the
+      // words are the ones above, cut at the comma.
+      corpusTitleShort: 'Bienvenue sur LexHaïti',
+      corpusSubtitle: 'Bibliothèque numérique du droit haïtien',
       corpusLabel: 'Rechercher dans le corpus',
-      corpusPlaceholder: 'Article 1382 · Code civil',
+      // The sentence that replaced the tracked capitals over the field
+      // in 'Le seuil'. It is still the field's label, so it is still
+      // the name a screen reader reads — but it now says what may be
+      // typed instead of repeating the heading above it and the button
+      // beside it. `corpusLabel` stays exactly where it is: the live
+      // hero reads it.
+      corpusLabelLead: 'Cherchez un article, un code, un numéro du Moniteur.',
+      // The field's name over the two centred heroes, after the bar
+      // the owner put up beside them: Légifrance writes "Rechercher
+      // sur Légifrance" over its own, and the line names the house
+      // instead of repeating the verb on the button. The band hero
+      // keeps the sentence above, which says what may be typed —
+      // here the placeholder says that, with examples.
+      corpusLabelSite: 'Rechercher sur LexHaïti',
+      corpusPlaceholder: 'Article 1382, Code civil, Constitution',
+      // Below 640px the full string is cut off mid-word, and this
+      // placeholder is the only thing in the hero that says what the
+      // corpus holds. A shorter one that finishes beats a longer one
+      // that does not.
+      // Asked of the running search, this string returned nothing:
+      // `Article 1382, Code civil` finds no article and no text, while
+      // `Article 1382` on its own finds art. 1382 of the Code civil.
+      // The field's one example was a query the search cannot answer.
+      // `Code civil` answers with ten texts. One word back the moment
+      // the parser learns to read a number and a name together.
+      corpusPlaceholderShort: 'Code civil',
+      // Examples and not an instruction, in the shape the board sets
+      // them: four things that may be typed, each a different way in
+      // — an article by its number, a code by its name, a decree by
+      // its subject, a word of the law. All four were asked of the
+      // running search before they were written down: `article 1382`
+      // finds the article, `Code civil` ten texts, `état d'urgence`
+      // the decree of August 2025, `divorce` four. The commas are a
+      // list here, which is what they could never be while the field
+      // held a single example: `Article 1382, Code civil` typed whole
+      // finds nothing.
+      corpusPlaceholderExamples:
+        'Exemple : article 1382, Code civil, état d’urgence, divorce',
       advancedSwitch: 'Passer en recherche avancée',
       advancedSwitchShort: 'Recherche avancée',
       badgeOpen: 'Accès libre',
@@ -220,6 +267,32 @@ export const fr = {
         civil: 'Code civil',
         penal: 'Code pénal',
         travail: 'Code du travail',
+        acte: 'Acte de l’Indépendance',
+        // A quotation, not a label: article 3 of the 1801
+        // constitution. It stays in French in every catalogue,
+        // because translating the source would invent one.
+        //
+        // The opening, and the three dots at the END of it. It ran
+        // the other way round for one round — `« …naissent, vivent
+        // et meurent libres »`, which is word for word what article
+        // 3 says — and the owner turned it back: what a reader
+        // recognises is the beginning, because it is the beginning
+        // of the universal declaration too.
+        //
+        // So it is a shortened quotation and not a verbatim one:
+        // the article reads "Tous les hommes y naissent, vivent et
+        // meurent libres et Français", and this line drops the `y`
+        // and the middle. The dots say that something was cut, the
+        // pastille opens the article itself, and the whole line
+        // reads there. Verbatim and from the beginning would be
+        // `« Tous les hommes y naissent… »`; verbatim and entire is
+        // 374px, which breaks the row of shortcuts over two lines.
+        libres: '« Tous les hommes naissent libres… »',
+        // The fifth door, 16.12.2026: the gazette gave its place to the
+        // alphabetical index. Lowercase adjective, as French sets it —
+        // `menu.codes.indexAZ` in the header capitalises it, and that
+        // one is the odd spelling, not this.
+        index: 'Index alphabétique',
       },
     },
     search: {
@@ -251,7 +324,12 @@ export const fr = {
       // Names the source and nothing else. The line before it argued
       // for the band ("Le droit nouveau paraît d'abord au Moniteur");
       // leading the page, the band no longer needs arguing for.
-      lead: 'Le Moniteur — Journal officiel de la République d’Haïti.',
+      // A colon, not an em dash. "Le Moniteur — Journal officiel" is
+      // the label-plus-fragment pattern that reads as machine prose;
+      // the colon says the same thing and is what French punctuation
+      // uses for an apposition. The space before it is the plain one
+      // the rest of this catalogue sets ('Exemples rapides :').
+      lead: 'Le Moniteur : Journal officiel de la République d’Haïti.',
       cta: 'Voir les numéros disponibles',
       asideTitle: 'Récemment ajouté ou modifié sur LexHaïti',
       // Labels the date, which used to stand bare beside a 1987 text.
@@ -296,7 +374,11 @@ export const fr = {
         codes: {
           title: 'Codes haïtiens',
           description:
-            'Code Civil, Code Pénal, Code de Procédure Civile, Code du Travail, Code de Commerce, Code Rural — accéder au texte courant et historique.',
+            // Named six codes by name — Code Pénal, Code du Travail,
+            // Code de Commerce and the rest. The corpus holds one. A
+            // sentence that promises five texts that are not there is
+            // the same problem as a wrong number.
+            'Le Code civil d’Haïti — le texte courant et ses versions historiques, article par article.',
         },
         lois: {
           title: 'Lois et décrets',

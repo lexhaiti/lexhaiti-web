@@ -17,11 +17,11 @@ export default async function AppelContribution() {
         <div className="relative overflow-hidden rounded-md bg-header p-8 sm:p-10 lg:p-14 [--ring:0_0%_100%]">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
             <div className="flex-1">
-              <h2 className="flex items-center gap-3 text-[0.75rem] font-bold uppercase tracking-[0.2em] text-white">
+              <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white">
                 <span aria-hidden className="h-2.5 w-2.5 shrink-0 bg-national" />
                 {t('home.appelContribution.eyebrow')}
               </h2>
-              <p className="mt-4 max-w-2xl text-[1.75rem] font-black leading-[1.3125] tracking-[-0.02em] text-white sm:text-[1.75rem]">
+              <p className="mt-4 max-w-2xl text-2xl font-black leading-[1.3125] tracking-[-0.02em] text-white sm:text-2xl">
                 {t('home.appelContribution.heading')}
               </p>
               <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">

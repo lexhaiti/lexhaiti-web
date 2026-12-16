@@ -125,7 +125,20 @@ export function LanguageSwitcher({
               // Min 44x44 tap target on mobile (Apple/Google a11y guideline);
               // shrink to a tighter pill on sm+ where mouse users dominate.
               'h-11 sm:h-9 min-w-[44px] sm:min-w-0 justify-center sm:justify-start',
-              variant === 'wide' && 'w-full justify-between h-12 sm:h-12 text-base',
+              // `sm:justify-between` as well as `justify-between`, and
+              // the `sm:` half is the one that matters. The base
+              // classes above carry `justify-center sm:justify-start`
+              // for the header pill; twMerge drops the unprefixed
+              // `justify-center` in favour of this line's
+              // `justify-between`, but `sm:justify-start` is a
+              // different variant, so it survives and wins from 640px
+              // up by media query. The drawer row therefore packed its
+              // chevron against the label on a tablet while looking
+              // correct on a phone, where no `sm:` rule exists.
+              // Measured at 820: the three nav rows put their chevron
+              // 16px from the row's right edge, this one 239px.
+              variant === 'wide' &&
+                'w-full justify-between sm:justify-between h-12 sm:h-12 text-base',
               variant === 'responsive' ? 'px-2 sm:px-3' : 'px-3',
               triggerClassName,
             )}
@@ -144,7 +157,7 @@ export function LanguageSwitcher({
                 // phone it is the only thing that does — an icon-only
                 // switcher would leave a reader no way to tell what
                 // they are currently reading.
-                <span className="sm:hidden text-[0.75rem] font-bold uppercase tracking-[0.1em] leading-none">
+                <span className="sm:hidden text-xs font-bold uppercase tracking-[0.1em] leading-none">
                   {current.code}
                 </span>
               )}
@@ -256,7 +269,7 @@ export function LanguageSwitcher({
                 // reader, which the tick never did.
                 aria-current={active ? 'true' : undefined}
               >
-                <span className="w-6 text-[0.75rem] font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
+                <span className="w-6 text-xs font-bold uppercase tracking-[0.12em] leading-none text-muted-foreground">
                   {lang.code}
                 </span>
                 <span

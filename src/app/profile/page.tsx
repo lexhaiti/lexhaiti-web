@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useT } from '@/i18n/useT'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 // Copy lives at `profile.*` in i18n/{fr,ht}.ts.
 
@@ -74,33 +75,10 @@ export default function ProfilePage() {
   return (
     <div className="bg-slate-50/30 min-h-screen">
       {/* Hero */}
-      <div className="relative bg-primary text-white overflow-hidden border-b border-white/5">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[400px] h-[400px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-
-        <div className="relative z-10 container py-12 lg:py-16 pt-28 lg:pt-32">
-          <div className="flex items-end gap-5 flex-wrap">
-            <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-national to-red-700 text-white text-3xl font-bold shadow-xl shadow-red-900/40 ring-4 ring-white/10">
-              {initial}
-            </div>
-            <div className="flex-1 min-w-0">
-              <h1 className="text-3xl lg:text-4xl font-black tracking-tight leading-tight mb-1">
-                {session.user.name || session.user.email}
-              </h1>
-              <p className="text-sm text-slate-300 truncate">
-                {session.user.email}
-              </p>
-              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider">
-                <ShieldCheck className="w-3 h-3" />
-                {role}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <StandardPageHeader
+        title={session.user.name || session.user.email}
+        subtitle={session.user.email}
+      />
 
       {/* Content — fills the container, no max-w override */}
       <div className="container py-10 lg:py-14">
@@ -124,7 +102,9 @@ export default function ProfilePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <FieldCard icon={UserIcon} label={t('profile.nameLabel')}>
               {session.user.name || (
-                <span className="text-muted-foreground italic font-normal">—</span>
+                <span className="text-muted-foreground italic font-normal">
+                  —
+                </span>
               )}
             </FieldCard>
             <FieldCard icon={Mail} label={t('profile.emailLabel')}>
@@ -144,7 +124,10 @@ export default function ProfilePage() {
               className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors"
             >
               <LayoutDashboard className="h-3.5 w-3.5" />
-              {t('profile.goToDashboard', { fallback: language !== 'ht' ? 'Console éditoriale' : 'Konsòl editoryal' })}
+              {t('profile.goToDashboard', {
+                fallback:
+                  language !== 'ht' ? 'Console éditoriale' : 'Konsòl editoryal',
+              })}
               <ArrowRight className="h-3 w-3" />
             </Link>
             <Button

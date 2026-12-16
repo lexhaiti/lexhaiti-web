@@ -59,7 +59,11 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary 
     border-radius: var(--radius);
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
-    padding: 0.5rem 1rem;
+    /* 0.75rem block padding, not 0.5: 14px text on 8px padding made a
+       37px target, under the 44px the platform guidelines ask for.
+       It clears WCAG 2.5.8's 24px floor either way, but this is a
+       keyboard user's first control on the page. */
+    padding: 0.75rem 1rem;
     font-size: 0.875rem;
     font-weight: 700;
     box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
@@ -78,6 +82,34 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary 
 @media (prefers-reduced-motion: reduce) {
     .skip-link {
         transition: none;
+    }
+}
+
+/* Text-zoom guard for the brand lockup.
+
+   At 200% text the header wanted 429px of a 375px viewport — a 334px
+   lockup, a 96px menu button and 64px of gutter — and the button was
+   cut off. WCAG 2.2 AA 1.4.4. The tagline is what grows worst, 17
+   tracked capitals, and it is the one line the mark can lose and still
+   be the mark.
+
+   A CONTAINER query, and the unit is the whole point. In a MEDIA query
+   `rem` resolves against the root element's INITIAL font size, so a
+   `max-width: 20rem` media query cannot see a text zoom at all — tried
+   that first, measured it, it never fired. Inside a container query
+   `em` resolves against the container's own computed font size, which
+   does rise with the root. So `16em` asks "is this header narrower
+   than sixteen times its own text?" — 375/16 = 23.4em at normal size,
+   375/32 = 11.7em at 200%. It never fires on a phone reading at the
+   default and always fires under heavy zoom, which is exactly the
+   condition and not a proxy for it. */
+.site-header {
+    container-type: inline-size;
+}
+
+@container (max-width: 16em) {
+    .brand-tagline {
+        display: none;
     }
 }
 
@@ -118,7 +150,24 @@ html {
        gets 22px here. A px value would silently overwrite it, which is
        the usual way sites break WCAG 1.4.4. */
     font-size: clamp(100%, calc(100% + (100vw - 1512px) * 0.0019084), 112.5%);
-    scroll-behavior: smooth;
+    /* No `scroll-behavior: smooth` here, and that is the fix for a
+       bug that reached every link on the site.
+
+       The App Router scrolls to the top when it pushes a route, and
+       it does that with an instant scroll. This property turned that
+       into an animation, which the render then interrupted, so a
+       reader arrived part-way down the page they had asked for.
+       Measured at 375px: from /a-propos at y=1200, a footer link to
+       /moniteur landed at y=1110. With the property set to `auto`,
+       the identical navigation landed at y=0.
+
+       Nothing on the page loses its glide: all twelve in-page scrolls
+       pass `behavior: 'smooth'` to `scrollIntoView` themselves, which
+       does not consult this property, and lib/scroll-to-top.ts drives
+       its own easing frame by frame — it was already working AROUND
+       this declaration with `behavior: 'instant'`. What changes is a
+       plain `<a href="#…">`, which now jumps. `scroll-padding-top`
+       stays either way, so an anchor still clears the fixed header. */
     scroll-padding-top: 5rem;
     scrollbar-gutter: stable;
 }
@@ -130,14 +179,22 @@ html {
     border-radius: 4px;
 }
 
-/* Override focus for form elements — let Tailwind/Radix handle their own rings */
+/* Override focus for form elements — let Tailwind/Radix handle their own rings.
+   Deliberately NOT `!important`. With it, this rule also beat any component
+   that declares a focus outline of its own, so such a component's ring was
+   written and never painted — a control could be focused with no visible
+   indicator at all (WCAG 2.4.7). Specificity alone does the intended job:
+   `button:focus-visible` (0,1,1) still beats the generic `:focus-visible`
+   (0,1,0) above, so elements carrying a Tailwind/Radix ring do not get a
+   second one; only a more specific rule — one that asks for its own outline
+   — now wins. */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [data-slot="select-trigger"]:focus-visible,
 [data-slot="input"]:focus-visible,
 button:focus-visible {
-    outline: none !important;
+    outline: none;
 }
 
 /* Screen reader only utility */
@@ -333,6 +390,13 @@ button:focus-visible {
         --shadow-soft: 0 4px 20px -4px hsla(229, 70%, 18%, 0.1);
         --shadow-card: 0 2px 8px -2px hsla(229, 70%, 18%, 0.08);
         --shadow-elevated: 0 12px 40px -8px hsla(229, 70%, 18%, 0.15);
+        /* The drawer's row card, resting and expanded. They were three
+           literal `rgba()` values inside arbitrary Tailwind shadows in
+           Header.tsx — the only colours in that component not coming
+           from a token, and the only ones that could not follow the
+           theme. */
+        --shadow-row: 0 1px 2px -1px hsla(229, 70%, 18%, 0.04);
+        --shadow-row-open: 0 6px 16px -8px hsla(0, 72%, 51%, 0.18);
     }
 
     .dark {
@@ -436,6 +500,8 @@ button:focus-visible {
         --shadow-soft: 0 4px 20px -4px hsla(0, 0%, 0%, 0.3);
         --shadow-card: 0 2px 8px -2px hsla(0, 0%, 0%, 0.2);
         --shadow-elevated: 0 12px 40px -8px hsla(0, 0%, 0%, 0.4);
+        --shadow-row: 0 1px 2px -1px hsla(0, 0%, 0%, 0.3);
+        --shadow-row-open: 0 6px 16px -8px hsla(0, 72%, 51%, 0.3);
     }
 
     * {
@@ -660,10 +726,9 @@ button:focus-visible {
         contain-intrinsic-size: auto 220px;
     }
 
-    /* Smooth scrolling */
-    html {
-        scroll-behavior: smooth;
-    }
+    /* The second `html { scroll-behavior: smooth }` lived here, a
+       duplicate of the one in the base layer. Both are gone; the note
+       up there says why. */
 
     /* Selection style */
     ::selection {

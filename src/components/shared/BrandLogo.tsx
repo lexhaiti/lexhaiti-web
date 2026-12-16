@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useT } from '@/i18n/useT'
+import { smoothScrollToTop } from '@/lib/scroll-to-top'
 import { cn } from '@/lib/utils'
 
 type BrandLogoProps = {
@@ -34,10 +35,10 @@ type BrandLogoProps = {
   taglineKey?: string
 
   /**
-   * Fired when the logo is followed. The mobile drawer needs it: its
-   * header carries this logo, and a Link alone left the drawer open
-   * over the page it had just navigated to. On `/` it was worse —
-   * same route, so nothing happened at all and the logo looked dead.
+   * Fired when the logo is followed, before the scroll-to-top below.
+   * The mobile drawer needs it: its header carries this logo, and a
+   * Link alone left the drawer open over the page it had just
+   * navigated to.
    */
   onClick?: () => void
 }
@@ -53,10 +54,43 @@ export default function BrandLogo({
 }: BrandLogoProps) {
   const { t } = useT()
 
+  // The brand mark takes you home, and home means the top of it.
+  //
+  // Unconditionally, and that is deliberate. Two separate cases need
+  // it and only one of them is obvious:
+  //
+  //   * Already on `/`. Tapping the logo is a navigation to the route
+  //     you are on, so nothing happens at all — no navigation, no
+  //     scroll — and a reader far down the page taps the mark and
+  //     watches the page ignore them.
+  //
+  //   * On another route. This SHOULD be Next's job: the App Router
+  //     scrolls to the top when it pushes a new route. It is not
+  //     happening in this app. Measured at 375px: from /a-propos at
+  //     y=1200, the logo lands on / still at y=1200, and an ordinary
+  //     footer link to /moniteur lands at y=1110. Every link in the
+  //     app drops the reader half-way down the page they asked for.
+  //     The cause looks like `scroll-behavior: smooth` on <html> in
+  //     globals.css, which turns the router's own instant scroll into
+  //     an animation that the render then interrupts — see the note
+  //     in lib/scroll-to-top.ts, which already works around the same
+  //     CSS. That is a site-wide fix and a separate decision; this
+  //     line fixes the control the owner asked about.
+  //
+  // `smoothScrollToTop` eases from the current position each frame
+  // rather than toward a fixed target, so it survives the navigation
+  // and the layout shifts that come with it, and it is the same
+  // easing the footer rail and the floating button use — one way of
+  // going up, reduced-motion rule included, rather than three.
+  const handleClick = () => {
+    onClick?.()
+    smoothScrollToTop()
+  }
+
   return (
     <Link
       href={href}
-      onClick={onClick}
+      onClick={handleClick}
       className="group flex items-center gap-2 cursor-pointer min-h-[44px] -my-0.5"
       aria-label="LexHaiti"
     >
@@ -70,15 +104,18 @@ export default function BrandLogo({
           detail. Master SVG + 2000px PNG stay around for share-card
           / print contexts.
 
-          Sizing: 48px up to ``xl``, 56px from there. The step used to
-          be at ``sm`` (640px), which made a tablet carry the same
-          emblem a 1440px desk does. Measured at 820x1180: the header
-          held a 209px logo, a 48px menu button and 483px of empty bar
-          between them — the lockup was the only thing in the row and
-          read as oversized because nothing balanced it. ``xl`` is
-          where the nav links appear, so the logo now grows at the
-          moment there is something beside it. Header / Footer can
-          still grow further via ``iconWrapperClassName``. */}
+          Sizing: 48px up to 1440px, 56px from there. The step was at
+          ``sm`` (640px) and made a tablet carry the emblem a desk
+          does — measured at 820x1180, the header held a 209px
+          lockup, a 48px menu button and 483px of empty bar between
+          them, so the logo was the only thing in the row and read as
+          oversized. It moved to ``xl`` (1280px) next, which still
+          missed the device that prompted this: an iPad Pro in
+          landscape is 1366px wide. 1440 is a raw value on purpose —
+          no named breakpoint sits between the largest tablet and the
+          smallest desk, and inventing one would imply a layout step
+          that nothing else here takes. Header / Footer can still
+          grow further via ``iconWrapperClassName``. */}
       <picture className="contents">
         <source srcSet="/lexhaiti-logo-192.webp" type="image/webp" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -99,7 +136,7 @@ export default function BrandLogo({
           // phone. Same pixels as the old h-12 / sm:h-14 at the
           // default font size.
           className={cn(
-            'h-[48px] w-[48px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.05] xl:h-[56px] xl:w-[56px]',
+            'h-[48px] w-[48px] shrink-0 object-contain transition-transform duration-300 group-hover:scale-[1.05] min-[1440px]:h-[56px] min-[1440px]:w-[56px]',
             iconWrapperClassName,
           )}
         />
@@ -134,7 +171,7 @@ export default function BrandLogo({
           // taglineClassName="hidden" to opt out, and `block` vs `hidden`
           // in a raw string resolves by stylesheet order rather than by
           // intent. tailwind-merge lets the caller's display class win.
-          <span className={cn('block text-[0.75rem]', taglineClassName)}>
+          <span className={cn('block text-xs', taglineClassName)}>
             {t(taglineKey)}
           </span>
         )}

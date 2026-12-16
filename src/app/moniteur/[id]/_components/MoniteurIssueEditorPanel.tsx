@@ -21,7 +21,6 @@ import {
   X,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { ErrorBanner } from '@/components/shared/ErrorBanner'
 import { useT } from '@/i18n/useT'
@@ -49,6 +48,7 @@ import { ParserProfileChip } from './editor/ParserProfileChip'
 
 // Centralised in @/lib/legal/labels — local alias for indexed lookups.
 import { CATEGORY_LABELS as CATEGORY_LABEL } from '@/lib/legal/labels'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 /** Keys used by the review pill — restricted to string-valued COPY entries. */
 type PillCopyKey = 'pending' | 'promoted' | 'rejected' | 'deferred'
@@ -57,13 +57,22 @@ const REVIEW_PILL: Record<
   MoniteurEntryRead['review_status'],
   { cls: string; key: PillCopyKey }
 > = {
-  pending: { cls: 'bg-muted text-foreground-secondary border-border', key: 'pending' },
+  pending: {
+    cls: 'bg-muted text-foreground-secondary border-border',
+    key: 'pending',
+  },
   accepted: {
     cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     key: 'promoted',
   },
-  rejected: { cls: 'bg-national-surface text-national-text border-national-border', key: 'rejected' },
-  deferred: { cls: 'bg-gold-surface text-gold border-gold-border', key: 'deferred' },
+  rejected: {
+    cls: 'bg-national-surface text-national-text border-national-border',
+    key: 'rejected',
+  },
+  deferred: {
+    cls: 'bg-gold-surface text-gold border-gold-border',
+    key: 'deferred',
+  },
 }
 
 /** Entry categories that can be promoted to a full LegalText. */
@@ -108,12 +117,15 @@ function ocrBadgeCls(score: number): string {
  *  derived review_risk tier. high → four-eyes; low/medium → single review. */
 const RISK_BADGE: Record<'low' | 'medium' | 'high', string> = {
   low: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300',
-  medium:
-    'bg-gold-surface text-gold border-gold-border dark:bg-amber-950/40',
+  medium: 'bg-gold-surface text-gold border-gold-border dark:bg-amber-950/40',
   high: 'bg-national-surface text-national-text border-national-border dark:bg-red-950/40',
 }
 function riskLabel(r: 'low' | 'medium' | 'high', lang: 'fr' | 'ht'): string {
-  const fr = { low: 'risque faible', medium: 'risque moyen', high: 'risque élevé' }
+  const fr = {
+    low: 'risque faible',
+    medium: 'risque moyen',
+    high: 'risque élevé',
+  }
   const ht = { low: 'ti risk', medium: 'risk mwayen', high: 'gwo risk' }
   return (lang === 'fr' ? fr : ht)[r]
 }
@@ -369,7 +381,9 @@ export function MoniteurIssueEditorPanel({
   // issues the editor can attach as a Kreyòl companion. Loaded once
   // when the page mounts; we don't filter to "same year" because the
   // 36-a-style companion may be published well after the original.
-  const [candidateIssues, setCandidateIssues] = useState<MoniteurIssueRead[]>([])
+  const [candidateIssues, setCandidateIssues] = useState<MoniteurIssueRead[]>(
+    [],
+  )
   useEffect(() => {
     let cancelled = false
     listMoniteurIssues({ only_published: false, limit: 500 })
@@ -391,7 +405,9 @@ export function MoniteurIssueEditorPanel({
       prev
         ? {
             ...prev,
-            entries: prev.entries.map((e) => (e.id === updated.id ? updated : e)),
+            entries: prev.entries.map((e) =>
+              e.id === updated.id ? updated : e,
+            ),
           }
         : prev,
     )
@@ -534,51 +550,40 @@ export function MoniteurIssueEditorPanel({
   // page chrome (min-h-screen + dark hero); embedded mode renders as a
   // fragment so it slots cleanly under the host page's own hero.
   const Wrapper = showHero ? 'div' : Fragment
-  const wrapperProps = showHero
-    ? { className: 'min-h-screen bg-white' }
-    : {}
+  const wrapperProps = showHero ? { className: 'min-h-screen bg-white' } : {}
 
   return (
     <Wrapper {...wrapperProps}>
       {showHero && (
-        <div className="relative bg-primary text-white overflow-hidden border-b border-white/5">
-          <div className="absolute inset-0 z-0">
-            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          </div>
-
-          <div className="relative z-10 container py-12 lg:py-20 pt-28 lg:pt-36">
-            <Breadcrumb
-              className="mb-6"
-              items={[
-                { label: t('editorial.moniteur.review.crumbs.home'), href: '/' },
-                { label: t('editorial.moniteur.review.crumbs.moniteur'), href: '/moniteur' },
-                {
-                  // Smart N° prefix: skip the prefix when the issue.number
-                  // already starts with non-digit text like "Spécial N° 5".
-                  label: issue
-                    ? `${/^[0-9]/.test(issue.number) ? `N° ${issue.number}` : issue.number} / ${issue.year}`
-                    : t('editorial.moniteur.review.crumbs.review'),
-                },
-              ]}
-            />
-
-            <div className="max-w-4xl">
-              <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white">
-                {t('editorial.moniteur.review.title')}
-              </h1>
-              <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-lg leading-relaxed">
-                {!issue
-                  ? t('editorial.moniteur.review.loading')
-                  : !issue.file_url
-                    ? t('editorial.moniteur.review.subtitleNoFile')
-                    : issue.entries.length === 0
-                      ? t('editorial.moniteur.review.subtitleNoCandidates')
-                      : t('editorial.moniteur.review.subtitlePending')}
-              </p>
-            </div>
-          </div>
-        </div>
+        <StandardPageHeader
+          breadcrumbs={[
+            {
+              label: t('editorial.moniteur.review.crumbs.home'),
+              href: '/',
+            },
+            {
+              label: t('editorial.moniteur.review.crumbs.moniteur'),
+              href: '/moniteur',
+            },
+            {
+              // Smart N° prefix: skip the prefix when the issue.number
+              // already starts with non-digit text like "Spécial N° 5".
+              label: issue
+                ? `${/^[0-9]/.test(issue.number) ? `N° ${issue.number}` : issue.number} / ${issue.year}`
+                : t('editorial.moniteur.review.crumbs.review'),
+            },
+          ]}
+          title={t('editorial.moniteur.review.title')}
+          subtitle={
+            !issue
+              ? t('editorial.moniteur.review.loading')
+              : !issue.file_url
+                ? t('editorial.moniteur.review.subtitleNoFile')
+                : issue.entries.length === 0
+                  ? t('editorial.moniteur.review.subtitleNoCandidates')
+                  : t('editorial.moniteur.review.subtitlePending')
+          }
+        />
       )}
 
       <div className="container py-12 lg:py-16">
@@ -696,10 +701,12 @@ export function MoniteurIssueEditorPanel({
           {issue?.entries.map((c) => {
             const pill = REVIEW_PILL[c.review_status]
             const cat = c.detected_category
-              ? (CATEGORY_LABEL[c.detected_category]?.[lang] ?? c.detected_category)
+              ? (CATEGORY_LABEL[c.detected_category]?.[lang] ??
+                c.detected_category)
               : '—'
             const isBusy = busyId === c.id
-            const isFinal = c.review_status === 'accepted' || c.review_status === 'rejected'
+            const isFinal =
+              c.review_status === 'accepted' || c.review_status === 'rejected'
             return (
               <article
                 key={c.id}
@@ -746,7 +753,8 @@ export function MoniteurIssueEditorPanel({
                     )}
                     {c.confidence && (
                       <span className="text-[0.75rem] text-muted-foreground tabular-nums">
-                        {t('editorial.moniteur.review.cardConfidence')}: {Number(c.confidence).toFixed(2)}
+                        {t('editorial.moniteur.review.cardConfidence')}:{' '}
+                        {Number(c.confidence).toFixed(2)}
                       </span>
                     )}
                     {c.ocr_confidence_score != null && (
@@ -762,7 +770,8 @@ export function MoniteurIssueEditorPanel({
                     )}
                     {c.needs_ocr_review && (
                       <span className="inline-flex items-center gap-1 text-[0.75rem] font-medium text-gold">
-                        <Flag className="w-3 h-3" aria-hidden="true" /> à vérifier
+                        <Flag className="w-3 h-3" aria-hidden="true" /> à
+                        vérifier
                       </span>
                     )}
                     {c.page_from && (
@@ -806,7 +815,9 @@ export function MoniteurIssueEditorPanel({
                           value={editingFields.detected_category}
                           onChange={(e) =>
                             setEditingFields((prev) =>
-                              prev ? { ...prev, detected_category: e.target.value } : prev,
+                              prev
+                                ? { ...prev, detected_category: e.target.value }
+                                : prev,
                             )
                           }
                           className="h-10 rounded-md border border-border bg-white px-2 text-sm"
@@ -828,7 +839,9 @@ export function MoniteurIssueEditorPanel({
                           value={editingFields.detected_number}
                           onChange={(e) =>
                             setEditingFields((prev) =>
-                              prev ? { ...prev, detected_number: e.target.value } : prev,
+                              prev
+                                ? { ...prev, detected_number: e.target.value }
+                                : prev,
                             )
                           }
                           className="h-10 rounded-md border border-border bg-white px-2 text-sm"
@@ -843,7 +856,9 @@ export function MoniteurIssueEditorPanel({
                           value={editingFields.detected_date}
                           onChange={(e) =>
                             setEditingFields((prev) =>
-                              prev ? { ...prev, detected_date: e.target.value } : prev,
+                              prev
+                                ? { ...prev, detected_date: e.target.value }
+                                : prev,
                             )
                           }
                           className="h-10 rounded-md border border-border bg-white px-2 text-sm"
@@ -858,7 +873,9 @@ export function MoniteurIssueEditorPanel({
                         value={editingFields.detected_title}
                         onChange={(e) =>
                           setEditingFields((prev) =>
-                            prev ? { ...prev, detected_title: e.target.value } : prev,
+                            prev
+                              ? { ...prev, detected_title: e.target.value }
+                              : prev,
                           )
                         }
                         rows={2}
@@ -886,14 +903,20 @@ export function MoniteurIssueEditorPanel({
                         ) : (
                           <Check className="w-4 h-4" />
                         )}
-                        {savingFields ? t('editorial.moniteur.review.saving') : t('editorial.moniteur.review.save')}
+                        {savingFields
+                          ? t('editorial.moniteur.review.saving')
+                          : t('editorial.moniteur.review.save')}
                       </button>
                     </div>
                   </div>
                 ) : (
                   <>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 text-sm">
-                      <Detail label={t('editorial.moniteur.review.cardCategory')}>{cat}</Detail>
+                      <Detail
+                        label={t('editorial.moniteur.review.cardCategory')}
+                      >
+                        {cat}
+                      </Detail>
                       <Detail label={t('editorial.moniteur.review.cardNumber')}>
                         {c.detected_number || '—'}
                       </Detail>
@@ -910,9 +933,7 @@ export function MoniteurIssueEditorPanel({
                             type="date"
                             value={c.detected_date ?? ''}
                             disabled={dateSaving === c.id}
-                            onChange={(e) =>
-                              saveInlineDate(c, e.target.value)
-                            }
+                            onChange={(e) => saveInlineDate(c, e.target.value)}
                             aria-label={t('editorial.moniteur.review.cardDate')}
                             className="h-8 rounded-md border border-border bg-white px-2 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-50"
                           />
@@ -931,7 +952,10 @@ export function MoniteurIssueEditorPanel({
                   </>
                 )}
 
-                <details className="mt-4" open={editingText?.candidateId === c.id}>
+                <details
+                  className="mt-4"
+                  open={editingText?.candidateId === c.id}
+                >
                   <summary className="text-xs font-bold uppercase tracking-widest text-primary/65 cursor-pointer hover:text-primary">
                     {t('editorial.moniteur.review.cardExtract')}
                   </summary>
@@ -955,7 +979,7 @@ export function MoniteurIssueEditorPanel({
                         <button
                           type="button"
                           onClick={saveEditText}
-                          disabled={savingText || !isFinal && false}
+                          disabled={savingText || (!isFinal && false)}
                           className="inline-flex items-center gap-1.5 rounded-md bg-primary text-white px-3 py-1.5 text-xs font-semibold hover:bg-primary/90 disabled:opacity-50"
                         >
                           {savingText ? (
@@ -1009,7 +1033,10 @@ export function MoniteurIssueEditorPanel({
                     annotations. Editor-only surface, so always shown. */}
                 <div className="mt-4 rounded-lg border border-border p-3">
                   <div className="flex items-center gap-2 mb-2">
-                    <ScanLine className="w-4 h-4 text-muted-foreground" aria-hidden="true" />
+                    <ScanLine
+                      className="w-4 h-4 text-muted-foreground"
+                      aria-hidden="true"
+                    />
                     <span className="text-sm font-medium">Qualité OCR</span>
                     {c.ocr_confidence_score != null ? (
                       <span
@@ -1124,7 +1151,10 @@ export function MoniteurIssueEditorPanel({
                             )
                           }
                         />
-                        <Flag className="w-3.5 h-3.5 text-gold" aria-hidden="true" />
+                        <Flag
+                          className="w-3.5 h-3.5 text-gold"
+                          aria-hidden="true"
+                        />
                         Marquer pour révision OCR
                       </label>
                       <div className="flex items-center gap-3">
@@ -1187,7 +1217,9 @@ export function MoniteurIssueEditorPanel({
                         fix metadata mistakes that surface later. */}
                     {!isFinal && (
                       <>
-                        {PROMOTABLE_CATEGORIES.has(c.detected_category ?? '') ? (
+                        {PROMOTABLE_CATEGORIES.has(
+                          c.detected_category ?? '',
+                        ) ? (
                           <button
                             onClick={() => handleAccept(c)}
                             disabled={isBusy}
@@ -1231,7 +1263,9 @@ export function MoniteurIssueEditorPanel({
                               candidates={issue?.entries ?? []}
                               disabled={isBusy}
                               lang={lang}
-                              onAttach={(parentId) => handleAttachToParent(c, parentId)}
+                              onAttach={(parentId) =>
+                                handleAttachToParent(c, parentId)
+                              }
                             />
                           </>
                         )}
@@ -1255,9 +1289,14 @@ export function MoniteurIssueEditorPanel({
                             (a different editor then publishes). */}
                         {c.reviewed_by ? (
                           <span className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-                            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                            <ShieldCheck
+                              className="w-4 h-4"
+                              aria-hidden="true"
+                            />
                             {lang === 'fr' ? 'Vérifié' : 'Verifye'}
-                            {c.reviewed_by_name ? ` · ${c.reviewed_by_name}` : ''}
+                            {c.reviewed_by_name
+                              ? ` · ${c.reviewed_by_name}`
+                              : ''}
                           </span>
                         ) : (
                           <button
@@ -1479,11 +1518,7 @@ export function MoniteurIssueEditorPanel({
                   )
                 })()}
                 {issue.file_url && (
-                  <li>
-                    {lang === 'fr'
-                      ? 'Le PDF scanné'
-                      : 'PDF a eskane'}
-                  </li>
+                  <li>{lang === 'fr' ? 'Le PDF scanné' : 'PDF a eskane'}</li>
                 )}
                 {(issue as { transcript_url?: string | null })
                   .transcript_url && (
@@ -1525,8 +1560,14 @@ function TranscriptPreviewPanel({
   const blockSummary: Array<{ key: keyof TranscriptPreview; label: string }> = [
     { key: 'preamble', label: t('editorial.moniteur.review.previewPreamble') },
     { key: 'visas', label: t('editorial.moniteur.review.previewVisas') },
-    { key: 'considerants', label: t('editorial.moniteur.review.previewConsiderants') },
-    { key: 'enacting_formula', label: t('editorial.moniteur.review.previewEnacting') },
+    {
+      key: 'considerants',
+      label: t('editorial.moniteur.review.previewConsiderants'),
+    },
+    {
+      key: 'enacting_formula',
+      label: t('editorial.moniteur.review.previewEnacting'),
+    },
   ]
 
   return (
@@ -1551,7 +1592,9 @@ function TranscriptPreviewPanel({
         !preview.considerants &&
         !preview.enacting_formula &&
         preview.articles.length === 0) ? (
-        <p className="text-xs text-muted-foreground italic">{t('editorial.moniteur.review.previewEmpty')}</p>
+        <p className="text-xs text-muted-foreground italic">
+          {t('editorial.moniteur.review.previewEmpty')}
+        </p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {blockSummary.map(({ key, label }) => {
@@ -1632,7 +1675,6 @@ function Detail({
   )
 }
 
-
 /**
  * Action control for non-promotable entries (promulgation / communiqué
  * / errata / autre). Renders a "select a parent" dropdown limited to
@@ -1692,9 +1734,7 @@ function AttachToParentSelect({
       }}
       className="inline-flex items-center gap-2 rounded-md bg-primary text-white px-3 py-2 text-sm font-semibold hover:bg-primary/90 disabled:opacity-50 cursor-pointer transition-colors max-w-xs"
       aria-label={
-        lang === 'fr'
-          ? 'Joindre à un texte parent'
-          : 'Jwenn ak yon tèks paran'
+        lang === 'fr' ? 'Joindre à un texte parent' : 'Jwenn ak yon tèks paran'
       }
     >
       <option value="" disabled>

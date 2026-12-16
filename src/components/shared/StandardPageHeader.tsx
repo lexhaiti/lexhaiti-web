@@ -11,10 +11,26 @@ interface StandardPageHeaderProps {
   title: React.ReactNode
   subtitle?: React.ReactNode
   /**
+   * Optional line above the h1. The Moniteur's masthead carries its
+   * wordmark there, and that wordmark is the one reason that page kept
+   * a header of its own. Rendering it outside the h1 keeps the
+   * heading's accessible name to the issue number alone. Every other
+   * page leaves this unset, which is why it is a prop and not a change
+   * to the component.
+   */
+  eyebrow?: React.ReactNode
+  /**
    * Optional breadcrumb path. When provided, rendered above the h1 in the
    * dark variant. The last item should be the current page (no href).
    */
   breadcrumbs?: BreadcrumbItem[]
+  /**
+   * Lets the title and subtitle run the container's full width instead
+   * of the measure they are held to. /a-propos asks for it; every other
+   * page keeps the measure, which is why this is a prop and not a
+   * change to the component.
+   */
+  fullWidth?: boolean
   children?: React.ReactNode
 }
 
@@ -36,6 +52,8 @@ export function StandardPageHeader({
   title,
   subtitle,
   breadcrumbs,
+  eyebrow,
+  fullWidth = false,
   children,
 }: StandardPageHeaderProps) {
   return (
@@ -56,15 +74,23 @@ export function StandardPageHeader({
           <Breadcrumb className="mb-6" items={breadcrumbs} />
         )}
 
+        {eyebrow && (
+          <div className="animate-in fade-in duration-500 mb-6">{eyebrow}</div>
+        )}
+
         {/* Held to a measure: a 60px headline running the full 1400px
             container is unreadable as a line and would also collide with
             the plate at wide viewports. */}
-        <h1 className="animate-in fade-in slide-in-from-top-3 duration-500 delay-100 fill-mode-both max-w-4xl text-4xl lg:text-6xl font-black mb-6 leading-tight tracking-tight">
+        <h1
+          className={`animate-in fade-in slide-in-from-top-3 duration-500 delay-100 fill-mode-both ${fullWidth ? '' : 'max-w-4xl'} text-balance text-4xl lg:text-6xl font-black mb-6 leading-tight tracking-tight`}
+        >
           {title}
         </h1>
 
         {subtitle && (
-          <p className="animate-in fade-in duration-500 delay-200 fill-mode-both max-w-3xl text-slate-300 text-lg lg:text-xl leading-relaxed">
+          <p
+            className={`animate-in fade-in duration-500 delay-200 fill-mode-both ${fullWidth ? '' : 'max-w-3xl'} text-slate-300 text-lg lg:text-xl leading-relaxed`}
+          >
             {subtitle}
           </p>
         )}

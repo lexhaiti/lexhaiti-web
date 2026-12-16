@@ -1,20 +1,6 @@
-// RSC — cookie-based i18n + per-route metadata + CSS-only entrance
-// animations. Refactored 2026-05-22: dropped the "Code source ouvert"
-// stat (the repository went private + proprietary; that line was
-// false) and reworked the page into clearer sections: mission,
-// numbers, values, foundation, maxim. No framer-motion — animation
-// is handled by tailwindcss-animate utilities.
-
 import type { Metadata } from 'next'
-import {
-  BookOpen,
-  Building2,
-  Library,
-  Scale,
-  Target,
-  Users,
-} from 'lucide-react'
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
+import { Archive, BadgeCheck, Unlock } from 'lucide-react'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 import { getServerLanguage, getT } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,232 +22,144 @@ export default async function Page() {
   const t = await getT()
   const isFr = t.language === 'fr'
 
-  const values = [
+  // The first two take their wording from the catalogue, where the
+  // hero's own badges already read `Accès libre` and `Sources
+  // vérifiées` in both languages.
+  const badges = [
+    { icon: Unlock, label: isFr ? 'Accès libre' : 'Aksè lib' },
+    { icon: BadgeCheck, label: isFr ? 'Sources vérifiées' : 'Sous verifye' },
     {
-      icon: Target,
-      title: isFr ? 'Mission' : 'Misyon',
-      description: isFr
-        ? "Rendre le droit haïtien lisible, durable et gratuit pour chaque citoyen·ne, étudiant·e ou praticien·ne — où qu'iel se trouve."
-        : "Rann dwa ayisyen lizib, dirab ak gratis pou chak sitwayen, etidyan oswa pratisyen — kèlkilanswa kote yo ye.",
-    },
-    {
-      icon: Scale,
-      title: isFr ? 'Fidélité aux sources' : 'Fidelite ak sous yo',
-      description: isFr
-        ? "Chaque article cite sa source d'origine — Le Moniteur, l'Assemblée constituante, le scan d'archive. La provenance est partie intégrante du texte."
-        : 'Chak atik site sous orijinal li — Le Moniteur, Asanble konstitiyant, eskan achiv. Pwovenans la fè pati tèks la.',
+      icon: Archive,
+      label: isFr ? 'Préservation documentaire' : 'Prezèvasyon dokimantè',
     },
   ]
 
-  // Honest, current numbers. No aspirational placeholders.
-  const stats = [
+  const sections = [
     {
-      value: '2',
-      label: isFr ? 'Langues officielles' : 'Lang ofisyèl',
-      hint: isFr ? 'Français · Kreyòl' : 'Fransè · Kreyòl',
+      title: isFr ? 'Pourquoi LexHaïti ?' : 'Poukisa LexHaïti ?',
+      paragraphs: isFr
+        ? [
+            'La recherche d’un texte de loi haïtien nécessite parfois de consulter plusieurs recueils, archives et sources de publication. Certains documents anciens ne sont accessibles que sous forme de reproductions numérisées, difficiles à consulter et à exploiter.',
+            'LexHaïti est né de la volonté de réunir progressivement cette documentation dans un espace commun, accessible gratuitement aux citoyens, aux étudiants, aux chercheurs et aux professionnels du droit.',
+          ]
+        : [
+            'Rechèch yon tèks lwa ayisyen mande pafwa pou w konsilte plizyè rekèy, achiv ak sous piblikasyon. Gen kèk ansyen dokiman ki aksesib sèlman sou fòm repwodiksyon nimerize, ki difisil pou konsilte e pou itilize.',
+            'LexHaïti soti nan volonte pou reyini tikras pa tikras dokimantasyon sa a nan yon espas komen, ki aksesib gratis pou sitwayen yo, etidyan yo, chèchè yo ak pwofesyonèl dwa yo.',
+          ],
     },
     {
-      value: '100%',
-      label: isFr ? 'Accès libre' : 'Aksè gratis',
-      hint: isFr ? 'Sans inscription' : 'San enskripsyon',
+      title: isFr ? 'Le fonds documentaire' : 'Fon dokimantè a',
+      paragraphs: isFr
+        ? [
+            'Le projet est consacré aux textes constitutionnels, aux codes, aux lois, aux décrets, aux arrêtés ainsi qu’aux publications du journal officiel Le Moniteur.',
+            'Le fonds s’enrichit progressivement en fonction des sources disponibles et de leur traitement documentaire.',
+          ]
+        : [
+            'Pwojè a konsakre ak tèks konstitisyonèl yo, kòd yo, lwa yo, dekrè yo, arete yo ansanm ak piblikasyon jounal ofisyèl Le Moniteur.',
+            'Fon an ap vin pi rich tikras pa tikras selon sous ki disponib yo ak tretman dokimantè yo.',
+          ],
     },
     {
-      value: '∞',
-      label: isFr ? 'Permanence des liens' : 'Pèmanans lyen yo',
-      hint: isFr ? 'URL stables à vie' : 'URL ki kenbe pou tout tan',
+      title: isFr ? 'Notre démarche documentaire' : 'Demach dokimantè nou an',
+      paragraphs: isFr
+        ? [
+            'La constitution du fonds repose sur la collecte, la numérisation, la structuration et la vérification des textes. Une attention particulière est accordée à la conservation des documents d’origine et à leurs références de publication.',
+            'Les textes sont reproduits dans leur langue de publication. Lorsque plusieurs versions linguistiques officielles sont disponibles, elles peuvent être intégrées au fonds documentaire.',
+          ]
+        : [
+            'Konstitisyon fon an chita sou kolèk, nimerizasyon, estriktirasyon ak verifikasyon tèks yo. Yon atansyon patikilye ale sou konsèvasyon dokiman orijinal yo ak referans piblikasyon yo.',
+            'Tèks yo repwodui nan lang piblikasyon yo. Lè plizyè vèsyon lengwistik ofisyèl disponib, yo ka entegre nan fon dokimantè a.',
+          ],
+    },
+    {
+      title: 'Ayiti Dijital',
+      paragraphs: isFr
+        ? [
+            'LexHaïti est un projet d’Ayiti Dijital, une initiative à vocation non lucrative consacrée au développement de ressources numériques d’intérêt général pour Haïti.',
+          ]
+        : [
+            'LexHaïti se yon pwojè Ayiti Dijital, yon inisyativ san bi likratif ki konsakre ak devlopman resous nimerik ki itil pou tout moun ann Ayiti.',
+          ],
+    },
+    {
+      title: isFr
+        ? 'Statut et portée des contenus'
+        : 'Estati ak pòte kontni yo',
+      paragraphs: isFr
+        ? [
+            'LexHaïti est une plateforme documentaire indépendante. Elle ne se substitue pas au journal officiel Le Moniteur. Les ressources proposées ont une vocation informative, documentaire et scientifique.',
+          ]
+        : [
+            'LexHaïti se yon platfòm dokimantè endepandan. Li pa ranplase jounal ofisyèl Le Moniteur. Resous yo pwopoze yo gen yon vokasyon enfòmatif, dokimantè ak syantifik.',
+          ],
     },
   ]
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      {/* Dark hero band — matches the rest of the site */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-
-        <div className="relative z-10 container py-16 lg:py-24 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              { label: isFr ? 'À propos' : 'Konsènan' },
-            ]}
-          />
-
-          <h1 className="text-4xl lg:text-6xl font-black mb-6 leading-tight tracking-tight animate-in fade-in slide-in-from-top-2 duration-500">
-            {isFr ? 'À propos' : 'Konsènan'}
-          </h1>
-
-          <p className="text-slate-300 text-lg lg:text-xl leading-relaxed max-w-3xl animate-in fade-in duration-700 [animation-delay:120ms]">
-            {isFr
-              ? "LexHaïti est l'infrastructure numérique du droit haïtien — un corpus structuré, citable et bilingue, ouvert à tou·te·s, conçu pour durer."
-              : "LexHaïti se enfrastrikti nimerik dwa ayisyen — yon kòpis estriktire, sitabl ak bileng, ouvè pou tout moun, fèt pou li dire."}
-          </p>
-        </div>
-      </div>
-
-      {/* Stats — full-width band, no max-width on the row so the three
-          numbers stretch comfortably on big screens too. */}
-      <div className="border-b dark:border-slate-800 bg-gradient-to-b from-slate-50/60 to-white dark:from-slate-900 dark:to-slate-950">
-        <div className="container py-14 lg:py-16">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-            {stats.map((stat, idx) => (
-              <div
-                key={idx}
-                className="text-center sm:text-left animate-in fade-in slide-in-from-bottom-2 duration-500"
-                style={{ animationDelay: `${idx * 80}ms` }}
-              >
-                <p className="text-5xl lg:text-6xl font-black text-foreground leading-none tabular-nums">
-                  {stat.value}
-                </p>
-                <p className="text-sm text-foreground-secondary mt-3 font-bold uppercase tracking-wider">
-                  {stat.label}
-                </p>
-                {stat.hint && (
-                  <p className="text-xs text-muted-foreground mt-1">{stat.hint}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Values — 4 cards, two rows on tablet, one row on lg+. The
-          icon tile flips to filled-primary on hover for a tactile
-          read. */}
-      <div className="container py-20 lg:py-24">
-        <div className="mb-12 max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
-            {isFr ? 'Engagements' : 'Angajman'}
-          </p>
-          <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight">
-            {isFr
-              ? 'Deux principes qui guident chaque décision technique.'
-              : 'De prensip ki gide chak desizyon teknik.'}
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {values.map((value, idx) => (
-            <div
-              key={idx}
-              className="group animate-in fade-in slide-in-from-bottom-2 duration-500"
-              style={{ animationDelay: `${idx * 80}ms` }}
+      <StandardPageHeader
+        fullWidth
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          { label: isFr ? 'À propos' : 'Konsènan' },
+        ]}
+        title={isFr ? 'À propos de LexHaïti' : 'Konsènan LexHaïti'}
+        subtitle={
+          isFr
+            ? 'LexHaïti est une bibliothèque juridique numérique consacrée au droit haïtien. Le projet vise à faciliter la consultation des textes juridiques, à préserver leurs sources et à rendre la documentation juridique accessible à tous.'
+            : 'LexHaïti se yon bibliyotèk jiridik nimerik ki konsakre ak dwa ayisyen. Pwojè a vize fasilite konsiltasyon tèks jiridik yo, prezève sous yo epi rann dokimantasyon jiridik la aksesib pou tout moun.'
+        }
+      >
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-6">
+          {badges.map((badge) => (
+            <span
+              key={badge.label}
+              className="inline-flex items-center gap-2.5 text-sm font-medium text-slate-300"
             >
-              <div className="mb-5 inline-flex p-3.5 rounded-lg bg-primary/[0.06] border border-primary/10 text-primary transition duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
-                <value.icon className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-foreground leading-tight">
-                {value.title}
-              </h3>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                {value.description}
-              </p>
-            </div>
+              <badge.icon className="h-4 w-4 shrink-0" aria-hidden />
+              {badge.label}
+            </span>
           ))}
         </div>
-      </div>
+      </StandardPageHeader>
 
-      {/* What the corpus contains — concrete, scrollable list rather
-          than abstract values. Helps the visitor know what they'll
-          find before they go look. */}
-      <div className="border-y dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40">
-        <div className="container py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
-                {isFr ? 'Le corpus' : 'Kòpis la'}
-              </p>
-              <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
-                {isFr
-                  ? 'Du premier acte fondateur aux lois en vigueur.'
-                  : 'Depi premye akt fondatè a jiska lwa ki an vigè yo.'}
+      <div className="container py-16 lg:py-20">
+        {/* Full width, 16.12.2026, at the owner's word — "lass mal ganze
+            Breite... Nicht, dass der Text so halb ist oder weniger." The
+            measure that stood here held the text to 896 of the
+            container's 1400px, which read as a half-filled page beside a
+            header that already runs full width. */}
+        <div className="space-y-12 lg:space-y-14">
+          {sections.map((section) => (
+            <section key={section.title}>
+              <h2 className="text-3xl font-black leading-tight text-foreground lg:text-4xl">
+                {section.title}
               </h2>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg max-w-xl">
-                {isFr
-                  ? "Acte de l'Indépendance, Constitutions de 1801 à 1987, Codes, lois et décrets — chaque texte est ingéré depuis sa source officielle, structuré, cité et lié à son journal d'origine."
-                  : "Akt Endepandans la, Konstitisyon 1801 jiska 1987, Kòd, lwa ak dekrè — chak tèks soti nan sous ofisyèl li, estriktire, site epi lye ak jounal orijinal li."}
-              </p>
-            </div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                {
-                  icon: Library,
-                  fr: 'Constitutions historiques',
-                  ht: 'Konstitisyon istorik yo',
-                  hint_fr: '1801 → 1987',
-                  hint_ht: '1801 → 1987',
-                },
-                {
-                  icon: BookOpen,
-                  fr: 'Codes haïtiens',
-                  ht: 'Kòd ayisyen yo',
-                  hint_fr: 'Civil, pénal, du travail…',
-                  hint_ht: 'Sivil, penal, travay…',
-                },
-                {
-                  icon: Scale,
-                  fr: 'Lois & décrets',
-                  ht: 'Lwa ak dekrè',
-                  hint_fr: 'Avec amendements tracés',
-                  hint_ht: 'Ak amandman ki trase',
-                },
-                {
-                  icon: Building2,
-                  fr: 'Le Moniteur',
-                  ht: 'Le Moniteur',
-                  hint_fr: 'Numéros indexés',
-                  hint_ht: 'Nimewo endekse',
-                },
-              ].map((item, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-4 rounded-lg border border-border bg-card p-5"
-                >
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/[0.06] border border-primary/10 text-primary">
-                    <item.icon className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-foreground leading-tight">
-                      {isFr ? item.fr : item.ht}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      {isFr ? item.hint_fr : item.hint_ht}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
+              <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))}
 
-      {/* Governance — who runs LexHaïti. Replaces the earlier "open
-          source" framing with the truthful description: an editorial
-          project backed by a non-profit association (Ayiti Dijital
-          e.V., incorporated under German law), not a community fork. */}
-      <div className="container py-20 lg:py-24">
-        <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3 flex items-center gap-2">
-          <Users className="w-3.5 h-3.5" />
-          {isFr ? 'Gouvernance' : 'Gouvènans'}
-        </p>
-        <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
-          {isFr
-            ? "Une association au service de l'accès au droit."
-            : 'Yon asosiyasyon pou ouvri aksè dwa.'}
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg mb-4">
-          {isFr
-            ? "LexHaïti est édité par Ayiti Dijital e.V., une association sans but lucratif de droit allemand dont la mission est de bâtir l'infrastructure numérique publique d'Haïti — en commençant par le droit."
-            : "LexHaïti edite pa Ayiti Dijital e.V., yon asosiyasyon san bi likratif dwa alman ki gen pou misyon bati enfrastrikti nimerik piblik Ayiti — kòmanse ak dwa."}
-        </p>
-        <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
-          {isFr
-            ? 'La plateforme reste gratuite, ouverte à toutes les juridictions, et financée par des partenariats institutionnels — pas par la publicité ou les abonnements.'
-            : 'Platfòm nan rete gratis, ouvè pou tout jiridiksyon, ak finanse pa patenarya enstitisyonèl — pa pa piblisite oswa abònman.'}
-        </p>
+          <section>
+            <h2 className="text-3xl font-black leading-tight text-foreground lg:text-4xl">
+              {isFr ? 'Contribuer à LexHaïti' : 'Kontribye nan LexHaïti'}
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              {isFr
+                ? 'Pour transmettre un document, signaler une erreur ou proposer une collaboration, vous pouvez nous contacter à l’adresse suivante :'
+                : 'Pou voye yon dokiman, siyale yon erè oswa pwopoze yon kolaborasyon, ou ka kontakte nou nan adrès sa a :'}
+            </p>
+            <a
+              href="mailto:contact@lexhaiti.org"
+              className="mt-6 inline-flex min-h-11 items-center rounded-md border border-primary px-5 py-2.5 text-base font-bold text-primary transition-colors hover:bg-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              contact@lexhaiti.org
+            </a>
+          </section>
+        </div>
       </div>
     </div>
   )

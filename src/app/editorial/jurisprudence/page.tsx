@@ -27,7 +27,6 @@ import {
   X,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { useToast } from '@/components/ui/toast-simple'
@@ -43,17 +42,25 @@ import {
 } from '@/lib/api/endpoints'
 import { cn } from '@/lib/utils'
 import { formatLongDate } from '@/lib/format/date'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 const PAGE_SIZE = 25
 
 const STATUS_TONE: Record<EditorialStatus, string> = {
-  draft: 'bg-gold-surface dark:bg-amber-500/20 text-gold border-gold-border dark:border-amber-500/30',
-  pending_review: 'bg-blue-100 dark:bg-blue-500/20 text-blue-900 dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
-  published: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
-  rejected: 'bg-national-surface dark:bg-red-500/20 text-national-text border-national-border dark:border-red-500/30',
+  draft:
+    'bg-gold-surface dark:bg-amber-500/20 text-gold border-gold-border dark:border-amber-500/30',
+  pending_review:
+    'bg-blue-100 dark:bg-blue-500/20 text-blue-900 dark:text-blue-300 border-blue-200 dark:border-blue-500/30',
+  published:
+    'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30',
+  rejected:
+    'bg-national-surface dark:bg-red-500/20 text-national-text border-national-border dark:border-red-500/30',
 }
 
-const STATUS_FILTERS: Array<{ value: 'all' | EditorialStatus; labelKey: string }> = [
+const STATUS_FILTERS: Array<{
+  value: 'all' | EditorialStatus
+  labelKey: string
+}> = [
   { value: 'all', labelKey: 'decisionEditor.list.statusAll' },
   { value: 'draft', labelKey: 'decisionEditor.list.statusDraft' },
   { value: 'pending_review', labelKey: 'decisionEditor.list.statusPending' },
@@ -67,7 +74,9 @@ export default function EditorialJurisprudencePage() {
   const isFr = language !== 'ht'
   const { toast } = useToast()
 
-  const [statusFilter, setStatusFilter] = useState<'all' | EditorialStatus>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | EditorialStatus>(
+    'all',
+  )
   const [query, setQuery] = useState('')
   const [items, setItems] = useState<EditorialDecisionListItem[] | null>(null)
   const [total, setTotal] = useState(0)
@@ -85,8 +94,7 @@ export default function EditorialJurisprudencePage() {
     setItems(null)
     setError(null)
     listEditorialDecisions({
-      editorial_status:
-        statusFilter === 'all' ? undefined : statusFilter,
+      editorial_status: statusFilter === 'all' ? undefined : statusFilter,
       q: query.trim() || undefined,
       limit: PAGE_SIZE,
       offset: (page - 1) * PAGE_SIZE,
@@ -204,40 +212,31 @@ export default function EditorialJurisprudencePage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-14 pt-28 lg:pt-32">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
-              { label: t('jurisprudence.breadcrumb') },
-            ]}
-          />
-          <div className="flex items-start justify-between gap-4 flex-wrap">
-            <div className="min-w-0">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white flex items-center gap-3">
-                <Gavel className="w-7 h-7 lg:w-8 lg:h-8 text-gold" />
-                {t('decisionEditor.list.title')}
-              </h1>
-              <p className="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed">
-                {t('decisionEditor.list.subtitle')}
-              </p>
-            </div>
-            <Link
-              href="/editorial/jurisprudence/new"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white text-primary px-4 py-2 text-sm font-bold hover:bg-gold-surface transition-colors"
-            >
-              <Plus className="w-4 h-4" />
-              {t('decisionEditor.list.newDecision')}
-            </Link>
-          </div>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
+          { label: t('jurisprudence.breadcrumb') },
+        ]}
+        title={
+          <span className="flex items-center gap-3">
+            <Gavel
+              className="h-7 w-7 shrink-0 text-gold lg:h-8 lg:w-8"
+              aria-hidden
+            />
+            {t('decisionEditor.list.title')}
+          </span>
+        }
+        subtitle={t('decisionEditor.list.subtitle')}
+      >
+        <Link
+          href="/editorial/jurisprudence/new"
+          className="mt-8 inline-flex min-h-11 items-center gap-1.5 rounded-md bg-white px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-gold-surface"
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+          {t('decisionEditor.list.newDecision')}
+        </Link>
+      </StandardPageHeader>
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-8 lg:py-10 space-y-6">
         {/* Status filter pills */}
@@ -245,8 +244,8 @@ export default function EditorialJurisprudencePage() {
           {STATUS_FILTERS.map((f) => {
             const count =
               f.value === 'all'
-                ? items?.length ?? 0
-                : filterCounts?.[f.value as EditorialStatus] ?? 0
+                ? (items?.length ?? 0)
+                : (filterCounts?.[f.value as EditorialStatus] ?? 0)
             const active = statusFilter === f.value
             return (
               <button
@@ -482,4 +481,3 @@ export default function EditorialJurisprudencePage() {
     </div>
   )
 }
-

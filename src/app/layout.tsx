@@ -166,6 +166,30 @@ export default async function RootLayout({
           Gold (amber-500) over red — red stays reserved for the
           attention-tone eyebrow on empty states and error banners. */}
       <head>
+        {/* Preload the hero artwork, one file per breakpoint.
+
+            It is a CSS background, so the browser only discovers it
+            after the stylesheet has parsed and the element has laid
+            out — late, for what is almost certainly the page's LCP
+            element. `media` keeps the saving that the two-layer
+            markup exists for: verified in the network log, a 375px
+            phone requests hero-justice.webp and never the 156KB
+            skyline, and this preserves that rather than pulling both
+            forward. */}
+        <link
+          rel="preload"
+          as="image"
+          href="/hero-justice.webp"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/hero-skyline.webp"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
         <script
           type="application/ld+json"
           nonce={nonce}

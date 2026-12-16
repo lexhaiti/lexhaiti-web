@@ -69,7 +69,12 @@ export default async function PublieRecemmentSection() {
   let issues: MoniteurIssueRead[] = []
   let issuesFailed = false
   try {
-    const res = await listMoniteurIssues({ only_published: true, limit: 2 })
+    // Four, not two: at the /moniteur card's own density two issues
+    // fill half the column beside an aside that carries four entries,
+    // and the section opens a void no content explains. Four make a
+    // 2x2 block that stands level with it. The corpus holds seven
+    // published issues, so four is a selection, not everything.
+    const res = await listMoniteurIssues({ only_published: true, limit: 4 })
     issues = res.items
   } catch {
     issuesFailed = true
@@ -140,14 +145,27 @@ export default async function PublieRecemmentSection() {
             second border beside the cards would read as a second
             section. */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
-          {/* `lg:auto-rows-fr`, not `auto-rows-min`. Content-sized rows
-              left the column ending wherever the second card happened to
-              end — usually ~100px above the aside, so two adjacent
-              surfaces stopped on two different lines. Equal rows let the
-              cards share the column's height, and the card's own
-              `flex-1` sommaire absorbs the slack with the footer pinned
-              below it, which is what `h-full` was always for. */}
-          <div className="grid grid-cols-1 gap-4 lg:col-span-2 lg:auto-rows-fr">
+          {/* The /moniteur card, at the density /moniteur uses it.
+              It was running as `variant="compact"` with three sommaire
+              entries — the same component with smaller padding, so the
+              home page showed a thinner version of a card the visitor
+              meets in full one click later. Two side by side put them
+              at about 420px here against 370px on /moniteur, which is
+              the width the card was drawn for; stacked full-width they
+              were 870px and read as banners.
+
+              `auto-rows-fr` keeps the two cards level with each other;
+              `self-start` keeps them from stretching to the aside. The
+              column used to fill the full grid height, which worked
+              while it held two stacked cards and nothing else. Side by
+              side they are one row, so the same rule stretched that row
+              to the aside's five entries and the card's `flex-1`
+              sommaire opened a hand's width of white between an
+              issue's two lines and its footer. These issues carry one
+              or two sommaire entries; there is nothing to fill with,
+              and a card that stops where its content stops is the
+              honest shape — it is what /moniteur shows. */}
+          <div className="grid grid-cols-1 gap-4 self-start sm:grid-cols-2 lg:col-span-2 lg:auto-rows-fr">
             {issuesFailed ? (
               <EmptyState
                 title={t('home.moniteurRecent.errorTitle')}
@@ -167,8 +185,7 @@ export default async function PublieRecemmentSection() {
                   key={issue.id}
                   issue={issue}
                   lang={lang}
-                  variant="compact"
-                  sommaireLimit={3}
+                  sommaireLimit={4}
                 />
               ))
             )}
@@ -176,7 +193,17 @@ export default async function PublieRecemmentSection() {
 
           {/* Tinted, with no border — a fill does the work an outline
               would, and the two never need to be asked to agree. */}
-          <aside className="rounded-md bg-panel px-6 py-7 sm:px-7">
+          {/* Lavender, not panel. `--panel` is 232 38% 87% — a
+              desaturated blue-grey that reads as grey beside four white
+              cards, and grey is the one thing this page has no use for.
+              `--lavender` (242 100% 93%) is the blue the law reader
+              already uses to mark the row you are standing on, and the
+              icon tiles in the Explorer below carry it too, so the
+              colour means something by the time a reader meets it
+              twice. It is also lighter, which matters: this block holds
+              four entries of running text, and the darker panel was
+              taking contrast away from them for no reason. */}
+          <aside className="rounded-md bg-lavender px-6 py-7 sm:px-7">
             {/* `text-balance`: this title wraps to two lines at the
                 aside's width and left "LexHaïti" alone on the second,
                 25% of the line above it. */}
@@ -211,17 +238,17 @@ export default async function PublieRecemmentSection() {
                             10px tracked caps is the smallest functional
                             text on the page and the one that tells a
                             reader what kind of text they are looking at. */}
-                        <span className="block text-[0.75rem] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                        <span className="block text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
                           {categoryLabel(it.category, lang)}
                         </span>
-                        <span className="mt-1 block text-[0.875rem] font-medium leading-6 text-foreground transition-colors group-hover:text-primary">
+                        <span className="mt-1 block text-sm font-medium leading-6 text-foreground transition-colors group-hover:text-primary">
                           {title}
                         </span>
                         {date && (
                           // Labelled, because an unlabelled 2026 date
                           // beside a 1987 Constitution reads as an
                           // amendment date to a legal reader.
-                          <span className="mt-0.5 block text-[0.75rem] text-muted-foreground">
+                          <span className="mt-0.5 block text-xs text-muted-foreground">
                             {t('home.publieRecemment.updatedOn')} {date}
                           </span>
                         )}

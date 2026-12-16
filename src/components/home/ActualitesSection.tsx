@@ -15,11 +15,11 @@
 // horizon — see STALE_AFTER_MONTHS in the content file for why.
 
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
 
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import UnderstandingPanel from '@/components/home/UnderstandingSection'
 import { getT } from '@/i18n/server'
+import { cn } from '@/lib/utils'
 import { recentActualites } from '@/content/actualites'
 
 // No badge. Légifrance needs one because its announcements arrive from
@@ -68,39 +68,70 @@ export default async function ActualitesSection() {
               lead={t('home.actualites.lead')}
             />
 
-            {/* Four items in a four-column grid is one row, and a grid row
-            stretches its items by default — so `h-full` on the card is
-            all it takes for the dates to sit on one line whatever the
-            title length. No `auto-rows-fr` needed here; the two-card
-            column in PublieRecemmentSection is the case that does need
-            it, because there the cards are two separate rows. */}
-            {/* The gap to the panel below lives here, not on the panel:
-                when the announcements go stale the whole block drops
-                out, and a margin that belonged to the panel would leave
-                its space behind. */}
-            <div className="mb-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mb-14 lg:grid-cols-4">
-              {items.map((item) => (
-                <Link
-                  key={item.slug}
-                  href={item.href}
-                  className="group flex h-full flex-col justify-between rounded-md border border-border bg-card px-6 py-6 transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <span className="block text-[1rem] font-bold leading-6 text-primary underline-offset-4 group-hover:underline">
-                    {item.title[lang]}
-                  </span>
+            {/* A changelog, not four boxes.
 
-                  <span className="mt-6 flex items-center justify-between gap-3 text-[0.75rem] text-muted-foreground">
-                    <time dateTime={item.date}>
+                These are four dated notes about what the site did —
+                "Les numéros du Moniteur de 2024 et 2025 sont transcrits
+                et indexés". They were four bordered cards in a row,
+                which is the same object the Explorer above and the
+                Moniteur above that already use, so three consecutive
+                sections said "card" about three unrelated kinds of
+                thing and the word stopped meaning anything. A card is
+                for something you go and look at. A dated line about a
+                change is a log entry, and a log is a list.
+
+                The date leads because that is how a reader scans a
+                changelog: when, then what. It sits in a fixed column on
+                a desk so the titles align, and stacks above the title
+                on a phone, where a 9rem gutter would leave the sentence
+                a stub.
+
+                One panel, not four free-standing rules. Rules with
+                nothing holding them are a broadsheet device, and this
+                page is not a broadsheet: everything else on it — the
+                gazette issues, the three shelves, the orientation block
+                below — is an object with an edge and the house's one
+                radius. The log is an object too, so it gets the edge
+                and the radius, and the rules move inside it where they
+                are dividers between entries instead of four lines
+                ruled across the page. It stays one object and does not
+                become four cards.
+
+                The gap to the panel below lives on this block, not on
+                the panel: when the announcements go stale the whole
+                thing drops out, and a margin that belonged to the panel
+                would leave its space behind. */}
+            <ul className="mb-12 overflow-hidden rounded-md border border-border bg-card lg:mb-14">
+              {items.map((item, idx) => (
+                <li
+                  key={item.slug}
+                  className={cn(idx > 0 && 'border-t border-border')}
+                >
+                  <Link
+                    href={item.href}
+                    className="group flex flex-col gap-1 px-5 py-5 transition-colors hover:bg-band focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:-outline-offset-2 sm:flex-row sm:items-baseline sm:gap-8 sm:px-7"
+                  >
+                    <time
+                      dateTime={item.date}
+                      className="shrink-0 text-xs text-muted-foreground sm:w-[9rem]"
+                    >
                       {formatDate(item.date, lang)}
                     </time>
-                    <ArrowRight
-                      aria-hidden
-                      className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5"
-                    />
-                  </span>
-                </Link>
+
+                    {/* No arrow. On a card it marks the whole tile as
+                        a destination; on a row 1200px wide it ends up
+                        stranded 600px past the sentence it belongs to,
+                        pointing at the margin. The title is navy,
+                        underlines on hover, and the row takes a fill —
+                        three signals for one link is already two more
+                        than it needs. */}
+                    <span className="flex-1 text-base font-bold leading-6 text-primary underline-offset-4 group-hover:underline">
+                      {item.title[lang]}
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </>
         )}
 

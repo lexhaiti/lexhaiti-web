@@ -199,8 +199,26 @@ export const ht = {
       // existed the hero fell back to French for a Kreyòl reader.
       heroSubline:
         'Konstitisyon an, kòd yo, lwa yo ak Le Moniteur — endekse, sitab, epi mare ak sous piblikasyon yo.',
+      corpusTitle: 'Byenveni sou LexHaïti, bibliyotèk nimerik dwa ayisyen an.',
+      // The same sentence in two halves — see the note in fr.ts.
+      corpusTitleShort: 'Byenveni sou LexHaïti',
+      corpusSubtitle: 'Bibliyotèk nimerik dwa ayisyen an',
       corpusLabel: 'Chèche nan kòpis la',
-      corpusPlaceholder: 'Atik 1382 · Kòd sivil',
+      corpusLabelLead: 'Chèche yon atik, yon kòd, yon nimewo Moniteur.',
+      corpusLabelSite: 'Chèche sou LexHaïti',
+      corpusPlaceholder: 'Atik 1382, Kòd sivil, Konstitisyon',
+      // `Kòd sivil` returns nothing: the texts carry French titles,
+      // so the Creole name finds no match. `Konstitisyon 1987` does
+      // find one, which is why the example here is not the French
+      // catalogue's translated.
+      corpusPlaceholderShort: 'Konstitisyon 1987',
+      // The same four kinds as the French field, minus the ones the
+      // search cannot answer in Creole. The corpus carries French
+      // titles: `atik 1382`, `Kòd sivil` and `divòs` all come back
+      // empty, while the bare number, `Konstitisyon 1987` and the
+      // French name of the code answer. The lead word is Creole and
+      // the examples are what a reader will actually find.
+      corpusPlaceholderExamples: 'Egzanp : 1382, Konstitisyon 1987, Code civil',
       advancedSwitch: 'Ale nan rechèch avanse',
       advancedSwitchShort: 'Rechèch avanse',
       badgeOpen: 'Aksè lib',
@@ -212,6 +230,15 @@ export const ht = {
         civil: 'Kòd sivil',
         penal: 'Kòd penal',
         travail: 'Kòd travay',
+        acte: 'Ak Endepandans la',
+        // French here on purpose — see the note in fr.ts.
+        libres: '« Tous les hommes naissent libres… »',
+        // The fifth door, 16.12.2026: the gazette gave its place to
+        // the alphabetical index. No new Creole was invented for it —
+        // this is the wording already in this catalogue at
+        // `menu.codes.indexAZ`, where the header's Codes menu points
+        // at the same route.
+        index: 'Endèks A-Z',
       },
     },
     search: {
@@ -230,7 +257,8 @@ export const ht = {
     },
     publieRecemment: {
       eyebrow: 'Pibliye dènyèman',
-      lead: 'Le Moniteur — Jounal ofisyèl Repiblik d’Ayiti a.',
+      // See the note in fr.ts: a colon in place of the em dash.
+      lead: 'Le Moniteur : Jounal ofisyèl Repiblik d’Ayiti a.',
       cta: 'Wè nimewo ki disponib yo',
       asideTitle: 'Sa ki ajoute oswa modifye dènyèman sou LexHaïti',
       updatedOn: 'Mizajou nan dat',
@@ -274,7 +302,7 @@ export const ht = {
         codes: {
           title: 'Kòd ayisyen yo',
           description:
-            'Kòd Sivil, Kòd Penal, Kòd Pwosedi Sivil, Kòd Travay, Kòd Komès, Kòd Riral — tèks aktyèl ak istorik.',
+            'Kòd Sivil Ayiti a — tèks aktyèl la ak vèsyon istorik li yo, atik pa atik.',
         },
         lois: {
           title: 'Lwa ak dekrè',

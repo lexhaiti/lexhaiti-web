@@ -38,25 +38,30 @@ export default function Footer() {
             lg+. With `2fr 1fr 1fr 1fr` the link columns stay equal among
             themselves and the brand column gets room to breathe — the
             standard Stripe / Linear / Vercel pattern. */}
-        {/* Three breakpoints, three shapes.
+        {/* One shape, three widths of it: the link groups in a row,
+            the back-to-top rail as the last column of that row, and
+            the brand block above or beside them.
 
-            Phone: two columns. One link group is hidden, so the two
-            that remain sit side by side and the back-to-top drops
-            into the spare height beside the taller of them.
+            Phone: two link groups — the third is hidden here, every
+            entry in it being one tap away inside Ressources — plus
+            the rail. It used to be two columns with the rail dropped
+            into the spare height beside the taller group, which
+            worked but made the phone the one width where the control
+            looked different.
 
-            Tablet portrait (md): three equal link columns under a
-            full-width brand block. It was two columns here as well,
-            which cannot hold three link groups — the third was left
-            alone on a row of its own with the back-to-top stranded
-            beside it, and the footer measured 1024px at 820x1180,
-            87% of the screen. Three short link lists are comfortable
-            at ~250px each.
+            sm and md: the third group appears, so three columns and
+            the rail, under a full-width brand block.
 
-            Desktop (lg): the brand takes double width and the
-            back-to-top becomes the vertical rail on the right. */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:gap-8 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:gap-10 items-start">
+            lg: the same row with the brand in it at double width.
+
+            The rail column is `auto`, which is 44px — the label is
+            upright, so it costs the width of the button and nothing
+            more. The phone gutter is 16px rather than 24 to pay for
+            it: at 24 the two link columns fell to 109px and wrapped
+            "Mentions légales" onto a second line. */}
+        <div className="grid grid-cols-[1fr_1fr_auto] gap-x-4 gap-y-9 sm:grid-cols-[1fr_1fr_1fr_auto] sm:gap-8 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:gap-10 items-start">
           {/* COL 1: Brand & Contact */}
-          <div className="col-span-2 space-y-6 md:col-span-3 lg:col-span-1 lg:space-y-8">
+          <div className="col-span-3 space-y-6 sm:col-span-4 lg:col-span-1 lg:space-y-8">
             <div className="flex flex-col items-start">
               {/* The emblem's own navy disc would merge into the
                   footer's navy background — we wrap the image in a
@@ -66,15 +71,22 @@ export default function Footer() {
                   role). Tiny padding keeps the emblem from touching
                   the badge edge. */}
               <BrandLogo
-                titleClassName="text-white font-black text-2xl tracking-tight"
-                taglineClassName=" text-[0.75rem] font-bold uppercase tracking-widest mt-1"
-                iconWrapperClassName="bg-white rounded-full p-0.5 ring-1 ring-white/20 shadow-md"
+                // 20px until lg, 28px from there — the step the header
+                // takes too. At 28px on a phone this was the largest
+                // text in the footer and the second largest on the
+                // page, for a mark the reader has already passed once
+                // in the header. The emblem comes down with it: a
+                // 40px badge under a 20px wordmark keeps the lockup's
+                // proportion, which a 48px badge would not.
+                titleClassName="text-white font-black text-xl tracking-tight lg:text-2xl"
+                taglineClassName=" text-xs font-bold uppercase tracking-widest mt-1"
+                iconWrapperClassName="h-[40px] w-[40px] lg:h-[48px] lg:w-[48px] bg-white rounded-full p-0.5 ring-1 ring-white/20 shadow-md"
                 showTagline={true}
                 taglineKey={t('nav.logoTagline')}
               />
               {/* Credit line — LexHaïti is an Ayiti Dijital project, and
                   the footer is where that provenance belongs. */}
-              <p className="mt-4 text-[0.75rem] font-bold uppercase tracking-[0.18em] text-national-ondark">
+              <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-national-ondark">
                 {t('footer.initiative', {
                   fallback: 'Une initiative d\u2019Ayiti Dijital',
                 })}
@@ -92,7 +104,11 @@ export default function Footer() {
             <div>
               <a
                 href={`mailto:${t('footer.email')}`}
-                className="flex items-center gap-3 group"
+                // `min-h-11` — 44px. The row was 32px tall, the height
+                // of the icon disc inside it, which is the one control
+                // in this column and the only way to reach the project
+                // by mail.
+                className="group flex min-h-11 items-center gap-3"
               >
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 border border-slate-800 transition-colors group-hover:border-red-500/50">
                   <Mail className="h-3.5 w-3.5 text-muted-foreground transition-colors group-hover:text-national-ondark" />
@@ -156,12 +172,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* COL 4: À propos. `row-span-2` on a phone only: this is the
-              longest of the two visible groups, so letting it span the
-              link row AND the row under it opens a cell in column two
-              for the back-to-top, level with this column's last link.
-              From sm the grid has a row per band again. */}
-          <div className="order-1 row-span-2 sm:row-span-1 sm:order-none">
+          {/* COL 4: À propos. It spanned two phone rows for a while, to
+              open a cell under the Ressources group for the
+              back-to-top. The rail has a column of its own now, so
+              the span is gone with it. */}
+          <div className="order-1 sm:order-none">
             <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-white flex items-center gap-2 sm:mb-6">
               {t('footer.about')}
             </h3>
@@ -202,28 +217,47 @@ export default function Footer() {
               `order` only decides the sequence auto-placement walks
               in; it cannot put an item in a named cell.
 
-              From sm it goes back to flowing with the rest, and at
-              md it is the one item on the row below the three link
-              columns, right-aligned. At lg it becomes the vertical
-              rail. The DOM position never changes, so the visual
-              order and the tab order stay the same everywhere. */}
-          <div className="col-start-2 row-start-3 justify-self-end self-start sm:col-start-auto sm:row-start-auto sm:order-none md:col-span-3 lg:col-span-1 lg:justify-self-end">
+              It is the last column of the link row at every width, so
+              it needs no placement of its own: auto-placement puts it
+              there, after the groups, which is also its DOM position.
+              Visual order and tab order agree without being made to.
+              The explicit `col-start-2 row-start-3` that used to pin
+              it into the phone's spare cell is gone with the cell.
+
+              `order-3` below sm, though, and it is load-bearing: the
+              two link groups carry order-1 and order-2 there to trade
+              places on a phone, so this cell at the default 0 placed
+              itself BEFORE both of them and took column one. Measured
+              that way the rail sat on the left of the groups. */}
+          <div className="order-3 justify-self-end sm:order-none">
             <button
               type="button"
               onClick={smoothScrollToTop}
-              className="group flex flex-col items-end gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-header sm:flex-row sm:items-center sm:gap-4 lg:flex-col lg:gap-5"
+              className="group flex flex-col items-center gap-5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-header"
             >
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-white text-header transition-colors group-hover:bg-lavender">
                 <ArrowUp className="h-5 w-5" aria-hidden />
               </span>
-              {/* `vertical-rl` alone sets the line running downwards, so
+              {/* Upright at every width, unconditionally.
+
+                  This had three forms and two breakpoints for a
+                  while: `flex-col`, then `sm:flex-row`, then
+                  `lg:flex-col` again, with the writing mode keyed to
+                  the last. Two rules for the same axis, settled by
+                  stylesheet order — which held in one browser and not
+                  on the owner's iPad, where the row form won inside
+                  the tablet grid and left a ~190px horizontal label
+                  in a column sized for 44. There is no breakpoint on
+                  it now, so there is nothing left to resolve.
+
+                  `vertical-rl` alone sets the line running downwards, so
                   the label read top-to-bottom while the button it belongs
                   to points up. Rotating the box 180° turns it into the
                   bottom-to-top rail this side of a page expects, and now
                   the reading direction and the arrow agree. `sideways-lr`
                   would say the same thing in one declaration, but Safari
                   still does not take it. */}
-              <span className="whitespace-nowrap text-[0.75rem] font-bold uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-foreground sm:tracking-[0.3em] lg:rotate-180 lg:[writing-mode:vertical-rl]">
+              <span className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.22em] text-muted-foreground transition-colors group-hover:text-foreground sm:tracking-[0.3em] rotate-180 [writing-mode:vertical-rl]">
                 {t('footer.backToTop')}
               </span>
             </button>

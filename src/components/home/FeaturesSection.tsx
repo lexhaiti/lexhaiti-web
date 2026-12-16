@@ -58,7 +58,7 @@ export default async function FeaturesSection() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/5 border border-primary/10 text-primary">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
+                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
                     {String(i + 1).padStart(2, '0')} — {t(`home.features.mobile.pillars.${pillar.key}.label`)}
                   </span>
                 </div>
@@ -83,14 +83,14 @@ export default async function FeaturesSection() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/5 border border-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white group-hover:border-primary">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
+                  <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
                     {String(i + 1).padStart(2, '0')} — {t(`home.features.desktop.pillars.${pillar.key}.label`)}
                   </span>
                 </div>
                 <h3 className="text-lg lg:text-xl font-bold text-primary dark:text-white mb-2 leading-tight">
                   {t(`home.features.desktop.pillars.${pillar.key}.lead`)}
                 </h3>
-                <p className="text-sm lg:text-[0.875rem] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-sm lg:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {t(`home.features.desktop.pillars.${pillar.key}.desc`)}
                 </p>
               </div>

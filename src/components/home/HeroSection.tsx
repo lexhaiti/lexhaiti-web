@@ -143,7 +143,12 @@ export default function HeroSection() {
               is pale artwork meeting a near-black band: the fade
               from `--band` is what keeps it from reading as a hard
               rule across the hero. */}
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-band to-transparent" />
+          {/* Starts ABOVE the artwork, not at it. With words in the band
+              there is now plain `--band` over the drawing, and the
+              artwork's own top edge showed as a hairline rule against
+              it — the mask began exactly on that edge and so could not
+              cover it. Four pixels of overhang does. */}
+          <div className="absolute inset-x-0 -top-1 h-32 bg-gradient-to-b from-band via-band/60 to-transparent" />
         </div>
 
         {/* The band's bottom padding is what makes room for the
@@ -169,7 +174,56 @@ export default function HeroSection() {
             was 2000×496 and used 24.8vw.
             Between md and lg the strip shows but the lg padding has
             not kicked in, so that range keeps the old fixed 12rem. */}
-        <div className="container relative z-10 pb-[calc(min(80vw,19rem)-0.75rem)] pt-6 md:pb-[12rem] md:pt-16 lg:pb-[calc(min(31.05vw,35rem)+1.75rem)] lg:pt-8">
+        {/* CORRECTED 12.12.2026. The note below opened "this container
+            has no content of its own". That was true while the h1 was
+            `sr-only`; it is false now, and it was the premise that hid
+            a real bug for a whole afternoon.
+
+            The artwork is anchored to the band's FLOOR, so the bottom
+            padding is what decides where its top edge lands. While the
+            container was empty it made no difference that md kept a
+            fixed `12rem` instead of the artwork's own height: the
+            drawing simply overflowed the band's top and was clipped.
+            With words in the container it does. 12rem is 192px, and
+            the strip is 31.05vw — 238px at 768 and 318px at 1023 — so
+            between md and lg the drawing's top edge climbed ABOVE the
+            text, and the subline ended up printed on bare line art.
+            Measured there: 3.7:1 at 768, 1.2:1 at 1023, in both
+            themes, against the 4.5:1 this file holds itself to. The
+            fade mask could not save it — it is 8rem tall and anchored
+            to the artwork's top, which by 1023 was 85px above the
+            subline.
+
+            So md now takes the same rule as lg. It costs the tablet
+            46px of height at 768 and 126px at 1023, which is what the
+            last paragraph below was unwilling to spend — written when
+            the only thing at stake was a strip of flat colour.
+
+            Everything below is kept as the record of why the lg and
+            phone figures are what they are.
+
+            This container has no content of its own — only the
+            `sr-only` h1 below, which has no height. Its padding IS
+            the band's height, and the artwork is absolutely
+            positioned against the band's bottom edge, so any padding
+            beyond the artwork's own height shows as a strip of flat
+            colour between the header and the top of the picture.
+
+            At lg that strip was 60px: `pt-8` (32) plus the `+1.75rem`
+            (28) that the bottom padding added on top of the artwork
+            height. Both are gone, so the band is exactly as tall as
+            the drawing and the drawing starts at the header rule. The
+            strip was there in both themes — pale lavender over white
+            in light, navy over near-black in dark — which is what the
+            owner pointed at.
+
+            Below lg the strip is already small: 12px on a phone, and
+            at md the band is SHORTER than the artwork, so the drawing
+            is clipped at the top by the band's `overflow-hidden`
+            rather than floating inside it. Left alone on purpose —
+            changing md's fixed `12rem` to the artwork's height would
+            make the tablet hero ~63px taller at 820px. */}
+        <div className="container relative z-10 pb-[calc(min(80vw,19rem)-0.75rem)] pt-8 sm:pt-10 md:pb-[min(31.05vw,35rem)] md:pt-14 lg:pt-12">
           {/* The h1, carried by assistive tech only — the restore the
               note below predicted, taken after an audit found the page
               had no `h1` at all and its outline opened on the `h2` of
@@ -178,12 +232,49 @@ export default function HeroSection() {
               those are unchanged. A screen-reader user and a search
               engine get the page's subject; a sighted reader sees the
               band exactly as before. */}
-          <h1 className="sr-only">
-            {t('home.hero.tagline', {
-              fallback: 'Le droit haïtien, en accès libre.',
-            })}
-          </h1>
-          {/* No visible headline. The owner's call, after Legifrance: the band
+          {/* THE BAND SPEAKS AGAIN — the owner's call of 12.12.2026,
+              reversing the two decisions recorded directly below. The
+              brief was a combination of Legifrance and Legilux, and
+              the defining move at Legilux is that the band carries the
+              publication's name, set large and centred over the line
+              art; Legifrance's is that the panel names the action.
+              This hero had neither. The h1 was `sr-only`, so a sighted
+              visitor met 440px of drawing and a field, and was told
+              nothing about what this site is.
+
+              Both strings were already written and translated for this
+              hero — `tagline` and `heroSubline`, in fr.ts and ht.ts.
+              Nothing new is asserted here; they were simply not shown.
+
+              The old reasoning is kept below because it is still true
+              of what it argued against: a headline costs ~73px at
+              desktop, and a subline that lists the shelves repeats the
+              Accès rapides links under it. The second does not apply
+              to this one — it says what the corpus IS, not what is on
+              it. The first is the price, and it is now being paid on
+              purpose.
+
+              Both lines carry a dark-mode colour of their own: --band
+              is 232 42% 93% in light and 232 30% 15% in dark, so navy
+              on the band is legible in one theme and invisible in the
+              other. */}
+          <div className="relative z-10 mx-auto -mb-3 max-w-[44rem] text-center sm:-mb-5 lg:-mb-7">
+            <h1 className="text-balance text-[1.75rem] font-bold leading-[1.15] tracking-tight text-primary dark:text-white sm:text-[2.125rem] lg:text-[2.625rem]">
+              {t('home.hero.tagline', {
+                fallback: 'Le droit haïtien, en accès libre.',
+              })}
+            </h1>
+            <p className="mx-auto mt-3 max-w-[40rem] text-pretty text-sm leading-6 text-foreground-secondary dark:text-white/70 sm:mt-4 sm:text-base sm:leading-7">
+              {t('home.hero.heroSubline', {
+                fallback:
+                  'La Constitution, les codes, les lois et Le Moniteur — indexés, citables, et liés à leur source de publication.',
+              })}
+            </p>
+          </div>
+          {/* SUPERSEDED 12.12.2026 — kept as the record of a decision
+              that has been reversed. See the note above the masthead.
+
+              No visible headline. The owner's call, after Legifrance: the band
               carries the artwork, and the search field states the
               purpose better than a sentence above it does. Dropping it
               takes another ~73px off the hero at desktop and ~76px on
@@ -238,19 +329,40 @@ export default function HeroSection() {
             each side, and the search field stopped reading as an
             object sitting on the band. The inset is what lets the
             artwork frame it. */}
-        <div className="relative z-10 mx-auto -mt-24 max-w-[61.75rem] xl:max-w-[85.69%] rounded-md border border-border bg-card px-5 py-5 sm:px-10 sm:py-8 md:-mt-32">
+        {/* RE-MEASURED 12.12.2026, after the band gained a masthead and
+            the card gained a heading and a rule at its foot.
+            Phone: the card is 249px and 7.25rem (116px) is 47% of it —
+            the owner's half, within a pixel or two of the old -mt-24.
+            lg: the card is 365px and 11.375rem (182px) is exactly half.
+            md is NOT half and cannot be: the band's floor there is a
+            fixed 12rem, the card is taller than that, and half of it
+            would pull the card up through the subline — which it did,
+            and the tablet hero lost the line "source de publication."
+            behind the card's top edge. 6rem is half of the 12rem of
+            artwork instead, which is what the rule is actually for. */}
+          <div className="relative z-10 mx-auto -mt-[7.25rem] max-w-[61.75rem] xl:max-w-[85.69%] rounded-md border border-border bg-card px-5 py-5 sm:px-10 sm:py-8 md:-mt-24 lg:-mt-[11.375rem]">
           {/* One row at every width. It used to stack below sm, which
               put a full-width button under the field and cost 56px of
               a phone hero for a word the magnifier already says. */}
+          {/* Legifrance opens on "Rechercher sur Légifrance" above its
+              field: the panel says what it is for before it asks for
+              anything. The string already existed here as the field's
+              `sr-only` label, so it is promoted rather than written —
+              and it stays a <label>, which keeps the field's
+              accessible name and makes the heading click into it. */}
+          <label
+            htmlFor="hero-search"
+            className="mx-auto mb-3 block w-fit cursor-pointer text-center text-base font-bold text-foreground sm:mb-4 sm:text-lg"
+          >
+            {t('home.hero.corpusLabel', {
+              fallback: 'Rechercher dans le corpus',
+            })}
+          </label>
+
           <form
             onSubmit={onSubmit}
             className="flex flex-row items-stretch overflow-hidden rounded-md border border-foreground/45 bg-card transition-shadow focus-within:ring-2 focus-within:ring-ring"
           >
-            <label htmlFor="hero-search" className="sr-only">
-              {t('home.hero.corpusLabel', {
-                fallback: 'Rechercher dans le corpus',
-              })}
-            </label>
             <input
               ref={inputRef}
               id="hero-search"
@@ -261,10 +373,21 @@ export default function HeroSection() {
                 setQuery(e.target.value)
                 if (showHint) setShowHint(false)
               }}
+              // Legifrance's placeholder is a worked example showing
+              // several shapes of query at once; ours showed one. It
+              // was briefly prefixed "Exemple :" as Legifrance writes
+              // it, and that cost the phone everything: the field has
+              // 61px of text room at 320 and 135px at 390, so all a
+              // phone showed was the prefix — "Exempl". Legifrance can
+              // afford the words because its field is desk-width. The
+              // prefix is gone and the first example now arrives in
+              // the first visible characters; the visible label above
+              // the field already says what the field is for, which is
+              // what the prefix was buying.
               placeholder={t('home.hero.corpusPlaceholder', {
-                fallback: 'Article 1382 · Code civil',
+                fallback: 'Article 1382, Code civil, Constitution',
               })}
-              className="h-14 min-w-0 flex-1 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:text-[1rem]"
+              className="h-14 min-w-0 flex-1 bg-transparent px-5 text-base text-foreground outline-none placeholder:text-muted-foreground sm:h-[60px] sm:text-base"
             />
             <button
               type="submit"
@@ -278,14 +401,18 @@ export default function HeroSection() {
               // few icons a reader does not have to learn, but it
               // tells a screen reader nothing, so `sr-only` carries
               // the label where the glyph stands alone.
-              className="inline-flex h-14 w-14 shrink-0 items-center justify-center border-l border-foreground/20 bg-primary text-sm font-bold uppercase tracking-[0.09em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground sm:h-[60px] sm:w-auto sm:px-7"
+              // Sentence case with the magnifier beside the word, as
+              // Legifrance sets it. Uppercase with 0.09em of tracking
+              // read as a label on a form rather than as the page's
+              // primary action.
+              className="inline-flex h-14 w-14 shrink-0 items-center justify-center gap-2.5 border-l border-foreground/20 bg-primary text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-foreground sm:h-[60px] sm:w-auto sm:px-6"
             >
               {/* Two spans rather than `sr-only sm:not-sr-only`. That
                   pair was tried and measured: `not-sr-only` did not
                   win over `sr-only`, so from sm up the icon was hidden
                   AND the label stayed off-screen, leaving an empty
                   57px box where the primary action should be. */}
-              <Search className="size-5 shrink-0 sm:hidden" aria-hidden />
+              <Search className="size-5 shrink-0" aria-hidden />
               <span className="sr-only sm:hidden">
                 {t('home.hero.searchButton', { fallback: 'Rechercher' })}
               </span>
@@ -324,10 +451,20 @@ export default function HeroSection() {
               `gap-9` outside against the claims' own `gap-x-6` inside,
               so the grouping is legible: the pair binds tighter to
               each other than either does to the link. */}
-          <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-9">
+          {/* Legifrance puts the power-user route on its own line
+              directly under the field, as an outlined button: one
+              field, one button, one second door, in that order. The
+              note above describes why the link and the two claims were
+              put on ONE line — as a bordered button directly above two
+              muted labels, the link made the claims read as a second
+              row of controls. That adjacency is what has gone: the
+              claims now sit at the card's foot, under the Accès
+              rapides row and behind a rule, where nothing can mistake
+              them for controls. */}
+          <div className="mt-4 flex justify-center sm:mt-5">
             <Link
               href="/recherche/avancee"
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-md text-sm font-bold text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-md border border-primary px-4 py-2.5 text-sm font-bold text-primary transition-colors hover:bg-lavender focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="sm:hidden">
                 {t('home.hero.advancedSwitchShort', {
@@ -351,19 +488,6 @@ export default function HeroSection() {
                 {t('search.aiShort', { fallback: 'IA' })}
               </span>
             </Link>
-
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              <span className="inline-flex items-center gap-2 text-[0.75rem] font-medium text-muted-foreground">
-                <Unlock className="h-4 w-4 shrink-0" aria-hidden />
-                {t('home.hero.badgeOpen', { fallback: 'Accès libre' })}
-              </span>
-              <span className="inline-flex items-center gap-2 text-[0.75rem] font-medium text-muted-foreground">
-                <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden />
-                {t('home.hero.badgeVerified', {
-                  fallback: 'Sources vérifiées',
-                })}
-              </span>
-            </div>
           </div>
 
           {/* Accès rapides, from md up only.
@@ -397,6 +521,24 @@ export default function HeroSection() {
               </Link>
             ))}
           </nav>
+
+          {/* The two claims, at the foot and behind a rule. "Sources
+              vérifiées" is the product's whole differentiator, so it
+              keeps its place in the card — but as a fact about the
+              corpus, which is what it is, rather than as a third
+              control beside the search. */}
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-border pt-4 sm:mt-6 sm:pt-5">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <Unlock className="h-4 w-4 shrink-0" aria-hidden />
+              {t('home.hero.badgeOpen', { fallback: 'Accès libre' })}
+            </span>
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+              <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden />
+              {t('home.hero.badgeVerified', {
+                fallback: 'Sources vérifiées',
+              })}
+            </span>
+          </div>
         </div>
 
         {/* The card is the last thing in the hero now; this is just the

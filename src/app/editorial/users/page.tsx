@@ -26,7 +26,6 @@ import {
   X,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import { ErrorBanner } from '@/components/shared/ErrorBanner'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
@@ -42,12 +41,18 @@ import {
 } from '@/lib/api/endpoints'
 import { ApiError } from '@/lib/api/client'
 import { cn } from '@/lib/utils'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 type Role = 'admin' | 'reviewer' | 'editor'
 
 const ROLE_META: Record<
   Role,
-  { fr: string; ht: string; cls: string; Icon: React.ComponentType<{ className?: string }> }
+  {
+    fr: string
+    ht: string
+    cls: string
+    Icon: React.ComponentType<{ className?: string }>
+  }
 > = {
   admin: {
     fr: 'Admin',
@@ -108,7 +113,11 @@ export default function AdminUsersPage() {
     listAdminUsers()
       .then((rows) => setUsers(rows))
       .catch((e) =>
-        setErr(e instanceof ApiError ? `${e.status} — ${(e.body as { detail?: string } | undefined)?.detail ?? e.message}` : String(e)),
+        setErr(
+          e instanceof ApiError
+            ? `${e.status} — ${(e.body as { detail?: string } | undefined)?.detail ?? e.message}`
+            : String(e),
+        ),
       )
       .finally(() => setBusy(false))
   }
@@ -123,10 +132,11 @@ export default function AdminUsersPage() {
     if (!users) return null
     const q = query.trim().toLowerCase()
     if (!q) return users
-    return users.filter((u) =>
-      (u.email || '').toLowerCase().includes(q) ||
-      (u.name || '').toLowerCase().includes(q) ||
-      u.role.toLowerCase().includes(q),
+    return users.filter(
+      (u) =>
+        (u.email || '').toLowerCase().includes(q) ||
+        (u.name || '').toLowerCase().includes(q) ||
+        u.role.toLowerCase().includes(q),
     )
   }, [users, query])
 
@@ -170,7 +180,7 @@ export default function AdminUsersPage() {
     } catch (e) {
       const msg =
         e instanceof ApiError
-          ? (e.body as { detail?: string } | undefined)?.detail ?? e.message
+          ? ((e.body as { detail?: string } | undefined)?.detail ?? e.message)
           : String(e)
       toast((isFr ? 'Erreur : ' : 'Erè : ') + msg)
     } finally {
@@ -191,7 +201,7 @@ export default function AdminUsersPage() {
     } catch (e) {
       const msg =
         e instanceof ApiError
-          ? (e.body as { detail?: string } | undefined)?.detail ?? e.message
+          ? ((e.body as { detail?: string } | undefined)?.detail ?? e.message)
           : String(e)
       toast((isFr ? 'Erreur : ' : 'Erè : ') + msg)
     }
@@ -211,7 +221,7 @@ export default function AdminUsersPage() {
     } catch (e) {
       const msg =
         e instanceof ApiError
-          ? (e.body as { detail?: string } | undefined)?.detail ?? e.message
+          ? ((e.body as { detail?: string } | undefined)?.detail ?? e.message)
           : String(e)
       toast((isFr ? 'Erreur : ' : 'Erè : ') + msg)
       setPendingDelete(null)
@@ -235,7 +245,7 @@ export default function AdminUsersPage() {
           </p>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             {isFr
-              ? "La gestion des utilisateurs est réservée aux administrateurs."
+              ? 'La gestion des utilisateurs est réservée aux administrateurs.'
               : 'Jesyon itilizatè yo se pou administratè sèlman.'}
           </p>
           <Link
@@ -243,8 +253,12 @@ export default function AdminUsersPage() {
             className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
             {isEditor
-              ? isFr ? '← Retour au tableau de bord' : '← Tounen nan tablo'
-              : isFr ? 'Se connecter' : 'Konekte'}
+              ? isFr
+                ? '← Retour au tableau de bord'
+                : '← Tounen nan tablo'
+              : isFr
+                ? 'Se connecter'
+                : 'Konekte'}
           </Link>
         </div>
       </div>
@@ -254,31 +268,19 @@ export default function AdminUsersPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Navy hero — same band used across the editor surface. */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-12 lg:py-20 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
-              { label: isFr ? 'Utilisateurs' : 'Itilizatè' },
-            ]}
-          />
-          <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white">
-            {isFr ? 'Gestion des utilisateurs' : 'Jesyon itilizatè'}
-          </h1>
-          <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-base lg:text-lg leading-relaxed max-w-3xl">
-            {isFr
-              ? 'Invitez de nouveaux éditeurs, ajustez les rôles et retirez les accès. Les changements prennent effet immédiatement.'
-              : 'Envite nouvo editè yo, ajiste wòl yo, retire aksè yo. Chanjman yo aplike imedyatman.'}
-          </p>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
+          { label: isFr ? 'Utilisateurs' : 'Itilizatè' },
+        ]}
+        title={isFr ? 'Gestion des utilisateurs' : 'Jesyon itilizatè'}
+        subtitle={
+          isFr
+            ? 'Invitez de nouveaux éditeurs, ajustez les rôles et retirez les accès. Les changements prennent effet immédiatement.'
+            : 'Envite nouvo editè yo, ajiste wòl yo, retire aksè yo. Chanjman yo aplike imedyatman.'
+        }
+      />
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-12 space-y-6">
         {err && <ErrorBanner density="compact">{err}</ErrorBanner>}
@@ -292,7 +294,9 @@ export default function AdminUsersPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
-                isFr ? 'Filtrer par email, nom ou rôle…' : 'Filtre pa imèl, non oswa wòl…'
+                isFr
+                  ? 'Filtrer par email, nom ou rôle…'
+                  : 'Filtre pa imèl, non oswa wòl…'
               }
               className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             />
@@ -317,10 +321,18 @@ export default function AdminUsersPage() {
                 : 'bg-primary text-white hover:bg-primary/90',
             )}
           >
-            {inviting ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            {inviting ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Plus className="w-4 h-4" />
+            )}
             {inviting
-              ? isFr ? 'Annuler' : 'Anile'
-              : isFr ? 'Inviter un éditeur' : 'Envite yon editè'}
+              ? isFr
+                ? 'Annuler'
+                : 'Anile'
+              : isFr
+                ? 'Inviter un éditeur'
+                : 'Envite yon editè'}
           </button>
         </div>
 
@@ -369,9 +381,15 @@ export default function AdminUsersPage() {
                   onChange={(e) => setInviteRole(e.target.value as Role)}
                   className="w-full h-10 px-3 rounded-md border border-border bg-card text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 >
-                  <option value="editor">{ROLE_META.editor[isFr ? 'fr' : 'ht']}</option>
-                  <option value="reviewer">{ROLE_META.reviewer[isFr ? 'fr' : 'ht']}</option>
-                  <option value="admin">{ROLE_META.admin[isFr ? 'fr' : 'ht']}</option>
+                  <option value="editor">
+                    {ROLE_META.editor[isFr ? 'fr' : 'ht']}
+                  </option>
+                  <option value="reviewer">
+                    {ROLE_META.reviewer[isFr ? 'fr' : 'ht']}
+                  </option>
+                  <option value="admin">
+                    {ROLE_META.admin[isFr ? 'fr' : 'ht']}
+                  </option>
                 </select>
               </label>
             </div>
@@ -379,7 +397,7 @@ export default function AdminUsersPage() {
               <Mail className="w-3.5 h-3.5 mt-0.5 text-muted-foreground flex-shrink-0" />
               {isFr
                 ? "Un e-mail d'invitation avec un lien de connexion (10 min) est envoyé immédiatement après l'ajout."
-                : "Yon imèl envitasyon ak yon lyen koneksyon (10 minit) voye tout swit apre ajoute a."}
+                : 'Yon imèl envitasyon ak yon lyen koneksyon (10 minit) voye tout swit apre ajoute a.'}
             </p>
             <div className="flex items-center justify-end gap-2">
               <button
@@ -417,12 +435,18 @@ export default function AdminUsersPage() {
           <EmptyState
             title={
               query
-                ? isFr ? 'Aucun utilisateur ne correspond' : 'Pa gen itilizatè ki koresponn'
-                : isFr ? 'Aucun éditeur' : 'Pa gen editè'
+                ? isFr
+                  ? 'Aucun utilisateur ne correspond'
+                  : 'Pa gen itilizatè ki koresponn'
+                : isFr
+                  ? 'Aucun éditeur'
+                  : 'Pa gen editè'
             }
             description={
               query
-                ? isFr ? 'Essayez une autre recherche.' : 'Eseye yon lòt rechèch.'
+                ? isFr
+                  ? 'Essayez une autre recherche.'
+                  : 'Eseye yon lòt rechèch.'
                 : isFr
                   ? 'Invitez le premier éditeur ci-dessus pour commencer.'
                   : 'Envite premye editè a anwo pou kòmanse.'
@@ -434,19 +458,34 @@ export default function AdminUsersPage() {
             <table className="w-full text-sm">
               <thead className="bg-slate-50/60 dark:bg-slate-800/60 text-left text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                 <tr>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Utilisateur' : 'Itilizatè'}</th>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Rôle' : 'Wòl'}</th>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Sessions' : 'Sesyon'}</th>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Dernière connexion' : 'Dènye koneksyon'}</th>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Ajouté' : 'Ajoute'}</th>
-                  <th className="px-4 py-3 font-bold text-right">{isFr ? 'Actions' : 'Aksyon'}</th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Utilisateur' : 'Itilizatè'}
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Rôle' : 'Wòl'}
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Sessions' : 'Sesyon'}
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Dernière connexion' : 'Dènye koneksyon'}
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Ajouté' : 'Ajoute'}
+                  </th>
+                  <th className="px-4 py-3 font-bold text-right">
+                    {isFr ? 'Actions' : 'Aksyon'}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {filtered.map((u) => {
                   const meta = ROLE_META[u.role as Role]
                   return (
-                    <tr key={u.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                    <tr
+                      key={u.id}
+                      className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
+                    >
                       <td className="px-4 py-3">
                         <div className="flex flex-col">
                           <span className="font-semibold text-foreground truncate">
@@ -468,15 +507,23 @@ export default function AdminUsersPage() {
                       <td className="px-4 py-3">
                         <select
                           value={u.role}
-                          onChange={(e) => changeRole(u, e.target.value as Role)}
+                          onChange={(e) =>
+                            changeRole(u, e.target.value as Role)
+                          }
                           className={cn(
                             'text-[0.75rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border outline-none cursor-pointer',
                             meta.cls,
                           )}
                         >
-                          <option value="admin">{ROLE_META.admin[isFr ? 'fr' : 'ht']}</option>
-                          <option value="reviewer">{ROLE_META.reviewer[isFr ? 'fr' : 'ht']}</option>
-                          <option value="editor">{ROLE_META.editor[isFr ? 'fr' : 'ht']}</option>
+                          <option value="admin">
+                            {ROLE_META.admin[isFr ? 'fr' : 'ht']}
+                          </option>
+                          <option value="reviewer">
+                            {ROLE_META.reviewer[isFr ? 'fr' : 'ht']}
+                          </option>
+                          <option value="editor">
+                            {ROLE_META.editor[isFr ? 'fr' : 'ht']}
+                          </option>
                         </select>
                       </td>
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-400 tabular-nums">
@@ -518,7 +565,7 @@ export default function AdminUsersPage() {
         description={
           pendingDelete ? (
             <span>
-              {isFr ? 'L\'utilisateur ' : 'Itilizatè '}
+              {isFr ? "L'utilisateur " : 'Itilizatè '}
               <span className="font-semibold text-foreground">
                 {pendingDelete.email}
               </span>{' '}

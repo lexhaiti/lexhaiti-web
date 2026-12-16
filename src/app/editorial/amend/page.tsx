@@ -29,7 +29,6 @@ import {
   X,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import { ErrorBanner } from '@/components/shared/ErrorBanner'
 import { useEditorMode } from '@/lib/hooks/useEditorMode'
 import { useT } from '@/i18n/useT'
@@ -40,6 +39,7 @@ import {
 } from '@/lib/api/endpoints'
 import type { components } from '@/lib/api-types'
 import { cn } from '@/lib/utils'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 type LegalTextListItem = components['schemas']['LegalTextListItem']
 type ArticleStatus = components['schemas']['ArticleStatus']
@@ -169,8 +169,9 @@ export default function EditorialAmendPage() {
       if (Array.isArray(detail)) {
         setError(
           detail
-            .map((d: { loc?: unknown[]; msg?: string }) =>
-              `${(d.loc ?? []).join('.')}: ${d.msg ?? 'invalid'}`,
+            .map(
+              (d: { loc?: unknown[]; msg?: string }) =>
+                `${(d.loc ?? []).join('.')}: ${d.msg ?? 'invalid'}`,
             )
             .join('\n'),
         )
@@ -215,33 +216,22 @@ export default function EditorialAmendPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Hero — matches the editorial console */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-12 lg:py-20 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              {
-                label: isFr ? 'Éditorial' : 'Editoryal',
-                href: '/editorial',
-              },
-              { label: isFr ? 'Ajouter un amendement' : 'Ajoute yon amandman' },
-            ]}
-          />
-          <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white">
-            {isFr ? 'Ajouter un amendement' : 'Ajoute yon amandman'}
-          </h1>
-          <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-lg lg:text-xl leading-relaxed max-w-3xl">
-            {isFr
-              ? 'Lier une loi modificative à N articles d’une loi cible — création de versions, abrogation, suspension, en un seul JSON.'
-              : 'Lyen yon lwa modifikasyon ak N atik nan yon lwa sib — kreyasyon vèsyon, abrogasyon, sispansyon, nan yon sèl JSON.'}
-          </p>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          {
+            label: isFr ? 'Éditorial' : 'Editoryal',
+            href: '/editorial',
+          },
+          { label: isFr ? 'Ajouter un amendement' : 'Ajoute yon amandman' },
+        ]}
+        title={isFr ? 'Ajouter un amendement' : 'Ajoute yon amandman'}
+        subtitle={
+          isFr
+            ? 'Lier une loi modificative à N articles d’une loi cible — création de versions, abrogation, suspension, en un seul JSON.'
+            : 'Lyen yon lwa modifikasyon ak N atik nan yon lwa sib — kreyasyon vèsyon, abrogasyon, sispansyon, nan yon sèl JSON.'
+        }
+      />
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-12 space-y-8">
         {/* Two law pickers — both required */}
@@ -262,7 +252,7 @@ export default function EditorialAmendPage() {
             help={
               isFr
                 ? "Le texte cible — chaque amendement ci-dessous touche l'un de ses articles."
-                : "Tèks sib la — chak amandman anba a manyen youn nan atik li yo."
+                : 'Tèks sib la — chak amandman anba a manyen youn nan atik li yo.'
             }
             value={amendedLaw}
             onChange={setAmendedLaw}
@@ -344,11 +334,15 @@ export default function EditorialAmendPage() {
               <li>
                 <code className="text-primary">abrogated</code> →{' '}
                 {isFr ? 'abrogation' : 'abrogasyon'}
-                {isFr ? ' (avec ou sans nouveau texte)' : ' (ak oswa san nouvo tèks)'}
+                {isFr
+                  ? ' (avec ou sans nouveau texte)'
+                  : ' (ak oswa san nouvo tèks)'}
               </li>
               <li>
                 <code className="text-primary">suspended</code> →{' '}
-                {isFr ? 'suspension (pas de nouvelle version)' : 'sispansyon (pa gen nouvo vèsyon)'}
+                {isFr
+                  ? 'suspension (pas de nouvelle version)'
+                  : 'sispansyon (pa gen nouvo vèsyon)'}
               </li>
               <li>
                 <code className="text-primary">transferred</code> →{' '}
@@ -511,7 +505,9 @@ function LawPicker({
               setOpen(true)
             }}
             placeholder={
-              isFr ? 'Rechercher par titre ou slug…' : 'Chèche pa tit oswa slug…'
+              isFr
+                ? 'Rechercher par titre ou slug…'
+                : 'Chèche pa tit oswa slug…'
             }
             className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
@@ -610,7 +606,9 @@ function ResultPanel({
               art. {row.target_article_number}
             </span>
             <span className="text-muted-foreground">→</span>
-            <span className="text-foreground-secondary">{row.target_status}</span>
+            <span className="text-foreground-secondary">
+              {row.target_status}
+            </span>
             {row.new_version_id && (
               <span className="text-[0.75rem] text-muted-foreground">
                 (v#{row.new_version_id})

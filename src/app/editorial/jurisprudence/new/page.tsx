@@ -9,13 +9,13 @@
 import Link from 'next/link'
 import { Loader2 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import {
   BackToListLink,
   DecisionJsonEditor,
 } from '@/components/jurisprudence/DecisionJsonEditor'
 import { useT } from '@/i18n/useT'
 import { useEditorMode } from '@/lib/hooks/useEditorMode'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 export default function NewDecisionPage() {
   const { isEditor, status: authStatus } = useEditorMode()
@@ -50,31 +50,19 @@ export default function NewDecisionPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-8 lg:py-10 pt-28 lg:pt-32">
-          <Breadcrumb
-            className="mb-5"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
-              {
-                label: t('jurisprudence.breadcrumb'),
-                href: '/editorial/jurisprudence',
-              },
-              { label: t('decisionEditor.list.newDecision') },
-            ]}
-          />
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-            {t('decisionEditor.json.title')}
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed">
-            {t('decisionEditor.json.desc')}
-          </p>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
+          {
+            label: t('jurisprudence.breadcrumb'),
+            href: '/editorial/jurisprudence',
+          },
+          { label: t('decisionEditor.list.newDecision') },
+        ]}
+        title={t('decisionEditor.json.title')}
+        subtitle={t('decisionEditor.json.desc')}
+      />
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-6 lg:py-8 space-y-4">
         <BackToListLink />

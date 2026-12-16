@@ -81,8 +81,13 @@ function statusBadgeMeta(badge?: {
 
 function badgeClass(tone: 'success' | 'warning' | 'danger' | 'neutral') {
   switch (tone) {
+    // In force is the normal state of a text, not news, so it reads in
+    // the neutral tone. It was emerald — the only colour on the card
+    // that belonged to no part of the house, where `warning` already
+    // sits on the gold tokens and `danger` on the national red. The
+    // tick stays; it is the word that is no longer shouted.
     case 'success':
-      return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30'
+      return 'bg-muted text-gray-600 border-border dark:text-slate-300'
     case 'warning':
       return 'bg-gold-surface text-gold border-gold-border dark:bg-amber-500/10 dark:border-amber-500/30'
     case 'danger':
@@ -103,8 +108,8 @@ function subtitleIconFor(subtitle?: string): LucideIcon {
 export function LawCard(props: Props) {
   const { cardStyle: cardStyleProp, query: highlightQuery, language } = props
 
-  // Plain function call — no useMemo. Models are cheap (icon/color
-  // lookup + bilingual field selection); React's reconciler handles
+  // Plain function call — no useMemo. Models are cheap (icon lookup
+  // + bilingual field selection); React's reconciler handles
   // the rest. RSC compatibility note above explains the rationale.
   const model =
     'displayItem' in props
@@ -119,7 +124,7 @@ export function LawCard(props: Props) {
 
   const cardStyle: CardStyle = cardStyleProp ?? 'grid'
 
-  const { href, title, subtitle, description, color, badge, stats } = model
+  const { href, title, subtitle, description, badge, stats } = model
   const Icon: LucideIcon = model.icon
 
   // Snippet rendering — only when card was fed from a SearchHit.
@@ -128,14 +133,26 @@ export function LawCard(props: Props) {
     ? (props.displayItem.data as SearchHit)
     : null
 
-  // CSS variables let group-hover utilities reference the dynamic
-  // per-card colour without inline-style on every element.
+  // CSS variables let group-hover utilities reference the card's
+  // accent without an inline style on every element.
+  //
+  // The accent used to be one of ten hues picked by hashing the slug —
+  // "random-looking but still harmonious", said the file that is now
+  // deleted. Two laws side by side carried two colours and a reader
+  // took that for a distinction in law; there was none. One of the ten
+  // was `#DC2626`, a second red in a house that has exactly one.
+  //
+  // It is the house navy now, and because `--primary` is a token
+  // rather than a hex it follows the theme: 229 70% 17% on white,
+  // 229 70% 72% on the dark page. The inline hex never could.
+  // The four alphas are the ones the hex suffixes meant — 15, 30, 20
+  // and 10 of 255 — so only the hue has moved.
   const activeStyle = {
-    '--card-theme': color,
-    '--card-theme-light': `${color}15`,
-    '--card-theme-medium': `${color}30`,
-    '--card-theme-strong': `${color}20`,
-    '--card-theme-tint': `${color}10`,
+    '--card-theme': 'hsl(var(--primary))',
+    '--card-theme-light': 'hsl(var(--primary) / 0.08)',
+    '--card-theme-medium': 'hsl(var(--primary) / 0.19)',
+    '--card-theme-strong': 'hsl(var(--primary) / 0.125)',
+    '--card-theme-tint': 'hsl(var(--primary) / 0.06)',
   } as React.CSSProperties
 
   const badgeText = badge?.text ?? 'Texte'
@@ -171,9 +188,9 @@ export function LawCard(props: Props) {
                     'group-hover:scale-105 group-hover:rotate-3',
                     'bg-[var(--card-theme-light)]',
                   )}
-                  style={{ boxShadow: `0 2px 8px ${color}15` }}
+                  style={{ boxShadow: '0 2px 8px var(--card-theme-light)' }}
                 >
-                  <Icon className="h-5 w-5 relative z-10" style={{ color }} />
+                  <Icon className="h-5 w-5 relative z-10 text-[var(--card-theme)]" />
                 </div>
               </div>
 
@@ -262,7 +279,10 @@ export function LawCard(props: Props) {
                 {description && (
                   <div className="md:hidden mb-3">
                     <p className="text-sm text-gray-600 dark:text-slate-300 line-clamp-2">
-                      <HighlightText text={description} query={highlightQuery} />
+                      <HighlightText
+                        text={description}
+                        query={highlightQuery}
+                      />
                     </p>
                   </div>
                 )}
@@ -288,9 +308,9 @@ export function LawCard(props: Props) {
                       'group-hover:scale-110 group-hover:rotate-[5deg] group-hover:bg-[var(--card-theme-strong)]',
                     )}
                     style={{
-                      backgroundColor: `${color}10`,
-                      color,
-                      borderColor: `${color}20`,
+                      backgroundColor: 'var(--card-theme-tint)',
+                      color: 'var(--card-theme)',
+                      borderColor: 'var(--card-theme-strong)',
                     }}
                   >
                     <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
@@ -336,12 +356,12 @@ export function LawCard(props: Props) {
                 'bg-[var(--card-theme-light)]',
               )}
             >
-              <Icon className="h-7 w-7" style={{ color }} />
+              <Icon className="h-7 w-7 text-[var(--card-theme)]" />
             </div>
 
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.75rem] font-bold uppercase tracking-wider border',
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider border',
                 badgeClass(tone),
                 badgeVariant === 'outline' && 'bg-transparent shadow-none',
               )}
@@ -375,13 +395,11 @@ export function LawCard(props: Props) {
               <div className="space-y-2 mt-2">
                 {hit.snippets.slice(0, 1).map((snippet, si) => {
                   const sContent =
-                    language === 'ht'
-                      ? snippet.snippet_ht
-                      : snippet.snippet_fr
+                    language === 'ht' ? snippet.snippet_ht : snippet.snippet_fr
                   return (
                     <div
                       key={si}
-                      className="text-[0.75rem] px-2 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-md italic text-gray-600 dark:text-slate-300 line-clamp-2"
+                      className="text-xs px-2 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-md italic text-gray-600 dark:text-slate-300 line-clamp-2"
                     >
                       &quot;
                       <HighlightText
@@ -403,7 +421,7 @@ export function LawCard(props: Props) {
                   <div key={i} className="flex flex-col">
                     {/* ANNÉE / TYPE / STATUT name the value under them, so they are
     content, not decoration. At gray-400 they measured 2.6:1. */}
-                  <span className="text-[0.75rem] uppercase text-gray-500 dark:text-slate-400 font-semibold tracking-wide leading-tight">
+                    <span className="text-xs uppercase text-gray-500 dark:text-slate-400 font-semibold tracking-wide leading-tight">
                       {stat.label}
                     </span>
                     <span className="text-sm font-bold text-gray-700 dark:text-slate-200 leading-tight font-mono">
@@ -419,9 +437,9 @@ export function LawCard(props: Props) {
                   'group-hover:scale-110 group-hover:rotate-[5deg] group-hover:bg-[var(--card-theme-strong)]',
                 )}
                 style={{
-                  backgroundColor: `${color}10`,
-                  color,
-                  borderColor: `${color}20`,
+                  backgroundColor: 'var(--card-theme-tint)',
+                  color: 'var(--card-theme)',
+                  borderColor: 'var(--card-theme-strong)',
                 }}
               >
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />

@@ -17,7 +17,7 @@ import {
   Mail,
   ShieldCheck,
 } from 'lucide-react'
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 import { getServerLanguage, getT } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -69,42 +69,34 @@ export default async function Page() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      {/* Dark hero — same navy treatment used across the site so the
-          donate page reads as part of the institutional surface. */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
+      {/* The header every other sub-page already uses.
 
-        <div className="relative z-10 container py-16 lg:py-24 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              { label: isFr ? 'Soutenir' : 'Sipòte' },
-            ]}
-          />
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-widest text-gold-ondark mb-6 animate-in fade-in duration-500">
-            <Heart className="w-3.5 h-3.5" />
-            {isFr ? 'Soutenir' : 'Sipòte'}
-          </div>
-
-          <h1 className="text-4xl lg:text-6xl font-black mb-6 leading-tight tracking-tight animate-in fade-in slide-in-from-top-2 duration-500">
-            {isFr
-              ? 'Le droit haïtien, libre — par votre soutien.'
-              : 'Dwa ayisyen an, lib — gras ak sipò ou.'}
-          </h1>
-
-          <p className="text-slate-300 text-lg lg:text-xl leading-relaxed max-w-3xl animate-in fade-in duration-700 [animation-delay:120ms]">
-            {isFr
-              ? "LexHaïti reste gratuit, sans publicité et sans paywall, parce qu'une association à but non lucratif paie chaque mois la note. Votre don finance directement l'hébergement, la numérisation, et l'indépendance éditoriale."
-              : "LexHaïti rete gratis, san piblisite ak san paywall, paske yon asosiyasyon san bi likratif peye chak mwa fakti a. Don ou finanse dirèkteman ebèjman, nimerizasyon, ak endepandans editoryal."}
-          </p>
-        </div>
-      </div>
+          This page had its own, and it was the stack the detector
+          names `hero-eyebrow-chip`: a navy band carrying two
+          500px-wide colour orbs at `blur-[120px]`, a 32px grid
+          overlay, an uppercase pill with a heart in it, and a 60px
+          headline under that. /contact and /legal render
+          StandardPageHeader; this one does too now, so the donate
+          page reads as part of the site instead of as a landing page
+          bolted onto it. The eyebrow is not restyled, it is gone —
+          the quality floor bans it outright, and the headline was
+          always carrying the page on its own. */}
+      <StandardPageHeader
+        title={
+          isFr
+            ? 'Le droit haïtien, libre — par votre soutien.'
+            : 'Dwa ayisyen an, lib — gras ak sipò ou.'
+        }
+        subtitle={
+          isFr
+            ? "LexHaïti reste gratuit, sans publicité et sans paywall, parce qu'une association à but non lucratif paie chaque mois la note. Votre don finance directement l'hébergement, la numérisation, et l'indépendance éditoriale."
+            : "LexHaïti rete gratis, san piblisite ak san paywall, paske yon asosiyasyon san bi likratif peye chak mwa fakti a. Don ou finanse dirèkteman ebèjman, nimerizasyon, ak endepandans editoryal."
+        }
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          { label: isFr ? 'Soutenir' : 'Sipòte' },
+        ]}
+      />
 
       {/* What your money funds — three concrete buckets, not abstract
           virtue-signalling. */}
@@ -251,10 +243,11 @@ export default async function Page() {
 
       {/* Closing CTA — back to the corpus, the thing they're funding. */}
       <div className="container pb-24 lg:pb-32">
-        <div className="relative overflow-hidden rounded-[2rem] bg-primary dark:bg-slate-900 text-white animate-in fade-in slide-in-from-bottom-4 duration-700 dark:ring-1 dark:ring-slate-800">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/15 blur-[120px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-600/12 blur-[120px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+        {/* The same three decorations the header carried — two blurred
+            orbs and a grid wash — stood in this card too. Gone for the
+            same reason. `rounded-md` is the radius token; `[2rem]` was
+            an arbitrary value nothing else on the site uses. */}
+        <div className="relative overflow-hidden rounded-md bg-primary dark:bg-slate-900 text-white animate-in fade-in slide-in-from-bottom-4 duration-700 dark:ring-1 dark:ring-slate-800">
 
           <div className="relative z-10 px-8 py-16 lg:px-20 lg:py-20 text-center">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black leading-tight max-w-3xl mx-auto">

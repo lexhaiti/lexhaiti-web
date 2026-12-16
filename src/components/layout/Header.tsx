@@ -168,7 +168,10 @@ export default function Header() {
     <>
       <motion.header
         className={cn(
-          'fixed top-0 z-50 w-full transition duration-300',
+          // `site-header` carries `container-type: inline-size` so the
+          // brand lockup can ask how wide this bar is in units of its
+          // own text. See the note in globals.css.
+          'site-header fixed top-0 z-50 w-full transition duration-300',
           // 1. Enforce consistent height/padding so it doesn't narrow
           'h-20',
 
@@ -212,14 +215,33 @@ export default function Header() {
               emblem instead, both now in pixels. */}
           <div className="relative z-20 flex-shrink-0">
             <BrandLogo
-              // `text-xl` until `xl`, where the emblem steps up to 56px
-              // and the nav row arrives beside it. The wordmark and the
-              // emblem have to change together: 28px lettering next to a
-              // 48px badge reads as two lockups fighting.
-              titleClassName="text-foreground font-black text-xl tracking-tighter xl:text-2xl"
-              taglineClassName=" text-[0.75rem] font-bold uppercase tracking-widest mt-0.5"
-              // Uses the BrandLogo default size (48px, 56px from xl) —
-              // no override needed. Slightly bigger than the pre-emblem
+              // One step down the scale on each side of the 1440 break:
+              // 16px below it, 20px above. It was 20/28. The scale is
+              // 12/14/16/20/28, so these are its own steps rather than
+              // numbers picked to look right — `text-lg` and `text-xl`
+              // are both 20px here, which is why the smaller value is
+              // `text-base`.
+              //
+              // The wordmark and the emblem still change at the same
+              // width: 28px lettering next to a 48px badge read as two
+              // lockups fighting, and so would 20px next to 56px. See
+              // BrandLogo for why that width is 1440 and not a named
+              // breakpoint.
+              titleClassName="text-foreground font-black text-base tracking-tighter min-[1440px]:text-xl"
+              // `tracking-wider`, not `widest`. 12px is the bottom of
+              // the type scale, so the tagline cannot get smaller —
+              // but it can get narrower, and its width is what the
+              // lockup's width actually is: measured at 375px, the
+              // whole mark was 201px with an 85px wordmark and a
+              // 145px tagline under it. Dropping the wordmark a step
+              // alone changed nothing about the mark's footprint.
+              // `brand-tagline` is the hook for the container query in
+              // globals.css that drops this line under heavy text
+              // zoom. The note there explains why it is a container
+              // query and not a media query.
+              taglineClassName=" brand-tagline text-xs font-bold uppercase tracking-wider mt-0.5"
+              // Uses the BrandLogo default size (48px, 56px from
+              // 1440px) — no override needed. Slightly bigger than the pre-emblem
               // brand mark; gives the new engraved detail room to read
               // at iPhone glance distance.
               showTagline={true}
@@ -559,7 +581,7 @@ export default function Header() {
  */
 const MOBILE_ROW_CARD = [
   'rounded-md border border-slate-200/70 dark:border-slate-800 bg-card',
-  'shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
+  'shadow-row',
   'text-base font-semibold text-foreground',
   'hover:border-national-border dark:hover:border-red-900/50',
   'hover:bg-red-50/50 dark:hover:bg-red-950/30 hover:text-national-text',
@@ -600,8 +622,8 @@ function MobileMenuItem({
         'rounded-md border bg-card overflow-hidden',
         'transition duration-200',
         isOpen
-          ? 'border-national-border dark:border-red-900/50 shadow-[0_6px_16px_-8px_rgba(220,38,38,0.18)]'
-          : 'border-slate-200/70 dark:border-slate-800 shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
+          ? 'border-national-border dark:border-red-900/50 shadow-row-open'
+          : 'border-slate-200/70 dark:border-slate-800 shadow-row',
       )}
     >
       <button
@@ -656,7 +678,7 @@ function MobileMenuItem({
             <div className="px-4 pb-4 pt-3 space-y-5 border-t border-red-100/60 dark:border-red-900/40 bg-gradient-to-b from-red-50/30 dark:from-red-950/20 to-transparent">
               {item.columns?.map((column: any, colIndex: number) => (
                 <div key={colIndex}>
-                  <h4 className="mb-2 text-[0.75rem] font-bold uppercase tracking-[0.18em] text-red-600/80">
+                  <h4 className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-red-600/80">
                     {t(column.titleKey)}
                   </h4>
                   <div className="space-y-0.5">

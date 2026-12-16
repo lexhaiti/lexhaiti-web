@@ -6,13 +6,13 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { ArrowLeft, ArrowRight, Check, Loader2 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import {
   createLegalText,
   type LegalTextCreatePayload,
 } from '@/lib/api/endpoints'
 import { useT } from '@/i18n/useT'
 import { cn } from '@/lib/utils'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 // Same Tiptap-backed editor the other formal blocks use (preamble /
 // visa / considérants / mentions procédurales / enacting / closing
@@ -20,9 +20,9 @@ import { cn } from '@/lib/utils'
 // editor JS isn't pulled on the public read paths.
 const RichArticleEditor = dynamic(
   () =>
-    import(
-      '@/components/law-details/_editor/RichArticleEditor'
-    ).then((m) => ({ default: m.RichArticleEditor })),
+    import('@/components/law-details/_editor/RichArticleEditor').then((m) => ({
+      default: m.RichArticleEditor,
+    })),
   { ssr: false },
 )
 
@@ -137,8 +137,8 @@ const EMPTY_DRAFT: Draft = {
 
 export default function NewLegalTextPage() {
   useT() // primes the language context — i18n catalogue not strictly
-         // needed yet but keeps the layout chrome consistent with the
-         // rest of /editorial.
+  // needed yet but keeps the layout chrome consistent with the
+  // rest of /editorial.
   const router = useRouter()
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT)
   const [activeTab, setActiveTab] = useState<TabKey>('identity')
@@ -151,10 +151,10 @@ export default function NewLegalTextPage() {
     ? draft.slug
     : deriveSlug(draft.title_fr)
 
-  const errors = useMemo(() => validate(draft, effectiveSlug), [
-    draft,
-    effectiveSlug,
-  ])
+  const errors = useMemo(
+    () => validate(draft, effectiveSlug),
+    [draft, effectiveSlug],
+  )
   const canSave = errors.identity.length === 0
 
   function update<K extends keyof Draft>(key: K, value: Draft[K]) {
@@ -224,39 +224,20 @@ export default function NewLegalTextPage() {
       {/* Navy hero — same surface as /editorial and the law-detail
           pages so the editor reads as part of one app. The
           ``pt-28 lg:pt-36`` clears the fixed site header. */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-14 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: 'Éditorial', href: '/editorial' },
-              { label: 'Textes juridiques', href: '/editorial/loi' },
-              { label: 'Nouveau' },
-            ]}
-          />
-          <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
-            Nouveau texte juridique
-          </h1>
-          <p className="animate-in fade-in duration-500 delay-100 fill-mode-both mt-3 text-slate-300 text-base lg:text-lg leading-relaxed max-w-3xl">
-            Saisie structurée d&apos;un texte juridique — loi, décret, arrêté,
-            code, communiqué. Les articles, les signataires et la liaison à
-            un numéro du Moniteur se complètent sur la page d&apos;édition
-            après la création.
-          </p>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: 'Éditorial', href: '/editorial' },
+          { label: 'Textes juridiques', href: '/editorial/loi' },
+          { label: 'Nouveau' },
+        ]}
+        title={'Nouveau texte juridique'}
+        subtitle={
+          'Saisie structurée d’un texte juridique — loi, décret, arrêté, code, communiqué. Les articles, les signataires et la liaison à un numéro du Moniteur se complètent sur la page d’édition après la création.'
+        }
+      />
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-8 lg:py-10">
-        <TabStrip
-          active={activeTab}
-          onChange={setActiveTab}
-          errors={errors}
-        />
+        <TabStrip active={activeTab} onChange={setActiveTab} errors={errors} />
 
         <div className="mt-6 rounded-lg bg-white shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
           {activeTab === 'identity' && (
@@ -304,7 +285,11 @@ export default function NewLegalTextPage() {
 
 const TABS: { key: TabKey; label: string; desc: string }[] = [
   { key: 'identity', label: '1. Identité', desc: 'Type, titre, slug, dates' },
-  { key: 'blocks', label: '2. Préambule et blocs', desc: 'Vu / Considérant / Formule' },
+  {
+    key: 'blocks',
+    label: '2. Préambule et blocs',
+    desc: 'Vu / Considérant / Formule',
+  },
   { key: 'review', label: '3. Revue', desc: 'Vérifier et créer le brouillon' },
 ]
 
@@ -318,10 +303,12 @@ function TabStrip({
   errors: ReturnType<typeof validate>
 }) {
   return (
-    <nav className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-4" aria-label="Sections du formulaire">
+    <nav
+      className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-4"
+      aria-label="Sections du formulaire"
+    >
       {TABS.map((t) => {
-        const hasErr =
-          t.key === 'identity' && errors.identity.length > 0
+        const hasErr = t.key === 'identity' && errors.identity.length > 0
         return (
           <button
             key={t.key}
@@ -399,9 +386,7 @@ function IdentitySection({
         <FieldGroup label="Sous-catégorie du code" required>
           <select
             value={draft.code_subcategory ?? ''}
-            onChange={(e) =>
-              update('code_subcategory', e.target.value || null)
-            }
+            onChange={(e) => update('code_subcategory', e.target.value || null)}
             className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           >
             <option value="">— choisir —</option>
@@ -414,7 +399,11 @@ function IdentitySection({
         </FieldGroup>
       )}
 
-      <FieldGroup label="Titre" required help="La version française est obligatoire. La version créole est recommandée pour la publication.">
+      <FieldGroup
+        label="Titre"
+        required
+        help="La version française est obligatoire. La version créole est recommandée pour la publication."
+      >
         <BilingualInput
           frValue={draft.title_fr}
           htValue={draft.title_ht}
@@ -427,7 +416,10 @@ function IdentitySection({
         />
       </FieldGroup>
 
-      <FieldGroup label="Description courte" help="Une phrase qui apparaît sur les listes et les liens. Optionnel.">
+      <FieldGroup
+        label="Description courte"
+        help="Une phrase qui apparaît sur les listes et les liens. Optionnel."
+      >
         <BilingualInput
           frValue={draft.description_fr}
           htValue={draft.description_ht}
@@ -458,9 +450,7 @@ function IdentitySection({
         {effectiveSlug && (
           <p className="mt-1 text-xs text-muted-foreground dark:text-slate-500">
             URL publique :{' '}
-            <span className="font-mono">
-              /loi/{effectiveSlug}
-            </span>
+            <span className="font-mono">/loi/{effectiveSlug}</span>
           </p>
         )}
       </FieldGroup>
@@ -480,7 +470,7 @@ function IdentitySection({
           </select>
         </FieldGroup>
 
-        <FieldGroup label="Juridiction" help='Par défaut HT.'>
+        <FieldGroup label="Juridiction" help="Par défaut HT.">
           <input
             type="text"
             value={draft.jurisdiction}
@@ -558,8 +548,8 @@ function BlocksSection({
     <div className="space-y-6">
       <p className="text-sm text-slate-600 dark:text-slate-300">
         Tous ces blocs sont optionnels à la création. Vous pourrez les
-        compléter, les éditer en HTML enrichi et y ajouter la traduction
-        créole sur la page d&apos;édition après avoir créé le brouillon.
+        compléter, les éditer en HTML enrichi et y ajouter la traduction créole
+        sur la page d&apos;édition après avoir créé le brouillon.
       </p>
       <BlockField
         label="Préambule"
@@ -835,7 +825,11 @@ function FieldGroup({
         {required && <span className="text-gold">*</span>}
       </label>
       <div className="mt-1.5">{children}</div>
-      {help && <p className="mt-1 text-xs text-muted-foreground dark:text-slate-500">{help}</p>}
+      {help && (
+        <p className="mt-1 text-xs text-muted-foreground dark:text-slate-500">
+          {help}
+        </p>
+      )}
     </div>
   )
 }
@@ -899,7 +893,9 @@ function Pair({
 }) {
   return (
     <>
-      <dt className="text-muted-foreground uppercase tracking-wider">{label}</dt>
+      <dt className="text-muted-foreground uppercase tracking-wider">
+        {label}
+      </dt>
       <dd
         className={cn(
           'text-slate-800 font-semibold truncate',

@@ -239,6 +239,8 @@ export default {
         soft: 'var(--shadow-soft)',
         card: 'var(--shadow-card)',
         elevated: 'var(--shadow-elevated)',
+        row: 'var(--shadow-row)',
+        'row-open': 'var(--shadow-row-open)',
       },
     },
   },

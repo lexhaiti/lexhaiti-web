@@ -11,12 +11,12 @@ import {
   Newspaper,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import { useT } from '@/i18n/useT'
 import { cn } from '@/lib/utils'
 import LegalTextImportPanel from './_panels/LegalTextImportPanel'
 import MoniteurImportPanel from './_panels/MoniteurImportPanel'
 import JsonImportPanel from './_panels/JsonImportPanel'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 type Tab = 'legal' | 'moniteur' | 'json'
 
@@ -39,32 +39,18 @@ export default function EditorialImportPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Page header */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-        </div>
-
-        <div className="relative z-10 container py-12 lg:py-20 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: t('editorial.import.chooser.crumbs.home'), href: '/' },
-              { label: t('editorial.import.chooser.crumbs.editor'), href: '/profile' },
-              { label: t('editorial.import.chooser.crumbs.import') },
-            ]}
-          />
-
-          <div>
-            <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white">
-              {t('editorial.import.chooser.title')}
-            </h1>
-            <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-lg lg:text-xl leading-relaxed">
-              {t('editorial.import.chooser.subtitle')}
-            </p>
-          </div>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: t('editorial.import.chooser.crumbs.home'), href: '/' },
+          {
+            label: t('editorial.import.chooser.crumbs.editor'),
+            href: '/profile',
+          },
+          { label: t('editorial.import.chooser.crumbs.import') },
+        ]}
+        title={t('editorial.import.chooser.title')}
+        subtitle={t('editorial.import.chooser.subtitle')}
+      />
 
       <div className="container py-10 lg:py-14">
         {/* Type chooser — two large segmented cards. Click flips the
@@ -180,7 +166,9 @@ function ChooserButton({
         >
           {label}
         </p>
-        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{desc}</p>
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          {desc}
+        </p>
       </div>
     </button>
   )

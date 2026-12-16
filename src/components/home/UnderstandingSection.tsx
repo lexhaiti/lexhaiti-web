@@ -93,7 +93,7 @@ const MORE_HELP: Entry[] = [
 // white between the lines than the old 16px gap did. Calmer list,
 // bigger targets, same ink.
 const LINK_CLASS =
-  'block py-2.5 text-[0.875rem] font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+  'block py-2.5 text-sm font-medium leading-6 text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 export default async function UnderstandingSection() {
   const t = await getT()
@@ -109,7 +109,13 @@ export default async function UnderstandingSection() {
       <div className="flex flex-col overflow-hidden rounded-md border border-border lg:flex-row">
         {/* Main — two link columns on paper */}
         <div className="flex-1 bg-card px-7 py-9 sm:px-10 sm:py-11">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
+          {/* `text-balance`: at 390px this wrapped to two lines with the
+              second a third as wide as the first, which the detector
+              flags and the eye reads as a dangling word. The `sm:`
+              variant went with it — it set 1.75rem, which is what
+              `text-2xl` already is in this scale, so it restated the
+              base in an arbitrary value. */}
+          <h2 className="text-balance text-2xl font-black tracking-[-0.02em] text-foreground">
             {t('home.understanding.title', {
               fallback: 'Comprendre le droit haïtien',
             })}
@@ -139,7 +145,13 @@ export default async function UnderstandingSection() {
             thing. Not `--band`: that is the surface underneath it now,
             and the column would dissolve into it. */}
         <aside className="bg-panel px-7 py-9 sm:px-10 sm:py-11 lg:w-[22rem] lg:shrink-0">
-          <h2 className="text-2xl font-black tracking-[-0.02em] text-foreground sm:text-[1.75rem]">
+          {/* `text-balance`: at 390px this wrapped to two lines with the
+              second a third as wide as the first, which the detector
+              flags and the eye reads as a dangling word. The `sm:`
+              variant went with it — it set 1.75rem, which is what
+              `text-2xl` already is in this scale, so it restated the
+              base in an arbitrary value. */}
+          <h2 className="text-balance text-2xl font-black tracking-[-0.02em] text-foreground">
             {t('home.understanding.moreHelp', { fallback: 'Plus d’aide' })}
           </h2>
           <div className="mt-5 flex flex-col gap-0.5">

@@ -17,7 +17,6 @@ import {
   X,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import {
   createLegalText,
   createMoniteurIssue,
@@ -27,6 +26,7 @@ import {
   type SommaireEntryInput,
 } from '@/lib/api/endpoints'
 import { cn } from '@/lib/utils'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 // Mirrors backend MoniteurDocumentType enum.
 const DOC_TYPES = [
@@ -176,7 +176,9 @@ export default function NewMoniteurPage() {
         }))
         await setMoniteurSommaire(created.id, payload as SommaireEntryInput[])
       }
-      router.push(`/moniteur/${encodeURIComponent(created.slug ?? created.id)}?view=editor`)
+      router.push(
+        `/moniteur/${encodeURIComponent(created.slug ?? created.id)}?view=editor`,
+      )
     } catch (e: any) {
       const msg =
         e?.body?.detail ??
@@ -192,31 +194,17 @@ export default function NewMoniteurPage() {
     <div className="min-h-screen bg-white dark:bg-slate-950 pb-24">
       {/* Same navy hero band as /editorial/loi/new + the editorial
           dashboard so the wizards read as one surface. */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-14 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: 'Éditorial', href: '/editorial' },
-              { label: 'Le Moniteur', href: '/editorial/moniteur' },
-              { label: 'Nouveau' },
-            ]}
-          />
-          <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
-            Nouveau numéro du Moniteur
-          </h1>
-          <p className="animate-in fade-in duration-500 delay-100 fill-mode-both mt-3 text-slate-300 text-base lg:text-lg leading-relaxed max-w-3xl">
-            Saisie structurée d&apos;un numéro du journal officiel — métadonnées
-            de couverture et sommaire. Chaque entrée du sommaire peut lier un
-            texte juridique existant ou en créer un nouveau à la volée.
-          </p>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: 'Éditorial', href: '/editorial' },
+          { label: 'Le Moniteur', href: '/editorial/moniteur' },
+          { label: 'Nouveau' },
+        ]}
+        title={'Nouveau numéro du Moniteur'}
+        subtitle={
+          'Saisie structurée d’un numéro du journal officiel — métadonnées de couverture et sommaire. Chaque entrée du sommaire peut lier un texte juridique existant ou en créer un nouveau à la volée.'
+        }
+      />
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-8 lg:py-10">
         <TabStrip active={active} onChange={setActive} errors={errors} />
@@ -448,9 +436,9 @@ function SommaireSection({
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm text-slate-600 dark:text-slate-300 max-w-xl">
-          Le sommaire est la liste des actes publiés dans ce numéro. Vous
-          pouvez lier un texte juridique déjà saisi dans LexHaïti, ou bien
-          déclarer une entrée sans lien pour la compléter plus tard.
+          Le sommaire est la liste des actes publiés dans ce numéro. Vous pouvez
+          lier un texte juridique déjà saisi dans LexHaïti, ou bien déclarer une
+          entrée sans lien pour la compléter plus tard.
           <br />
           <strong>Au moins une entrée</strong> est nécessaire pour qu&apos;un
           numéro soit publié — le brouillon, lui, peut rester vide.
@@ -631,9 +619,7 @@ function SommaireRow({
         >
           <select
             value={row.parent_uid ?? ''}
-            onChange={(e) =>
-              onChange({ parent_uid: e.target.value || null })
-            }
+            onChange={(e) => onChange({ parent_uid: e.target.value || null })}
             className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           >
             <option value="">— aucun —</option>
@@ -917,10 +903,9 @@ function QuickCreateLegalTextModal({
         </div>
         <div className="px-6 py-5 space-y-4 text-sm">
           <p className="text-xs text-muted-foreground">
-            Brouillon rapide pré-rempli depuis cette entrée du sommaire.
-            Vous pourrez compléter les blocs (visas, considérants,
-            articles, signataires) sur la page d&apos;édition après la
-            création.
+            Brouillon rapide pré-rempli depuis cette entrée du sommaire. Vous
+            pourrez compléter les blocs (visas, considérants, articles,
+            signataires) sur la page d&apos;édition après la création.
           </p>
 
           <Field label="Type" required>
@@ -1261,5 +1246,9 @@ function next(t: TabKey): TabKey {
   return t === 'identity' ? 'sommaire' : t === 'sommaire' ? 'review' : 'review'
 }
 function prev(t: TabKey): TabKey {
-  return t === 'review' ? 'sommaire' : t === 'sommaire' ? 'identity' : 'identity'
+  return t === 'review'
+    ? 'sommaire'
+    : t === 'sommaire'
+      ? 'identity'
+      : 'identity'
 }
