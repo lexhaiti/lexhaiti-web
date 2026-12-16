@@ -2689,3 +2689,100 @@ body:has(.variant-root) footer > div.absolute.h-px {
   border-bottom-width: 1px;
   padding-bottom: 0.3125rem;
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   LE PANORAMA ON A PHONE
+   ══════════════════════════════════════════════════════════════════
+
+   Written 16.12.2026, after the owner saw the landing page on her
+   phone: "es oben zu viele weiß. Das könnte noch nach oben
+   verschoben werden, ja, also weniger negativ nach der Navigation zu
+   Bienvenue."
+
+   What she was looking at: the plate's first row is
+   `minmax(1.5rem, 0.85fr)`, and 0.85fr of a 844px screen came to
+   244px. Measured, not guessed. The welcome began at 324px — the
+   header's 80 plus those 244 — so a third of the screen was blank
+   paper before a word of it.
+
+   That share was set for a desk, where the hero is 789px tall and
+   the slack is 184px worth sharing. A phone has the same composition
+   in a narrower box and the drawing at its foot is sized by the
+   page's WIDTH, so at 390px the ink is a 100px strip and everything
+   above it is surplus. Giving the first row a fixed 3rem puts the
+   block where she asked for it and leaves the surplus at the foot,
+   where the drawing already lives — `align-content: start` sees to
+   that, and nothing about the ink moves.
+
+   These rules sit at the end of the file on purpose. The base rules
+   are written `[data-variant='corpus-overlap'] .corpus-pastilles`,
+   which is the same specificity as `[data-hero='panorama'] …`, so
+   order is what decides them.
+   ------------------------------------------------------------------ */
+
+@media (max-width: 767px) {
+  [data-hero='panorama'] .corpus-plate {
+    grid-template-rows:
+      3rem auto auto auto auto
+      calc(var(--panorama-art) + 1.25rem);
+    /* The hero stops being a screen tall here.
+
+       Taking the top row off a fixed box does not remove the white,
+       it moves it: the rows then come to less than the screen and
+       `align-content: start` drops the remainder in one band between
+       the doors and the ink — about 300px of it at 390 x 844, which
+       is the same hole one screen lower. A phone has no slack worth
+       sharing, because the drawing at the foot is sized by the
+       page's WIDTH and 19vw of 390px is 75px of ink.
+
+       So the plate is as tall as what stands on it, plus the row
+       that keeps the doors off the ink. `min-height` has to go with
+       the height: the base rule sets it to a screen and would hold
+       the box open on its own. */
+    height: auto;
+    min-height: 0;
+  }
+
+  /* The doors line up with the field, left edge and right edge.
+
+     The field is not the plate's width: it is written
+     `width: calc(100% + 1.5rem); margin-inline: -0.75rem`, which
+     takes it 12px past the plate on each side. The row under it is
+     given the same two lines rather than a width of its own, so the
+     two cannot drift apart when either is retuned. */
+  [data-hero='panorama'] .corpus-facts {
+    width: calc(100% + 1.5rem);
+    margin-inline: -0.75rem;
+    max-width: none;
+  }
+
+  /* Two to a line, at the owner's word: "dass die 4 zusammen jeweils
+     2 pro Zeile Breite, genauso die Breite vom Research auch haben."
+     A grid and not the flex row, because flex wraps on content and
+     content is what made the old rows 2, 1, 1, 1. */
+  [data-hero='panorama'] .corpus-pastilles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    /* The flex row this replaces carries `align-items: center`, which
+       a grid reads as "centre every cell in its row". A door whose
+       name takes two lines then stood 6px taller than the one beside
+       it and 3px higher than it, which is exactly the untidiness
+       these rules were written to take away. */
+    align-items: stretch;
+  }
+
+  [data-hero='panorama'] .corpus-pastille {
+    /* 44px is the floor for a finger. These stood at 32, which is
+       the size a pointer gets away with and a thumb does not. */
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* `nowrap` is what the desk needs to keep the row on one line.
+       In a half-width cell it would push `Acte de l’Indépendance`
+       out through the side. */
+    white-space: normal;
+  }
+}

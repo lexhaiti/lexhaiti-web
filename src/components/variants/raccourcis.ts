@@ -63,16 +63,14 @@ export const RACCOURCIS = [
     href: '/loi/acte-de-l-independance-1804',
     fallback: 'Acte de l’Indépendance',
   },
-  {
-    key: 'libres',
-    // The one that is not a document's name, and the one that wears
-    // the flag's red. variants.css reads this.
-    role: 'citation' as const,
-    // `?article=3`, the house's own form for an article inside a text
-    // (see `rt-art-ref` in LawDetail), not a `#` fragment.
-    href: '/loi/constitution-de-1801-toussaint-louverture?article=3',
-    fallback: '« Tous les hommes naissent libres… »',
-  },
+  // The citation that stood here — « Tous les hommes naissent
+  // libres… », article 3 of Toussaint Louverture's 1801 constitution —
+  // was struck out on 16.12.2026 at the owner's word: "ich würde tous
+  // les hommes libres entfernen und schauen, dass ich so nur 4 Sachen
+  // habe". Four doors, two to a line on a phone, each line the width
+  // of the field above them. The `citation` role and the red it wears
+  // are still in variants.css, unused, because they are one word away
+  // if the quote ever comes back.
   {
     // The fifth door was the gazette, which the owner added to the row
     // herself. On 16.12.2026 she replaced it: "Ich würde Le Moniteur
