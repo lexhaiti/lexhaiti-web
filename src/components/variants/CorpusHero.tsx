@@ -207,24 +207,6 @@ export default function CorpusHero() {
                 aria-describedby={hint ? 'corpus-hint' : undefined}
                 className="corpus-input"
               />
-              {/* The second door, inside the bar and immediately left of
-                the button, 16.12.2026 at the owner's word: "the bouton
-                recherche avancée should be left of the search button,
-                that they belongs together."
-
-                It stood centred on the row under the field, between
-                the search and the doors, where it read as a heading
-                for the doors rather than as part of the search — the
-                thing this file's own notes warned about once before.
-
-                On a phone the field wraps it onto a line of its own
-                inside the same box: 390px has no room for a link
-                between what you type and the button, and taking the
-                room from the input would cut the placeholder further
-                than it is already cut. */}
-              <Link href="/recherche/avancee" className="corpus-advanced">
-                {t('home.hero.advancedSwitchShort')}
-              </Link>
               {/* Magnifier first, then the word — the reading order of
                 every search button that has both, Légifrance's
                 included. Below 640px the word is there for the screen
@@ -284,6 +266,15 @@ export default function CorpusHero() {
                 the hero's height does not move at all — the row was
                 already there, carrying one link and a great deal of
                 white. */}
+            {/* Back where it stood, 16.12.2026: "keep the button under
+                the search as they were.. i told you only correct it for
+                the mobile version". It spent one round inside the bar at
+                every width; on a wide screen that was a change nobody
+                asked for, so the bar is as it was and only the phone
+                moves it. */}
+            <Link href="/recherche/avancee" className="corpus-advanced">
+              {t('home.hero.advancedSwitchShort')}
+            </Link>
             <nav
               aria-labelledby="corpus-doors-title"
               className="corpus-pastilles"

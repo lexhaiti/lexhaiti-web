@@ -295,8 +295,15 @@ export const fr = {
         // the `y` included. Not « naissent et demeurent libres et
         // égaux en droits », which is the French declaration of 1789
         // and a different text.
-        libres:
-          '« Tous les hommes y naissent, vivent et meurent libres et Français »',
+        // The Universal Declaration, article 1, at the owner's word on
+        // 16.12.2026 — she looked it up herself and sent the sentence.
+        // It replaces the shortened line from article 3 of the 1801
+        // constitution that stood here, which readers recognised as
+        // this one anyway. On a wide screen the shortcut row has no
+        // room for 72 characters, so the pastille cuts it with an
+        // ellipsis; on a phone it has a line of its own and reads
+        // whole.
+        libres: 'Tous les êtres humains naissent libres et égaux en dignité et en droits.',
         // The fifth door, 16.12.2026: the gazette gave its place to the
         // alphabetical index. Lowercase adjective, as French sets it —
         // `menu.codes.indexAZ` in the header capitalises it, and that

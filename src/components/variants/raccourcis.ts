@@ -59,9 +59,21 @@ export const RACCOURCIS = [
     fallback: 'Code civil',
   },
   {
-    key: 'acte',
-    href: '/loi/acte-de-l-independance-1804',
-    fallback: 'Acte de l’Indépendance',
+    // The Acte de l'Indépendance stood here until 16.12.2026, when the
+    // owner swapped it for the penal code. The act is the country's
+    // founding document and almost never the thing a reader arrives
+    // looking for; the penal code is, and it belongs beside the civil
+    // one. The declaration's own voice is still on this row — it is
+    // the line that closes it.
+    key: 'penal',
+    // Not `/loi/code-penal`: there is no such document. The corpus
+    // holds the penal code as a category and not as one text, so this
+    // is the filtered list, which is the form the house already uses
+    // for it (see `acces-rapides-entries.ts`). The civil code next to
+    // it does exist as a single text, which is why that one is a
+    // `/loi/` link and this one is not.
+    href: '/lois?category=code&code_subcategory=code_penal',
+    fallback: 'Code pénal',
   },
   {
     // The fifth door was the gazette, which the owner added to the row
