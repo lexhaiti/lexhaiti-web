@@ -114,8 +114,8 @@ export function DeviseEditorDialog({
           {/* Live preview — uses the actual DeviseBanner so the
               editor sees the exact rendering. Falls back to the
               canonical default when both fields are empty. */}
-          <div className="rounded-lg border border-slate-200 bg-slate-50 px-6 py-6">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3 text-center">
+          <div className="rounded-lg border border-border bg-muted px-6 py-6">
+            <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-3 text-center">
               Aperçu
             </p>
             <DeviseBanner
@@ -124,8 +124,8 @@ export function DeviseEditorDialog({
               customText={valueFr.trim() || null}
             />
             {valueHt.trim() && (
-              <div className="mt-6 pt-4 border-t border-slate-200">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3 text-center">
+              <div className="mt-6 pt-4 border-t border-border">
+                <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-3 text-center">
                   Aperçu Kreyòl
                 </p>
                 <DeviseBanner
@@ -141,7 +141,7 @@ export function DeviseEditorDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="devise-fr"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               Français (multi-ligne)
             </label>
@@ -159,7 +159,7 @@ export function DeviseEditorDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="devise-ht"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               Kreyòl (optionnel)
             </label>
@@ -174,7 +174,7 @@ export function DeviseEditorDialog({
           </div>
 
           {error && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900 inline-flex items-start gap-2">
+            <div className="rounded-md border border-national-border bg-national-surface px-3 py-2 text-sm text-national-text inline-flex items-start gap-2">
               <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
               <span>{error}</span>
             </div>

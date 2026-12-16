@@ -85,18 +85,16 @@ export function LawHero({
   const { t } = useT()
 
   return (
-    <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-      {/* Background Decorative Elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-      </div>
-
+    // The band redefines the semantic colour tokens for its own
+    // subtree rather than restating a dark variant on forty
+    // descendants. `text-foreground`, `text-muted-foreground`,
+    // `bg-muted`, `bg-background` and `border-border` keep their
+    // meaning and resolve against the blue field; the dropdown
+    // breakdown below portals out of this subtree, so its white card
+    // is untouched.
+    <div className="relative overflow-hidden border-b border-white/10 bg-header text-white [--background:240_55%_30%] [--border:240_45%_46%] [--foreground:0_0%_100%] [--muted:240_55%_30%] [--muted-foreground:240_35%_85%] [--ring:0_0%_100%]">
       <div aria-hidden className="h-20" />
       <div className="relative z-10 container py-12 lg:py-20">
-        <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[300px] bg-white/5 blur-[100px] rounded-full pointer-events-none" />
-
         <Breadcrumb
           className="mb-8"
           items={[
@@ -115,7 +113,7 @@ export function LawHero({
               const StatusIcon = meta.icon
               return (
                 <Badge
-                  className={`border ${meta.cls} px-4 py-1.5 font-bold uppercase tracking-wider text-[10px] rounded-full`}
+                  className={`border ${meta.cls} px-4 py-1.5 font-bold uppercase tracking-wider text-[0.75rem]`}
                 >
                   <StatusIcon className="w-3 h-3 mr-1.5" />
                   {meta.label[currentLang]}
@@ -150,7 +148,7 @@ export function LawHero({
                     lang={currentLang}
                   />
                 ) : (
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/50 italic">
+                  <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground italic">
                     {currentLang === 'fr'
                       ? '+ Ajouter un numéro'
                       : '+ Ajoute yon nimewo'}
@@ -162,7 +160,7 @@ export function LawHero({
 
           {/* 2. Title + description */}
           <div className="flex flex-col gap-6 lg:gap-8">
-            <h1 className="animate-in fade-in slide-in-from-top-3 duration-500 delay-100 fill-mode-both text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-white drop-shadow-sm break-words">
+            <h1 className="animate-in fade-in slide-in-from-top-3 duration-500 delay-100 fill-mode-both text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-foreground  break-words">
               <EditableHeroField
                 value={title}
                 isEditor={isEditor}
@@ -183,7 +181,7 @@ export function LawHero({
               </EditableHeroField>
             </h1>
 
-            <p className="animate-in fade-in duration-500 delay-200 fill-mode-both text-slate-300 text-lg lg:text-xl leading-relaxed">
+            <p className="animate-in fade-in duration-500 delay-200 fill-mode-both max-w-3xl text-muted-foreground text-lg lg:text-xl leading-relaxed">
               {description}
             </p>
           </div>
@@ -193,14 +191,14 @@ export function LawHero({
             <div className="contents">
               {/* Year */}
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-white/5 rounded-full border border-white/10">
-                  <Calendar className="w-5 h-5 text-slate-400" />
+                <div className="p-3 bg-muted rounded-full border border-border">
+                  <Calendar className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+                  <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
                     {t('lawDetail.meta.year')}
                   </p>
-                  <p className="text-white font-bold">
+                  <p className="text-foreground font-bold">
                     {(() => {
                       const ownDate = law.publication_date ?? ''
                       const shownYear =
@@ -237,14 +235,14 @@ export function LawHero({
               {/* Article count chip */}
               {!isDocumentMode && (
               <div className="flex items-center gap-4">
-                <div className="p-3 bg-white/5 rounded-full border border-white/10">
-                  <FileText className="w-5 h-5 text-slate-400" />
+                <div className="p-3 bg-muted rounded-full border border-border">
+                  <FileText className="w-5 h-5 text-muted-foreground" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+                  <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
                     {t('lawDetail.meta.content')}
                   </p>
-                  <p className="text-white font-bold inline-flex items-center gap-1.5">
+                  <p className="text-foreground font-bold inline-flex items-center gap-1.5">
                     <span>
                       {articleCounts.total}{' '}
                       {t('lawDetail.meta.articles')}
@@ -270,15 +268,15 @@ export function LawHero({
               {law.abrogated_by && (
                 <div className="flex items-center gap-4 min-w-0 max-w-full">
                   <div className="p-3 bg-red-500/10 rounded-full border border-red-400/20">
-                    <Ban className="w-5 h-5 text-red-300" />
+                    <Ban className="w-5 h-5 text-national-text" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-red-300/80 mb-0.5">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-red-300/80 mb-0.5">
                       {currentLang === 'fr' ? 'Abrogée par' : 'Abwoje pa'}
                     </p>
                     <Link
                       href={`/loi/${law.abrogated_by.slug}`}
-                      className="text-white font-bold hover:underline underline-offset-4 decoration-white/30 hover:decoration-white/60 line-clamp-2 text-sm sm:text-base"
+                      className="text-foreground font-bold hover:underline underline-offset-4 decoration-primary/40 hover:decoration-primary line-clamp-2 text-sm sm:text-base"
                     >
                       {(currentLang === 'ht' &&
                         law.abrogated_by.title_ht) ||
@@ -294,7 +292,7 @@ export function LawHero({
             {law.amended_by && law.amended_by.length > 0 && (
               <Link
                 href={`/loi/${slug}/amendements`}
-                className="group flex items-center gap-4 text-left rounded-xl -m-2 p-2 hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="group flex items-center gap-4 text-left rounded-lg -m-2 p-2 hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={
                   currentLang === 'fr'
                     ? 'Voir les amendements'
@@ -302,13 +300,13 @@ export function LawHero({
                 }
               >
                 <div className="p-3 bg-amber-500/10 rounded-full border border-amber-400/20 group-hover:bg-amber-500/15 group-hover:border-amber-400/30 transition-colors">
-                  <PenLine className="w-5 h-5 text-amber-300" />
+                  <PenLine className="w-5 h-5 text-gold" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300/80 mb-0.5">
+                  <p className="text-[0.75rem] font-bold uppercase tracking-widest text-rose-300 mb-0.5">
                     {currentLang === 'fr' ? 'Amendements' : 'Amandman yo'}
                   </p>
-                  <p className="text-white font-bold inline-flex items-center gap-1.5 group-hover:underline">
+                  <p className="text-foreground font-bold inline-flex items-center gap-1.5 group-hover:underline">
                     <span>
                       {law.amended_by.length}{' '}
                       {currentLang === 'fr'
@@ -334,7 +332,7 @@ export function LawHero({
               className="animate-in fade-in slide-in-from-bottom-2 duration-500 fill-mode-both flex flex-wrap items-center gap-2"
               style={{ animationDelay: '350ms' }}
             >
-              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 mr-1">
+              <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mr-1">
                 <Tags className="w-3.5 h-3.5" />
                 {currentLang === 'fr' ? 'Thématiques' : 'Tèm'}
               </span>
@@ -346,10 +344,12 @@ export function LawHero({
                     key={tag.theme}
                     href={`/lois?theme=${tag.theme}`}
                     className={cn(
-                      'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all',
+                      'inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-semibold transition',
                       isEditorTag
-                        ? 'bg-white text-slate-900 hover:bg-amber-100 ring-1 ring-amber-300/50'
-                        : 'bg-white/10 text-slate-200 hover:bg-white/15 ring-1 ring-white/10',
+                        // Editor-curated: the Lavender annotation surface.
+                        ? 'bg-lavender text-primary ring-1 ring-primary/30 hover:bg-lavender/70'
+                        // Derived automatically: paper with an ink hairline.
+                        : 'bg-background text-muted-foreground ring-1 ring-border hover:text-foreground',
                     )}
                   >
                     {label}
@@ -394,7 +394,7 @@ function ArticleCountBreakdown({
               ? 'Détails du décompte'
               : 'Detay konte a'
           }
-          className="ml-0.5 text-slate-400 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-full"
+          className="-m-1.5 ml-0 p-1.5 text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
         >
           <Info className="w-3.5 h-3.5" />
         </button>
@@ -408,36 +408,36 @@ function ArticleCountBreakdown({
           {showSplit ? (
             <>
               <span className="flex flex-col">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-700">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-emerald-700">
                   {currentLang === 'fr' ? 'En vigueur' : 'An vigè'}
                 </span>
-                <span className="text-lg font-black text-slate-900 tabular-nums">
+                <span className="text-lg font-black text-foreground tabular-nums">
                   {articleCounts.total}
                 </span>
               </span>
               <span className="flex flex-col">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-rose-700">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-rose-700">
                   {currentLang === 'fr' ? 'Abrogés' : 'Abwoje'}
                 </span>
-                <span className="text-lg font-black text-slate-900 tabular-nums">
+                <span className="text-lg font-black text-foreground tabular-nums">
                   {articleCounts.abrogated}
                 </span>
               </span>
               <span className="flex flex-col">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                   {currentLang === 'fr' ? 'Total' : 'Total'}
                 </span>
-                <span className="text-lg font-black text-slate-900 tabular-nums">
+                <span className="text-lg font-black text-foreground tabular-nums">
                   {rawCount}
                 </span>
               </span>
             </>
           ) : (
             <span className="flex flex-col">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                 {currentLang === 'fr' ? 'Articles' : 'Atik'}
               </span>
-              <span className="text-lg font-black text-slate-900 tabular-nums">
+              <span className="text-lg font-black text-foreground tabular-nums">
                 {rawCount}
               </span>
             </span>
@@ -448,11 +448,11 @@ function ArticleCountBreakdown({
             (currentLang === 'fr' ? (
               <p>
                 Le dernier article est numéroté{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.highestNumber}
                 </span>
                 , mais le corpus n'en contient que{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {rawCount}
                 </span>
                 {' '}: certains articles manquent encore
@@ -462,11 +462,11 @@ function ArticleCountBreakdown({
             ) : (
               <p>
                 Dènye atik la nimewote{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.highestNumber}
                 </span>
                 , men korpis la genyen sèlman{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {rawCount}
                 </span>
                 {' '}: kèk atik manke nan transkripsyon
@@ -478,11 +478,11 @@ function ArticleCountBreakdown({
             (currentLang === 'fr' ? (
               <p>
                 Le dernier article est numéroté{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.highestNumber}
                 </span>
                 , mais le texte contient{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {rawCount}
                 </span>{' '}
                 articles : un article 10 et un article
@@ -493,11 +493,11 @@ function ArticleCountBreakdown({
             ) : (
               <p>
                 Dènye atik la nimewote{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.highestNumber}
                 </span>
                 , men tèks la gen{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {rawCount}
                 </span>{' '}
                 atik : yon atik 10 ak yon atik
@@ -509,7 +509,7 @@ function ArticleCountBreakdown({
             (currentLang === 'fr' ? (
               <p>
                 Les{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.abrogated}
                 </span>{' '}
                 article{articleCounts.abrogated > 1 ? 's' : ''}{' '}
@@ -521,7 +521,7 @@ function ArticleCountBreakdown({
             ) : (
               <p>
                 Yo pa konte{' '}
-                <span className="font-bold text-slate-900">
+                <span className="font-bold text-foreground">
                   {articleCounts.abrogated}
                 </span>{' '}
                 atik abwoje nan total ki an vigè a,
@@ -564,20 +564,20 @@ function MoniteurReference({
       : null
     return (
       <div className="flex items-center gap-4 min-w-0 max-w-full">
-        <div className="p-3 bg-white/5 rounded-full border border-white/10">
-          <Newspaper className="w-5 h-5 text-slate-400" />
+        <div className="p-3 bg-muted rounded-full border border-border">
+          <Newspaper className="w-5 h-5 text-muted-foreground" />
         </div>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+          <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
             {currentLang === 'fr' ? 'Publié dans' : 'Pibliye nan'}
           </p>
-          <p className="text-white font-medium truncate max-w-[24rem]">
+          <p className="text-foreground font-medium truncate max-w-[24rem]">
             <Link
               href={`/moniteur/${slugFr}`}
-              className="hover:underline"
+              className="inline-block py-1 hover:underline"
             >
               <em className="italic font-semibold">Le Moniteur</em>{' '}
-              <span className="font-normal text-slate-200">
+              <span className="font-normal text-muted-foreground">
                 {prettyNum(law.moniteur_issue_number)} {dateStr}
               </span>
             </Link>
@@ -585,10 +585,10 @@ function MoniteurReference({
           {slugHt && (
             <Link
               href={`/moniteur/${slugHt}`}
-              className="block mt-0.5 text-[11px] text-slate-400 hover:text-slate-200 hover:underline"
+              className="block py-1 text-[0.75rem] text-muted-foreground hover:text-foreground hover:underline"
             >
               {prettyNum(law.moniteur_issue_number_ht)}{' '}
-              <span className="text-slate-500">
+              <span className="opacity-80">
                 ·{' '}
                 {currentLang === 'fr'
                   ? 'version créole'
@@ -612,16 +612,16 @@ function MoniteurReference({
     : raw
   return (
     <div className="flex items-center gap-4 min-w-0 max-w-full">
-      <div className="p-3 bg-white/5 rounded-full border border-white/10">
-        <Newspaper className="w-5 h-5 text-slate-400" />
+      <div className="p-3 bg-muted rounded-full border border-border">
+        <Newspaper className="w-5 h-5 text-muted-foreground" />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {currentLang === 'fr' ? 'Référence' : 'Referans'}
         </p>
-        <p className="text-white font-medium truncate max-w-[24rem]">
+        <p className="text-foreground font-medium truncate max-w-[24rem]">
           <em className="italic font-semibold">Le Moniteur</em>{' '}
-          <span className="font-normal text-slate-200">
+          <span className="font-normal text-muted-foreground">
             {body}
           </span>
         </p>
@@ -640,18 +640,18 @@ function AmendedByChip({
 }) {
   return (
     <div className="flex items-center gap-4 min-w-0 max-w-full">
-      <div className="p-3 bg-white/5 rounded-full border border-white/10">
-        <PenLine className="w-5 h-5 text-slate-400" />
+      <div className="p-3 bg-muted rounded-full border border-border">
+        <PenLine className="w-5 h-5 text-muted-foreground" />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {currentLang === 'fr' ? 'Amendée par' : 'Modifye pa'}
         </p>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
               type="button"
-              className="text-white font-bold inline-flex items-center gap-1.5 hover:underline focus:outline-none"
+              className="text-foreground font-bold inline-flex items-center gap-1.5 hover:underline focus:outline-none"
             >
               <span>
                 {law.amended_by.length}{' '}
@@ -682,11 +682,11 @@ function AmendedByChip({
                     href={`/loi/${a.slug}`}
                     className="flex flex-col items-start gap-0.5 py-2"
                   >
-                    <span className="text-sm font-medium text-slate-900 line-clamp-2">
+                    <span className="text-sm font-medium text-foreground line-clamp-2">
                       {aTitle}
                     </span>
                     {a.publication_date && (
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-[0.75rem] text-muted-foreground">
                         {formatLongDate(
                           a.publication_date,
                           currentLang,

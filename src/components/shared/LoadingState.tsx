@@ -38,7 +38,7 @@ export function LoadingState({
       )}
     >
       <Loader2 className="w-8 h-8 text-slate-300 dark:text-slate-600 animate-spin" />
-      {label && <span className="text-sm text-slate-500 dark:text-slate-400">{label}</span>}
+      {label && <span className="text-sm text-muted-foreground">{label}</span>}
     </div>
   )
 }

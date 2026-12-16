@@ -41,7 +41,7 @@ export function OfficialNumberTab({
       className={cn(
         'inline-flex items-center gap-2 rounded-full',
         'bg-white/10 border border-white/20 px-3 py-1',
-        'text-[10px] font-bold uppercase tracking-widest',
+        'text-[0.75rem] font-bold uppercase tracking-widest',
         'backdrop-blur-sm',
         className,
       )}

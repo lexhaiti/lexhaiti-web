@@ -7,9 +7,9 @@
  * handle the new value.
  *
  * Three formerly-duplicated maps (in MoniteurIssueCard, AllLawsUI,
- * editorial review page, and home/ActualitesSection) all route through
+ * editorial review page, and home/PublieRecemmentSection) all route through
  * the helpers below. The decorative variant (badge background colour
- * for ActualitesSection) lives in `CATEGORY_BADGE_CLASS` and stays
+ * for the home band) lives in `CATEGORY_BADGE_CLASS` and stays
  * decoupled from the labels themselves.
  */
 
@@ -20,11 +20,13 @@ export type CategoryKey =
   | 'discours'
   | 'code'
   | 'loi'
+  | 'loi_constitutionnelle'
   | 'decret'
   | 'arrete'
   | 'circulaire'
   | 'convention'
   | 'ordonnance'
+  | 'resolution'
   | 'communique'
   | 'correspondance'
   | 'promulgation'
@@ -59,11 +61,20 @@ export const CATEGORY_LABELS = {
   discours: { fr: 'Discours', ht: 'Diskou' },
   code: { fr: 'Code', ht: 'Kòd' },
   loi: { fr: 'Loi', ht: 'Lwa' },
+  loi_constitutionnelle: {
+    fr: 'Loi constitutionnelle',
+    ht: 'Lwa konstitisyonèl',
+  },
   decret: { fr: 'Décret', ht: 'Dekrè' },
   arrete: { fr: 'Arrêté', ht: 'Arète' },
   circulaire: { fr: 'Circulaire', ht: 'Sirkilè' },
   convention: { fr: 'Convention', ht: 'Konvansyon' },
   ordonnance: { fr: 'Ordonnance', ht: 'Òdonans' },
+  // The backend has emitted `resolution` since the 2024 issues went in
+  // (e.g. "Résolution du 8 novembre 2024"); with no entry here the raw
+  // enum printed itself, lowercase, in a sommaire whose neighbours read
+  // "Décret" and "Arrêté".
+  resolution: { fr: 'Résolution', ht: 'Rezolisyon' },
   communique: { fr: 'Communiqué', ht: 'Kominike' },
   correspondance: { fr: 'Correspondance', ht: 'Korespondans' },
   promulgation: { fr: 'Promulgation', ht: 'Pwomilgasyon' },
@@ -83,11 +94,16 @@ export const CATEGORY_LABELS_PLURAL = {
   discours: { fr: 'Discours', ht: 'Diskou' },
   code: { fr: 'Codes', ht: 'Kòd' },
   loi: { fr: 'Lois', ht: 'Lwa' },
+  loi_constitutionnelle: {
+    fr: 'Lois constitutionnelles',
+    ht: 'Lwa konstitisyonèl',
+  },
   decret: { fr: 'Décrets', ht: 'Dekrè' },
   arrete: { fr: 'Arrêtés', ht: 'Arète' },
   circulaire: { fr: 'Circulaires', ht: 'Sirkilè' },
   convention: { fr: 'Conventions', ht: 'Konvansyon' },
   ordonnance: { fr: 'Ordonnances', ht: 'Òdonans' },
+  resolution: { fr: 'Résolutions', ht: 'Rezolisyon' },
   communique: { fr: 'Communiqués', ht: 'Kominike' },
   correspondance: { fr: 'Correspondances', ht: 'Korespondans' },
   promulgation: { fr: 'Promulgations', ht: 'Pwomilgasyon' },
@@ -113,7 +129,7 @@ export const SUBCATEGORY_LABELS = {
   autre: { fr: 'Autre', ht: 'Lòt' },
 } satisfies Record<SubcategoryKey, Bilingual> as Record<string, Bilingual>
 
-/** Tailwind classes for category badges on the home `ActualitesSection`
+/** Tailwind classes for category badges on the home band
  * (and any future surface that wants a coloured pill). Keep these
  * decoupled from the labels: the colour scheme is a design decision,
  * not a data attribute. */
@@ -124,11 +140,13 @@ export const CATEGORY_BADGE_CLASS: Partial<Record<CategoryKey, string>> = {
   discours: 'bg-yellow-50 text-yellow-900',
   code: 'bg-blue-100 text-blue-800',
   loi: 'bg-indigo-100 text-indigo-800',
+  loi_constitutionnelle: 'bg-indigo-100 text-indigo-800',
   decret: 'bg-emerald-100 text-emerald-800',
   arrete: 'bg-purple-100 text-purple-800',
   circulaire: 'bg-slate-100 text-slate-700',
   convention: 'bg-rose-100 text-rose-800',
   ordonnance: 'bg-cyan-100 text-cyan-800',
+  resolution: 'bg-sky-100 text-sky-800',
   communique: 'bg-orange-100 text-orange-800',
   correspondance: 'bg-yellow-100 text-yellow-800',
   promulgation: 'bg-teal-100 text-teal-800',
@@ -144,7 +162,16 @@ export function categoryLabel(
   opts?: { plural?: boolean },
 ): string {
   const map = opts?.plural ? CATEGORY_LABELS_PLURAL : CATEGORY_LABELS
-  return map[key as CategoryKey]?.[lang] ?? key
+  const label = map[key as CategoryKey]?.[lang]
+  if (label) return label
+  // No entry: the raw database enum would otherwise be printed to the
+  // reader — which is how `loi_constitutionnelle` reached the homepage.
+  // Still fall back to the key so a new category never blanks the UI,
+  // but make it loud where someone will see it.
+  if (process.env.NODE_ENV !== 'production') {
+    console.warn(`[labels] no ${lang} label for category "${key}"`)
+  }
+  return key
 }
 
 /** Resolve a subcategory key to its localized label. */

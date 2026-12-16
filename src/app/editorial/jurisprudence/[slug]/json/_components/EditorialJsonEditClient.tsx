@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Loader2 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import {
   BackToListLink,
   DecisionJsonEditor,
@@ -17,6 +16,7 @@ import {
   getEditorialDecisionBySlug,
   type DecisionDetail,
 } from '@/lib/api/endpoints'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 interface Props {
   slug: string
@@ -73,8 +73,8 @@ export default function EditorialJsonEditClient({ slug }: Props) {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
-          <p className="text-sm text-slate-700 dark:text-slate-200">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
+          <p className="text-sm text-foreground-secondary">
             {t('decisionEditor.list.requiresEditor')}
           </p>
           <Link
@@ -90,42 +90,30 @@ export default function EditorialJsonEditClient({ slug }: Props) {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-8 lg:py-10 pt-28 lg:pt-32">
-          <Breadcrumb
-            className="mb-5"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
-              {
-                label: t('jurisprudence.breadcrumb'),
-                href: '/editorial/jurisprudence',
-              },
-              { label: slug, href: `/editorial/jurisprudence/${slug}` },
-              { label: 'JSON' },
-            ]}
-          />
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-            {t('decisionEditor.json.title')}
-          </h1>
-          <p className="mt-2 max-w-3xl text-sm text-slate-300 leading-relaxed font-mono">
-            {slug}
-          </p>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
+          {
+            label: t('jurisprudence.breadcrumb'),
+            href: '/editorial/jurisprudence',
+          },
+          { label: slug, href: `/editorial/jurisprudence/${slug}` },
+          { label: 'JSON' },
+        ]}
+        title={t('decisionEditor.json.title')}
+        subtitle={slug}
+      />
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-6 lg:py-8 space-y-4">
         <BackToListLink />
         {error && (
-          <div className="rounded-xl border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 p-4 text-sm text-red-900 dark:text-red-300">
+          <div className="rounded-lg border border-national-border dark:border-red-500/30 bg-national-surface dark:bg-red-500/10 p-4 text-sm text-national-text">
             {error}
           </div>
         )}
         {json === null && !error && (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {t('decisionEditor.list.loading')}
           </div>

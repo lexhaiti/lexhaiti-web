@@ -78,7 +78,7 @@ export function findHighlightRanges(
 /** Tailwind class string used for the `<mark>` element. Centralised so
  * a future design tweak (color, weight, padding) lives in one place. */
 const MARK_CLASS =
-  'bg-amber-100 text-amber-900 rounded-sm px-0.5 font-semibold'
+  'bg-gold-surface text-gold rounded-sm px-0.5 font-semibold'
 
 /** Function-form helper. Returns a React node — string when there's
  * nothing to highlight, fragment with `<mark>` runs otherwise. */

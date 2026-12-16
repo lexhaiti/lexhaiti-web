@@ -143,9 +143,16 @@ export function CiteArticleButton({
             onClick={() => setOpen((o) => !o)}
             aria-label={isFr ? 'Citer cet article' : 'Site atik sa a'}
             className={cn(
-              'inline-flex items-center gap-1 rounded-md px-2 py-1',
-              'text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800',
+              'inline-flex items-center gap-1 rounded-md px-2 py-1.5',
+              'text-[0.75rem] font-semibold text-muted-foreground hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800',
               'transition-colors',
+              // Without this the button has no focus indicator at all:
+              // `globals.css` strips the outline from every button, on
+              // the assumption that the component brings a ring of its
+              // own. This one did not, and a long text renders it once
+              // per article — 130 of them on the Code civil, invisible
+              // to anyone reading with the keyboard (WCAG 2.4.7).
+              'focus-visible:ring-2 focus-visible:ring-ring',
             )}
           >
             <Quote className="w-3 h-3" aria-hidden />
@@ -164,7 +171,7 @@ export function CiteArticleButton({
           role="menu"
           className={cn(
             'absolute z-20 top-full right-0 mt-1',
-            'w-72 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-lg',
+            'w-72 rounded-lg border border-border bg-white dark:bg-slate-800 shadow-lg',
             'overflow-hidden',
           )}
         >
@@ -175,17 +182,17 @@ export function CiteArticleButton({
             className="w-full text-left px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-start justify-between gap-3 group"
           >
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-0.5">
+              <p className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">
                 {isFr ? 'Citation courte' : 'Sitasyon kout'}
               </p>
-              <p className="text-xs text-slate-700 dark:text-slate-200 font-mono truncate">
+              <p className="text-xs text-foreground-secondary font-mono truncate">
                 {formatShort(articleNumber, lawShortTitle)}
               </p>
             </div>
             {copied === 'short' ? (
               <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
             ) : (
-              <Copy className="w-4 h-4 text-slate-400 group-hover:text-primary flex-shrink-0" />
+              <Copy className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0" />
             )}
           </button>
           <button
@@ -195,17 +202,17 @@ export function CiteArticleButton({
             className="w-full text-left px-3 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-700 flex items-start justify-between gap-3 border-t border-slate-100 dark:border-slate-700 group"
           >
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-0.5">
+              <p className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground mb-0.5">
                 {isFr ? 'Citation longue' : 'Sitasyon long'}
               </p>
-              <p className="text-xs text-slate-700 dark:text-slate-200 font-mono break-all">
+              <p className="text-xs text-foreground-secondary font-mono break-all">
                 {formatLong(articleNumber, lawShortTitle, versionDate, url)}
               </p>
             </div>
             {copied === 'long' ? (
               <Check className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-1" />
             ) : (
-              <Copy className="w-4 h-4 text-slate-400 group-hover:text-primary flex-shrink-0 mt-1" />
+              <Copy className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 mt-1" />
             )}
           </button>
         </div>

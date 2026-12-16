@@ -21,7 +21,6 @@ import {
   X,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { ErrorBanner } from '@/components/shared/ErrorBanner'
 import { useT } from '@/i18n/useT'
@@ -49,6 +48,7 @@ import { ParserProfileChip } from './editor/ParserProfileChip'
 
 // Centralised in @/lib/legal/labels — local alias for indexed lookups.
 import { CATEGORY_LABELS as CATEGORY_LABEL } from '@/lib/legal/labels'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 /** Keys used by the review pill — restricted to string-valued COPY entries. */
 type PillCopyKey = 'pending' | 'promoted' | 'rejected' | 'deferred'
@@ -57,13 +57,22 @@ const REVIEW_PILL: Record<
   MoniteurEntryRead['review_status'],
   { cls: string; key: PillCopyKey }
 > = {
-  pending: { cls: 'bg-slate-100 text-slate-700 border-slate-200', key: 'pending' },
+  pending: {
+    cls: 'bg-muted text-foreground-secondary border-border',
+    key: 'pending',
+  },
   accepted: {
     cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     key: 'promoted',
   },
-  rejected: { cls: 'bg-red-50 text-red-700 border-red-200', key: 'rejected' },
-  deferred: { cls: 'bg-amber-50 text-amber-800 border-amber-200', key: 'deferred' },
+  rejected: {
+    cls: 'bg-national-surface text-national-text border-national-border',
+    key: 'rejected',
+  },
+  deferred: {
+    cls: 'bg-gold-surface text-gold border-gold-border',
+    key: 'deferred',
+  },
 }
 
 /** Entry categories that can be promoted to a full LegalText. */
@@ -100,20 +109,23 @@ function ocrBadgeCls(score: number): string {
   if (score >= 0.85)
     return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300'
   if (score >= 0.7)
-    return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300'
-  return 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300'
+    return 'bg-gold-surface text-gold border-gold-border dark:bg-amber-950/40'
+  return 'bg-national-surface text-national-text border-national-border dark:bg-red-950/40'
 }
 
 /** Risk-based review (Phase 2): badge styling + bilingual label for the
  *  derived review_risk tier. high → four-eyes; low/medium → single review. */
 const RISK_BADGE: Record<'low' | 'medium' | 'high', string> = {
   low: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300',
-  medium:
-    'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300',
-  high: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300',
+  medium: 'bg-gold-surface text-gold border-gold-border dark:bg-amber-950/40',
+  high: 'bg-national-surface text-national-text border-national-border dark:bg-red-950/40',
 }
 function riskLabel(r: 'low' | 'medium' | 'high', lang: 'fr' | 'ht'): string {
-  const fr = { low: 'risque faible', medium: 'risque moyen', high: 'risque élevé' }
+  const fr = {
+    low: 'risque faible',
+    medium: 'risque moyen',
+    high: 'risque élevé',
+  }
   const ht = { low: 'ti risk', medium: 'risk mwayen', high: 'gwo risk' }
   return (lang === 'fr' ? fr : ht)[r]
 }
@@ -369,7 +381,9 @@ export function MoniteurIssueEditorPanel({
   // issues the editor can attach as a Kreyòl companion. Loaded once
   // when the page mounts; we don't filter to "same year" because the
   // 36-a-style companion may be published well after the original.
-  const [candidateIssues, setCandidateIssues] = useState<MoniteurIssueRead[]>([])
+  const [candidateIssues, setCandidateIssues] = useState<MoniteurIssueRead[]>(
+    [],
+  )
   useEffect(() => {
     let cancelled = false
     listMoniteurIssues({ only_published: false, limit: 500 })
@@ -391,7 +405,9 @@ export function MoniteurIssueEditorPanel({
       prev
         ? {
             ...prev,
-            entries: prev.entries.map((e) => (e.id === updated.id ? updated : e)),
+            entries: prev.entries.map((e) =>
+              e.id === updated.id ? updated : e,
+            ),
           }
         : prev,
     )
@@ -534,51 +550,40 @@ export function MoniteurIssueEditorPanel({
   // page chrome (min-h-screen + dark hero); embedded mode renders as a
   // fragment so it slots cleanly under the host page's own hero.
   const Wrapper = showHero ? 'div' : Fragment
-  const wrapperProps = showHero
-    ? { className: 'min-h-screen bg-white' }
-    : {}
+  const wrapperProps = showHero ? { className: 'min-h-screen bg-white' } : {}
 
   return (
     <Wrapper {...wrapperProps}>
       {showHero && (
-        <div className="relative bg-primary text-white overflow-hidden border-b border-white/5">
-          <div className="absolute inset-0 z-0">
-            <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          </div>
-
-          <div className="relative z-10 container py-12 lg:py-20 pt-28 lg:pt-36">
-            <Breadcrumb
-              className="mb-6"
-              items={[
-                { label: t('editorial.moniteur.review.crumbs.home'), href: '/' },
-                { label: t('editorial.moniteur.review.crumbs.moniteur'), href: '/moniteur' },
-                {
-                  // Smart N° prefix: skip the prefix when the issue.number
-                  // already starts with non-digit text like "Spécial N° 5".
-                  label: issue
-                    ? `${/^[0-9]/.test(issue.number) ? `N° ${issue.number}` : issue.number} / ${issue.year}`
-                    : t('editorial.moniteur.review.crumbs.review'),
-                },
-              ]}
-            />
-
-            <div className="max-w-4xl">
-              <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white">
-                {t('editorial.moniteur.review.title')}
-              </h1>
-              <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-lg leading-relaxed">
-                {!issue
-                  ? t('editorial.moniteur.review.loading')
-                  : !issue.file_url
-                    ? t('editorial.moniteur.review.subtitleNoFile')
-                    : issue.entries.length === 0
-                      ? t('editorial.moniteur.review.subtitleNoCandidates')
-                      : t('editorial.moniteur.review.subtitlePending')}
-              </p>
-            </div>
-          </div>
-        </div>
+        <StandardPageHeader
+          breadcrumbs={[
+            {
+              label: t('editorial.moniteur.review.crumbs.home'),
+              href: '/',
+            },
+            {
+              label: t('editorial.moniteur.review.crumbs.moniteur'),
+              href: '/moniteur',
+            },
+            {
+              // Smart N° prefix: skip the prefix when the issue.number
+              // already starts with non-digit text like "Spécial N° 5".
+              label: issue
+                ? `${/^[0-9]/.test(issue.number) ? `N° ${issue.number}` : issue.number} / ${issue.year}`
+                : t('editorial.moniteur.review.crumbs.review'),
+            },
+          ]}
+          title={t('editorial.moniteur.review.title')}
+          subtitle={
+            !issue
+              ? t('editorial.moniteur.review.loading')
+              : !issue.file_url
+                ? t('editorial.moniteur.review.subtitleNoFile')
+                : issue.entries.length === 0
+                  ? t('editorial.moniteur.review.subtitleNoCandidates')
+                  : t('editorial.moniteur.review.subtitlePending')
+          }
+        />
       )}
 
       <div className="container py-12 lg:py-16">
@@ -604,7 +609,7 @@ export function MoniteurIssueEditorPanel({
                   {
                     key: 'pending',
                     label: lang === 'fr' ? 'En attente' : 'Annatant',
-                    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+                    cls: 'bg-gold-surface text-gold border-gold-border',
                   },
                   {
                     key: 'accepted',
@@ -614,12 +619,12 @@ export function MoniteurIssueEditorPanel({
                   {
                     key: 'rejected',
                     label: lang === 'fr' ? 'Rejetés' : 'Rejete',
-                    cls: 'bg-red-50 text-red-700 border-red-200',
+                    cls: 'bg-national-surface text-national-text border-national-border',
                   },
                   {
                     key: 'deferred',
                     label: lang === 'fr' ? 'Reportés' : 'Repòte',
-                    cls: 'bg-slate-50 text-slate-600 border-slate-200',
+                    cls: 'bg-muted text-slate-600 border-border',
                   },
                 ]
                 return items
@@ -628,7 +633,7 @@ export function MoniteurIssueEditorPanel({
                     <span
                       key={i.key}
                       className={cn(
-                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-semibold uppercase tracking-wider',
+                        'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[0.75rem] font-semibold uppercase tracking-wider',
                         i.cls,
                       )}
                     >
@@ -643,7 +648,7 @@ export function MoniteurIssueEditorPanel({
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={`/moniteur/${moniteurIssueSlug(issue)}`}
-                className="inline-flex items-center gap-2 rounded-md border border-slate-300 text-slate-700 px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-colors"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -671,7 +676,7 @@ export function MoniteurIssueEditorPanel({
                 type="button"
                 onClick={() => setDeleteOpen(true)}
                 disabled={parsing}
-                className="inline-flex items-center gap-2 rounded-md border border-red-200 text-red-700 px-4 py-2 text-sm font-semibold hover:bg-red-50 disabled:opacity-50 transition-colors"
+                className="inline-flex items-center gap-2 rounded-md border border-national-border text-national-text px-4 py-2 text-sm font-semibold hover:bg-national-surface disabled:opacity-50 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
                 {lang === 'fr' ? 'Supprimer ce numéro' : 'Efase nimewo sa'}
@@ -687,7 +692,7 @@ export function MoniteurIssueEditorPanel({
         )}
 
         {issue && issue.entries.length === 0 && !parsing && (
-          <div className="rounded-xl border border-slate-200 bg-slate-50/50 px-6 py-10 text-center text-sm text-slate-600">
+          <div className="rounded-lg border border-border bg-slate-50/50 px-6 py-10 text-center text-sm text-slate-600">
             {t('editorial.moniteur.review.subtitleNoCandidates')}
           </div>
         )}
@@ -696,15 +701,17 @@ export function MoniteurIssueEditorPanel({
           {issue?.entries.map((c) => {
             const pill = REVIEW_PILL[c.review_status]
             const cat = c.detected_category
-              ? (CATEGORY_LABEL[c.detected_category]?.[lang] ?? c.detected_category)
+              ? (CATEGORY_LABEL[c.detected_category]?.[lang] ??
+                c.detected_category)
               : '—'
             const isBusy = busyId === c.id
-            const isFinal = c.review_status === 'accepted' || c.review_status === 'rejected'
+            const isFinal =
+              c.review_status === 'accepted' || c.review_status === 'rejected'
             return (
               <article
                 key={c.id}
                 className={cn(
-                  'rounded-xl border bg-white p-6 lg:p-7 border-slate-200',
+                  'rounded-lg border bg-white p-6 lg:p-7 border-border',
                   // Subtle visual demotion for accepted/rejected rows
                   // (keeps focus on pending ones) without locking them
                   // out — the Modifier button below still works.
@@ -716,7 +723,7 @@ export function MoniteurIssueEditorPanel({
                     <span
                       className={cn(
                         'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md',
-                        'border text-[11px] font-bold uppercase tracking-wider',
+                        'border text-[0.75rem] font-bold uppercase tracking-wider',
                         pill.cls,
                       )}
                     >
@@ -725,7 +732,7 @@ export function MoniteurIssueEditorPanel({
                     {c.review_risk && (
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-bold uppercase tracking-wider',
+                          'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[0.75rem] font-bold uppercase tracking-wider',
                           RISK_BADGE[c.review_risk],
                         )}
                         title={
@@ -745,14 +752,15 @@ export function MoniteurIssueEditorPanel({
                       </span>
                     )}
                     {c.confidence && (
-                      <span className="text-[11px] text-slate-500 tabular-nums">
-                        {t('editorial.moniteur.review.cardConfidence')}: {Number(c.confidence).toFixed(2)}
+                      <span className="text-[0.75rem] text-muted-foreground tabular-nums">
+                        {t('editorial.moniteur.review.cardConfidence')}:{' '}
+                        {Number(c.confidence).toFixed(2)}
                       </span>
                     )}
                     {c.ocr_confidence_score != null && (
                       <span
                         className={cn(
-                          'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold tabular-nums',
+                          'inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[0.75rem] font-semibold tabular-nums',
                           ocrBadgeCls(Number(c.ocr_confidence_score)),
                         )}
                       >
@@ -761,12 +769,13 @@ export function MoniteurIssueEditorPanel({
                       </span>
                     )}
                     {c.needs_ocr_review && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-400">
-                        <Flag className="w-3 h-3" aria-hidden="true" /> à vérifier
+                      <span className="inline-flex items-center gap-1 text-[0.75rem] font-medium text-gold">
+                        <Flag className="w-3 h-3" aria-hidden="true" /> à
+                        vérifier
                       </span>
                     )}
                     {c.page_from && (
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[0.75rem] text-muted-foreground">
                         {t('editorial.moniteur.review.pages')} {c.page_from}
                         {c.page_to && c.page_to !== c.page_from
                           ? `–${c.page_to}`
@@ -796,7 +805,7 @@ export function MoniteurIssueEditorPanel({
                 </header>
 
                 {editingFields?.candidateId === c.id ? (
-                  <div className="rounded-lg border border-amber-200 bg-amber-50/40 p-4 mb-4 space-y-3">
+                  <div className="rounded-lg border border-gold-border bg-amber-50/40 p-4 mb-4 space-y-3">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
                       <label className="flex flex-col gap-1.5">
                         <span className="text-xs font-bold uppercase tracking-widest text-primary/65">
@@ -806,10 +815,12 @@ export function MoniteurIssueEditorPanel({
                           value={editingFields.detected_category}
                           onChange={(e) =>
                             setEditingFields((prev) =>
-                              prev ? { ...prev, detected_category: e.target.value } : prev,
+                              prev
+                                ? { ...prev, detected_category: e.target.value }
+                                : prev,
                             )
                           }
-                          className="h-10 rounded-md border border-slate-300 bg-white px-2 text-sm"
+                          className="h-10 rounded-md border border-border bg-white px-2 text-sm"
                         >
                           <option value="">—</option>
                           {Object.entries(CATEGORY_LABEL).map(([k, v]) => (
@@ -828,10 +839,12 @@ export function MoniteurIssueEditorPanel({
                           value={editingFields.detected_number}
                           onChange={(e) =>
                             setEditingFields((prev) =>
-                              prev ? { ...prev, detected_number: e.target.value } : prev,
+                              prev
+                                ? { ...prev, detected_number: e.target.value }
+                                : prev,
                             )
                           }
-                          className="h-10 rounded-md border border-slate-300 bg-white px-2 text-sm"
+                          className="h-10 rounded-md border border-border bg-white px-2 text-sm"
                         />
                       </label>
                       <label className="flex flex-col gap-1.5">
@@ -843,10 +856,12 @@ export function MoniteurIssueEditorPanel({
                           value={editingFields.detected_date}
                           onChange={(e) =>
                             setEditingFields((prev) =>
-                              prev ? { ...prev, detected_date: e.target.value } : prev,
+                              prev
+                                ? { ...prev, detected_date: e.target.value }
+                                : prev,
                             )
                           }
-                          className="h-10 rounded-md border border-slate-300 bg-white px-2 text-sm"
+                          className="h-10 rounded-md border border-border bg-white px-2 text-sm"
                         />
                       </label>
                     </div>
@@ -858,11 +873,13 @@ export function MoniteurIssueEditorPanel({
                         value={editingFields.detected_title}
                         onChange={(e) =>
                           setEditingFields((prev) =>
-                            prev ? { ...prev, detected_title: e.target.value } : prev,
+                            prev
+                              ? { ...prev, detected_title: e.target.value }
+                              : prev,
                           )
                         }
                         rows={2}
-                        className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-primary leading-snug resize-y"
+                        className="rounded-md border border-border bg-white px-3 py-2 text-sm font-medium text-primary leading-snug resize-y"
                       />
                     </label>
                     <div className="flex items-center justify-end gap-2 pt-1">
@@ -870,7 +887,7 @@ export function MoniteurIssueEditorPanel({
                         type="button"
                         onClick={cancelEditFields}
                         disabled={savingFields}
-                        className="inline-flex items-center gap-2 rounded-md border border-slate-300 text-slate-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50"
                       >
                         <X className="w-4 h-4" />
                         {t('editorial.moniteur.review.cancel')}
@@ -886,14 +903,20 @@ export function MoniteurIssueEditorPanel({
                         ) : (
                           <Check className="w-4 h-4" />
                         )}
-                        {savingFields ? t('editorial.moniteur.review.saving') : t('editorial.moniteur.review.save')}
+                        {savingFields
+                          ? t('editorial.moniteur.review.saving')
+                          : t('editorial.moniteur.review.save')}
                       </button>
                     </div>
                   </div>
                 ) : (
                   <>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 text-sm">
-                      <Detail label={t('editorial.moniteur.review.cardCategory')}>{cat}</Detail>
+                      <Detail
+                        label={t('editorial.moniteur.review.cardCategory')}
+                      >
+                        {cat}
+                      </Detail>
                       <Detail label={t('editorial.moniteur.review.cardNumber')}>
                         {c.detected_number || '—'}
                       </Detail>
@@ -910,11 +933,9 @@ export function MoniteurIssueEditorPanel({
                             type="date"
                             value={c.detected_date ?? ''}
                             disabled={dateSaving === c.id}
-                            onChange={(e) =>
-                              saveInlineDate(c, e.target.value)
-                            }
+                            onChange={(e) => saveInlineDate(c, e.target.value)}
                             aria-label={t('editorial.moniteur.review.cardDate')}
-                            className="h-8 rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-50"
+                            className="h-8 rounded-md border border-border bg-white px-2 text-sm outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary disabled:opacity-50"
                           />
                           {dateSaving === c.id && (
                             <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
@@ -931,13 +952,16 @@ export function MoniteurIssueEditorPanel({
                   </>
                 )}
 
-                <details className="mt-4" open={editingText?.candidateId === c.id}>
+                <details
+                  className="mt-4"
+                  open={editingText?.candidateId === c.id}
+                >
                   <summary className="text-xs font-bold uppercase tracking-widest text-primary/65 cursor-pointer hover:text-primary">
                     {t('editorial.moniteur.review.cardExtract')}
                   </summary>
                   {editingText?.candidateId === c.id ? (
                     <div className="mt-2 space-y-2">
-                      <p className="text-xs text-slate-500 leading-relaxed">
+                      <p className="text-xs text-muted-foreground leading-relaxed">
                         {t('editorial.moniteur.review.textHelp')}
                       </p>
                       <textarea
@@ -948,14 +972,14 @@ export function MoniteurIssueEditorPanel({
                           )
                         }
                         rows={14}
-                        className="w-full text-xs text-slate-700 leading-relaxed font-mono bg-white border border-slate-300 rounded-md p-3 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                        className="w-full text-xs text-foreground-secondary leading-relaxed font-mono bg-white border border-border rounded-md p-3 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                         spellCheck={false}
                       />
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={saveEditText}
-                          disabled={savingText || !isFinal && false}
+                          disabled={savingText || (!isFinal && false)}
                           className="inline-flex items-center gap-1.5 rounded-md bg-primary text-white px-3 py-1.5 text-xs font-semibold hover:bg-primary/90 disabled:opacity-50"
                         >
                           {savingText ? (
@@ -969,7 +993,7 @@ export function MoniteurIssueEditorPanel({
                           type="button"
                           onClick={cancelEditText}
                           disabled={savingText}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-white px-3 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-slate-400 disabled:opacity-50"
                         >
                           {t('editorial.moniteur.review.cancelText')}
                         </button>
@@ -987,7 +1011,7 @@ export function MoniteurIssueEditorPanel({
                     </div>
                   ) : (
                     <div className="mt-2">
-                      <pre className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap font-sans bg-slate-50 border border-slate-100 rounded-md p-4 max-h-64 overflow-y-auto">
+                      <pre className="text-xs text-slate-600 leading-relaxed whitespace-pre-wrap font-sans bg-muted border border-slate-100 rounded-md p-4 max-h-64 overflow-y-auto">
                         {c.raw_text}
                       </pre>
                       {/* Raw-text edit — always available, even after
@@ -1007,21 +1031,24 @@ export function MoniteurIssueEditorPanel({
 
                 {/* Qualité OCR — machine metrics (read-only) + reviewer
                     annotations. Editor-only surface, so always shown. */}
-                <div className="mt-4 rounded-lg border border-slate-200 dark:border-slate-700 p-3">
+                <div className="mt-4 rounded-lg border border-border p-3">
                   <div className="flex items-center gap-2 mb-2">
-                    <ScanLine className="w-4 h-4 text-slate-500" aria-hidden="true" />
+                    <ScanLine
+                      className="w-4 h-4 text-muted-foreground"
+                      aria-hidden="true"
+                    />
                     <span className="text-sm font-medium">Qualité OCR</span>
                     {c.ocr_confidence_score != null ? (
                       <span
                         className={cn(
-                          'ml-auto inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold tabular-nums',
+                          'ml-auto inline-flex items-center px-2 py-0.5 rounded-md border text-[0.75rem] font-semibold tabular-nums',
                           ocrBadgeCls(Number(c.ocr_confidence_score)),
                         )}
                       >
                         {Math.round(Number(c.ocr_confidence_score) * 100)}%
                       </span>
                     ) : (
-                      <span className="ml-auto text-[11px] text-slate-400">
+                      <span className="ml-auto text-[0.75rem] text-muted-foreground">
                         pas d’OCR (texte/transcription)
                       </span>
                     )}
@@ -1032,8 +1059,8 @@ export function MoniteurIssueEditorPanel({
                       always need a human eye, which is why a non-empty list
                       forces the high-risk tier + four-eyes. */}
                   {c.critical_flags && c.critical_flags.length > 0 && (
-                    <div className="rounded-md border border-red-200 dark:border-red-500/30 bg-red-50/60 dark:bg-red-950/30 px-2.5 py-2 mb-2">
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-300 mb-1">
+                    <div className="rounded-md border border-national-border dark:border-red-500/30 bg-red-50/60 dark:bg-red-950/30 px-2.5 py-2 mb-2">
+                      <div className="flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wider text-national-text mb-1">
                         <Flag className="w-3 h-3" aria-hidden="true" />
                         {lang === 'fr'
                           ? 'À vérifier manuellement'
@@ -1051,14 +1078,14 @@ export function MoniteurIssueEditorPanel({
                           return (
                             <li
                               key={i}
-                              className="text-[12px] text-slate-700 dark:text-slate-300"
+                              className="text-[0.75rem] text-foreground-secondary"
                             >
                               {field && (
                                 <span className="font-semibold">{field}: </span>
                               )}
                               <span className="tabular-nums">{value}</span>
                               {reason ? (
-                                <span className="text-slate-400">
+                                <span className="text-muted-foreground">
                                   {' '}
                                   — {String(reason)}
                                 </span>
@@ -1076,7 +1103,7 @@ export function MoniteurIssueEditorPanel({
                         className="w-4 h-4 text-indigo-600 dark:text-indigo-300 shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
-                      <p className="text-[13px] text-indigo-900 dark:text-indigo-200 m-0">
+                      <p className="text-[0.75rem] text-indigo-900 dark:text-indigo-200 m-0">
                         {c.ocr_remark_ai}
                       </p>
                     </div>
@@ -1093,7 +1120,7 @@ export function MoniteurIssueEditorPanel({
                         }
                         rows={2}
                         placeholder="Remarque du relecteur sur la qualité OCR…"
-                        className="w-full text-[13px] rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1.5"
+                        className="w-full text-[0.75rem] rounded-md border border-border bg-card px-2 py-1.5"
                       />
                       <div className="flex flex-wrap gap-1.5">
                         {OCR_ISSUE_VALUES.map((v) => (
@@ -1102,17 +1129,17 @@ export function MoniteurIssueEditorPanel({
                             type="button"
                             onClick={() => toggleOcrIssue(v)}
                             className={cn(
-                              'text-[11px] px-2 py-0.5 rounded-full border transition-colors',
+                              'text-[0.75rem] px-2 py-0.5 rounded-full border transition-colors',
                               editingOcr.ocr_issues.includes(v)
-                                ? 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/50 dark:text-amber-200'
-                                : 'bg-white dark:bg-slate-900 text-slate-500 border-slate-200 dark:border-slate-700',
+                                ? 'bg-gold-surface text-gold border-gold-border dark:bg-amber-900/50'
+                                : 'bg-card text-muted-foreground border-border',
                             )}
                           >
                             {OCR_ISSUE_LABEL[v]}
                           </button>
                         ))}
                       </div>
-                      <label className="flex items-center gap-2 text-[13px] text-slate-700 dark:text-slate-300">
+                      <label className="flex items-center gap-2 text-[0.75rem] text-foreground-secondary">
                         <input
                           type="checkbox"
                           checked={editingOcr.needs_ocr_review}
@@ -1124,7 +1151,10 @@ export function MoniteurIssueEditorPanel({
                             )
                           }
                         />
-                        <Flag className="w-3.5 h-3.5 text-amber-600" aria-hidden="true" />
+                        <Flag
+                          className="w-3.5 h-3.5 text-gold"
+                          aria-hidden="true"
+                        />
                         Marquer pour révision OCR
                       </label>
                       <div className="flex items-center gap-3">
@@ -1144,7 +1174,7 @@ export function MoniteurIssueEditorPanel({
                         <button
                           type="button"
                           onClick={cancelEditOcr}
-                          className="text-xs text-slate-500 hover:underline"
+                          className="text-xs text-muted-foreground hover:underline"
                         >
                           Annuler
                         </button>
@@ -1155,13 +1185,13 @@ export function MoniteurIssueEditorPanel({
                       {(c.ocr_issues ?? []).map((v) => (
                         <span
                           key={v}
-                          className="text-[11px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200"
+                          className="text-[0.75rem] px-2 py-0.5 rounded-full bg-gold-surface text-gold dark:bg-amber-900/50"
                         >
                           {OCR_ISSUE_LABEL[v] ?? v}
                         </span>
                       ))}
                       {c.ocr_remark && (
-                        <span className="text-[12px] text-slate-600 dark:text-slate-300 italic">
+                        <span className="text-[0.75rem] text-slate-600 dark:text-slate-300 italic">
                           “{c.ocr_remark}”
                         </span>
                       )}
@@ -1187,7 +1217,9 @@ export function MoniteurIssueEditorPanel({
                         fix metadata mistakes that surface later. */}
                     {!isFinal && (
                       <>
-                        {PROMOTABLE_CATEGORIES.has(c.detected_category ?? '') ? (
+                        {PROMOTABLE_CATEGORIES.has(
+                          c.detected_category ?? '',
+                        ) ? (
                           <button
                             onClick={() => handleAccept(c)}
                             disabled={isBusy}
@@ -1231,14 +1263,16 @@ export function MoniteurIssueEditorPanel({
                               candidates={issue?.entries ?? []}
                               disabled={isBusy}
                               lang={lang}
-                              onAttach={(parentId) => handleAttachToParent(c, parentId)}
+                              onAttach={(parentId) =>
+                                handleAttachToParent(c, parentId)
+                              }
                             />
                           </>
                         )}
                         <button
                           onClick={() => handleReject(c)}
                           disabled={isBusy}
-                          className="inline-flex items-center gap-2 rounded-md border border-red-200 text-red-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-red-50 disabled:opacity-50 transition-colors"
+                          className="inline-flex items-center gap-2 rounded-md border border-national-border text-national-text bg-white px-4 py-2 text-sm font-semibold hover:bg-national-surface disabled:opacity-50 transition-colors"
                         >
                           <X className="w-4 h-4" />
                           {t('editorial.moniteur.review.reject')}
@@ -1246,7 +1280,7 @@ export function MoniteurIssueEditorPanel({
                         <button
                           onClick={() => handleDefer(c)}
                           disabled={isBusy}
-                          className="inline-flex items-center gap-2 rounded-md border border-slate-300 text-slate-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 transition-colors"
+                          className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 transition-colors"
                         >
                           {t('editorial.moniteur.review.defer')}
                         </button>
@@ -1255,15 +1289,20 @@ export function MoniteurIssueEditorPanel({
                             (a different editor then publishes). */}
                         {c.reviewed_by ? (
                           <span className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
-                            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                            <ShieldCheck
+                              className="w-4 h-4"
+                              aria-hidden="true"
+                            />
                             {lang === 'fr' ? 'Vérifié' : 'Verifye'}
-                            {c.reviewed_by_name ? ` · ${c.reviewed_by_name}` : ''}
+                            {c.reviewed_by_name
+                              ? ` · ${c.reviewed_by_name}`
+                              : ''}
                           </span>
                         ) : (
                           <button
                             onClick={() => handleMarkReviewed(c)}
                             disabled={isBusy}
-                            className="inline-flex items-center gap-2 rounded-md border border-slate-300 text-slate-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 transition-colors"
+                            className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-50 transition-colors"
                             title={
                               lang === 'fr'
                                 ? 'Premier œil : valider sans publier (contrôle à quatre yeux des contenus à risque)'
@@ -1286,7 +1325,7 @@ export function MoniteurIssueEditorPanel({
                       type="button"
                       onClick={() => startEditFields(c)}
                       disabled={isBusy}
-                      className="ml-auto inline-flex items-center gap-2 rounded-md border border-amber-200 text-amber-800 bg-amber-50/50 px-4 py-2 text-sm font-semibold hover:bg-amber-50 disabled:opacity-50 transition-colors"
+                      className="ml-auto inline-flex items-center gap-2 rounded-md border border-gold-border text-gold bg-amber-50/50 px-4 py-2 text-sm font-semibold hover:bg-gold-surface disabled:opacity-50 transition-colors"
                     >
                       <Pencil className="w-4 h-4" />
                       {t('editorial.moniteur.review.edit')}
@@ -1300,7 +1339,7 @@ export function MoniteurIssueEditorPanel({
                         onClick={() =>
                           setScanOpenId((cur) => (cur === c.id ? null : c.id))
                         }
-                        className="inline-flex items-center gap-2 rounded-md border border-slate-300 text-slate-700 bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-colors"
+                        className="inline-flex items-center gap-2 rounded-md border border-border text-foreground-secondary bg-white px-4 py-2 text-sm font-semibold hover:bg-slate-50 transition-colors"
                       >
                         <FileScan className="w-4 h-4" />
                         {scanOpenId === c.id
@@ -1320,7 +1359,7 @@ export function MoniteurIssueEditorPanel({
                     compare text vs source. Auth flows via the same-origin
                     Next proxy → the auth-gated /scan endpoint. */}
                 {scanOpenId === c.id && issue?.file_url && (
-                  <div className="mt-4 rounded-lg border border-slate-300 dark:border-slate-700 overflow-hidden">
+                  <div className="mt-4 rounded-lg border border-border overflow-hidden">
                     <iframe
                       src={`/api/v1/moniteur/issues/${issue.id}/scan#page=${c.page_from ?? 1}`}
                       title={
@@ -1335,7 +1374,7 @@ export function MoniteurIssueEditorPanel({
 
                 {/* Audit trail (Phase 2 step 7) — who vouched / published. */}
                 {(c.reviewed_by_name || c.promoted_by_name) && (
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-400 dark:text-slate-500">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.75rem] text-muted-foreground">
                     {c.reviewed_by_name && (
                       <span className="inline-flex items-center gap-1">
                         <ShieldCheck className="w-3 h-3" aria-hidden="true" />
@@ -1369,7 +1408,7 @@ export function MoniteurIssueEditorPanel({
                     pending) if the attachment was wrong. */}
                 {c.parent_entry_id && (
                   <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-muted-foreground">
                       {(() => {
                         const parent = issue?.entries.find(
                           (e) => e.id === c.parent_entry_id,
@@ -1389,7 +1428,7 @@ export function MoniteurIssueEditorPanel({
                       type="button"
                       onClick={() => handleDetachFromParent(c)}
                       disabled={isBusy}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 text-slate-700 bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border text-foreground-secondary bg-white px-3 py-1.5 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50"
                     >
                       <X className="w-3.5 h-3.5" />
                       {lang === 'fr' ? 'Détacher' : 'Detache'}
@@ -1403,7 +1442,7 @@ export function MoniteurIssueEditorPanel({
                     candidates (whose action row is hidden). */}
                 {c.promoted_legal_text_slug && (
                   <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
-                    <span className="text-xs text-slate-500">
+                    <span className="text-xs text-muted-foreground">
                       {t('editorial.moniteur.review.promoted')}
                     </span>
                     <Link
@@ -1479,11 +1518,7 @@ export function MoniteurIssueEditorPanel({
                   )
                 })()}
                 {issue.file_url && (
-                  <li>
-                    {lang === 'fr'
-                      ? 'Le PDF scanné'
-                      : 'PDF a eskane'}
-                  </li>
+                  <li>{lang === 'fr' ? 'Le PDF scanné' : 'PDF a eskane'}</li>
                 )}
                 {(issue as { transcript_url?: string | null })
                   .transcript_url && (
@@ -1494,7 +1529,7 @@ export function MoniteurIssueEditorPanel({
                   </li>
                 )}
               </ul>
-              <p className="text-xs text-slate-500 italic">
+              <p className="text-xs text-muted-foreground italic">
                 {lang === 'fr'
                   ? 'Cette action est irréversible.'
                   : 'Aksyon sa pa ka anile.'}
@@ -1525,24 +1560,30 @@ function TranscriptPreviewPanel({
   const blockSummary: Array<{ key: keyof TranscriptPreview; label: string }> = [
     { key: 'preamble', label: t('editorial.moniteur.review.previewPreamble') },
     { key: 'visas', label: t('editorial.moniteur.review.previewVisas') },
-    { key: 'considerants', label: t('editorial.moniteur.review.previewConsiderants') },
-    { key: 'enacting_formula', label: t('editorial.moniteur.review.previewEnacting') },
+    {
+      key: 'considerants',
+      label: t('editorial.moniteur.review.previewConsiderants'),
+    },
+    {
+      key: 'enacting_formula',
+      label: t('editorial.moniteur.review.previewEnacting'),
+    },
   ]
 
   return (
-    <div className="mt-4 rounded-md border border-slate-200 bg-slate-50/40 p-3">
+    <div className="mt-4 rounded-md border border-border bg-slate-50/40 p-3">
       <div className="flex items-center justify-between gap-2 mb-2">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
           {t('editorial.moniteur.review.previewTitle')}
         </p>
         {loading && (
-          <span className="text-[10px] text-slate-400 inline-flex items-center gap-1">
+          <span className="text-[0.75rem] text-muted-foreground inline-flex items-center gap-1">
             <Loader2 className="w-3 h-3 animate-spin" />
             {t('editorial.moniteur.review.previewLoading')}
           </span>
         )}
       </div>
-      <p className="text-[11px] text-slate-500 leading-relaxed mb-3">
+      <p className="text-[0.75rem] text-muted-foreground leading-relaxed mb-3">
         {t('editorial.moniteur.review.previewHint')}
       </p>
       {!preview ||
@@ -1551,7 +1592,9 @@ function TranscriptPreviewPanel({
         !preview.considerants &&
         !preview.enacting_formula &&
         preview.articles.length === 0) ? (
-        <p className="text-xs text-slate-400 italic">{t('editorial.moniteur.review.previewEmpty')}</p>
+        <p className="text-xs text-muted-foreground italic">
+          {t('editorial.moniteur.review.previewEmpty')}
+        </p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {blockSummary.map(({ key, label }) => {
@@ -1564,10 +1607,10 @@ function TranscriptPreviewPanel({
                   'rounded-md border px-2 py-1.5 text-center',
                   has
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                    : 'border-slate-200 bg-white text-slate-400',
+                    : 'border-border bg-white text-muted-foreground',
                 )}
               >
-                <div className="text-[9px] font-bold uppercase tracking-wider">
+                <div className="text-[0.75rem] font-bold uppercase tracking-wider">
                   {label}
                 </div>
                 <div className="text-base font-bold tabular-nums">
@@ -1581,10 +1624,10 @@ function TranscriptPreviewPanel({
               'rounded-md border px-2 py-1.5 text-center col-span-2 sm:col-span-4',
               preview.articles.length > 0
                 ? 'border-blue-200 bg-blue-50 text-blue-800'
-                : 'border-slate-200 bg-white text-slate-400',
+                : 'border-border bg-white text-muted-foreground',
             )}
           >
-            <div className="text-[9px] font-bold uppercase tracking-wider">
+            <div className="text-[0.75rem] font-bold uppercase tracking-wider">
               {t('editorial.moniteur.review.previewArticles')}
             </div>
             <div className="text-base font-bold tabular-nums">
@@ -1596,13 +1639,13 @@ function TranscriptPreviewPanel({
                   <span
                     key={a.number}
                     title={`${a.body_length} car.`}
-                    className="inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-blue-200 text-[10px] font-mono text-blue-700"
+                    className="inline-flex items-center px-1.5 py-0.5 rounded bg-white border border-blue-200 text-[0.75rem] font-mono text-blue-700"
                   >
                     {a.number}
                   </span>
                 ))}
                 {preview.articles.length > 12 && (
-                  <span className="text-[10px] text-blue-700">
+                  <span className="text-[0.75rem] text-blue-700">
                     +{preview.articles.length - 12}
                   </span>
                 )}
@@ -1624,14 +1667,13 @@ function Detail({
 }) {
   return (
     <div className="text-sm">
-      <p className="text-[11px] font-bold uppercase tracking-widest text-primary/65 mb-1">
+      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-primary/65 mb-1">
         {label}
       </p>
-      <div className="text-slate-700">{children}</div>
+      <div className="text-foreground-secondary">{children}</div>
     </div>
   )
 }
-
 
 /**
  * Action control for non-promotable entries (promulgation / communiqué
@@ -1692,9 +1734,7 @@ function AttachToParentSelect({
       }}
       className="inline-flex items-center gap-2 rounded-md bg-primary text-white px-3 py-2 text-sm font-semibold hover:bg-primary/90 disabled:opacity-50 cursor-pointer transition-colors max-w-xs"
       aria-label={
-        lang === 'fr'
-          ? 'Joindre à un texte parent'
-          : 'Jwenn ak yon tèks paran'
+        lang === 'fr' ? 'Joindre à un texte parent' : 'Jwenn ak yon tèks paran'
       }
     >
       <option value="" disabled>

@@ -160,7 +160,7 @@ export function DecisionJsonEditor({ initialJson, existingSlug }: Props) {
       {/* Left: editor */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
+          <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
             JSON
           </label>
           <Button
@@ -186,29 +186,29 @@ export function DecisionJsonEditor({ initialJson, existingSlug }: Props) {
           value={raw}
           onChange={(e) => setRaw(e.target.value)}
           className={cn(
-            'w-full min-h-[60vh] rounded-lg border border-slate-200 bg-white p-4',
+            'w-full min-h-[60vh] rounded-lg border border-border bg-white p-4',
             'font-mono text-xs leading-relaxed text-slate-800',
             'focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary',
-            !parsed.ok && 'border-red-300 focus:ring-red-300/20 focus:border-red-400',
+            !parsed.ok && 'border-national-border focus:ring-red-300/20 focus:border-red-400',
           )}
           spellCheck={false}
           placeholder={t('decisionEditor.json.placeholder')}
         />
         {!parsed.ok && (
-          <p className="text-xs text-red-600">{parsed.error}</p>
+          <p className="text-xs text-national-text">{parsed.error}</p>
         )}
       </div>
 
       {/* Right: preview */}
       <div className="space-y-2">
-        <label className="text-xs font-bold uppercase tracking-widest text-slate-500">
+        <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
           {t('decisionEditor.json.preview')}
         </label>
-        <div className="min-h-[60vh] rounded-lg border border-slate-200 bg-slate-50/40 p-4 overflow-auto">
+        <div className="min-h-[60vh] rounded-lg border border-border bg-slate-50/40 p-4 overflow-auto">
           {parsed.ok ? (
             <PreviewView payload={parsed.value} />
           ) : (
-            <p className="text-xs text-slate-400 italic">
+            <p className="text-xs text-muted-foreground italic">
               {t('decisionEditor.json.previewEmpty')}
             </p>
           )}
@@ -241,7 +241,7 @@ function PreviewView({ payload }: { payload: DecisionCreatePayload }) {
               {payload.subject_matter.map((s) => (
                 <span
                   key={s}
-                  className="inline-block rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-mono"
+                  className="inline-block rounded-md bg-slate-200 px-2 py-0.5 text-[0.75rem] font-mono"
                 >
                   {s}
                 </span>
@@ -257,7 +257,7 @@ function PreviewView({ payload }: { payload: DecisionCreatePayload }) {
             <ul className="space-y-0.5">
               {payload.parties.map((p, i) => (
                 <li key={i}>
-                  <span className="font-mono text-slate-500">{p.role}:</span>{' '}
+                  <span className="font-mono text-muted-foreground">{p.role}:</span>{' '}
                   {p.name}
                 </li>
               ))}
@@ -272,7 +272,7 @@ function PreviewView({ payload }: { payload: DecisionCreatePayload }) {
             <ul className="space-y-0.5">
               {payload.judges.map((j, i) => (
                 <li key={i}>
-                  <span className="font-mono text-slate-500">{j.role}:</span>{' '}
+                  <span className="font-mono text-muted-foreground">{j.role}:</span>{' '}
                   {j.name}
                 </li>
               ))}
@@ -287,7 +287,7 @@ function PreviewView({ payload }: { payload: DecisionCreatePayload }) {
             <ul className="space-y-0.5">
               {payload.procedural_history.map((s, i) => (
                 <li key={i}>
-                  <span className="font-mono text-slate-500">
+                  <span className="font-mono text-muted-foreground">
                     {s.decision_date}
                   </span>{' '}
                   · {s.court}
@@ -304,7 +304,7 @@ function PreviewView({ payload }: { payload: DecisionCreatePayload }) {
             <ul className="space-y-0.5">
               {payload.moyens.map((m, i) => (
                 <li key={i}>
-                  <span className="font-mono text-slate-500">
+                  <span className="font-mono text-muted-foreground">
                     #{m.number}
                   </span>{' '}
                   {m.title ?? <span className="italic">(no title)</span>}
@@ -326,7 +326,7 @@ function PreviewView({ payload }: { payload: DecisionCreatePayload }) {
         <Row
           label={`full_text_fr (${payload.full_text_fr.length} chars)`}
           value={
-            <span className="line-clamp-3 italic text-slate-500">
+            <span className="line-clamp-3 italic text-muted-foreground">
               {payload.full_text_fr.slice(0, 200)}…
             </span>
           }
@@ -352,11 +352,11 @@ function Row({
   mono?: boolean
 }) {
   return (
-    <div className="grid grid-cols-[8rem_1fr] gap-3 border-b border-slate-200 pb-1.5">
-      <dt className="text-[10px] font-bold uppercase tracking-widest text-slate-500 pt-0.5">
+    <div className="grid grid-cols-[8rem_1fr] gap-3 border-b border-border pb-1.5">
+      <dt className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground pt-0.5">
         {label}
       </dt>
-      <dd className={cn('text-slate-800', mono && 'font-mono text-[11px]')}>
+      <dd className={cn('text-slate-800', mono && 'font-mono text-[0.75rem]')}>
         {value}
       </dd>
     </div>

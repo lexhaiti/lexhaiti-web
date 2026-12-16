@@ -64,7 +64,7 @@ export function ReportErrorButton({
     return (
       <div
         className={cn(
-          'inline-flex items-center gap-2 text-[13px] text-emerald-700 dark:text-emerald-400',
+          'inline-flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400',
           className,
         )}
       >
@@ -82,7 +82,7 @@ export function ReportErrorButton({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          'inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors',
+          'inline-flex items-center gap-1.5 py-1 text-xs font-medium text-muted-foreground hover:text-national-text transition-colors',
           className,
         )}
       >
@@ -95,11 +95,11 @@ export function ReportErrorButton({
   return (
     <div
       className={cn(
-        'rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3.5 space-y-2.5 max-w-md',
+        'rounded-lg border border-border bg-card p-3.5 space-y-2.5 max-w-md',
         className,
       )}
     >
-      <p className="text-[13px] font-semibold text-slate-700 dark:text-slate-200">
+      <p className="text-xs font-semibold text-foreground-secondary">
         {isFr ? 'Signaler une erreur' : 'Siyale yon erè'}
       </p>
       <textarea
@@ -112,14 +112,14 @@ export function ReportErrorButton({
             ? "Décrivez l'erreur (texte, date, numéro d'article…)"
             : 'Dekri erè a (tèks, dat, nimewo atik…)'
         }
-        className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
+        className="w-full rounded-md border border-border bg-white dark:bg-slate-950 px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
       />
       <input
         value={location}
         onChange={(e) => setLocation(e.target.value)}
         maxLength={200}
         placeholder={isFr ? 'Où ? (ex. Article 12)' : 'Ki kote? (egz. Atik 12)'}
-        className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
+        className="w-full rounded-md border border-border bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
       />
       <input
         value={email}
@@ -129,15 +129,15 @@ export function ReportErrorButton({
         placeholder={
           isFr ? 'Votre e-mail (facultatif)' : 'Imèl ou (opsyonèl)'
         }
-        className="w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 text-[13px] focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
+        className="w-full rounded-md border border-border bg-white dark:bg-slate-950 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-300/50"
       />
-      {error && <p className="text-[12px] text-red-600">{error}</p>}
+      {error && <p className="text-xs text-national-text">{error}</p>}
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={submit}
           disabled={busy || message.trim().length < 3}
-          className="inline-flex items-center gap-1.5 rounded-md bg-primary text-white px-3.5 py-1.5 text-[13px] font-semibold hover:bg-primary/90 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-md bg-primary text-white px-3.5 py-1.5 text-xs font-semibold hover:bg-primary/90 disabled:opacity-50"
         >
           {busy ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -149,7 +149,7 @@ export function ReportErrorButton({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="text-[13px] text-slate-500 hover:text-slate-700"
+          className="text-xs text-muted-foreground hover:text-slate-700"
         >
           {isFr ? 'Annuler' : 'Anile'}
         </button>

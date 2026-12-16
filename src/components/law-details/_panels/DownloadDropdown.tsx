@@ -40,21 +40,21 @@ export function DownloadDropdown({ slug, language }: DownloadDropdownProps) {
       aria-label={`${t('lawDetail.download.label')} — PDF`}
       className={cn(
         'group/dl flex items-center gap-4 text-left',
-        'rounded-xl -m-2 p-2 hover:bg-white/5 transition-colors',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40',
+        'rounded-lg -m-2 p-2 hover:bg-muted transition-colors',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
       )}
     >
       <div
         aria-hidden
-        className="p-3 bg-white/5 rounded-full border border-white/10 group-hover/dl:bg-white/10 group-hover/dl:border-white/20 transition-colors"
+        className="p-3 bg-muted rounded-full border border-border group-hover/dl:bg-muted group-hover/dl:border-border transition-colors"
       >
-        <Download className="w-5 h-5 text-slate-400 group-hover/dl:text-white transition-colors" />
+        <Download className="w-5 h-5 text-muted-foreground group-hover/dl:text-foreground transition-colors" />
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {t('lawDetail.download.label')}
         </p>
-        <p className="text-white font-bold">PDF</p>
+        <p className="text-foreground font-bold">PDF</p>
       </div>
     </a>
   )

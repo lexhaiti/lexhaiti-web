@@ -9,16 +9,20 @@ import { formatLongDate } from '@/lib/format/date'
 import { smartIssueNumber } from '@/lib/format/moniteur'
 import { categoryLabel } from '@/lib/legal/labels'
 
-function titleCase(s: string): string {
-  if (!s) return s
-  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase()
-}
+// There used to be a `titleCase()` here, sentence-casing every sommaire
+// entry. The corpus does not need it and never did: the ingested titles
+// are already cased the way the gazette set them — "Arrêté nommant le
+// citoyen Alix Didier Fils-Aimé Premier Ministre", "les Départements de
+// l'Ouest, de l'Artibonite", "(PNPPS)". Lowercasing the tail of the
+// string turned the Prime Minister, three Departments and an acronym
+// into mush on the one surface whose job is to show that the corpus is
+// transcribed faithfully. The source's casing is the authority.
 
 /**
  * Single canonical card for a Moniteur issue. Used on:
  *
  *   - the /moniteur listing page
- *   - the home page's MoniteurRecentSection
+ *   - the home page's PublieRecemmentSection
  *   - any future surface that lists Moniteur issues (e.g. an editor
  *     dashboard preview)
  *
@@ -73,9 +77,17 @@ export function MoniteurIssueCard({
     <Link
       href={target}
       className={cn(
-        'group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800',
-        'hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)]',
-        'transition-all duration-200 overflow-hidden h-full',
+        // Square and hairline-bordered, as in the comp. The drop shadow
+        // was the card system's depth cue; on a flat band the border
+        // carries the edge and the hover lifts the border, not the box.
+        'group flex flex-col rounded-md border border-border bg-card',
+        'hover:border-primary/40',
+        // This card had no focus style at all — the only link on the
+        // landing page falling back to the user agent's outline while
+        // everything around it used the project's ring. On the
+        // /moniteur grid that was every card on the page.
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+        'transition-colors duration-200 overflow-hidden h-full',
         className,
       )}
     >
@@ -83,14 +95,13 @@ export function MoniteurIssueCard({
           diagonal sheen so the band still reads as a distinct frame. */}
       <div
         className={cn(
-          'relative bg-primary dark:bg-slate-800/80 text-white overflow-hidden border-b border-transparent dark:border-slate-700/60',
+          'relative bg-card text-foreground overflow-hidden border-b border-border',
           isCompact ? 'px-5 py-4' : 'px-6 py-5',
         )}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_40%,rgba(255,255,255,0.05)_100%)]" />
         <div className="relative flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55 mb-0.5">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-national dark:text-national-ondark mb-0.5">
               Le Moniteur
             </p>
             <p
@@ -101,14 +112,16 @@ export function MoniteurIssueCard({
             >
               <HighlightText text={numberDisplay} query={query} />
             </p>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-white/60 text-xs">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-muted-foreground text-xs">
               <span className="inline-flex items-center gap-1">
                 <Calendar className="w-3 h-3" />
                 {formatLongDate(issue.publication_date, lang, '—')}
               </span>
               {issue.edition_label && (
                 <>
-                  <span className="text-white/30">·</span>
+                  <span aria-hidden className="text-muted-foreground/70">
+                    ·
+                  </span>
                   <span>
                     <HighlightText text={issue.edition_label} query={query} />
                   </span>
@@ -116,8 +129,8 @@ export function MoniteurIssueCard({
               )}
             </div>
           </div>
-          <div className="p-2 rounded-full bg-white/10 group-hover:bg-white/20 transition-colors flex-shrink-0">
-            <ArrowRight className="w-4 h-4 text-white/70 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+          <div className="p-2 bg-white/10 group-hover:bg-white/20 transition-colors flex-shrink-0">
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition" />
           </div>
         </div>
       </div>
@@ -126,37 +139,52 @@ export function MoniteurIssueCard({
           Always renders so the card height stays consistent across the
           grid even when an issue has zero entries. */}
       <div
-        className={cn(
-          'flex-1 min-h-0',
-          isCompact ? 'px-5 py-3' : 'px-6 py-4',
-        )}
+        className={cn('flex-1 min-h-0', isCompact ? 'px-5 py-3' : 'px-6 py-4')}
       >
-        <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 mb-2">
+        <p className="text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground mb-2">
           {lang === 'fr' ? 'Sommaire' : 'Somè'}
         </p>
         {visible.length > 0 ? (
           <ul className="space-y-1.5">
             {visible.map((s, idx) => (
-              <li
-                key={idx}
-                className="text-sm leading-snug"
-              >
+              <li key={idx} className="text-sm leading-snug">
                 <span className="line-clamp-2">
                   {s.category && (
-                    <span className="font-bold text-slate-800 dark:text-slate-200 text-[11px] uppercase tracking-wide mr-1">
+                    <span className="font-bold text-foreground text-xs uppercase tracking-wide mr-1">
                       {categoryLabel(s.category, lang)}
                     </span>
                   )}
                   {s.number && (
-                    <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 mr-1">
+                    <span className="font-mono text-xs text-muted-foreground mr-1">
                       N° <HighlightText text={s.number} query={query} />
                     </span>
                   )}
-                  <span className="text-slate-600 dark:text-slate-300">
+                  {/* Source Serif 4, which this site reserves for legal
+                      text and nowhere else. These lines are the gazette's
+                      own titles, transcribed — the one place on the home
+                      page where a visitor reads law rather than a
+                      description of it, so it is set as law. The category
+                      and the number beside it stay in the interface face:
+                      they are labels about the text, not the text.
+
+                      `text-foreground-secondary` rather than
+                      `text-slate-600`: the design system names three text
+                      weights and asks for the token, and the token is the
+                      darker of the two (10.6:1 on the light card against
+                      slate-600's lighter grey).
+
+                      The family is written as an arbitrary value, not as
+                      `font-serif`, because `font-serif` generates no rule
+                      at all in this build — measured: zero matching rules
+                      in the document's stylesheets, and an element given
+                      the class keeps the body's Albert Sans. The law
+                      reader hit the same wall and solved it this way;
+                      this is its line, copied. */}
+                  <span className="font-[family-name:var(--font-source-serif-4)] text-foreground-secondary">
                     <HighlightText
-                      text={titleCase(
-                        s.title ?? (lang === 'fr' ? 'Sans titre' : 'San tit'),
-                      )}
+                      text={
+                        s.title ?? (lang === 'fr' ? 'Sans titre' : 'San tit')
+                      }
                       query={query}
                     />
                   </span>
@@ -164,7 +192,7 @@ export function MoniteurIssueCard({
               </li>
             ))}
             {overflow > 0 && (
-              <li className="text-xs italic text-slate-400 dark:text-slate-500 pl-3">
+              <li className="text-xs italic text-muted-foreground pl-3">
                 {lang === 'fr'
                   ? `+ ${overflow} de plus…`
                   : `+ ${overflow} ankò…`}
@@ -172,7 +200,7 @@ export function MoniteurIssueCard({
             )}
           </ul>
         ) : (
-          <p className="text-xs italic text-slate-400 dark:text-slate-500">
+          <p className="text-xs italic text-muted-foreground">
             {lang === 'fr' ? 'Sommaire non indexé.' : 'Somè pa endekse.'}
           </p>
         )}
@@ -182,7 +210,7 @@ export function MoniteurIssueCard({
           all cards in the grid line up regardless of sommaire length. */}
       <div
         className={cn(
-          'border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 mt-auto flex items-center gap-5 text-xs text-slate-500 dark:text-slate-400',
+          'border-t border-slate-100 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 mt-auto flex items-center gap-5 text-xs text-muted-foreground',
           isCompact ? 'px-5 py-2.5' : 'px-6 py-3',
         )}
       >
@@ -191,8 +219,12 @@ export function MoniteurIssueCard({
             <FileText className="w-3.5 h-3.5" />
             {sommaire.length}{' '}
             {sommaire.length === 1
-              ? lang === 'fr' ? 'texte' : 'tèks'
-              : lang === 'fr' ? 'textes' : 'tèks'}
+              ? lang === 'fr'
+                ? 'texte'
+                : 'tèks'
+              : lang === 'fr'
+                ? 'textes'
+                : 'tèks'}
           </span>
         )}
         {issue.page_count && (

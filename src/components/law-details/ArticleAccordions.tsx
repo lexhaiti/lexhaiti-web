@@ -391,7 +391,7 @@ export function ArticleAccordions({
           <button
             type="button"
             onClick={() => setAddVersionOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-gold-surface text-gold border border-gold-border hover:bg-gold-surface hover:border-gold-border transition-colors"
             title={
               isFr
                 ? 'Créer une nouvelle version ancrée à une loi modifiante'
@@ -411,7 +411,7 @@ export function ArticleAccordions({
               setAddArticleMode('amendment')
               setAddArticleOpen(true)
             }}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-gold-surface text-gold border border-gold-border hover:bg-gold-surface hover:border-gold-border transition-colors"
             title={
               isFr
                 ? 'Insérer un nouvel article via amendement (ex. Article 9-1, 9 bis…)'
@@ -433,7 +433,7 @@ export function ArticleAccordions({
               setAddArticleMode('correction')
               setAddArticleOpen(true)
             }}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-white dark:bg-slate-800 text-foreground-secondary border border-border hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
             title={
               isFr
                 ? 'Le parser a oublié un article du texte original ? Ajoutez-le ici.'
@@ -450,7 +450,7 @@ export function ArticleAccordions({
           <button
             type="button"
             onClick={() => setDeleteOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900 hover:bg-red-50 dark:hover:bg-red-950/40 hover:border-red-300 dark:hover:border-red-800 transition-colors"
+            className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm bg-white dark:bg-slate-800 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900 hover:bg-red-50 dark:hover:bg-red-950/40 hover:border-red-300 dark:hover:border-red-800 transition-colors"
             title={
               isFr
                 ? 'Supprimer cet article du texte (parser-cleanup)'
@@ -566,7 +566,7 @@ export function ArticleAccordions({
                   currentLang={currentLang}
                 />
               ) : (
-                <p className="text-xs italic text-slate-400 py-2">
+                <p className="text-xs italic text-muted-foreground py-2">
                   {isFr
                     ? 'Au moins deux versions sont nécessaires pour comparer.'
                     : 'Pou konpare, ou bezwen omwen de vèsyon.'}
@@ -629,7 +629,7 @@ export function ArticleAccordions({
                 : 'Atik la ak tout vèsyon li yo ap efase. Aksyon sa pa ka anile.'}
               <br />
               <br />
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
+              <span className="font-semibold text-foreground">
                 {articleLabel}
               </span>
             </>
@@ -671,12 +671,12 @@ function PillTrigger({
       aria-expanded={open}
       title={disabled ? disabledTitle : undefined}
       className={cn(
-        'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all border',
+        'inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm transition border',
         disabled
-          ? 'bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-600 border-slate-200 dark:border-slate-800 cursor-not-allowed'
+          ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
             ? 'bg-primary dark:bg-slate-700 text-white border-primary dark:border-slate-600'
-            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary',
+            : 'bg-white dark:bg-slate-800 text-foreground-secondary border-border hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary',
       )}
     >
       <Icon className="w-4 h-4" />
@@ -684,7 +684,7 @@ function PillTrigger({
       {typeof count === 'number' && count > 0 && (
         <span
           className={cn(
-            'text-[10px] font-bold px-1.5 py-0.5 rounded-full',
+            'text-[0.75rem] font-bold px-1.5 py-0.5 rounded-sm',
             open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
           )}
         >
@@ -703,7 +703,7 @@ function PillTrigger({
 
 function PanelSpinner({ lang }: { lang: 'fr' | 'ht' }) {
   return (
-    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 py-3">
+    <div className="flex items-center gap-2 text-xs text-muted-foreground py-3">
       <Loader2 className="w-3.5 h-3.5 animate-spin" />
       {lang === 'fr' ? 'Chargement…' : 'Chajman…'}
     </div>
@@ -777,13 +777,18 @@ function ModifiedByLine({
         // Status pill — mirrors the VersionsPanel green "Version en
         // vigueur depuis le X" chip so the in-force date reads as a
         // status, not a footnote.
-        <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-800 border border-emerald-200">
+        <span className="inline-flex items-center rounded-md bg-lavender px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-lavender-foreground border border-primary/30">
           {isFr
             ? `En vigueur depuis le ${formattedDate}`
             : `An vigè depi ${formattedDate}`}
         </span>
       )}
-      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-full">
+      {/* 12px and no truncation. This is a sentence, and the thing it
+          names — the law that amended this article — is the single most
+          useful fact on the row for anyone checking which version applies.
+          At 11px with `truncate` it was set smaller than any other prose on
+          the page AND cut off mid-title. */}
+      <p className="text-[0.75rem] leading-5 text-muted-foreground max-w-full">
         {isFr ? 'Modifié par' : 'Modifye pa'}{' '}
         {href ? (
           <a
@@ -798,7 +803,7 @@ function ModifiedByLine({
               : ''}
           </a>
         ) : (
-          <span className="font-medium text-slate-700 dark:text-slate-300">{title}</span>
+          <span className="font-medium text-foreground-secondary">{title}</span>
         )}
       </p>
     </div>

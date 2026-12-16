@@ -1,0 +1,2884 @@
+/*
+ * DEVELOPMENT ONLY — imported by /variantes, nowhere else.
+ *
+ * WHY A STYLESHEET AT ALL, AFTER THE LAST ROUND SAID THERE SHOULD NOT BE
+ * ONE. Because what changes between these variants is no longer the
+ * hero. It is the whole page, and the sections below the hero are the
+ * production components, rendered unchanged and never forked. The only
+ * honest way to show the same sections in four different worlds is to
+ * change the world, not the sections — so each variant redefines the
+ * design tokens the sections already read, and adds the handful of
+ * structural rules its world needs on top.
+ *
+ * That is not a trick: --background, --band, --card, --panel, --border
+ * and --radius exist precisely so a surface can be restated in one
+ * place. If a variant wins, most of what is below becomes a theme, and
+ * no section component has to be touched to adopt it.
+ *
+ * CASCADE NOTE. globals.css declares its tokens inside `@layer base`
+ * and Tailwind's utilities live in `@layer utilities`. This file is
+ * unlayered, and unlayered CSS beats every layer regardless of source
+ * order — which is why none of this needs `!important`, including the
+ * overrides of `.bg-card` and friends.
+ */
+
+/* ──────────────────────────────────────────────────────────────────
+   Shared — the one thing Tailwind cannot express: the width the
+   browser gives a search field's own clear button, which otherwise
+   sits underneath the submit.
+   ────────────────────────────────────────────────────────────────── */
+
+.variant-root input[type='search']::-webkit-search-decoration,
+.variant-root input[type='search']::-webkit-search-results-button,
+.variant-root input[type='search']::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+}
+
+.variant-root input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  height: 1rem;
+  width: 1rem;
+  margin-inline-end: 0.25rem;
+  cursor: pointer;
+  background-color: currentColor;
+  opacity: 0.55;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Browser surfaces belong to the design too — selection and the caret
+   ship with a default that belongs to no design system. Each variant
+   sets its own below; this is the shared plumbing. */
+.variant-root ::selection {
+  background: var(--variant-selection, hsl(229 70% 17% / 0.16));
+  color: inherit;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   2 · LE CORPUS — light, and an instrument rather than a shop window.
+
+   The premise: a reader who comes back a second time is not being
+   persuaded any more, they are working, and the page should behave
+   like the tool they came for. The field is the largest object on the
+   page by a wide margin and nothing is rounded, filled or shaded that
+   does not have to be.
+
+   The white is cool and slightly blue on purpose. A working surface,
+   not a printed sheet — and a variant whose white is the same white as
+   the live page is a variant the reader cannot tell apart from it.
+
+   Navy appears under the field and nowhere else, because navy is what
+   the design system reserves for an action and the field is the only
+   action in this world. No gold: gold is status, and a search box is
+   not a status.
+
+   Variant 3 shares every token here and swaps the ground for the
+   photograph; see the next block.
+   ══════════════════════════════════════════════════════════════════ */
+
+[data-variant='corpus'],
+[data-variant='corpus-image'],
+[data-variant='corpus-banner'],
+[data-variant='corpus-overlap'] {
+  --background: 220 24% 97%;
+  --card: 0 0% 100%;
+  --band: 220 26% 94%;
+  --panel: 220 22% 91%;
+  --muted: 220 22% 94%;
+  /* 45%, down from 72% on 16.12.2026. Measured against the gazettes
+     this page was built from: Legilux 42%, Fedlex 42%, Korea's
+     전자관보 36%, the Irish eISB 48%. At 72% this fill was louder than
+     any of them; at 22% `--panel` was below all of them, and the
+     colour audit in this file already says grey on a coloured page
+     reads as an accident. 45% sits inside that band. The lightness
+     and the hue are untouched. */
+  --lavender: 226 45% 94%;
+  --lavender-foreground: 229 70% 26%;
+
+  --foreground: 224 44% 10%;
+  --foreground-secondary: 222 18% 27%;
+  --muted-foreground: 222 13% 36%;
+  --card-foreground: 224 44% 10%;
+
+  --border: 220 16% 76%;
+  --primary: 229 70% 26%;
+  --primary-foreground: 0 0% 100%;
+
+  /* The house radius, not a sharper one of this skin's own.
+     docs/DESIGN_SYSTEM.md names a single value, 0.375rem, and the
+     whole site keeps it: measured, all 24 cards on /lois and every
+     card on the live home page sit at 6px. (In this project the
+     Tailwind scale makes no difference to that — `rounded-sm`, `-md`
+     and `-lg` all resolve to var(--radius).) At 2px the prototype's
+     cards were the one place in the product with square corners, so
+     comparing a variant against /lois compared two things at once. */
+  --radius: 0.375rem;
+
+  /* The rule under the field, the magnifier beside it, and the focus
+     ring around both. Navy, not gold.
+
+     docs/DESIGN_SYSTEM.md is unambiguous about which colour does what:
+     navy is ACTION — "links, buttons, anything you can click" — and
+     gold is STATUS: drafts, unreviewed Kreyòl, editorial notices, and
+     "if something gold is clickable, the click target is navy and the
+     gold is the state beside it". A search field is the most clickable
+     object on the site. Painting its rule gold said "this is a notice"
+     about the one thing on the page that is an action, and it was the
+     only gold on any page a reader reaches first — /lois, /moniteur,
+     /a-propos and the law reader all put a white field with a navy
+     button inside a navy band. The hero now speaks the same colour. */
+  --corpus-rule: var(--primary);
+  --corpus-skyline-blend: multiply;
+  --corpus-skyline-opacity: 0.62;
+
+  /* Solid navy: an outlined button beside a field this large reads as
+     a second field rather than as the thing you press. */
+  --corpus-submit-bg: hsl(var(--primary));
+  --corpus-submit-ink: hsl(0 0% 100%);
+  --corpus-submit-border: hsl(var(--primary));
+  --corpus-submit-hover: hsl(229 70% 20%);
+
+  --variant-selection: hsl(229 70% 26% / 0.18);
+  color-scheme: light;
+  background: hsl(var(--background));
+  accent-color: hsl(var(--primary));
+}
+
+/* ── Shared structure ──
+   Keyed on the attribute both corpus skins carry, so a rule written
+   once cannot drift between them. */
+
+/* The soft drop shadows go: a raised card is the opposite of an
+   instrument.
+
+   The hairline between sections went with them on 16.12.2026, at the
+   owner's word — "remove the solid border top" of Publié récemment,
+   and of Actualités as well. Those two are every section this page
+   carries below the hero, so `> section + section` was both of her
+   borders and nothing besides; it is deleted rather than excepted.
+
+   And the body stands on white rather than on the page's pale ground:
+   "all the body in white bg", the same afternoon. It began as Publié
+   récemment alone and reached every section an hour later, so the
+   rule is written on the section rather than on a position in the
+   row. `--card` is this file's own white — `0 0% 100%`, declared with
+   the other tokens — and this stylesheet has no dark block at all, so
+   the token says white without a hard-coded one.
+
+   What this costs, written down because it is the whole argument of
+   the comparables: the page now has ONE surface. Legilux, Fedlex and
+   the Irish book each hold exactly two, and a second surface is the
+   only separation left here now that the hairline is gone. If a band
+   ever has to be set apart again, this is the line to change. */
+[data-corpus] [class*='shadow-'] {
+  box-shadow: none;
+}
+
+[data-corpus] > section {
+  background: hsl(var(--card));
+}
+
+/* ── The section mark ──
+   Gone, 16.12.2026: "we remove the dot square and publié récemment".
+
+   `SectionHeading` opens a band with a 10px red square and a tracked
+   uppercase label, then states the band's subject in the line under
+   it. That is two headings for one band: the label says what the
+   section IS, the line says what is IN it. The comparables name the
+   subject and stop — Legilux's "Les dernières publications des Actes
+   du Mémorial A", Japan's 本日の官報, Korea's 오늘의 관보. Fedlex is
+   the one that names recency instead, and it may: its register merges
+   every collection, so recency is the only honest name there. This
+   band carries Moniteur issues only, so the Moniteur is its name.
+
+   The square goes for the reason the colour audit already recorded in
+   this file: the brand has ONE red, the flag's, and spent as a bullet
+   it stops being a signal and becomes punctuation.
+
+   HIDDEN, NOT DELETED. The h2 is the band's only heading, and the
+   page's outline would have a hole where it was. So it keeps its
+   place for assistive tech and search engines, and the lead becomes
+   the visible opening — the same trade the hero's h1 made.
+
+   DONE HERE AND NOT IN THE COMPONENT, deliberately: `SectionHeading`
+   has seven call sites in six sections, and its own note says the
+   mark is taken verbatim from the Ayiti Dijital system so that
+   section openings read alike across both properties. Editing it
+   would change every section on the site and break that agreement.
+   This skin is where a thing is tried. */
+[data-corpus] h2:has(> span.bg-national) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* The lead's own `mt-4` measured from the label that is no longer
+   there, which left the band opening 16px lower than its neighbours. */
+[data-corpus] h2:has(> span.bg-national) + p {
+  margin-top: 0;
+}
+
+/* ── The footer's red hairline ──
+   Hidden on this page, 16.12.2026: "im Footer irgendwie sehe ich so
+   eine Art von rote Streifen, Border oben. Das könnte man auch
+   wegmachen."
+
+   `Footer.tsx` draws a 1px gradient across its top edge, transparent
+   at both ends and `red-500/70` in the middle. Two things are wrong
+   with it on this page: a page that has just given up every hairline
+   between its sections should not meet its footer on one, and the red
+   is Tailwind's generic `red-500`, not `--national`, the flag's red
+   the brand reserves for the wordmark and for status. It is the only
+   red on the page and it means nothing.
+
+   Scoped through the root rather than through `[data-corpus]`,
+   because the footer is a sibling of `main` and stands outside it.
+   Only a page carrying the variant root is touched; every other page
+   keeps its line. Removing it for real is one line in Footer.tsx and
+   changes the footer of the whole site, which is the owner's call,
+   not a skin's. */
+body:has(.variant-root) footer > div.absolute.h-px {
+  display: none;
+}
+
+/* ── The two asides read as one kind of thing ──
+   16.12.2026, the owner's three calls on them: same width, same fill,
+   bigger text.
+
+   The file that draws the lower one already said they should match —
+   "the same fill the 'récemment ajouté ou modifié' aside uses, so the
+   two asides on the page are recognisably the same kind of thing" —
+   and they did not. Measured: 445px against 352px, 72% saturation
+   against 22%. Neither was a decision; both were what two unrelated
+   files happened to produce.
+
+   WIDTH. The upper aside is a grid third: the band is three columns
+   with a 2rem gap, the issue grid spans two, so the aside is
+   (100% - 4rem) / 3. The lower one was `lg:w-[22rem]`, a fixed 352px
+   that matched nothing. It gets the same arithmetic, so the two track
+   together at every width instead of agreeing at one. Only from `lg`,
+   where the panel is still a row; below it the aside stacks and runs
+   full width.
+
+   FILL. Both now take `--lavender`, retuned above. `--panel` keeps
+   its value for anything else that reads it.
+
+   TEXT. `LINK_CLASS` sets `text-sm`, 14px — the scale's step for
+   labels, not for prose. These are the page's explainer links, and
+   legislation.gov.uk, which this panel is modelled on, sets its
+   "Understanding Legislation" list in body size. 1rem, both columns
+   and the aside, which is why the selector is the bordered box and
+   not the aside alone. `leading-6` stays: 24px over 16px is 1.5.
+
+   ALL THREE HERE AND NOT IN THE COMPONENT, deliberately:
+   `UnderstandingSection` also renders inside `ActualitesSection` on
+   the live landing page, and `LINK_CLASS` is shared by both its
+   columns there too. A skin tries this; the component decides it. */
+[data-corpus] aside.bg-panel {
+  background: hsl(var(--lavender));
+}
+
+[data-corpus] div:has(> aside.bg-panel) a {
+  font-size: 1rem;
+}
+
+@media (min-width: 1024px) {
+  [data-corpus] aside.bg-panel {
+    width: calc((100% - 4rem) / 3);
+  }
+}
+
+/* ── Hero ──
+   Shared by all three variants below; what changes is the ground
+   behind it and the ink on top. */
+
+.corpus-hero {
+  background: hsl(var(--background));
+}
+
+/* The horizon: the same drawing the production hero carries, as a
+   ground under the working surface rather than a plate inside a card.
+   `multiply` puts the strokes into the paper, and it fades out upward
+   so the heading never competes with a roofline. */
+.corpus-skyline {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: min(42vw, 22rem);
+  background-image: url('/hero-skyline.webp');
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  mix-blend-mode: var(--corpus-skyline-blend, multiply);
+  opacity: var(--corpus-skyline-opacity, 0.6);
+  -webkit-mask-image: linear-gradient(to top, #000 8%, transparent 86%);
+  mask-image: linear-gradient(to top, #000 8%, transparent 86%);
+  pointer-events: none;
+}
+
+/* The page's statement, at the size a statement takes. It was a tracked
+   uppercase line above the field's heading for one pass — which is the
+   kicker-above-heading pattern, banned outright, and it took the only
+   sentence on the page that says what LexHaïti is and set it in 11px.
+   The heading is the heading; the small tracked line below is a form
+   label attached to its field, which is a different thing. */
+.corpus-title {
+  /* No measure cap: the heading runs the full width of the page, as
+     asked. It is the one line on this page that is read as a sign
+     rather than as prose, so the usual 45-to-75-character measure is
+     not the rule it is for a paragraph — but the line IS long, and
+     `text-balance` on the element is what keeps the two lines from
+     ending up lopsided. */
+  /* 2.8125rem is 45px, and 45px is the size at which this heading
+     stops being two lines and becomes one that spans the page: the
+     string needs 1339px at 48px and 1256px at 45, against 1283px of
+     container. Three pixels of type buy the full-width line that
+     removing the measure cap could not, because the cap was 990px and
+     the longest line was only 764 — it never bound anything.
+
+     Below a 1143px viewport the 4.2vw term takes over and the heading
+     wraps as it always did, so this changes the wide screens only. */
+  font-size: clamp(1.625rem, 4.2vw, 2.8125rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  /* The brand's own navy rather than near-black. It is the colour the
+     advanced-search link already carries, so the heading and the one
+     link on the page now speak with the same voice, and the only two
+     other colours in this hero stay what they are: navy for the rule
+     under the field, which is the action, and red reserved for the
+     mark. */
+  color: hsl(var(--primary));
+}
+
+.corpus-form {
+  margin-top: 2.5rem;
+}
+
+.corpus-field-label {
+  display: block;
+  width: fit-content;
+  cursor: pointer;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+/* The field is the largest object on the page, and the rule under it
+   is the one piece of colour in this world. */
+.corpus-field {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 0.875rem;
+  border-bottom: 2px solid hsl(var(--corpus-rule) / 0.85);
+  padding-bottom: 0.625rem;
+}
+
+.corpus-field-icon {
+  flex: none;
+  color: hsl(var(--corpus-rule));
+}
+
+.corpus-input {
+  min-width: 0;
+  flex: 1 1 auto;
+  border: 0;
+  background: transparent;
+  padding-block: 0.25rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: hsl(var(--foreground));
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  .corpus-input {
+    font-size: 1.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .corpus-input {
+    font-size: 2.25rem;
+  }
+}
+
+.corpus-input::placeholder {
+  color: hsl(var(--muted-foreground) / 0.85);
+}
+
+/* Clicking into the field is not a navigation event, so it gets the
+   quiet treatment it always had: the rule simply goes to full ink. */
+.corpus-field:focus-within {
+  border-bottom-color: hsl(var(--corpus-rule));
+}
+
+/* The ring is for the reader who arrived by keyboard, and only for them.
+   Two hooks were wrong before this one. `:focus-within` fires on a mouse
+   click, so a box was drawn around a very wide field every time anyone
+   clicked into it. `:has(:focus-visible)` looks right and is not: on a
+   TEXT INPUT `:focus-visible` matches after a mouse click as well, by
+   design — the element expects typing either way. (On the submit button
+   it behaves as one would hope, which is why that rule needs no help.)
+   So the keyboard is detected outright: VariantShell marks the document
+   `data-kbd` on the first Tab and clears it on the next pointer press.
+   The ring is two stops — a light gap, then navy — because a single
+   outline would sit on the drawing, where its contrast would depend on
+   whatever happened to be underneath it. */
+[data-kbd] .corpus-field:has(:focus-visible) {
+  border-bottom-width: 3px;
+  padding-bottom: calc(0.625rem - 1px);
+  box-shadow:
+    0 0 0 2px hsl(var(--corpus-ground, 0 0% 100%)),
+    0 0 0 4px hsl(var(--corpus-rule));
+  border-radius: var(--radius);
+}
+
+.corpus-submit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--corpus-submit-border);
+  border-radius: var(--radius);
+  background: var(--corpus-submit-bg);
+  padding: 0.5625rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--corpus-submit-ink);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+/* Below 640px the button is icon-only, so it has to earn its own target
+   size: 44x44 is the platform floor, and 46x36 was under it. The extra
+   left margin keeps it clear of the native `type=search` clear button,
+   which sits immediately to its left and is just as small. */
+.corpus-submit {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+  margin-left: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .corpus-submit {
+    min-width: 0;
+    min-height: 0;
+    margin-left: 0;
+    padding: 0.6875rem 1.5rem;
+    font-size: 0.9375rem;
+  }
+}
+
+.corpus-submit:hover {
+  background: var(--corpus-submit-hover);
+  border-color: var(--corpus-submit-hover);
+}
+
+/* The button is filled navy, so a navy outline against it is a navy
+   edge on navy. It gets the two-stop ring the field and the link
+   already use: a light gap first, then the navy, which carries its
+   contrast between its own two rings and does not depend on what the
+   drawing happens to put underneath. All three focusable things in
+   this hero now draw the same shape. */
+.corpus-submit:focus-visible {
+  outline: none;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 2px hsl(var(--corpus-ground, 0 0% 100%)),
+    0 0 0 4px hsl(var(--primary));
+}
+
+@media (forced-colors: active) {
+  .corpus-submit:focus-visible {
+    outline: 2px solid;
+    outline-offset: 2px;
+  }
+}
+
+/* The advanced-search link sits on the drawing with nothing behind it,
+   and globals' generic ring is navy at half alpha: measured against
+   the worst patch under it, 2.94 — below the 3.0 that a focus
+   indicator needs. Opaque, the same navy measures 10.66.
+
+   Built like the field's ring rather than as a plain outline, because
+   it has the field's problem: a single stop on a picture is only as
+   readable as the pixel it lands on, while a light stop against a dark
+   one carries its contrast between the two rings and does not care
+   what is underneath. */
+[data-corpus] .corpus-advanced:focus-visible,
+[data-corpus] .corpus-pastille:focus-visible {
+  outline: none;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 2px hsl(var(--corpus-ground, 0 0% 100%)),
+    0 0 0 4px hsl(var(--primary));
+}
+
+/* A box-shadow is not painted in forced-colors mode, where the ring
+   would simply vanish. The outline comes back there, in the colour the
+   reader's own theme chooses. */
+@media (forced-colors: active) {
+  [data-corpus] .corpus-advanced:focus-visible,
+  [data-corpus] .corpus-pastille:focus-visible,
+  [data-kbd] .corpus-field:has(:focus-visible) {
+    outline: 2px solid;
+    outline-offset: 2px;
+  }
+}
+
+.corpus-hint {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: hsl(var(--national-text));
+}
+
+/* The specialist's door, on the line the field leaves behind, and the
+   last thing in the hero. A row of named texts used to follow it; it
+   repeated AccesRapides and Explorer directly below, so it is gone —
+   a hero that repeats the next section makes the reader read the same
+   offer twice. */
+.corpus-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+  margin-top: 1.125rem;
+}
+
+.corpus-advanced {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+  text-underline-offset: 4px;
+}
+
+.corpus-advanced:hover {
+  text-decoration: underline;
+}
+
+/* The one authored moment in this hero. The arrow already points the
+   way the link goes; on hover it takes a step that way, so the link
+   answers before it is clicked. Ease-out from the resting position —
+   it arrives rather than springs — and it is the arrow that moves, not
+   the whole link, because moving text under a pointer that is about to
+   click it is a trap. */
+.corpus-advanced svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.corpus-advanced:hover svg,
+.corpus-advanced:focus-visible svg {
+  transform: translateX(4px);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   3 · LE CORPUS EN IMAGE — the corpus standing on the drawing.
+
+   The picture fills the window from under the header to the bottom
+   edge, it is FIXED, and the text sits ON it. The page scrolls over
+   it, so the heading and the field ride up and the city stays where
+   it is until the opaque sections cover it. `background-attachment:
+   fixed` is the obvious way to do that and the wrong one — it judders
+   or is silently ignored on iOS Safari. A fixed-position element
+   behind the content does the same thing.
+
+   `inset: 5rem 0 0` is the "below the header" part, and it is a real
+   rule rather than a guess: the header is 80px, fixed, and opaque, so
+   a picture that starts at the top of the document spends its first
+   80px behind something.
+
+   DRAWN FOR THIS FRAME, NOT CROPPED INTO IT. The first drawing was
+   2000 x 621 — 3.22 : 1 — against a window of about 1.76 : 1, so
+   filling the window threw 45% of the panorama off both ends. This
+   one is 2720 x 1530, 16:9 exactly, which costs at most 7% on the
+   wide screens and 7% on the narrow ones. Its city sits in the bottom
+   40% and its upper left is deliberately empty, which is where the
+   heading and the field go. And its sky is a single flat value,
+   rgb(195 218 232), so a plain colour behind it matches exactly — the
+   gradient wash the old file needed, because its sky ran 75% to 88%
+   lightness across the width, is gone.
+
+   A phone is 0.51 : 1 — taller than it is wide — and covering it
+   would leave about a quarter of the drawing on screen, which is one
+   building and no city. So below 768px the drawing keeps its own
+   proportion at the foot of the window and the text stands above it.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 3 · The drawing ── */
+
+/* TWO FILES, BECAUSE ONE CANNOT DO BOTH FRAMES. The window below the
+   header is about 1.76 : 1 on a laptop and 0.51 : 1 on a phone — not
+   a crop apart, a different picture. So the city is drawn twice:
+   16:9 for the wide frame, 9:16 for the tall one, same hand, same
+   palette, same subjects. Each is then a few percent from its frame
+   and `cover` takes almost nothing. The predecessor was a single
+   3.22 : 1 panorama that lost 45% of itself on a laptop and became a
+   strip on a phone. */
+
+[data-variant='corpus-image'],
+[data-variant='corpus-banner'],
+[data-variant='corpus-overlap'] {
+  --corpus-ground: 215 90% 96%;
+  --photo-image: url('/hero-corpus-wide.webp');
+  /* The fallback only. Both frames override it: the wide one below
+     with `cover`, the phone at the end of this file by backing the
+     zoom off until the whole drawing fits. The phone used to crop
+     here at 72%, which kept the Neg Mawon and let the courthouse go;
+     that trade is gone, and so is the reason for a crop anchor. */
+  --photo-size: cover;
+  --photo-position: center center;
+  /* The drawing steps back behind the type. Opacity on the ::before,
+     not a heavier veil: the picture fades into `--corpus-ground`,
+     which is its own sky colour, so it loses weight without gaining
+     a milky film over the lower half. A veil strong enough to do the
+     same would also flatten the market and the monument at the foot
+     of the frame, which are the parts worth keeping.
+
+     0.52, not the 0.72 an earlier, paler drawing wanted. This one
+     carries a solid mid-blue figure that crosses the search field,
+     and measured against the rendered pixels the placeholder sat at
+     3.87 : 1 there. At 0.52 it reads 5.61 : 1, which clears the 4.5
+     demanded of normal text, not just the 3.0 its size would allow. */
+  --photo-filter: opacity(0.58);
+  --corpus-art-height: 0px;
+  --corpus-hero-align: center;
+  /* The wash is shaped, not flat. A flat overlay would buy legibility
+     by taking the same amount from every part of the drawing, including
+     the parts carrying no text. Here it is dense where the words are
+     and gone where they are not, so the picture keeps its best half at
+     full strength. On a phone the words occupy the upper band and the
+     figure crosses it, so the wash runs top to bottom. */
+  --photo-veil: linear-gradient(
+    to bottom,
+    hsl(212 60% 98% / 0.74) 0%,
+    hsl(212 60% 98% / 0.64) 44%,
+    hsl(212 60% 98% / 0.3) 70%,
+    transparent 88%
+  );
+}
+
+@media (min-width: 768px) {
+  [data-variant='corpus-image'] {
+    /* `cover` is right here, where an earlier drawing needed a crop.
+       That one was a panorama with a tall empty sky band, so it had
+       to be scaled past the frame and anchored to the floor to push
+       the band out of view. This drawing is 16:9 and the hero below
+       the 80px header measures about 1.74 : 1, so `cover` costs it
+       almost nothing — and the whole composition survives: the
+       courthouse with both lions at one end, the monument at the
+       other. Cropping it would cut the courthouse in half. */
+    --photo-size: cover;
+    --photo-position: center center;
+    /* On a wide frame the words occupy the left half and the Neg Mawon
+       stands clear on the right, so the wash runs left to right and
+       dies before it reaches him. That is also the answer to the
+       composition: nothing has to move. The courthouse falls back into
+       haze and becomes distance, the monument stays at full strength
+       and becomes the subject. One picture, two planes — which is what
+       moving a figure to the middle was trying to buy. */
+    --photo-veil: linear-gradient(
+      to right,
+      hsl(212 60% 98% / 0.74) 0%,
+      hsl(212 60% 98% / 0.68) 30%,
+      hsl(212 60% 98% / 0.4) 50%,
+      hsl(212 60% 98% / 0.12) 63%,
+      transparent 73%
+    );
+  }
+}
+
+/* On the picture the small type stops being muted — at every width,
+   since both frames now carry text on the drawing. Muted grey is a
+   convention for small type on a plain page; over a drawing it is
+   just small type nobody can read. Full ink for the label, and 80% of
+   it for the placeholder, which still reads as a prompt rather than
+   as an answer. */
+[data-variant='corpus-image'] .corpus-field-label,
+[data-variant='corpus-banner'] .corpus-field-label {
+  color: hsl(var(--foreground));
+}
+
+[data-variant='corpus-image'] .corpus-input::placeholder,
+[data-variant='corpus-banner'] .corpus-input::placeholder {
+  color: hsl(var(--foreground) / 0.8);
+}
+
+/* ── The mechanism ── */
+
+/* The drawing belongs to the hero and leaves with it.
+   
+   It was `position: fixed` — standing still while the page rode over
+   it. Three things were wrong with that. It made the picture a
+   backdrop for the whole document rather than the top of a page, so
+   the sections below were sliding over a photograph that was not
+   theirs. It needed a scroll-driven fade in JavaScript to stop the
+   drawing being eaten from the bottom up. And a reader who asks for
+   reduced motion already got the scrolling version, which means the
+   fixed one was the exception, not the rule.
+
+   Absolute, one window tall, starting below the header: exactly the
+   area the hero occupies, since the hero is `min-height: 100svh`. The
+   text block is positioned against the hero and the picture against
+   the same box, so the two cannot drift apart. */
+.corpus-photo {
+  position: absolute;
+  top: 5rem;
+  left: 0;
+  right: 0;
+  height: calc(100svh - 5rem);
+  z-index: 0;
+  background-color: hsl(var(--corpus-ground));
+  background-image: var(--photo-wash, none);
+  pointer-events: none;
+}
+
+/* The containing block for the picture above. Without it `absolute`
+   resolves against the page itself and the drawing stretches the whole
+   document. */
+.variant-root {
+  position: relative;
+  /* White, 16.12.2026 — "entweder weiß machen oder komplett
+     entfernen", of the grey strip that stood before the footer.
+
+     `bg-card` was put on the element first and lost: the token block
+     up top ends on `background: hsl(var(--background))`, it sits on
+     this same element, and this stylesheet is unlayered, so it beats
+     a Tailwind utility whatever the class says. Equal specificity and
+     later in the file is what wins here, which is this rule.
+
+     The strip itself is already gone — `pb-24` went with it — so this
+     covers the case rather than the symptom: no part of the ground can
+     show through a white section again. The token keeps its value for
+     everything else that reads it. */
+  background: hsl(var(--card));
+}
+
+/* The picture itself sits on its own layer so it can be masked without
+   taking the ground out with it — a mask on the element would make the
+   window transparent and show the white page behind. */
+
+.corpus-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--photo-image);
+  background-repeat: no-repeat;
+  background-size: var(--photo-size);
+  background-position: var(--photo-position);
+  filter: var(--photo-filter, none);
+  -webkit-mask-image: var(--photo-mask, none);
+  mask-image: var(--photo-mask, none);
+}
+
+/* The floor under the text, and the only thing standing between a
+   picture and an unreadable page. Measured against the rendered
+   pixels, not eyeballed. */
+.corpus-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--photo-veil);
+}
+
+/* Everything except the picture sits above it: the hero's own text
+   block, and the first section where it meets the foot of the hero. */
+[data-variant='corpus-image'] > *:not(.corpus-photo),
+[data-variant='corpus-banner'] > *:not(.corpus-photo),
+[data-variant='corpus-overlap'] > *:not(.corpus-photo) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-variant='corpus-image'] .corpus-skyline,
+[data-variant='corpus-banner'] .corpus-skyline,
+[data-variant='corpus-overlap'] .corpus-skyline {
+  display: none;
+}
+
+/* The hero is exactly one window tall, and that is load-bearing rather
+   than decorative: the picture is positioned against the WINDOW, the
+   text block against the hero, and the two only agree if the hero is
+   the window. At 92svh on a phone they missed each other by 68px and
+   the text floated in a void above the city. */
+[data-variant='corpus-image'] .corpus-hero,
+[data-variant='corpus-banner'] .corpus-hero {
+  display: flex;
+  align-items: var(--corpus-hero-align, flex-end);
+  min-height: 100svh;
+  padding-bottom: var(--corpus-art-height, 0px);
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The nudge goes, the link does not: hover still underlines, which
+     is the part that carries the meaning. */
+  .corpus-advanced svg {
+    transition: none;
+  }
+
+  .corpus-advanced:hover svg,
+  .corpus-advanced:focus-visible svg {
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   4 · LE VITRAIL — the same hero and the same sections, in glass.
+
+   RETIRED. Slot 4 now carries LE CORPUS VOILÉ, below. These rules are
+   kept because nothing references them any more and deleting a worked
+   idea is not the same as setting it aside — say the word and they go.
+
+   The Legilux move taken further: their line drawing sits in one band
+   at the top of the page, ours is the ground the whole page floats on,
+   and every section is a frosted sheet over it.
+
+   THE MATERIAL, not the look. Liquid glass is four things at once, and
+   a page that copies only the blur has copied the one part that is
+   decoration:
+
+     1. REFRACTION — it blurs AND saturates what is behind it, so the
+        ground's colour bleeds into the pane instead of being greyed
+        out. `backdrop-filter: blur() saturate()`, never blur alone.
+     2. A SPECULAR RIM — real glass catches light on the edge facing
+        the source and loses it on the opposite one. The rim here is a
+        1px gradient border, drawn with a mask so it is an edge and
+        not a glow.
+     3. DEPTH — an offset, blurred shadow beneath. A zero-offset halo
+        is not a shadow, it is a sticker.
+     4. A CONTRAST FLOOR — the part every glass page gets wrong. Text
+        on glass is legible only if the ground beneath it is known, so
+        the ground carries a veil and every pane carries a floor tint.
+        Both are measured against the rendered pixels.
+
+   Nested glass is an anti-pattern — Apple's own guidance, and also
+   three backdrop filters per card for a phone GPU. So exactly one
+   layer blurs, the section sheet, and everything inside it is a flat
+   translucent fill that reads as a facet cut into the same pane.
+
+   The hero is the corpus hero, unchanged in markup and in structure,
+   sitting in a sheet the same width as the sections below it. That is
+   deliberate: with the layout held constant, what is being compared
+   between variant 2 and this one is the material and nothing else.
+   ══════════════════════════════════════════════════════════════════ */
+
+[data-glass] {
+  --radius: 1.125rem;
+  --glass-blur: 16px;
+  --glass-saturate: 135%;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+[data-variant='verre-dessin'] {
+  --background: 232 46% 94%;
+  --card: 0 0% 100%;
+  --band: 232 42% 91%;
+  --panel: 232 36% 89%;
+  --muted: 232 36% 93%;
+  --lavender: 242 100% 94%;
+  --lavender-foreground: 229 70% 24%;
+
+  --foreground: 229 44% 12%;
+  --foreground-secondary: 229 20% 25%;
+  --muted-foreground: 229 15% 33%;
+  --card-foreground: 229 44% 12%;
+
+  --border: 229 22% 58%;
+  --primary: 229 70% 28%;
+  --primary-foreground: 0 0% 100%;
+
+  /* The corpus hero's own knobs, so the shared hero needs no fork. */
+  --corpus-rule: var(--primary);
+  --corpus-submit-bg: hsl(var(--primary));
+  --corpus-submit-ink: hsl(0 0% 100%);
+  --corpus-submit-border: hsl(var(--primary));
+  --corpus-submit-hover: hsl(229 70% 20%);
+
+  /* The drawing sits high in the viewport, not at its foot: the hero
+     is where the ground shows most, so that is where it has to be
+     legible. Below it the veil thickens, which is what lets the body
+     sheets sit on calm ground instead of turning the page into fog.
+     Measured: at `center 96%` under an 0.88 veil the drawing was
+     invisible at every scroll position — a Legilux variant with the
+     Legilux part missing. */
+  --ground-image: url('/hero-skyline.webp');
+  --ground-size: 122% auto;
+  --ground-position: center 20%;
+  --ground-color: hsl(232 46% 93%);
+  --ground-filter: saturate(1.15);
+  --ground-veil: linear-gradient(
+    hsl(232 50% 97% / 0.14) 0%,
+    hsl(232 48% 95% / 0.4) 38%,
+    hsl(232 44% 92% / 0.72) 74%
+  );
+
+  --glass-fill: linear-gradient(
+    152deg,
+    hsl(0 0% 100% / 0.66),
+    hsl(232 60% 98% / 0.5) 46%,
+    hsl(232 40% 94% / 0.56)
+  );
+  --glass-floor: hsl(0 0% 100% / 0.38);
+  --glass-shadow: 0 20px 48px -24px hsl(229 50% 30% / 0.3);
+  --glass-rim: linear-gradient(
+    152deg,
+    hsl(0 0% 100% / 0.95),
+    hsl(0 0% 100% / 0.4) 34%,
+    hsl(229 30% 50% / 0.08) 58%,
+    hsl(229 35% 42% / 0.2)
+  );
+  --glass-facet: hsl(0 0% 100% / 0.7);
+  --glass-facet-hover: hsl(0 0% 100% / 0.92);
+  --glass-hairline: hsl(229 25% 42% / 0.2);
+
+  --variant-selection: hsl(229 70% 50% / 0.22);
+  color-scheme: light;
+  accent-color: hsl(var(--primary));
+}
+
+/* ── The ground ──
+   Fixed, so the page scrolls over it rather than it scrolling with the
+   page — the one behaviour that makes the sheets read as sheets. The
+   image and its veil are two layers rather than one stack of
+   background-images, so a skin can lift the picture with a filter
+   without bleaching its own veil in the same pass. */
+
+.verre-ground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--ground-color);
+  background-image: var(--ground-image);
+  background-size: var(--ground-size);
+  background-position: var(--ground-position);
+  background-repeat: no-repeat;
+  filter: var(--ground-filter);
+  pointer-events: none;
+}
+
+.verre-ground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ground-veil);
+}
+
+[data-glass] > *:not(.verre-ground) {
+  position: relative;
+  z-index: 1;
+}
+
+[data-glass] .corpus-skyline {
+  display: none;
+}
+
+/* Sections stop painting their own surface — the ground is the surface
+   now, and the sheet is what sits on it. */
+[data-glass] > section {
+  background: transparent;
+}
+
+/* `padding-block` is a shorthand and sets BOTH edges, so this rule
+   once wiped the hero's `pt-20` — the 80px that clears the fixed
+   header — and on a phone the first line of the heading rendered
+   underneath the navigation. The body sections get the shorthand; the
+   hero keeps its own top padding and is only told where to stop. */
+[data-glass] > section:not(.corpus-hero) {
+  padding-block: 0.5rem;
+}
+
+[data-glass] > section.corpus-hero {
+  padding-bottom: 0.5rem;
+  background: transparent;
+  overflow: visible;
+}
+
+/* ── The pane ── */
+
+[data-glass] > section > .container {
+  position: relative;
+  border-radius: var(--radius);
+  background-color: var(--glass-floor);
+  background-image: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur))
+    saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  box-shadow: var(--glass-shadow);
+  padding: 2.25rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 1024px) {
+  [data-glass] > section > .container {
+    padding: 3rem clamp(1.75rem, 3vw, 3rem);
+  }
+}
+
+/* The hero sheet is the same sheet and the same hero — but NOT the
+   same width. Full width it covered the drawing completely, and a
+   variant whose whole premise is the ground behind the glass had no
+   ground visible anywhere on the first screen. Narrowed, with the
+   first screen given room above and below it, the drawing reads around
+   the pane and the pane reads as a pane. */
+[data-glass] > section.corpus-hero {
+  display: flex;
+  align-items: center;
+  min-height: 82svh;
+}
+
+[data-glass] > section.corpus-hero > .container {
+  max-width: 62rem;
+  margin-top: 1.5rem;
+}
+
+/* The specular rim. A 1px gradient border, masked so it is an edge and
+   not a halo: bright where the light falls (top-left), nearly gone on
+   the far side, picking up again at the bottom where the ground
+   bounces back into the pane. */
+[data-glass] > section > .container::after,
+[data-glass] .bg-card::after,
+[data-glass] .bg-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--glass-rim);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Facets, not panes. Everything inside a sheet is a flat translucent
+   fill with its own rim — one blur per sheet, never two in a stack. */
+[data-glass] .bg-card,
+[data-glass] .bg-panel {
+  position: relative;
+  background-color: var(--glass-facet);
+  background-image: linear-gradient(
+    152deg,
+    hsl(0 0% 100% / 0.07),
+    hsl(226 50% 20% / 0.05)
+  );
+  box-shadow: none;
+}
+
+[data-glass] a.bg-card:hover,
+[data-glass] .bg-card a:hover {
+  background-color: var(--glass-facet-hover);
+}
+
+/* Borders become light caught on an edge rather than drawn lines. */
+[data-glass] .border-border,
+[data-glass] .border-border\/70,
+[data-glass] .border-t,
+[data-glass] .border-b,
+[data-glass] .border-slate-100,
+[data-glass] .border-slate-200\/70 {
+  border-color: var(--glass-hairline);
+}
+
+[data-glass] .hover\:bg-lavender:hover {
+  background-color: var(--glass-facet-hover);
+}
+
+[data-glass] [class*='shadow-'] {
+  box-shadow: none;
+}
+
+[data-glass] .bg-slate-50\/60 {
+  background-color: hsl(0 0% 100% / 0.14);
+}
+
+[data-glass] .bg-white\/10 {
+  background-color: hsl(0 0% 100% / 0.1);
+}
+
+/* ── When the material cannot exist ──
+   Two cases, one answer. A browser without backdrop-filter would show
+   the ground straight through the sheet at full contrast; a reader who
+   has asked the OS for less transparency has asked for exactly that
+   and should be believed. Both get an opaque pane that keeps the
+   geometry and drops the glass. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  [data-glass] > section > .container {
+    background-color: hsl(var(--card));
+    background-image: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-glass] > section > .container {
+    background-color: hsl(var(--card));
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .verre-ground {
+    background-image: none;
+  }
+
+  .verre-ground::after {
+    background: hsl(var(--background));
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   5 · LE CORPUS ACCORDÉ — the same page, with its colours agreeing.
+
+   Not a new layout: variant 3's hero verbatim, carried by the same
+   `data-variant`. What changes is the one thing a new layout cannot
+   fix.
+
+   Measured on the live page rather than assumed. The token system's
+   neutrals sit at hue 240°. Tailwind's `slate-*` sits near 215°, its
+   `gray-*` at no hue at all. All three are on the page at once:
+   746 raw palette classes across the source reach past the tokens,
+   24 of them on this page with no `dark:` in front, so they paint in
+   the light world every variant here has committed to. Three greys a
+   few degrees apart is the worst case — far enough that the page
+   never settles, close enough that nobody can name what is wrong.
+
+   So every neutral in this variant is built on 229°, the hue the
+   brand's own navy already carries, and secondary text stops being
+   grey: on a coloured surface, grey is the one thing that reads as an
+   accident.
+
+   The red is the second half. `SectionHeading` sets a 10px red square
+   before every section label — seventeen of them down this one page.
+   The brand has ONE red and it is the flag's; spent as a bullet it is
+   no longer a signal, it is punctuation. Here it goes back to the
+   wordmark and to the status system, where red still says a text is
+   out of force. Gold is untouched: it was already doing its job. */
+
+/* `~=` and not `=`, because `data-tune` now holds a LIST. Variant 5
+   carries `voile couleur`: the scrim from variant 4 plus this colour
+   repair, so one key shows the whole page as it would actually be.
+   The two never touch the same property — voile owns the picture,
+   couleur owns the neutrals — so they stack without an order. */
+[data-tune~='couleur'] {
+  --muted-foreground: 229 24% 34%;
+  --foreground-secondary: 229 30% 23%;
+  --border: 229 26% 85%;
+  --input: 229 26% 85%;
+  --muted: 229 40% 96%;
+}
+
+/* The utilities that reach past the tokens, brought back inside them.
+   These rules are unlayered and Tailwind's are not, so they win on
+   origin without `!important` — the same mechanism every variant here
+   runs on.
+
+   What this cannot reach: the header and the footer live in SiteShell,
+   OUTSIDE the variant root, so no `[data-tune]` rule touches them —
+   and the header is not to be touched anyway. Their own `slate-*` and
+   `red-*` classes stay as they are, which is why the top and bottom
+   bars still carry the old greys here. Fixing those means editing the
+   components, not re-skinning them. */
+[data-tune~='couleur'] .text-slate-500,
+[data-tune~='couleur'] .text-slate-600 {
+  color: hsl(var(--muted-foreground));
+}
+
+[data-tune~='couleur'] .text-slate-700,
+[data-tune~='couleur'] .text-slate-800,
+[data-tune~='couleur'] .text-gray-900 {
+  color: hsl(var(--foreground-secondary));
+}
+
+[data-tune~='couleur'] .border-slate-100,
+[data-tune~='couleur'] .border-slate-200,
+[data-tune~='couleur'] .border-slate-300,
+[data-tune~='couleur'] .border-gray-100,
+[data-tune~='couleur'] .border-gray-200 {
+  border-color: hsl(var(--border));
+}
+
+[data-tune~='couleur'] .bg-slate-50,
+[data-tune~='couleur'] .bg-slate-100 {
+  background-color: hsl(var(--muted));
+}
+
+/* The seventeen squares. `aria-hidden` is the test that this one is
+   decoration: the mark carries no meaning for a reader who is
+   listening, so it carries none for a reader who is looking either. */
+[data-tune~='couleur'] span[aria-hidden].bg-national {
+  display: none;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   6 · LE CORPUS SOUS VERRE — the words on a frosted plate.
+
+   Measured, not guessed. The search field is 1128px wide, so it lies
+   right across the drawing, and its right third sits on the Nèg Mawon
+   and the market: local variation of 43 there against 2.3 under the
+   heading — nineteen times busier. Contrast alone never caught this,
+   because contrast measures the average and the eye reads the texture;
+   every probe passed while the field still looked unsettled.
+
+   Plain blur does not fix it. At 16px of blur the variation only falls
+   from 37 to 30, because what is under the field is not fine texture
+   but one large dark figure, and no blur removes a shape.
+
+   What fixes it is blur AND a translucent fill, which is what frosted
+   glass is. And the efficient lever is the blur, not the fill: going
+   from 20px to 36px buys two points of contrast and costs four points
+   of picture, where the same two points bought with fill costs twelve.
+   So the glass is heavily blurred and barely tinted — 36px against a
+   22% fill — which holds the worst spot at 10.6 contrast while 58% of
+   the drawing still comes through. A window, not a lid.
+
+   And that is the prize: once the plate carries the legibility, the
+   page-wide wash does not have to. It retreats from 0.74 to 0.34 and
+   the drawing comes up from 0.58 to 0.72, so for the first time in
+   these variants the picture is a picture rather than a ghost.
+
+   One departure from variant 3's premise, stated plainly: that hero
+   rounds, fills and shades nothing that does not have to be. A plate
+   of glass is filled and shaded by definition. That is the trade this
+   variant exists to show.
+
+   Liquid Glass is an Apple platform material — it refracts and throws
+   specular highlights that answer to what moves behind them. The web
+   has no such material, and painting fake highlights with gradients
+   is exactly the manufactured gloss the brief warns against. This is
+   frosted glass: blur, fill, one hairline. Nothing invented.          */
+
+[data-tune~='plaque'] {
+  /* The wash steps back because the plate has taken over its job. */
+  --photo-filter: opacity(0.72);
+  --photo-veil: linear-gradient(
+    to right,
+    hsl(212 60% 98% / 0.34) 0%,
+    hsl(212 60% 98% / 0.26) 40%,
+    hsl(212 60% 98% / 0.1) 60%,
+    transparent 72%
+  );
+}
+
+@media (max-width: 767px) {
+  [data-tune~='plaque'] {
+    --photo-veil: linear-gradient(
+      to bottom,
+      hsl(212 60% 98% / 0.3) 0%,
+      hsl(212 60% 98% / 0.22) 50%,
+      transparent 86%
+    );
+  }
+}
+
+[data-tune~='plaque'] .corpus-plate {
+  /* A band, not a card. The layout underneath is variant 3's, untouched
+     — the heading still begins at the page's own gutter and the field is
+     still the full 1128px — and the glass reaches 2rem past the text on
+     each side so the words are not flush against its edge. On a phone
+     that same 2rem is exactly the gutter, so the band goes edge to edge. */
+  margin-inline: -2rem;
+  padding: clamp(1.75rem, 3.2vw, 2.75rem) 2rem;
+  border: 1px solid hsl(var(--foreground) / 0.1);
+  border-radius: 6px;
+  /* The veil's own colour, so the plate reads as that same wash
+     gathered into one object rather than as a second material. */
+  background: hsl(212 60% 98% / 0.22);
+  -webkit-backdrop-filter: blur(36px) saturate(1.2);
+  backdrop-filter: blur(36px) saturate(1.2);
+  /* A sheet of glass with no shadow floats nowhere. Close contact
+     line, then a wide soft one — not a card lifted off the page. */
+  box-shadow:
+    0 1px 2px hsl(var(--foreground) / 0.05),
+    0 18px 48px -24px hsl(var(--foreground) / 0.22);
+}
+
+@media (max-width: 767px) {
+  /* Less blur, because a 36px backdrop blur under a fixed picture is
+     the most expensive thing on the page and a phone pays for it every
+     frame. The fill goes up a little to buy back what the blur gave up. */
+  [data-tune~='plaque'] .corpus-plate {
+    background: hsl(212 60% 98% / 0.3);
+    -webkit-backdrop-filter: blur(24px) saturate(1.15);
+    backdrop-filter: blur(24px) saturate(1.15);
+  }
+}
+
+/* Where the browser cannot blur, the fill alone has to hold the text,
+   so it stops pretending to be glass and becomes paper. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  [data-tune~='plaque'] .corpus-plate {
+    background: hsl(212 60% 98% / 0.9);
+  }
+}
+
+/* A reader who has asked for less transparency has asked for exactly
+   this surface to stop being transparent. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-tune~='plaque'] .corpus-plate {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: hsl(212 60% 98% / 0.96);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   4 · LE CORPUS VOILÉ — one flat white scrim, and the drawing beneath
+   it at full strength.
+
+   This replaces both the gradient of variant 3 and the plate of
+   variant 6, and it does what neither could. Blur cannot lift a dark
+   shape; it only smears it, which is why 16px of blur moved the worst
+   spot from 37 variation to 30 and no further. A scrim raises the
+   floor instead — every dark pixel moves toward white — and the worst
+   spot, a query typed to the right edge over the Nèg Mawon, goes from
+   6.39 contrast in variant 3 to 8.32 here.
+
+   Measured against variant 3 at the same four places: heading 11.43 →
+   11.78, placeholder 8.67 → 8.18, that worst spot 6.39 → 8.32, link
+   11.88 → 10.67. The drawing's own variation falls only 8%.
+
+   The real change is not the strength but the shape. Variant 3's wash
+   is a gradient: dense where the words are, gone where they are not,
+   so the courthouse is nearly erased and the Nèg Mawon stands at full
+   force. A flat scrim treats the picture as one picture. The figure
+   gives up some of his punch; the Cour de Cassation, the staircase and
+   the market come back. After three rounds of redrawing, showing all
+   of it is the better bargain — but it is a bargain, not a free win.
+
+   The filter is dropped rather than reduced: `opacity()` fades the
+   drawing toward the ground, which is the same blend done twice. One
+   scrim, stated once, at full picture.                                */
+
+[data-tune~='voile'] {
+  --photo-filter: none;
+  /* The veil's own colour rather than pure white: the ground beneath is
+     a cool near-white, and a neutral scrim over it reads yellow. */
+  --photo-veil: hsl(212 60% 98% / 0.55);
+}
+
+/* The phone shows the drawing cropped at 72%, which is almost entirely
+   the figure — the darkest thing in it, and no courthouse beside it to
+   balance. A little more scrim, or the small type sits on his chest. */
+@media (max-width: 767px) {
+  [data-tune~='voile'] {
+    --photo-veil: hsl(212 60% 98% / 0.62);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   THE HERO'S OWN GUTTER
+
+   15px more on each side than the page's gutter of 56px, so the block
+   of heading, field and link stands a little narrower and reads as
+   sitting in the page rather than pinned to its left edge. The padding
+   stays symmetric, which is what keeps it centred: the container is
+   already centred, so taking the same amount off both sides moves the
+   block's middle nowhere and only shortens it.
+
+   Desktop only, from 1280px up, where there is room to give away. A
+   phone has none — at 390px the gutter is already 32px and the title
+   needs every pixel.
+
+   In pixels, not rem, for the reason globals.css gives at its own
+   gutter: a gutter that grows with the reader's font size eats the
+   layout instead of the type. At 200% text zoom this stays 71px.    */
+
+@media (min-width: 1280px) {
+  [data-corpus] .corpus-hero > .container {
+    padding-inline: 71px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   7 · L'AFFICHE — le dessin en bandeau, la recherche dessous
+   ══════════════════════════════════════════════════════════════════
+
+   The same drawing and the same search as variants 3 to 6, in the
+   other arrangement: the picture is a band across the top of the page
+   and the words stand underneath it on plain ground, which is how
+   Légifrance builds its own front page — a heading, a white field with
+   a solid button at its right, and an outlined "advanced search"
+   button below, arrow first.
+
+   Nothing here is a second hero component. `.corpus-photo` is the same
+   element VariantShell already renders for the picture skins; these
+   rules only take it out of its absolute layer and set it down above
+   the hero, where it is a sibling that comes first in the DOM anyway.
+
+   ── On a phone, nothing changes ──
+
+   Everything below sits inside `min-width: 768px`. Under that width
+   this skin is the picture skin, unchanged: the drawing fills the
+   first screen behind the words, with the Cour de Cassation and the
+   figure in front of it. That crop is the owner's and it stays.
+
+   ── The band's height is a compromise, and a temporary one ──
+
+   Measured against the file we have: `hero-corpus-wide.webp` is
+   2000x1125, so at 1440 wide it renders 1440x810. The conch the Neg
+   Mawon is blowing sits at 34% of the height, the courthouse steps end
+   at 100%. Showing both wants a 567px band, which pushes the search
+   below the first screen. At the 480px capped here the figure reads
+   from the head down and the steps reach the bottom edge, but the
+   conch is cut. The drawing is composed 16:9 for a full screen and
+   this layout wants roughly 2.6:1; a version composed for the band
+   fixes the crop and the sharpness in one go (2000px is already short
+   of the 2880 a full-width band on a 1440 screen asks for at 2x). */
+
+@media (min-width: 768px) {
+  [data-variant='corpus-banner'] .corpus-photo {
+    /* `relative`, not `static`. The drawing is painted by `::before`
+       with `inset: 0`, and an absolutely positioned child resolves
+       against its nearest POSITIONED ancestor — with a static band
+       that is `.variant-root`, so the picture stretched over the whole
+       4000px document and `cover` scaled it until only a smear of sky
+       was left in the band. Giving the band its own position puts the
+       drawing back inside it. */
+    position: relative;
+    inset: auto;
+    /* The header is fixed and 5rem tall; the absolute version cleared
+       it with `top`, which an in-flow element has no use for. */
+    margin-top: 5rem;
+    height: clamp(16rem, 31vw, 28rem);
+    overflow: hidden;
+  }
+
+  [data-variant='corpus-banner'] .corpus-photo::before {
+    /* Near the bottom, not at it. Anchored hard to the bottom the
+       steps met the band's lower edge but the figure lost its head
+       and the conch with it. At 82% the window runs from about 37%
+       to 92% of the drawing: the figure stands whole from the
+       shoulders, the courthouse keeps its steps, and what goes is the
+       last sliver of plinth and the empty sky. The conch itself sits
+       at 34% and cannot be reached from any band under ~520px — that
+       is the composition, not the crop, and it is what the reworked
+       drawing is for. */
+    background-position: center 82%;
+  }
+
+  /* No veil over the band. In the picture skins the wash is what makes
+     text on the drawing readable; here no text stands on it, and a
+     wash would only drain the picture. */
+  [data-variant='corpus-banner'] .corpus-photo::after {
+    display: none;
+  }
+
+  [data-variant='corpus-banner'] .corpus-hero {
+    /* Up to 768px this skin IS the picture skin, so it carries that
+       skin's `min-height: 100svh` and `align-items: flex-end` — the
+       hero is the window and the words sit at its foot, on the
+       drawing. From here the drawing is a band of its own above, so
+       the hero goes back to being as tall as what it holds and the
+       words start at the top of it.
+
+       The band cleared the header, so the hero must not clear it a
+       second time. `pt-20` is a utility on the element; this rule is
+       unlayered and takes it. */
+    align-items: flex-start;
+    /* None. The container inside the hero already carries 5rem of top
+       padding at this width, and the band above ends on a hard edge —
+       a second 2.5rem on top of that opened a 185px moat between the
+       picture and the sentence it belongs to. */
+    padding-top: 0;
+    padding-bottom: 4rem;
+    min-height: 0;
+    background: hsl(var(--corpus-ground));
+  }
+
+  /* The hero's inner container carries `lg:pt-20` — 5rem — which was
+     right when the hero was a full window and the words sat at its
+     foot. Under a band that ends on a hard edge it put the advanced
+     button 7px below the fold at 1440x900. 3rem brings the whole
+     block back onto the first screen. */
+  [data-variant='corpus-banner'] .corpus-hero > .container {
+    padding-top: 3rem;
+  }
+
+  /* Full width under the picture, like the poster it is named for.
+     The plate was capped at 48rem and the field tighter still at
+     38rem; both caps are gone. The band above runs edge to edge, and
+     a search that stops two thirds of the way across reads as a
+     smaller thing hung under a larger one. */
+  [data-variant='corpus-banner'] .corpus-plate {
+    margin-inline: 0;
+    max-width: none;
+  }
+
+  /* Légifrance's second control is a button with a border, and the
+     arrow leads. Ours is the same link with the same markup: the
+     order is a flex direction, so nothing in the component moves. */
+  [data-variant='corpus-banner'] .corpus-advanced {
+    flex-direction: row-reverse;
+    gap: 0.625rem;
+    border: 1px solid hsl(var(--primary));
+    border-radius: var(--radius);
+    padding: 0.625rem 1rem;
+  }
+
+  [data-variant='corpus-banner'] .corpus-advanced:hover {
+    background: hsl(var(--primary) / 0.06);
+  }
+
+  /* The arrow nudges away from the words, which on a reversed row is
+     the other way. */
+  [data-variant='corpus-banner'] .corpus-advanced:hover svg,
+  [data-variant='corpus-banner'] .corpus-advanced:focus-visible svg {
+    transform: translateX(-2px);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   THE PHONE GETS ITS OWN DRAWING
+   ══════════════════════════════════════════════════════════════════
+
+   The wide drawing is a panorama and a phone's hero is 0.48 : 1. At
+   `cover` it keeps about 43% of the width and the rest goes, so the
+   anchor above had to choose: it kept the Neg Mawon and let the
+   courthouse fall off the left edge. That was the better of two bad
+   options for a picture composed end to end.
+
+   `hero-justice.webp` needs no such choice. Haitian Justice stands in
+   front of the Cour de Cassation — blindfolded, scales raised, sword
+   down, the chains broken at her feet — with the steps, the columns
+   and the lion on its plinth behind her. One subject filling the
+   frame, in the same hand and the same blue as the wide drawing, and
+   at 950x760 it is close enough to the phone's frame that `cover`
+   takes a crop rather than a decision.
+
+   The owner asked for this picture on the phone, in those words. It
+   applies to every picture variant rather than only the banner, so
+   what is compared between them on a phone stays the ground and the
+   material and not the subject.
+
+   This block sits at the end of the file on purpose: the declarations
+   it overrides are set in the picture skins' own token block, and an
+   @media rule of equal specificity has to come after them to win. */
+
+@media (max-width: 767px) {
+  /* The phone carries its own drawing: Haitian Justice in front of the
+     Cour de Cassation — blindfolded, scales raised, sword down, the
+     chains broken at her feet. The wide drawing is a panorama and a
+     phone's hero is 0.48 : 1, so covering it keeps about 30% of the
+     width; this one was drawn for an upright frame.
+
+     Everything else stays as it is: the picture fills the hero behind
+     the text, `cover`, with the scrim and the fade each variant sets.
+     Only the file and the anchor change. */
+  [data-variant='corpus-image'],
+  [data-variant='corpus-banner'] {
+    --photo-image: url('/hero-justice.webp');
+    /* Right of centre: the figure sits centre-right in the file, so
+       this keeps her whole and brings the courthouse steps in on the
+       left rather than the empty ground on the right. */
+    --photo-position: 70% center;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   8 · LE SEUIL
+   ══════════════════════════════════════════════════════════════════
+
+   No card. The drawing takes the top, edge to edge, and the welcome
+   is written on its sky; the search runs the full width underneath.
+
+   Where the title goes is measured, not guessed. In the file the top
+   32% is empty sky — brightness 241 to 250 with a standard deviation
+   under 2, and no pixel darker than 224 anywhere in it. Across the
+   width that emptiness holds from the left edge to column 50%, where
+   the Nèg Mawon's raised arm and conch come up (darkest value 52 in
+   the 70–80% band). So the headline is capped at 52% of the width
+   and anchored to the top of the picture: it ends where he begins.
+
+   The band is anchored `top`, not centred. Centring showed rows 25
+   to 76 and cut the sky away — the one part of the drawing the
+   title needs.
+
+   The plate is a three-row grid whose first row is exactly the band's
+   height. That is what puts the search below the drawing without
+   anyone measuring the headline: row one is the picture, row two
+   begins at its bottom edge, whatever the title does inside row one.  */
+
+[data-variant='corpus-overlap'] {
+  /* This variant has its own file, drawn for this band: 2000 x 625,
+     exactly 3.2 : 1, with the courthouse steps, the lions and the
+     Nèg Mawon's plinth all complete inside the frame and clear
+     ground under them. `hero-corpus-wide.webp` stays where it is for
+     variants 3, 4, 5 and 7, which are composed around its 1.78 : 1.
+
+     31.25vw is 1 ÷ 3.2: the file at the page's own width, which is
+     how it is drawn, so nothing is ever squeezed. What the band
+     shows is less than that, and the three numbers below say how
+     much. Both files were measured, and they agree to the pixel:
+     the flag's tip sits at 13.28% of the file's height and the last
+     ink at 96.7%, so a seventh of every drawing is empty sky at the
+     top and a thirtieth is empty ground at the bottom.
+
+     Left in, that sky put 63px between the navigation and the flag
+     and pushed the whole drawing down the screen. Taken out
+     entirely, the flag would touch the header. The owner's own
+     mock-up of this page, measured at 1512: 21px. So 21px of the
+     file's sky is kept — 1.39vw, which holds the same proportion at
+     every width — and the rest is cut away by shifting the file up
+     under the band. */
+  /* The fallback, for anyone rendering this skin without the bar; the
+     bar writes the chosen drawing and its paper over both of these on
+     every render. Kept in step with DRAWINGS[0] in VariantShell. */
+  --photo-image: url('/hero-corpus-band-3.webp');
+  /* The paper the hero is painted in, sampled from the bottom row of
+     whichever drawing is showing — the join between picture and page
+     only disappears when the two are the same colour. Both drawings
+     now in the bar end on white, but the bar still writes this
+     together with --photo-image, because a drawing that ends on
+     anything else would bring the seam back. */
+  --corpus-paper: #ffffff;
+  /* A flat white over the drawing, off by default. It is a layer of
+     the picture rather than a box on top of it, so it cannot reach
+     the welcome or the search standing below. */
+  --corpus-veil: transparent;
+  /* The drawing's ink measured at hue 215 and 11% saturation; the
+     house navy is 229 at 70% and the pale band 232 at 42%. That gap
+     is why the drawing reads as an illustration laid on the page
+     rather than as this site's own. These two turn it, and nothing
+     else — no colour is added, the blue is simply moved to where the
+     rest of the house lives. Both are off at rest, so the file is
+     what it is until someone says otherwise.
+
+     This is a measuring instrument, not a finish: a filter over a
+     full-width layer is paint work on every frame, and it turns the
+     flag's red with everything else. Whatever number wins here
+     belongs in the next drawing, not in this stylesheet. */
+  --corpus-tone: 0deg;
+  --corpus-sat: 1;
+  /* The sky kept above the flag, and the strip cut off above it:
+     4.15vw is the file's whole empty top (13.28% of 31.25vw). The
+     drawings since then start their ink at 13.44%, which is 4.20vw —
+     three quarters of a pixel lower at 1512, so the figure stands. */
+  /* How much of the file's top is taken off before the band begins.
+
+     The drawing in place now is 2000 x 857 and its ink starts 121px
+     down, which is 6.05vw of empty sky at full width. The crop is
+     6.41vw — a third of a vw MORE than that sky, so it takes about
+     five pixels of the topmost mountain line with it at 1512.
+
+     That is deliberate and it is the whole of the choice the owner
+     made when this drawing replaced the last one. The band's height
+     is hers, set by eye on two screens; this drawing carries more
+     mountain than the one it replaced, so either the band grows by
+     26px or the crop eats the faintest line in the picture. It eats
+     the line. Nothing visible goes: at the top of this file the
+     mountain is a single grey stroke on white.
+
+     `--corpus-sky` is gone with it. It named the sky left standing
+     over the ink, and there is none left to name. */
+  --corpus-crop: 6.41vw;
+  /* Where this drawing's last line of ink falls, as a share of the
+     page's width: 72.11% of a file that is 2.334 times as wide as it
+     is tall, so 0.7211 x 42.85vw. The bar writes it again on every
+     render, as it writes the file and the paper, so the next drawing
+     brings its own number and nothing here has to move.
+
+     It is the one figure in this block that belongs to the picture
+     rather than to the page. It read 27.25vw while the band carried
+     `hero-corpus-band-3.webp`, whose ink stopped at 87.2% of a
+     shorter file. */
+  --corpus-ink: 30.9vw;
+  /* The paper left under that last line before the welcome begins.
+
+     Not a number anyone chose: the owner set the band by eye on two
+     different screens, 28rem on a window about 1860px wide and 23rem
+     on one about 1480px, and those come to 25.0vw and 24.9vw of the
+     page. Take the crop and the ink out of 24.90 and 0.41vw is what
+     is left, about six pixels.
+
+     The two widths were read off her own screen shots, from the
+     header's rule and from the top of the welcome's capitals. Neither
+     is a round number and neither needs to be: it is the SHARE the
+     two settings agree on that this value rests on, and they agree to
+     within a tenth of a vw. The drawing's own ground line landed
+     within two pixels of where this arithmetic puts it in both, which
+     is what says the reading was of the whole window.
+
+     Beware the unit when checking this by hand: `rem` is not 16px
+     above 1512 (globals.css line 152 runs the root from 16 to 18
+     between 1512 and 2560), so her 28rem was 466px and not 448. The
+     band is written in vw for exactly that reason — it answers to the
+     window, not to a font size that is itself answering to the
+     window.
+
+     Named `sill` and not `ground`: `--corpus-ground` is taken, and it
+     is a COLOUR — the three keyboard focus rings read it as the inner
+     stop of their shadow. A length under that name would have put
+     `hsl(0.41vw)` into the ring and taken it off the page. */
+  --corpus-sill: 0.41vw;
+  /* Ink less crop, plus the sill: 24.90vw. That is 377px at 1512 and
+     463px on the wide window the owner judged it on — 27.8rem there
+     against the 28 she set, three pixels, which is finer than the
+     slider's step.
+
+     It stood at 29.63vw until the drawing changed, and that figure
+     was read off a file whose ink ran to 96.6%: under it the picture
+     sat on 33px of its own paper. The drawing now in place stops at
+     87.2%, so the same band left 78px of white between its ground
+     line and the welcome — a gap the layout never asked for and the
+     owner did not want. Hanging the band off the ink instead of off a
+     constant is what keeps the composition when the next drawing
+     stops somewhere else again.
+
+     The welcome still hangs from the band: the plate's first row is
+     this height, so whatever happens here, the title begins at the
+     drawing's foot and nobody has to measure the headline. */
+  --corpus-art: calc(
+    var(--corpus-ink) - var(--corpus-crop) + var(--corpus-sill)
+  );
+  /* Nothing is cut any more, so there is no cut to soften. The
+     drawing simply ends on its own paper, which is the colour the
+     hero is now painted. */
+  --corpus-fade: 0rem;
+  --photo-size: cover;
+  --photo-position: center top;
+  --photo-filter: none;
+  --photo-veil: none;
+}
+
+[data-variant='corpus-overlap'] .corpus-hero {
+  position: relative;
+  overflow: hidden;
+  /* The drawing's own paper, sampled from the file's bottom row:
+     rgb(245, 246, 251). The hero's `--band` is rgb(236, 238, 244), a
+     shade darker and a shade violet, and against the picture that
+     drew a seam straight across the page where the two met. Same
+     paper, no seam — the picture simply stops being a picture, and
+     the search stands on the sheet it was drawn on rather than on a
+     shelf below it. That is the whole transition: no gradient does
+     it, matching the paper does. */
+  background: var(--corpus-paper);
+  padding-bottom: 0;
+}
+
+/* `.corpus-photo` is a sibling of the hero and a child of
+   `.variant-root`, which is the positioned ancestor — so `bottom: 0`
+   on it is the foot of the whole document, not of the hero. Measured:
+   the drawing landed at y 2841 on a 1440 page. The band is drawn by
+   the hero's own ::before instead, which cannot miss the box it is
+   anchored to. */
+[data-variant='corpus-overlap'] .corpus-photo {
+  display: none;
+}
+
+[data-variant='corpus-overlap'] .corpus-hero::before {
+  content: '';
+  position: absolute;
+  inset: 5rem 0 auto 0;
+  height: var(--corpus-art);
+  /* Two layers, the veil over the drawing. A flat colour written as a
+     gradient, because `background-image` takes no bare colour and a
+     second element would have to be kept in step with the band's
+     height by hand. */
+  background-image:
+    linear-gradient(var(--corpus-veil), var(--corpus-veil)), var(--photo-image);
+  background-repeat: no-repeat;
+  /* The drawing is sized by the page's width, never by the band's
+     height, so it keeps its own proportions whatever the band does —
+     and then it is lifted so that the band's top edge falls 21px
+     above the flag instead of at the top of the file's empty sky.
+     The veil is a layer of the same background, so it is given its
+     own size and position: the full band, unshifted, or its foot
+     would be left bare. */
+  background-size:
+    100% 100%,
+    100% auto;
+  background-position:
+    center top,
+    center calc(-1 * var(--corpus-crop));
+  /* Both layers at once, which is harmless: the veil is white, and
+     neither turning nor saturating white changes it. */
+  filter: hue-rotate(var(--corpus-tone)) saturate(var(--corpus-sat));
+  z-index: 0;
+}
+
+/* The drawing's foot is a hard edge where the crop falls, so it is
+   softened into the ground the search sits on. */
+[data-variant='corpus-overlap'] .corpus-hero::after {
+  content: '';
+  position: absolute;
+  inset: calc(5rem + var(--corpus-art) - var(--corpus-fade)) 0 auto 0;
+  /* A variable, so the bar's slider can reach it. 2.5rem by default,
+     not 4: the crop already takes the ground, and a deeper fade was
+     washing out the steps that survived it. */
+  height: var(--corpus-fade);
+  background: linear-gradient(to bottom, transparent, var(--corpus-paper));
+  z-index: 0;
+}
+
+[data-variant='corpus-overlap'] .corpus-hero > .container {
+  padding-top: 0;
+  /* Zero, so the plate's own two empty rows are the only thing
+     between the drawing and the fold. With 4rem here the centring
+     was lopsided by exactly that much — measured 16px of air above
+     the welcome against 64 below it — because this padding sits
+     outside the grid and the empty rows could not see it. It also
+     cost 64px that a 790px-tall screen does not have: the hero ran
+     to 828 and stopped being one screen. */
+  padding-bottom: 0;
+}
+
+[data-variant='corpus-overlap'] .corpus-plate {
+  display: grid;
+  /* The hero is exactly one screen: 5rem of header above this box and
+     nothing below it, so the ground runs to the fold and the next
+     section begins there.
+
+     Six rows, and only three of them hold anything. Row one is the
+     drawing to the pixel — whatever the rows below do, they begin at
+     its last line of ink, and nobody has to measure the headline to
+     place them.
+
+     There used to be an empty row under it, and another at the foot,
+     both `1fr`: the text floated in the middle of the ground below
+     the drawing, which put 55px of air between the two. The owner's
+     mock-up hangs the welcome straight off the drawing and leaves
+     the air at the foot of the screen instead, so the empty row is
+     gone and the last row takes everything that is left. The 8px
+     that still separate ink from capital are the line's own
+     half-leading, which is where the mock-up has them too. The hero
+     is still exactly one screen — that is the min-height, not the
+     rows.
+
+     `svh` rather than `vh` so a phone's retracting toolbar cannot
+     make the hero taller than the screen it is meant to match. */
+  min-height: calc(100svh - 5rem);
+  grid-template-rows: var(--corpus-art) auto auto auto 1fr;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* The picture carries no words. The welcome stands with the search it
+   introduces, directly over its label, and the drawing above is left
+   to be a drawing. */
+[data-variant='corpus-overlap'] .corpus-title {
+  grid-row: 2;
+  /* No margin, and no row between this and the drawing either. The
+     8px of air over the capitals are the line box's own half-leading,
+     which is exactly what the owner's mock-up shows. */
+  margin-top: 0;
+}
+
+/* One line, and one line at every desktop width — not only the wide
+   ones. The sentence needs 1256px at the base 45px, and the column is
+   the window less 142px of gutter, so a fixed size broke to two lines
+   at 1280 and cost 56px of the height the drawing is fighting for.
+   Tying the size to the width keeps the break from happening:
+   45 × (W - 142) / 1256 is the largest size that still fits, which is
+   3.58vw - 5px; 3.45 is that with a margin. The cap is the type
+   scale's own step, so nothing grows past it.
+
+   Below 768px the sentence cannot hold a line at any readable size,
+   so the phone is left to wrap. */
+@media (min-width: 768px) {
+  [data-variant='corpus-overlap'] .corpus-title {
+    font-size: min(2.8125rem, calc(3.45vw - 5px));
+    line-height: 1.12;
+  }
+}
+
+[data-variant='corpus-overlap'] .corpus-form {
+  grid-row: 3;
+  /* The welcome and the search are one thought; 2.25rem set them
+     apart as two. The mock-up leaves 54px here, which is the old gap
+     the raised title opened up rather than a decision — this keeps
+     the 30px the two have had all along. */
+  margin-top: 1.5rem;
+  max-width: none;
+}
+
+/* And the field closes up behind its own label: 0.875rem put 27px
+   between the two, which read as a gap rather than as a label
+   belonging to the thing under it. */
+[data-variant='corpus-overlap'] .corpus-field {
+  margin-top: 0.5rem;
+  /* One object, after Légifrance's own search bar: a white sheet with
+     the button flush inside its right end and the rule running under
+     both. What stood here was three things that happened to share a
+     line — a magnifier, a line of text over a rule, and a filled
+     button floating beside them with its own corners and its own
+     margin. The reader had to be told which one was the field.
+
+     White, because the page it sits on is not: against the drawing's
+     own pale paper the sheet is the one place on this screen you
+     write. The hairline keeps that true on the second drawing, whose
+     paper IS white — without it the field would vanish into it.
+
+     The radius is the house's one 6px, on the top corners only: the
+     rule under the field is the thing this design has always had,
+     and a rounded corner meeting a flat 2px rule looks like a
+     mistake. `overflow: hidden` is what makes the button's corners
+     the box's corners. */
+  gap: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-bottom: 2px solid hsl(var(--corpus-rule) / 0.85);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: hsl(0 0% 100%);
+}
+
+/* The text now stands inside a box, so it needs the room the box
+   took: 1rem at the leading edge, and enough above and below that the
+   36px line is not pressed against the walls. */
+[data-variant='corpus-overlap'] .corpus-input {
+  padding: 0.875rem 1rem;
+}
+
+/* Flush right, full height, square: the button is the end of the box
+   and not a thing beside it. The top-right corner is the box's, which
+   `overflow: hidden` on the parent already draws. */
+[data-variant='corpus-overlap'] .corpus-submit {
+  align-self: stretch;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding-block: 0;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  [data-variant='corpus-overlap'] .corpus-submit {
+    padding-inline: 1.75rem;
+  }
+}
+
+/* The keyboard ring hangs off the old flat field: it restated the
+   bottom padding, which is now zero, and squared the radius the box
+   now has on two corners only.
+
+   The rule stays 2px rather than thickening to 3. Measured: with 3 the
+   box grew from 85px to 86 at the moment of focus and everything under
+   it stepped down a pixel. The thicker rule was worth that when it was
+   the only signal; it is not, now that a 4px two-stop ring is drawn
+   around the whole box. */
+[data-kbd] [data-variant='corpus-overlap'] .corpus-field:has(:focus-visible) {
+  padding-bottom: 0;
+  border-bottom-width: 2px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* THE FIVE PASTILLES, on the line the field leaves behind.
+
+   The shape is the owner's, shown rather than described, and it is
+   already in the house: `/recherche` offers its examples in exactly
+   this pastille — `px-3.5 py-1.5`, a full radius, a hairline border,
+   the card as its ground — so the hero and the search page now speak
+   one vocabulary instead of two.
+
+   It is the one rounded thing in a hero whose premise is that nothing
+   is rounded that does not have to be. A pastille earns it: a name
+   with a line drawn all the way round it reads as a thing you may
+   pick up, which is what these five are, and the row would otherwise
+   be five pieces of text beside a link that is also text.
+
+   On the line and not under it: the row was already there with one
+   link on it and a great deal of white to its right. The hero's
+   height does not move by a pixel. */
+[data-variant='corpus-overlap'] .corpus-pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+[data-variant='corpus-overlap'] .corpus-pastille {
+  padding: 0.375rem 0.875rem;
+  /* Square with a radius, at the owner's word, and not the capsule
+     `/recherche` draws for the same kind of name. `--radius` is 6px
+     and it is the page's one corner: the field above these, the
+     button inside it and every card below are all drawn with it. The
+     capsule would have been the only shape on this screen answering
+     to nothing else. */
+  border-radius: var(--radius);
+  background: var(--corpus-paper);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  /* The house blue, not a grey. These are the brand's own tokens:
+     `--primary` is #0D184A, the ink of the wordmark and of every
+     heading on the page, and the hairline is the same blue at a
+     quarter strength so the outline belongs to the name it holds
+     rather than to a neutral furniture colour. */
+  border: 1px solid hsl(var(--primary) / 0.25);
+  color: hsl(var(--primary));
+  transition:
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant='corpus-overlap'] .corpus-pastille:hover {
+  border-color: hsl(var(--primary));
+  /* `--accent`, the pale blue the page already fills with. */
+  background: hsl(var(--accent));
+}
+
+/* AND ONE RED, which is the flag's. The project allows a single red
+   and this is it: `--national-text` for the type, `--national-surface`
+   for the ground, `--national-border` for the edge — the three the
+   design system defines together for exactly this, a red chip that
+   still reads at 7:1 and does not go muddy in the dark theme.
+
+   It is spent here and nowhere else on this screen. Four of these
+   five are the names of documents; this one is a sentence from the
+   constitution of 1801 that abolishes servitude for ever, and it is
+   the only line in the hero that is not a label. The drawing above
+   the field carries a broken chain. The red belongs to that line and
+   to no other. */
+[data-variant='corpus-overlap'] .corpus-pastille[data-role='citation'] {
+  border-color: hsl(var(--national-border));
+  background: hsl(var(--national-surface));
+  color: hsl(var(--national-text));
+}
+
+[data-variant='corpus-overlap'] .corpus-pastille[data-role='citation']:hover {
+  border-color: hsl(var(--national-text));
+  background: hsl(var(--national-surface));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-variant='corpus-overlap'] .corpus-pastille {
+    transition: none;
+  }
+}
+
+[data-variant='corpus-overlap'] .corpus-facts {
+  grid-row: 4;
+  /* The lift is gone with the centring it worked against: there is
+     no middle left to ride above, because the block hangs from the
+     drawing and the slack is all at the foot of the screen. */
+  margin-bottom: 0;
+}
+
+/* The label, in the ordinary alphabet. Tracked capitals over a block
+   of content are a habit rather than a decision — they shout a word
+   the heading has already said and the button is about to say again,
+   and they are hard to read at the size they are always set in. At
+   14px in sentence case the line is quiet enough to sit under a 45px
+   welcome and long enough to carry the one thing it knows: what this
+   field accepts. The type scale's own step, and the muted ink the
+   rest of the page uses for a second voice. */
+[data-variant='corpus-overlap'] .corpus-field-label {
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ==================================================================
+   THREE HEROES, ONE PAGE
+
+   The bar switches between them with `data-hero` on the root. They
+   share everything below the fold and everything inside the field —
+   the same search, the same five pastilles, the same destinations —
+   because the question they are put up to answer is only about the
+   hero. The header and the navigation are not touched by any of
+   them.
+
+     seuil      the drawing as a band at the top, the welcome hanging
+                off its last line of ink, everything flush left. What
+                this page has been.
+     panorama   the welcome centred over the field, the drawing lying
+                along the foot of the screen. Option 1 of the owner's
+                comparison board, the one it recommends.
+     frame      the welcome centred inside an ornamented corner, the
+                court at one foot of the screen and Le Marron Inconnu
+                at the other. Option 2 of that board, the one it does
+                not recommend — kept because a comparison needs the
+                thing it argues against.
+
+   `seuil` is the default and needs no attribute: the whole stylesheet
+   above this line is already it.
+   ================================================================== */
+
+/* The welcome is one sentence or two halves of one, and the band hero
+   takes the sentence. */
+[data-variant='corpus-overlap'] .corpus-title-short,
+[data-variant='corpus-overlap'] .corpus-subtitle,
+[data-variant='corpus-overlap'] .corpus-corner {
+  display: none;
+}
+
+/* ------------------------------------------------------------------
+   PANORAMA
+   ------------------------------------------------------------------ */
+
+[data-hero='panorama'] {
+  /* How tall the drawing stands at the foot of the screen.
+
+     Not the file's height. The file is 2000 x 857, so at full width
+     it would be 42.85vw — but 238 of those 857 rows are empty paper
+     under the last line of ink, and the ink itself is 497 rows. What
+     the eye sees is the INK, and nothing is gained by giving the
+     band more than the ink can fill: the surplus is white on white
+     and only pushes the pastilles up. So the cap is the ink's own
+     height, 24.85vw, times the 1.06 the drawing is now scaled to.
+
+     The owner asked for less white over the welcome and for the
+     drawing to come up a little. Those are one move: the drawing is
+     enlarged a sixteenth, which lifts its top edge, and the air over
+     the welcome is whatever is left — so taking height here takes
+     white there. The sixteenth costs 3% off each side of the file,
+     where the court already runs off the page and the right end is
+     trees.
+
+     The second and third terms were loosened when the band became
+     a horizon: they are a floor against a short window, and a band
+     a third shorter needs a third less protecting. At 1280 x 700
+     the old 0.52-sized guard was holding the reserve 13px under the
+     ink that is actually drawn, which pushed the pastilles onto the
+     mountain line there and nowhere else. The rows still come to
+     less than the screen with 100px to spare.
+
+     The third term is the floor under all of it: 27rem for the
+     header, the welcome, the field and the pastilles, and the
+     drawing takes what is left. Without it a short window broke the
+     hero — the top row holds its 88px whatever happens, and at
+     1280 x 700 the rows came to 648px in a box meant to be 620, so
+     the drawing's ground line fell 28px past the fold. Now the rows
+     always add up to less than the screen and the leftover lands
+     above the mountain line, where it is wanted.
+
+     One variable, read three ways but written once: the row that
+     holds the space and the drawing that fills it both read it, so
+     the two can never drift apart and the picture can never climb
+     over the pastilles. */
+  /* The height the flat drawing gives at the page's full width.
+
+     The owner drew the band a second time, wider and lower: the
+     same court, the same cathedral, the same Marron, but 2000 by
+     361 of ink where the first was 2000 by 499. 5.54 to 1 instead
+     of 4.01. Over a page and a sixteenth that is 19.13vw — 289px
+     at 1512, where the first drawing stood at 400 and would only
+     give up a tenth of it before the walls began.
+
+     So nothing is cut here. The whole drawing stands, steps, rock
+     and all, and it is lower than the tenth-shorter version of the
+     old one by another 70px. This is the thing CSS could not do:
+     a band is only as flat as the picture in it. */
+  --panorama-art: min(
+    19.13vw,
+    calc((100svh - 5rem) * 0.52),
+    calc(100svh - 24rem)
+  );
+}
+
+[data-hero='panorama'] .corpus-title-long,
+[data-hero='frame'] .corpus-title-long {
+  display: none;
+}
+
+[data-hero='panorama'] .corpus-title-short,
+[data-hero='frame'] .corpus-title-short,
+[data-hero='panorama'] .corpus-subtitle,
+[data-hero='frame'] .corpus-subtitle {
+  display: block;
+}
+
+/* The centred pair, shared by both heroes that use it.
+
+   The serif, because the owner's board sets both of its options in
+   one — and it is not a new face: it is the page's second voice
+   already, the one the law pages set their article text in. A welcome
+   centred over a field is a title page; the band hero's sentence runs
+   along the drawing's foot like a caption and keeps the sans. */
+[data-hero='panorama'] .corpus-title,
+[data-hero='frame'] .corpus-title {
+  grid-row: 2;
+  margin-top: 0;
+  text-align: center;
+  /* Smaller than the band hero's. There the sentence runs the width
+     of the page under a drawing and has to hold its own against it;
+     here it is a title page's line, and the board sets it about this
+     size. Every pixel it gives up is a pixel of white off the top.
+
+     A floor, because `min()` had none: 3.1vw of a 390px phone is
+     12.09px, so the welcome came out smaller than the line under it
+     and below the scale's own 12px bottom. The ceiling and the slope
+     are untouched — at 1512 the old `min()` and this `clamp()` both
+     return 40px, so nothing moves on a desktop.
+
+     Briefly taken out on 16.12.2026 and put straight back: "our
+     remaining hero was good as it was" was about the rest of the
+     landing page, not about this line. The hero she was looking at
+     had the floor in it, so the floor is part of what she approved.
+     Left here as a marker not to re-read that sentence as being
+     about the type scale. */
+  font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+  font-family: var(--font-source-serif-4), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+[data-hero='panorama'] .corpus-subtitle,
+[data-hero='frame'] .corpus-subtitle {
+  grid-row: 3;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: hsl(var(--muted-foreground));
+}
+
+/* The picture now lies under the whole hero, and a positioned layer
+   paints over static content whatever the order in the document. So
+   the text is lifted onto its own layer. One line, and without it the
+   drawing covers the welcome. */
+[data-hero='panorama'] .corpus-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+[data-hero='panorama'] .corpus-plate,
+[data-hero='frame'] .corpus-plate {
+  /* One column, as wide as the widest thing in it and no wider, held
+     in the middle of the page. That widest thing is the row of
+     buttons — the welcome and its line under it are both shorter —
+     so the row is what the field above it measures itself against,
+     which is what the owner asked for. `minmax(0, max-content)` and
+     not plain `max-content`: the first is clamped by the page on a
+     narrow window, where the row has to be allowed to break. */
+  justify-content: center;
+  grid-template-columns: minmax(0, max-content);
+  /* Six rows: air, welcome, description, search, pastilles, and the
+     picture's share at the foot. The air above and the picture below
+     are both flexible, so the block sits a little above the middle —
+     which is where a title page puts it. */
+  grid-template-rows:
+    minmax(1.5rem, 1fr) auto auto auto auto
+    minmax(1.5rem, 0.5fr);
+}
+
+[data-hero='panorama'] .corpus-plate {
+  /* Where the slack goes.
+
+     At 1512 x 869 this hero is 789px tall and the composition needs
+     about 605 of them, so 184px have to sit somewhere. They all sat
+     over the welcome, which is the white the owner asked to have
+     taken off: 153px between the header's rule and the capitals.
+
+     They are split now, and not all moved: the drawing cannot simply
+     grow to swallow them. It is already the full width of the page,
+     so the only way to make it taller is to scale it past the page
+     and lose its edges — and 6% off the left edge takes the flag off
+     its pole. A sixteenth is what the flag allows, and a sixteenth
+     is what it got.
+
+     So the top row takes a little over half of what is left — 85px
+     at 1512 against the 153 it was taking — and the rest falls
+     between the pastilles and the mountain line. That line is the faintest
+     stroke in the picture, so the air above it reads as the
+     drawing's own sky rather than as a gap.
+
+     A share and not a cap: a fixed cap holds the same 88px on a
+     27-inch screen, where there is four times as much to place, and
+     leaves all the rest in one white band under the pastilles.
+     `align-content: start` holds the rows at the top so the share
+     the top row does not take can only land where it is wanted. */
+  /* A definite height, not only a floor. The top row is written as a
+     fraction of what is left over, and a fraction needs a box with a
+     known height to be a fraction OF — with `min-height` alone the
+     track took its full growth limit on every screen, which held 88px
+     over the welcome at 1512 and the same 88 on a 27-inch, where the
+     surplus is four times as large. The third term of
+     `--panorama-art` is what makes this safe: the rows always come to
+     less than the screen, so a definite height never clips them. */
+  height: calc(100svh - 5rem);
+  align-content: start;
+  /* A rem and a half lower, and the same rem and a half on every
+     screen.
+
+     The owner asked for the welcome and the field to sit a little
+     deeper. The top row cannot simply be told to grow: it is a
+     fraction of what is left over, so anything added above it
+     shrinks the leftover and the row hands back 55% of the gift —
+     1.5rem of padding moved the title 11px, not 24.
+
+     So the air is added above AND taken below: the picture's row
+     gives up exactly the 1.5rem the padding takes, the leftover
+     stays the size it was, and the fraction lands where it did.
+     The block moves down by the same amount at 1280, at 1512 and on
+     a 27-inch alike, and what it costs is that much of the gap
+     between the pastilles and the mountain line — which is toward
+     the drawing, which is the direction she asked for.
+
+     1.5rem, then 2.5, then 4 — each step looked at and the next one
+     asked for. Then the band went back to the page's full width and
+     took its full height with it, and the trick had to go: padding
+     above and a shortened band below cost a fixed 24px of the gap
+     under the pastilles, and at 1280 x 700 there were no longer 24
+     to spend. They stood 27px INTO the drawing.
+
+     What replaced it is the share itself: 0.85 and not 0.55, so
+     almost all the slack falls above the welcome and the block
+     hangs just over the horizon instead of being pushed there.
+     38px of white under the pastilles at 1512, 26 at 1280, and
+     never a negative number — which is what the padding could not
+     promise on a short window. */
+  grid-template-rows:
+    minmax(1.5rem, 0.85fr) auto auto auto auto
+    calc(var(--panorama-art) + 1.25rem);
+}
+
+[data-hero='panorama'] .corpus-form,
+[data-hero='frame'] .corpus-form {
+  grid-row: 4;
+  /* The field stops short of the page's full width here. Flush left
+     against a left-aligned welcome it reads as one object with it;
+     under a centred welcome a field that runs the whole width reads
+     as a bar the title happens to float above.
+
+     `width` and not `max-width` alone: a grid item is stretched by
+     default, and `margin-inline: auto` on a stretched item makes it
+     shrink to its content instead of filling what it is given. The
+     field came out 583px wide under a 896px cap. With the width
+     written down, the auto margins do what they were put there to
+     do, which is centre it.
+
+     Not a width of its own at all, in the end. The owner asked for
+     the bar to be as wide as the row of buttons under it — not wider,
+     not the whole page — and the row's width is its content's: six
+     things that refuse to break, whatever the window does. So the
+     plate's column is sized to the widest thing in it, which is that
+     row, and the field is told to fill the column and then reach
+     three quarters of a rem past it at each end. That hair is the
+     'slightly extra space' she asked for: it keeps the buttons from
+     ending flush with the bar's corners, where they would look like
+     a tab of it rather than a row under it.
+
+     56rem, then 64, and now neither: the first left the row hanging
+     out past both ends of the bar, the second put the bar past both
+     ends of the row. A number cannot be right here, because the row
+     is as wide as its words and the words are translated. */
+  width: calc(100% + 1.5rem);
+  margin-inline: -0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* The label is back on screen in these two, and it says something
+   else than the band hero's.
+
+   It was hidden because the board the owner showed has no line over
+   its field. The board she showed next does: Légifrance writes
+   "Rechercher sur Légifrance" over its bar, and that line names the
+   house rather than the mechanism. So the hidden label became a
+   visible one, and the sentence that says what may be typed moved
+   into the field itself as examples — which is where Légifrance
+   puts it too.
+
+   Left, against the bar's own left edge, and not centred under the
+   centred welcome: the base rule gives the label `width:
+   fit-content`, so centring its text would have moved nothing — the
+   box is only as wide as the words. Left is also where the board
+   puts it, and it is the alignment that keeps the line reading as
+   the field's name rather than as a third line of the title. */
+[data-hero='panorama'] .corpus-field-label,
+[data-hero='frame'] .corpus-field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: hsl(var(--foreground));
+}
+
+/* One label, two sentences, and the hero chooses which one it is.
+   Two spans and not a prop: the band hero keeps the sentence it has
+   had since the capitals came off, the centred two take the name of
+   the house, and nothing has to be handed down through the shell to
+   say so. `display: none` and not the clipped kind of hiding — the
+   hidden one must not reach the screen reader either, or the field
+   would be read out under two names. */
+.corpus-label-site {
+  display: none;
+}
+
+[data-hero='panorama'] .corpus-label-lead,
+[data-hero='frame'] .corpus-label-lead {
+  display: none;
+}
+
+[data-hero='panorama'] .corpus-label-site,
+[data-hero='frame'] .corpus-label-site {
+  display: inline;
+}
+
+/* The examples in the field, set the way the board sets them: a
+   lighter grey than the law, and italic, so the line reads as a
+   suggestion and not as something already typed. `opacity: 1`
+   because a placeholder is dimmed a second time by the browser,
+   and twice-dimmed grey on white falls under the contrast floor. */
+[data-hero='seuil'] .corpus-input::placeholder,
+[data-hero='panorama'] .corpus-input::placeholder,
+[data-hero='frame'] .corpus-input::placeholder {
+  font-style: italic;
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+
+[data-hero='panorama'] .corpus-facts,
+[data-hero='frame'] .corpus-facts {
+  grid-row: 5;
+  justify-content: center;
+  /* Wider than the field above it, because this row is longer than
+     the field: the second door and five pastilles come to 952px and
+     a 896px cap broke them over two lines, which put the advanced
+     link alone on a line of its own and made it look like a heading
+     for the pastilles under it. It is this row that now sets the
+     width of the field above it, so the cap has to be wide enough to
+     keep all six on one line and no wider. */
+  max-width: 64rem;
+}
+
+/* The drawing along the foot. Full bleed out of the container's
+   gutters, anchored to the bottom edge, sized by the page's width so
+   it keeps its proportions — when the row is shorter than the file,
+   the sky is what the window eats, and the sky is empty. */
+[data-hero='panorama'] .corpus-hero::before {
+  /* The whole hero, not a band at its foot.
+
+     The band stopped exactly where the drawing's first line of ink
+     began, and the first line of ink is the top of the flag's pole.
+     The pole came out of the top edge of the band with no tip on it,
+     which is a crop even though not one pixel of ink was lost: a
+     stroke that ends at an edge reads as cut.
+
+     The cure is not to move the drawing down or to shave the layout
+     until it fits. It is to stop having an edge there. The picture
+     now covers the hero from the header to the fold, and what is
+     over the flag is the picture's own paper, which is the same
+     white the page is. The welcome and the field stand on that paper
+     — which is what the owner asked for, in her words: put the text
+     on the white part of the picture rather than cut the picture to
+     make room for the text.
+
+     Nothing about the ink moves. It is still sized by the page's
+     width and still stands with its ground line on the fold; the
+     box around it simply reaches further up. */
+  inset: 0 0 0 0;
+  height: auto;
+  /* Its own file, and the only rule in these three heroes that does
+     not take the drawing from the bar's list.
+
+     `hero-horizon-flat.webp` is the owner's second drawing with its
+     margins cut off — rows 54 to 415 of 417, the ink and nothing
+     else, measured and not guessed — and with 110px at each end
+     faded into the page's white, so the band dissolves instead of
+     ending on a vertical cut if it is ever set narrower than the
+     page. `hero-horizon.webp` beside it is the same treatment of
+     the first, taller drawing; one line here switches back. */
+  background-image: url('/hero-horizon-flat-ink.webp');
+  /* Full width again, and the height is whatever that width gives.
+
+     Three ways were tried in one afternoon, and two of them stay
+     written down because the reason matters. Run a third of the ink
+     off the fold and the band is low, but the fold takes the
+     court's steps, the church bodies under their towers and the
+     Marron's torso — counted row by row, the bottom 8% of the ink
+     averages 131 inked pixels to the row and the bottom 32%
+     averages 869: only the first of those is base. Scale the
+     drawing instead and nothing is lost, but a third less height is
+     a third less width, and the page's white then runs past both of
+     its ends.
+
+     The owner chose the width. So the proportion decides the
+     height: 2000 by 499, over a page and a sixteenth, is 400px at
+     1512, and no third can come off it while both of those hold.
+
+     The offset is the one honest cut. On a window with room it is
+     zero and the ground line sits on the fold, whole. On a short
+     window `--panorama-art` is the smaller number, the offset
+     becomes the difference, and exactly that much of the BASE — the
+     sparse rows, never the architecture — runs under the edge. The
+     reserved row and the drawn ink are then the same height on
+     every screen, which they never were before: the band used to
+     keep its full size while the row shrank under it, and that is
+     why the pastilles stood on the mountain line at 1280 and
+     nowhere else. */
+  background-size: 106% auto;
+  background-position: center calc(100% + 19.13vw - var(--panorama-art));
+}
+
+/* No fade under it: the drawing ends on the fold, not on the page. */
+[data-hero='panorama'] .corpus-hero::after {
+  content: none;
+}
+
+/* ------------------------------------------------------------------
+   FRAME
+   ------------------------------------------------------------------ */
+
+[data-hero='frame'] {
+  --frame-art: min(17.6vw, calc((100svh - 5rem) * 0.3));
+}
+
+[data-hero='frame'] .corpus-plate {
+  position: relative;
+  padding-bottom: var(--frame-art);
+}
+
+/* The court at one foot of the screen and Le Marron Inconnu at the
+   other, both cut from the same drawing the panorama lays out whole,
+   both dissolved into the paper on their inner edge. Two pictures
+   rather than one, which is the whole of this option's argument:
+   symmetry, and the search standing in the middle of it. */
+[data-hero='frame'] .corpus-hero::before {
+  inset: auto auto 0 0;
+  width: calc(var(--frame-art) * 1.481);
+  height: var(--frame-art);
+  background-image: url('/hero-cour.webp');
+  background-size: contain;
+  background-position: left bottom;
+}
+
+[data-hero='frame'] .corpus-hero::after {
+  content: '';
+  inset: auto 0 0 auto;
+  width: calc(var(--frame-art) * 1.0185);
+  height: var(--frame-art);
+  background: url('/hero-marron.webp') right bottom / contain no-repeat;
+  z-index: 0;
+}
+
+[data-hero='frame'] .corpus-corner {
+  display: block;
+  position: absolute;
+  top: 1.5rem;
+  width: clamp(7rem, 11vw, 11rem);
+  /* Faint, but not so faint it reads as dirt on the screen. At a
+     third of the house blue the cells came apart into scattered
+     dots; two fifths holds them together as one figure. */
+  color: hsl(var(--primary) / 0.4);
+}
+
+[data-hero='frame'] .corpus-corner svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+[data-hero='frame'] .corpus-corner-start {
+  inset-inline-start: 0;
+}
+
+/* The same bracket, turned over. */
+[data-hero='frame'] .corpus-corner-end {
+  inset-inline-end: 0;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 767px) {
+  /* On a phone the corners would take a third of the width between
+     them and leave the welcome a gutter to live in. */
+  [data-hero='frame'] .corpus-corner {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   THE SEARCH BAR OF THE COMPARISON BOARD
+
+   The owner asked for the field her board draws, and the board draws
+   a different object from the one this page has carried: a slim
+   rounded box with the button sitting INSIDE it, inset on every side,
+   rather than a tall sheet with the button flush in its right end and
+   a rule running under both.
+
+   All three heroes wear it. It was given to the two that came off
+   the board first, on the reasoning that the band hero is the
+   incumbent in this comparison and should stay the page as it
+   stands; the owner's answer was all three, so the band hero's field
+   changes with them and the comparison is now about the hero alone,
+   which is the only thing she ever asked to compare.
+
+   What the board shows and this does not: a magnifier at the leading
+   edge, inside the field. The owner struck that out by name when she
+   last corrected this field, and a newer picture of the same thing is
+   not a reversal of it. One word puts it back.
+
+   `data-hero` always carries a value — the band hero's is `seuil` —
+   so naming all three here is the whole of it.
+   ------------------------------------------------------------------ */
+
+[data-hero='seuil'] .corpus-field,
+[data-hero='panorama'] .corpus-field,
+[data-hero='frame'] .corpus-field {
+  /* Rounded on all four corners, because there is no rule under this
+     one for a flat bottom edge to meet. A hair wider than the house's
+     6px: at this height 6 reads as square. */
+  border-radius: 0.625rem;
+  border: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  /* The gap the button sits in, on all four sides. */
+  padding: 0.3125rem;
+  align-items: center;
+}
+
+[data-hero='seuil'] .corpus-input,
+[data-hero='panorama'] .corpus-input,
+[data-hero='frame'] .corpus-input {
+  /* The band hero sets what you type at 30px, which is right over a
+     drawing and under a left-aligned sentence. The board sets it at
+     reading size, and at reading size the whole bar comes down from
+     82px to about 50 — which is the other half of what the owner
+     asked for, since every pixel it loses is a pixel the drawing
+     under it gains. */
+  padding: 0.75rem 0.875rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+[data-hero='seuil'] .corpus-submit,
+[data-hero='panorama'] .corpus-submit,
+[data-hero='frame'] .corpus-submit {
+  align-self: center;
+  border-radius: var(--radius);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 640px) {
+  [data-hero='seuil'] .corpus-submit,
+  [data-hero='panorama'] .corpus-submit,
+  [data-hero='frame'] .corpus-submit {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* The focus ring squares the box's corners for the band hero, whose
+   field is square at the foot. Here it must not. */
+[data-kbd] [data-hero='seuil'] .corpus-field:has(:focus-visible),
+[data-kbd] [data-hero='panorama'] .corpus-field:has(:focus-visible),
+[data-kbd] [data-hero='frame'] .corpus-field:has(:focus-visible) {
+  border-radius: 0.625rem;
+  border-bottom-width: 1px;
+  padding-bottom: 0.3125rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LE PANORAMA ON A PHONE
+   ══════════════════════════════════════════════════════════════════
+
+   Written 16.12.2026, after the owner saw the landing page on her
+   phone: "es oben zu viele weiß. Das könnte noch nach oben
+   verschoben werden, ja, also weniger negativ nach der Navigation zu
+   Bienvenue."
+
+   What she was looking at: the plate's first row is
+   `minmax(1.5rem, 0.85fr)`, and 0.85fr of a 844px screen came to
+   244px. Measured, not guessed. The welcome began at 324px — the
+   header's 80 plus those 244 — so a third of the screen was blank
+   paper before a word of it.
+
+   That share was set for a desk, where the hero is 789px tall and
+   the slack is 184px worth sharing. A phone has the same composition
+   in a narrower box and the drawing at its foot is sized by the
+   page's WIDTH, so at 390px the ink is a 100px strip and everything
+   above it is surplus. Giving the first row a fixed 3rem puts the
+   block where she asked for it and leaves the surplus at the foot,
+   where the drawing already lives — `align-content: start` sees to
+   that, and nothing about the ink moves.
+
+   These rules sit at the end of the file on purpose. The base rules
+   are written `[data-variant='corpus-overlap'] .corpus-pastilles`,
+   which is the same specificity as `[data-hero='panorama'] …`, so
+   order is what decides them.
+   ------------------------------------------------------------------ */
+
+@media (max-width: 767px) {
+  [data-hero='panorama'] .corpus-plate {
+    grid-template-rows:
+      3rem auto auto auto auto
+      calc(var(--panorama-art) + 1.25rem);
+    /* The hero stops being a screen tall here.
+
+       Taking the top row off a fixed box does not remove the white,
+       it moves it: the rows then come to less than the screen and
+       `align-content: start` drops the remainder in one band between
+       the doors and the ink — about 300px of it at 390 x 844, which
+       is the same hole one screen lower. A phone has no slack worth
+       sharing, because the drawing at the foot is sized by the
+       page's WIDTH and 19vw of 390px is 75px of ink.
+
+       So the plate is as tall as what stands on it, plus the row
+       that keeps the doors off the ink. `min-height` has to go with
+       the height: the base rule sets it to a screen and would hold
+       the box open on its own. */
+    height: auto;
+    min-height: 0;
+  }
+
+  /* The doors line up with the field, left edge and right edge.
+
+     The field is not the plate's width: it is written
+     `width: calc(100% + 1.5rem); margin-inline: -0.75rem`, which
+     takes it 12px past the plate on each side. The row under it is
+     given the same two lines rather than a width of its own, so the
+     two cannot drift apart when either is retuned. */
+  [data-hero='panorama'] .corpus-facts {
+    width: calc(100% + 1.5rem);
+    margin-inline: -0.75rem;
+    max-width: none;
+  }
+
+  /* Two to a line, at the owner's word: "dass die 4 zusammen jeweils
+     2 pro Zeile Breite, genauso die Breite vom Research auch haben."
+     A grid and not the flex row, because flex wraps on content and
+     content is what made the old rows 2, 1, 1, 1. */
+  [data-hero='panorama'] .corpus-pastilles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    /* The flex row this replaces carries `align-items: center`, which
+       a grid reads as "centre every cell in its row". A door whose
+       name takes two lines then stood 6px taller than the one beside
+       it and 3px higher than it, which is exactly the untidiness
+       these rules were written to take away. */
+    align-items: stretch;
+  }
+
+  [data-hero='panorama'] .corpus-pastille {
+    /* 44px is the floor for a finger. These stood at 32, which is
+       the size a pointer gets away with and a thumb does not. */
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* `nowrap` is what the desk needs to keep the row on one line.
+       In a half-width cell it would push `Acte de l’Indépendance`
+       out through the side. */
+    white-space: normal;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   THE PHONE, AND THE PHONE ALONE
+   ══════════════════════════════════════════════════════════════════
+
+   16.12.2026, second round. Everything here was built once for every
+   width and was wrong for it: "so rollback that. hero wird wie es
+   davor war... the changes concern only the mobile version." On a wide
+   screen the hero is exactly what it was — the advanced link on the
+   row under the field beside the shortcuts, the shortcuts on one line,
+   no heading over them. Below 768px, and only there, the row is taken
+   apart.
+   ------------------------------------------------------------------ */
+
+/* The citation is 72 characters now, the Universal Declaration's first
+   sentence. On the shared row it would push the shortcuts onto a
+   second line, so it cuts itself there and says so with an ellipsis;
+   the whole sentence is one tap away, and on a phone it reads whole
+   anyway. `max-width` and not `flex` because the row is a flex row and
+   a basis would make it grow into the space the others leave. */
+[data-corpus] .corpus-pastille[data-role='citation'] {
+  max-width: 17rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The heading over the doors exists for the phone only. On a wide
+   screen the row never had one and gets none: without this it would
+   still print, unstyled, which is the very change that was rolled
+   back. It is in the markup at every width because the nav is named
+   by it, and a hidden name is still read to a screen reader — so it
+   is `display: none` here and brought back below 768px. */
+[data-corpus] .corpus-doors-title {
+  display: none;
+}
+
+/* Nothing above this line reaches a wide screen's layout. */
+@media (max-width: 767px) {
+  /* The link leaves the shortcuts' line — where four doors in two
+     columns need every pixel — and takes a line of its own directly
+     under the field, right-aligned, so it reads with the search
+     rather than as a heading for the doors. `order` lifts it above
+     the heading without moving it in the markup, where it still
+     follows the search it belongs to. */
+  [data-hero='panorama'] .corpus-advanced {
+    order: -1;
+    flex: 0 0 100%;
+    justify-content: flex-end;
+    margin-top: -0.25rem;
+    margin-bottom: 0.75rem;
+    padding-inline: 0.375rem;
+    font-size: 0.8125rem;
+  }
+
+  /* The name over the doors, asked for on 16.12.2026: "maybe you have
+     like quick access as title for the 4 button". It belongs to the
+     stacked phone layout, where the four doors read as a block that
+     wants a label; the wide row never had one and keeps none. Left,
+     like the label over the field, and carrying the field's own 12px
+     overhang so it lines up with the doors under it. */
+  [data-hero='panorama'] .corpus-doors-title {
+    display: block;
+    flex: 0 0 100%;
+    margin: 0 0 0.5rem;
+    margin-inline: -0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: hsl(var(--muted-foreground));
+    text-align: start;
+  }
+
+  /* A line of its own, under the four: "put the one tous les hommes
+     naissent libres as one button all the width, down". It is last in
+     `raccourcis.ts`, so spanning both columns is the whole of it. The
+     line stays a single line — "es soll eine zeile sein mit ..."
+     (16.12.2026) — so the sentence runs to the edge of the plate and
+     breaks off there with an ellipsis, as it does on a wide screen. */
+  [data-hero='panorama'] .corpus-pastille[data-role='citation'] {
+    grid-column: 1 / -1;
+    max-width: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* The four doors are flex boxes that centre their one or two
+       words. `text-overflow` never draws in one of those: the clipped
+       box is the anonymous item inside, not the door itself, so the
+       sentence simply ran off the edge with nothing to mark it. As a
+       block it is an ordinary line of text and the ellipsis appears.
+       It starts at the left, like a line and not like a label, and
+       `1.875rem` is the 44px the others stand at, less the 12px of
+       padding and the 2px of border. */
+    display: block;
+    line-height: 1.875rem;
+    text-align: start;
+  }
+}

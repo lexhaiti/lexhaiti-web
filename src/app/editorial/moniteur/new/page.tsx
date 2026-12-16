@@ -17,7 +17,6 @@ import {
   X,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import {
   createLegalText,
   createMoniteurIssue,
@@ -27,6 +26,7 @@ import {
   type SommaireEntryInput,
 } from '@/lib/api/endpoints'
 import { cn } from '@/lib/utils'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 // Mirrors backend MoniteurDocumentType enum.
 const DOC_TYPES = [
@@ -176,7 +176,9 @@ export default function NewMoniteurPage() {
         }))
         await setMoniteurSommaire(created.id, payload as SommaireEntryInput[])
       }
-      router.push(`/moniteur/${encodeURIComponent(created.slug ?? created.id)}?view=editor`)
+      router.push(
+        `/moniteur/${encodeURIComponent(created.slug ?? created.id)}?view=editor`,
+      )
     } catch (e: any) {
       const msg =
         e?.body?.detail ??
@@ -192,36 +194,22 @@ export default function NewMoniteurPage() {
     <div className="min-h-screen bg-white dark:bg-slate-950 pb-24">
       {/* Same navy hero band as /editorial/loi/new + the editorial
           dashboard so the wizards read as one surface. */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-14 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: 'Éditorial', href: '/editorial' },
-              { label: 'Le Moniteur', href: '/editorial/moniteur' },
-              { label: 'Nouveau' },
-            ]}
-          />
-          <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
-            Nouveau numéro du Moniteur
-          </h1>
-          <p className="animate-in fade-in duration-500 delay-100 fill-mode-both mt-3 text-slate-300 text-base lg:text-lg leading-relaxed max-w-3xl">
-            Saisie structurée d&apos;un numéro du journal officiel — métadonnées
-            de couverture et sommaire. Chaque entrée du sommaire peut lier un
-            texte juridique existant ou en créer un nouveau à la volée.
-          </p>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: 'Éditorial', href: '/editorial' },
+          { label: 'Le Moniteur', href: '/editorial/moniteur' },
+          { label: 'Nouveau' },
+        ]}
+        title={'Nouveau numéro du Moniteur'}
+        subtitle={
+          'Saisie structurée d’un numéro du journal officiel — métadonnées de couverture et sommaire. Chaque entrée du sommaire peut lier un texte juridique existant ou en créer un nouveau à la volée.'
+        }
+      />
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-8 lg:py-10">
         <TabStrip active={active} onChange={setActive} errors={errors} />
 
-        <div className="mt-6 rounded-xl bg-white shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
+        <div className="mt-6 rounded-lg bg-white shadow-sm ring-1 ring-slate-200 p-6 sm:p-8">
           {active === 'identity' && (
             <IdentitySection
               issue={issue}
@@ -245,7 +233,7 @@ export default function NewMoniteurPage() {
         </div>
 
         {error && (
-          <div className="mt-4 rounded-md bg-red-50 ring-1 ring-red-200 px-4 py-3 text-sm text-red-700">
+          <div className="mt-4 rounded-md bg-national-surface ring-1 ring-red-200 px-4 py-3 text-sm text-national-text">
             {error}
           </div>
         )}
@@ -300,7 +288,7 @@ function TabStrip({
               'text-left rounded-lg px-4 py-3 ring-1 transition',
               active === t.key
                 ? 'bg-slate-900 text-white ring-slate-900'
-                : 'bg-white text-slate-700 ring-slate-200 hover:ring-slate-400',
+                : 'bg-white text-foreground-secondary ring-slate-200 hover:ring-slate-400',
             )}
           >
             <div className="flex items-center justify-between">
@@ -308,10 +296,10 @@ function TabStrip({
               {hasErr && (
                 <span
                   className={cn(
-                    'text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
+                    'text-[0.75rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded',
                     active === t.key
-                      ? 'bg-amber-300 text-slate-900'
-                      : 'bg-amber-100 text-amber-800',
+                      ? 'bg-amber-300 text-foreground'
+                      : 'bg-gold-surface text-gold',
                   )}
                 >
                   À compléter
@@ -321,7 +309,7 @@ function TabStrip({
             <div
               className={cn(
                 'text-xs mt-0.5',
-                active === t.key ? 'text-slate-300' : 'text-slate-500',
+                active === t.key ? 'text-slate-300' : 'text-muted-foreground',
               )}
             >
               {t.desc}
@@ -354,7 +342,7 @@ function IdentitySection({
             value={issue.number}
             onChange={(e) => update('number', e.target.value)}
             placeholder='40 · "Spécial 51"'
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
         <Field label="Année" required>
@@ -362,7 +350,7 @@ function IdentitySection({
             type="number"
             value={issue.year}
             onChange={(e) => update('year', e.target.value)}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
         <Field label="Date de publication" required>
@@ -370,7 +358,7 @@ function IdentitySection({
             type="date"
             value={issue.publication_date}
             onChange={(e) => update('publication_date', e.target.value)}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
       </div>
@@ -382,7 +370,7 @@ function IdentitySection({
         <input
           value={issue.edition_label}
           onChange={(e) => update('edition_label', e.target.value)}
-          className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+          className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
         />
       </Field>
 
@@ -392,7 +380,7 @@ function IdentitySection({
             value={issue.director}
             onChange={(e) => update('director', e.target.value)}
             placeholder="Ronald Saint Jean"
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
         <Field label="Titre du directeur">
@@ -400,7 +388,7 @@ function IdentitySection({
             value={issue.director_role}
             onChange={(e) => update('director_role', e.target.value)}
             placeholder="Directeur Général"
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
       </div>
@@ -410,12 +398,12 @@ function IdentitySection({
           type="number"
           value={issue.page_count}
           onChange={(e) => update('page_count', e.target.value)}
-          className="block w-full max-w-[160px] rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+          className="block w-full max-w-[160px] rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
         />
       </Field>
 
       {errors.length > 0 && (
-        <ul className="rounded-md bg-amber-50 ring-1 ring-amber-200 px-4 py-3 text-sm text-amber-800 list-disc list-inside space-y-1">
+        <ul className="rounded-md bg-gold-surface ring-1 ring-amber-200 px-4 py-3 text-sm text-gold list-disc list-inside space-y-1">
           {errors.map((e) => (
             <li key={e}>{e}</li>
           ))}
@@ -448,9 +436,9 @@ function SommaireSection({
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <p className="text-sm text-slate-600 dark:text-slate-300 max-w-xl">
-          Le sommaire est la liste des actes publiés dans ce numéro. Vous
-          pouvez lier un texte juridique déjà saisi dans LexHaïti, ou bien
-          déclarer une entrée sans lien pour la compléter plus tard.
+          Le sommaire est la liste des actes publiés dans ce numéro. Vous pouvez
+          lier un texte juridique déjà saisi dans LexHaïti, ou bien déclarer une
+          entrée sans lien pour la compléter plus tard.
           <br />
           <strong>Au moins une entrée</strong> est nécessaire pour qu&apos;un
           numéro soit publié — le brouillon, lui, peut rester vide.
@@ -458,7 +446,7 @@ function SommaireSection({
         <button
           type="button"
           onClick={add}
-          className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-slate-400 shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-foreground-secondary hover:border-slate-400 shrink-0"
         >
           <Plus className="w-3.5 h-3.5" />
           Ajouter une entrée
@@ -483,7 +471,7 @@ function SommaireSection({
       </ol>
 
       {errors.length > 0 && (
-        <ul className="rounded-md bg-amber-50 ring-1 ring-amber-200 px-4 py-3 text-sm text-amber-800 list-disc list-inside space-y-1">
+        <ul className="rounded-md bg-gold-surface ring-1 ring-amber-200 px-4 py-3 text-sm text-gold list-disc list-inside space-y-1">
           {errors.map((e) => (
             <li key={e}>{e}</li>
           ))}
@@ -515,10 +503,10 @@ function SommaireRow({
   const canMoveUp = index > 0
   const canMoveDown = index < total - 1
   return (
-    <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4">
+    <div className="rounded-lg border border-border bg-card p-4">
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-2">
-          <div className="text-xs font-bold uppercase tracking-widest text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
             Entrée #{index + 1}
           </div>
           <div className="inline-flex items-center rounded-md border border-slate-200 bg-slate-50 dark:bg-slate-800/60">
@@ -527,7 +515,7 @@ function SommaireRow({
               onClick={onMoveUp}
               disabled={!canMoveUp}
               aria-label="Monter cette entrée"
-              className="p-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed rounded-l-md"
+              className="p-1 text-muted-foreground hover:text-slate-800 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed rounded-l-md"
             >
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
@@ -536,7 +524,7 @@ function SommaireRow({
               onClick={onMoveDown}
               disabled={!canMoveDown}
               aria-label="Descendre cette entrée"
-              className="p-1 text-slate-500 hover:text-slate-800 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed rounded-r-md border-l border-slate-200"
+              className="p-1 text-muted-foreground hover:text-slate-800 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed rounded-r-md border-l border-border"
             >
               <ArrowDown className="w-3.5 h-3.5" />
             </button>
@@ -545,7 +533,7 @@ function SommaireRow({
         <button
           type="button"
           onClick={onRemove}
-          className="text-xs text-red-600 hover:text-red-700 inline-flex items-center gap-1"
+          className="text-xs text-national-text hover:text-national-text inline-flex items-center gap-1"
         >
           <Trash2 className="w-3.5 h-3.5" />
           Supprimer
@@ -557,7 +545,7 @@ function SommaireRow({
           <select
             value={row.detected_category}
             onChange={(e) => onChange({ detected_category: e.target.value })}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           >
             {DOC_TYPES.map((d) => (
               <option key={d.value} value={d.value}>
@@ -571,7 +559,7 @@ function SommaireRow({
             type="number"
             value={row.page_from}
             onChange={(e) => onChange({ page_from: e.target.value })}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
         <Field label="Page (à)">
@@ -579,7 +567,7 @@ function SommaireRow({
             type="number"
             value={row.page_to}
             onChange={(e) => onChange({ page_to: e.target.value })}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
       </div>
@@ -590,7 +578,7 @@ function SommaireRow({
             value={row.display_title}
             onChange={(e) => onChange({ display_title: e.target.value })}
             placeholder="Arrêté du 5 juin 2020 sanctionnant le PNPPS"
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
       </div>
@@ -622,7 +610,7 @@ function SommaireRow({
             type="date"
             value={row.detected_date}
             onChange={(e) => onChange({ detected_date: e.target.value })}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
         <Field
@@ -631,10 +619,8 @@ function SommaireRow({
         >
           <select
             value={row.parent_uid ?? ''}
-            onChange={(e) =>
-              onChange({ parent_uid: e.target.value || null })
-            }
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            onChange={(e) => onChange({ parent_uid: e.target.value || null })}
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           >
             <option value="">— aucun —</option>
             {allRows
@@ -655,7 +641,7 @@ function SommaireRow({
             rows={2}
             value={row.summary_fr}
             onChange={(e) => onChange({ summary_fr: e.target.value })}
-            className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+            className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
           />
         </Field>
       </div>
@@ -742,8 +728,8 @@ function LegalTextPicker({
     <>
       <div className="flex items-stretch gap-2">
         <div className="relative flex-1">
-          <div className="flex items-center gap-2 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-2 focus-within:border-slate-500 h-full">
-            <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+          <div className="flex items-center gap-2 rounded-md border border-border bg-card text-foreground px-2 focus-within:border-slate-500 h-full">
+            <Search className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
             <input
               value={q}
               onChange={(e) => {
@@ -756,13 +742,13 @@ function LegalTextPicker({
               className="block w-full border-0 bg-transparent text-sm focus:ring-0 py-2"
             />
             {loading && (
-              <Loader2 className="w-3.5 h-3.5 text-slate-400 animate-spin shrink-0" />
+              <Loader2 className="w-3.5 h-3.5 text-muted-foreground animate-spin shrink-0" />
             )}
           </div>
           {open && (q || results.length > 0) && (
-            <div className="absolute top-full left-0 right-0 mt-1 z-20 max-h-72 overflow-y-auto rounded-md border border-slate-200 bg-white shadow-lg">
+            <div className="absolute top-full left-0 right-0 mt-1 z-20 max-h-72 overflow-y-auto rounded-md border border-border bg-white shadow-lg">
               {results.length === 0 ? (
-                <div className="px-3 py-2 text-xs text-slate-500 dark:text-slate-400">
+                <div className="px-3 py-2 text-xs text-muted-foreground">
                   {loading ? 'Recherche…' : 'Aucun résultat.'}
                 </div>
               ) : (
@@ -784,8 +770,8 @@ function LegalTextPicker({
                         <div className="text-sm font-medium text-slate-800 truncate">
                           {it.title_fr}
                         </div>
-                        <div className="text-[10px] text-slate-500 font-mono mt-0.5 flex items-center gap-2">
-                          <span className="px-1 py-px rounded bg-slate-100 uppercase">
+                        <div className="text-[0.75rem] text-muted-foreground font-mono mt-0.5 flex items-center gap-2">
+                          <span className="px-1 py-px rounded bg-muted uppercase">
                             {it.category}
                           </span>
                           /loi/{it.slug}
@@ -801,7 +787,7 @@ function LegalTextPicker({
         <button
           type="button"
           onClick={() => setShowCreate(true)}
-          className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-amber-300 bg-amber-50 px-3 text-xs font-semibold text-amber-800 hover:border-amber-400 hover:bg-amber-100 shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-gold-border bg-gold-surface px-3 text-xs font-semibold text-gold hover:border-gold hover:bg-gold-surface shrink-0"
           title="Créer un nouveau texte juridique à partir de cette entrée"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -899,35 +885,34 @@ function QuickCreateLegalTextModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-xl bg-white rounded-xl shadow-2xl my-8"
+        className="relative w-full max-w-xl bg-white rounded-lg shadow-2xl my-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+          <h2 className="text-base font-bold text-foreground">
             Créer un texte juridique
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Fermer"
-            className="text-slate-500 hover:text-slate-800"
+            className="text-muted-foreground hover:text-slate-800"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
         <div className="px-6 py-5 space-y-4 text-sm">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Brouillon rapide pré-rempli depuis cette entrée du sommaire.
-            Vous pourrez compléter les blocs (visas, considérants,
-            articles, signataires) sur la page d&apos;édition après la
-            création.
+          <p className="text-xs text-muted-foreground">
+            Brouillon rapide pré-rempli depuis cette entrée du sommaire. Vous
+            pourrez compléter les blocs (visas, considérants, articles,
+            signataires) sur la page d&apos;édition après la création.
           </p>
 
           <Field label="Type" required>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+              className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
             >
               <option value="loi">Loi</option>
               <option value="decret">Décret</option>
@@ -947,7 +932,7 @@ function QuickCreateLegalTextModal({
             <input
               value={titleFr}
               onChange={(e) => setTitleFr(e.target.value)}
-              className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+              className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
               placeholder="Décret du… / Arrêté du…"
             />
           </Field>
@@ -956,7 +941,7 @@ function QuickCreateLegalTextModal({
             <input
               value={titleHt}
               onChange={(e) => setTitleHt(e.target.value)}
-              className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+              className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
             />
           </Field>
 
@@ -967,10 +952,10 @@ function QuickCreateLegalTextModal({
                 setManualSlug(e.target.value)
                 setSlugTouched(true)
               }}
-              className="block w-full rounded-md border-slate-300 bg-white text-sm font-mono focus:border-slate-500 focus:ring-slate-500"
+              className="block w-full rounded-md border-border bg-white text-sm font-mono focus:border-slate-500 focus:ring-slate-500"
             />
             {slug && (
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono">
+              <p className="mt-1 text-xs text-muted-foreground font-mono">
                 /loi/{slug}
               </p>
             )}
@@ -981,22 +966,22 @@ function QuickCreateLegalTextModal({
               value={descFr}
               onChange={(e) => setDescFr(e.target.value)}
               rows={2}
-              className="block w-full rounded-md border-slate-300 bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
+              className="block w-full rounded-md border-border bg-white text-sm focus:border-slate-500 focus:ring-slate-500"
             />
           </Field>
 
           {error && (
-            <div className="rounded-md bg-red-50 ring-1 ring-red-200 px-3 py-2 text-xs text-red-700">
+            <div className="rounded-md bg-national-surface ring-1 ring-red-200 px-3 py-2 text-xs text-national-text">
               {error}
             </div>
           )}
         </div>
-        <div className="flex items-center justify-end gap-2 px-6 py-3 border-t border-slate-200 bg-slate-50 dark:bg-slate-800/60 rounded-b-xl">
+        <div className="flex items-center justify-end gap-2 px-6 py-3 border-t border-slate-200 bg-slate-50 dark:bg-slate-800/60 rounded-b-lg">
           <button
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-slate-400 disabled:opacity-50"
           >
             Annuler
           </button>
@@ -1050,28 +1035,28 @@ function ReviewSection({
   return (
     <div className="space-y-6">
       <div className="rounded-md bg-slate-50 dark:bg-slate-800/60 ring-1 ring-slate-200 p-5 space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
           Aperçu
         </h3>
-        <div className="text-xl font-bold text-slate-900">
+        <div className="text-xl font-bold text-foreground">
           Le Moniteur — N°{' '}
           {issue.number || (
-            <span className="italic text-slate-400">…</span>
+            <span className="italic text-muted-foreground">…</span>
           )}
         </div>
         <div className="text-sm text-slate-600 dark:text-slate-300">
           {issue.publication_date || (
-            <span className="italic text-slate-400">Sans date</span>
+            <span className="italic text-muted-foreground">Sans date</span>
           )}
           {issue.edition_label ? ` · ${issue.edition_label}` : ''}
           {issue.director ? ` · ${issue.director}` : ''}
         </div>
         <div className="mt-3">
-          <div className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2">
+          <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2">
             Sommaire ({nonEmpty.length})
           </div>
           {nonEmpty.length === 0 ? (
-            <p className="text-sm italic text-slate-500">
+            <p className="text-sm italic text-muted-foreground">
               Aucune entrée. Vous pourrez en ajouter après la création.
             </p>
           ) : (
@@ -1079,12 +1064,12 @@ function ReviewSection({
               {nonEmpty.map((r, i) => (
                 <li
                   key={r.uid}
-                  className="flex items-start gap-2 text-slate-700"
+                  className="flex items-start gap-2 text-foreground-secondary"
                 >
-                  <span className="text-slate-400 font-mono text-xs mt-0.5">
+                  <span className="text-muted-foreground font-mono text-xs mt-0.5">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-slate-200 text-[10px] uppercase tracking-wider font-bold text-slate-700 shrink-0">
+                  <span className="px-1.5 py-0.5 rounded bg-slate-200 text-[0.75rem] uppercase tracking-wider font-bold text-foreground-secondary shrink-0">
                     {
                       DOC_TYPES.find((d) => d.value === r.detected_category)
                         ?.label
@@ -1092,7 +1077,7 @@ function ReviewSection({
                   </span>
                   <span className="flex-1">
                     {r.display_title || (
-                      <span className="italic text-slate-400">
+                      <span className="italic text-muted-foreground">
                         (sans titre)
                       </span>
                     )}
@@ -1110,7 +1095,7 @@ function ReviewSection({
       </div>
 
       {errors.length > 0 ? (
-        <div className="rounded-md bg-amber-50 ring-1 ring-amber-200 px-4 py-3 text-sm text-amber-800">
+        <div className="rounded-md bg-gold-surface ring-1 ring-amber-200 px-4 py-3 text-sm text-gold">
           <p className="font-semibold mb-1">À compléter :</p>
           <ul className="list-disc list-inside space-y-1">
             {errors.map((e) => (
@@ -1150,11 +1135,11 @@ function ActionBar({
   const isFirst = active === 'identity'
   const isLast = active === 'review'
   return (
-    <div className="fixed inset-x-0 bottom-0 bg-white border-t border-slate-200 shadow-[0_-2px_8px_rgba(0,0,0,0.04)]">
+    <div className="fixed inset-x-0 bottom-0 bg-white border-t border-border shadow-[0_-2px_8px_rgba(0,0,0,0.04)]">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
         <Link
           href="/editorial/moniteur"
-          className="text-xs font-semibold text-slate-500 hover:text-slate-700 underline-offset-2 hover:underline"
+          className="text-xs font-semibold text-muted-foreground hover:text-slate-700 underline-offset-2 hover:underline"
         >
           Annuler
         </Link>
@@ -1163,7 +1148,7 @@ function ActionBar({
             <button
               type="button"
               onClick={onPrev}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:border-slate-400"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card text-foreground px-3 py-1.5 text-sm font-semibold text-foreground-secondary hover:border-slate-400"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Précédent
@@ -1212,12 +1197,12 @@ function Field({
 }) {
   return (
     <div>
-      <label className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center gap-1">
+      <label className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
         {label}
-        {required && <span className="text-amber-600">*</span>}
+        {required && <span className="text-gold">*</span>}
       </label>
       <div className="mt-1.5">{children}</div>
-      {help && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{help}</p>}
+      {help && <p className="mt-1 text-xs text-muted-foreground">{help}</p>}
     </div>
   )
 }
@@ -1261,5 +1246,9 @@ function next(t: TabKey): TabKey {
   return t === 'identity' ? 'sommaire' : t === 'sommaire' ? 'review' : 'review'
 }
 function prev(t: TabKey): TabKey {
-  return t === 'review' ? 'sommaire' : t === 'sommaire' ? 'identity' : 'identity'
+  return t === 'review'
+    ? 'sommaire'
+    : t === 'sommaire'
+      ? 'identity'
+      : 'identity'
 }

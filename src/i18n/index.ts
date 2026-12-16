@@ -28,12 +28,13 @@
  * blocks have all been retired. Migrated surfaces include:
  *
  *   - components/home/HeroSection.tsx → `home.hero.*`
- *   - components/home/ActualitesSection.tsx → `home.actualites.*`
+ *   - components/home/PublieRecemmentSection.tsx → `home.publieRecemment.*`
+ *     (and the `home.actualites.*` / `home.moniteurRecent.*` keys it kept
+ *     when it absorbed those two sections)
  *   - components/home/AppelContribution.tsx → `home.appelContribution.*`
  *   - components/home/CorpusStatsStrip.tsx → `home.corpusStats.*`
  *   - components/home/ExplorerSection.tsx → `home.explorer.*`
  *   - components/home/FeaturesSection.tsx → `home.features.*`
- *   - components/home/MoniteurRecentSection.tsx → `home.moniteurRecent.*`
  *   - components/home/PartenairesSection.tsx → `home.partenaires.*`
  *   - components/layout/UserMenu.tsx → `userMenu.*`
  *   - components/shared/EditorialFilter.tsx → `editorialFilter.*`

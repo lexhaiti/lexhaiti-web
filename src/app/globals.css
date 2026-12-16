@@ -13,11 +13,161 @@ a, button, [role="button"], input[type="submit"], input[type="button"], summary 
     cursor: pointer;
 }
 
+/* The page's one maximum width, and the only one.
+   No media query: below the cap the container is simply as wide as the
+   viewport allows, so the page grows continuously from a 13" laptop
+   upward instead of freezing at one width and then jumping at a
+   breakpoint. Unlayered on purpose — Tailwind's own container rules
+   live in `@layer utilities`, and an unlayered rule beats a layered one
+   whatever its media query, which is what lets this one line replace
+   the whole generated ladder.
+   102rem, not a px figure, so the cap rides the fluid root font below:
+   1632px at the default 16px, 1836px once the root reaches 18px on a
+   2560px display. It starts binding around 1670px; past that the page
+   stops widening and only the typography keeps growing. That is
+   deliberate — proportional growth all the way from 1280 to 2560 would
+   mean 2500px text columns. */
+.container {
+    max-width: 102rem;
+}
+
+/* ── Skip-to-content link ──
+   Written as real CSS, unlayered, and that is the whole point of this
+   block. Three Tailwind attempts failed in a row, each for the same
+   underlying reason — two utilities fighting over one declaration:
+
+     1. `sr-only focus:not-sr-only` — `not-sr-only` never won, so the
+        link stayed 1×1px with focus on it. A keyboard user hit the
+        first stop on the page and saw nothing: WCAG 2.4.7 failed by
+        the one control that exists to help them.
+     2. `-translate-y-[200%] focus:translate-y-0` — both write the
+        same custom property, so the winner is decided by stylesheet
+        order, not specificity. The same trap in a new coat.
+     3. `-top-24 focus:top-4` — `focus:top-4` generated no rule at
+        all; a scan of the loaded stylesheets found zero declarations
+        containing it.
+
+   Unlayered rules beat anything in `@layer utilities`, and `:focus`
+   beats the base selector on specificity, so this cannot be
+   out-ordered or out-specified. The colours stay on tokens. */
+.skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -6rem;
+    z-index: 100;
+    max-width: calc(100vw - 2rem);
+    border-radius: var(--radius);
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    /* 0.75rem block padding, not 0.5: 14px text on 8px padding made a
+       37px target, under the 44px the platform guidelines ask for.
+       It clears WCAG 2.5.8's 24px floor either way, but this is a
+       keyboard user's first control on the page. */
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    transition: top 150ms ease-out;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+.skip-link:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skip-link {
+        transition: none;
+    }
+}
+
+/* Text-zoom guard for the brand lockup.
+
+   At 200% text the header wanted 429px of a 375px viewport — a 334px
+   lockup, a 96px menu button and 64px of gutter — and the button was
+   cut off. WCAG 2.2 AA 1.4.4. The tagline is what grows worst, 17
+   tracked capitals, and it is the one line the mark can lose and still
+   be the mark.
+
+   A CONTAINER query, and the unit is the whole point. In a MEDIA query
+   `rem` resolves against the root element's INITIAL font size, so a
+   `max-width: 20rem` media query cannot see a text zoom at all — tried
+   that first, measured it, it never fired. Inside a container query
+   `em` resolves against the container's own computed font size, which
+   does rise with the root. So `16em` asks "is this header narrower
+   than sixteen times its own text?" — 375/16 = 23.4em at normal size,
+   375/32 = 11.7em at 200%. It never fires on a phone reading at the
+   default and always fires under heavy zoom, which is exactly the
+   condition and not a proxy for it. */
+.site-header {
+    container-type: inline-size;
+}
+
+@container (max-width: 16em) {
+    .brand-tagline {
+        display: none;
+    }
+}
+
+/* Breathing room from 14" up. The cap above lets the page grow with the
+   viewport, which left the content 1433px wide inside a 40px margin on a
+   1512px laptop — edge to edge. Widening the gutter rather than adding a
+   second max-width keeps the growth continuous: a cap would freeze the
+   width over a range and then jump, which is the behaviour this file just
+   removed. In rem, so the gutter rides the fluid root font like the cap.
+   It starts at 1280 so that a 13", a 14" and a 16" laptop all show the
+   same 56px gutter instead of 40 / 56 / 78. Above ~1670px the max-width
+   takes over and the margin grows on its own, which is the intended
+   behaviour on a desktop display. */
+@media (min-width: 1280px) {
+    .container {
+        /* 56px, not 3.5rem — the same reason the base gutter in
+           tailwind.config.ts is in pixels. A gutter that grows with
+           the reader's font size eats the layout instead of the type;
+           it cost a 375px phone 128px a side at 200% text zoom. At the
+           default font size this is byte-for-byte the old value. */
+        padding-inline: 56px;
+    }
+}
+
 /* Accessibility: smooth scrolling with header offset.
    `scrollbar-gutter: stable` always reserves space for the scrollbar so opening
    any modal/dropdown that locks body scroll doesn't shift the page horizontally. */
 html {
-    scroll-behavior: smooth;
+    /* One knob for large displays. The whole design is sized in rem, so
+       growing the root font grows type, spacing, icons, radii and the
+       rem-based max-widths together — rather than a breakpoint on every
+       component. The ramp runs 1512px → 2560px: 1512 is the 14" logical
+       width and the point from which the page is meant to scale, 2560
+       the 27" target. +2px over those 1048px, linear, flat outside. It
+       used to start at 1920, which left the whole laptop range flat.
+       In percent, never px: 100% is whatever the reader set as their
+       browser default, so someone running 20px keeps their increase and
+       gets 22px here. A px value would silently overwrite it, which is
+       the usual way sites break WCAG 1.4.4. */
+    font-size: clamp(100%, calc(100% + (100vw - 1512px) * 0.0019084), 112.5%);
+    /* No `scroll-behavior: smooth` here, and that is the fix for a
+       bug that reached every link on the site.
+
+       The App Router scrolls to the top when it pushes a route, and
+       it does that with an instant scroll. This property turned that
+       into an animation, which the render then interrupted, so a
+       reader arrived part-way down the page they had asked for.
+       Measured at 375px: from /a-propos at y=1200, a footer link to
+       /moniteur landed at y=1110. With the property set to `auto`,
+       the identical navigation landed at y=0.
+
+       Nothing on the page loses its glide: all twelve in-page scrolls
+       pass `behavior: 'smooth'` to `scrollIntoView` themselves, which
+       does not consult this property, and lib/scroll-to-top.ts drives
+       its own easing frame by frame — it was already working AROUND
+       this declaration with `behavior: 'instant'`. What changes is a
+       plain `<a href="#…">`, which now jumps. `scroll-padding-top`
+       stays either way, so an anchor still clears the fixed header. */
     scroll-padding-top: 5rem;
     scrollbar-gutter: stable;
 }
@@ -29,14 +179,22 @@ html {
     border-radius: 4px;
 }
 
-/* Override focus for form elements — let Tailwind/Radix handle their own rings */
+/* Override focus for form elements — let Tailwind/Radix handle their own rings.
+   Deliberately NOT `!important`. With it, this rule also beat any component
+   that declares a focus outline of its own, so such a component's ring was
+   written and never painted — a control could be focused with no visible
+   indicator at all (WCAG 2.4.7). Specificity alone does the intended job:
+   `button:focus-visible` (0,1,1) still beats the generic `:focus-visible`
+   (0,1,0) above, so elements carrying a Tailwind/Radix ring do not get a
+   second one; only a more specific rule — one that asks for its own outline
+   — now wins. */
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [data-slot="select-trigger"]:focus-visible,
 [data-slot="input"]:focus-visible,
 button:focus-visible {
-    outline: none !important;
+    outline: none;
 }
 
 /* Screen reader only utility */
@@ -57,48 +215,98 @@ button:focus-visible {
 
     :root {
         /* Deep Legal Navy - Primary */
-        --background: 210 20% 98%;
-        --foreground: 222 47% 11%;
+        --background: 0 0% 100%;
+        --foreground: 240 5% 4%;
 
         /* Card surfaces */
         --card: 0 0% 100%;
-        --card-foreground: 222 47% 11%;
+        --card-foreground: 240 5% 4%;
 
         /* Popover */
         --popover: 0 0% 100%;
-        --popover-foreground: 222 47% 11%;
+        --popover-foreground: 240 5% 4%;
 
         /* Primary — Deep navy. Exact match for the brand's #0D1B4C
            (was "229 70% 18%" — visually identical but ~1% off; pinning
            to the canonical hex so `bg-primary` matches `bg-[#0D1B4C]`
            pixel-for-pixel during the migration). */
-        --primary: 229 71% 17%;
-        --primary-foreground: 45 100% 96%;
+        /* One blue. The action colour is now the same #0D184A as
+           --header, the way DSFR's blue France is both Légifrance's
+           masthead and its buttons. The trade is real: an action no
+           longer announces itself by brightness, so links carry
+           their own underline and buttons their own fill. The rule
+           that follows — anything sitting ON the field inverts to
+           white rather than using --primary, which would be navy on
+           navy. */
+        --primary: 229 70% 17%;
+        --primary-foreground: 0 0% 100%;
 
         /* Secondary - Soft Blue Gray */
-        --secondary: 214 32% 91%;
-        --secondary-foreground: 222 47% 11%;
+        --secondary: 242 100% 93%;
+        --secondary-foreground: 240 5% 4%;
 
         /* Muted */
-        --muted: 210 40% 96%;
-        --muted-foreground: 215 16% 47%;
+        --muted: 240 10% 96%;
+        /* Band surface for whole page sections. --muted sits 4% off
+           paper, which is a caption background, not a section: two bands
+           using it read as the same white page. This is a real step away
+           from the hero's white, so the corpus sections register as one
+           continuous block.
+
+           This comment was right and got ignored. The landing page ran
+           its bands on --muted for a while and measured 1.10:1 against
+           both the paper beside them and the hero above them — a step
+           invisible against a pale photographic hero. Sections belong
+           on --band; --panel below is for what sits on top of them. */
+        --band: 232 42% 93%;
+        /* Panel surface: asides and sidebars that sit ON a band. One
+           step further from the page than the band is, so the rule
+           holds in both themes — the panel is always the furthest step
+           from the background, whichever direction that runs.
+
+           87%, not 86%. At 86% the step looked right and put
+           --muted-foreground at 4.44:1 on it — under AA by six
+           hundredths, which is still under. The ceiling on how dark
+           this can go is set by the lightest text that lands on it,
+           not by taste. */
+        --panel: 232 38% 87%;
+        /* The second text weight. 426 places used `text-slate-700` with
+           `dark:text-slate-300` for text that is neither the heading nor
+           the aside — a step the token set had no name for, so it stayed
+           hand-written. Calibrated on contrast, not on taste: slate-700
+           measured 10.35:1 on white and this measures 10.59:1, which
+           keeps the ladder 19.8 / 10.6 / 6.7 from foreground down to
+           muted-foreground. */
+        --foreground-secondary: 240 6% 26%;
+        --muted-foreground: 240 6% 38%;
 
         /* Accent - Soft Slate (dropdown hovers, interactive highlights) */
-        --accent: 214 20% 94%;
-        --accent-foreground: 222 47% 11%;
+        --accent: 242 100% 93%;
+        --accent-foreground: 240 5% 4%;
 
         /* Teal for interactive elements */
         --teal: 174 72% 40%;
         --teal-foreground: 0 0% 100%;
 
         /* Destructive */
-        --destructive: 0 84% 60%;
+        --destructive: 349 86% 44%;
         --destructive-foreground: 0 0% 100%;
 
         /* Border & Input */
-        --border: 214 32% 91%;
-        --input: 214 32% 91%;
-        --ring: 229 70% 18%;
+        --border: 240 6% 80%;
+        --input: 240 6% 80%;
+        --ring: 229 70% 17%;
+        --lavender: 242 100% 93%;
+        /* Ink for text sitting on the Lavender surface. The navy in
+           light mode; in dark mode Lavender is a deep violet, so the
+           ink lifts to a pale tint — navy-on-dark would be unreadable
+           there. */
+        --lavender-foreground: 229 70% 17%;
+        /* Ayiti Dijital "Ground". Nothing much is left on it now that
+           the headers, the footer and the contribution panel all sit
+           on --header; it survives for the few surfaces that still
+           want near-black. */
+        --ground: 240 20% 5%;
 
         /* Chart colors */
         --chart-1: 229 70% 18%;
@@ -118,53 +326,145 @@ button:focus-visible {
         --sidebar-ring: 229 70% 18%;
 
         /* Custom tokens */
-        --radius: 0.625rem;
+        /* Zero. The Ayiti Dijital system is square-cornered throughout. */
+        /* A slight radius: enough to take the hard corner off buttons,
+           cards and fields, not enough to read as a rounded UI. Every
+           rounded-sm/md/lg in the config maps here, so this one value
+           sets the whole page. */
+        --radius: 0.375rem;
+
+        /* The institutional field: page headers and the footer.
+           #0D184A — LexHaïti's own navy, the same 229° hue that
+           --navy-dark and --gradient-hero have carried since before
+           the Electric palette arrived.
+
+           It is deliberately NOT Electric. A surface this size has
+           to recede, and it has to leave the action colour somewhere
+           to stand: Electric on a 36%-Electric band had a luminance
+           step of 1.26:1, on this navy it is 1.59:1 and a 12° hue
+           shift besides. White text sits at ~15.6:1, which is what
+           buys the secondary labels, breadcrumbs and status pills
+           their headroom. */
+        --header: 229 70% 17%;
         --navy-dark: 229 70% 12%;
-        --gold-light: 45 100% 96%;
+
+        /* ── Type on permanently dark surfaces ──
+           The navy header, the navy hero bands and the footer are dark
+           in BOTH themes, so a token that flips with the theme is wrong
+           on them by construction: the light half is built for white
+           paper and lands on navy. That is how `text-gold` ended up at
+           2.4:1 on /soutenir — a migration moved an amber-300 chip onto
+           the gold token, whose light value sits at 30% lightness.
+
+           These two do not flip. They are the dark-theme values of
+           `--national-text` and `--gold`, named for the surface rather
+           than the theme, and the dark block below points those two at
+           these so there is ONE definition of each colour instead of a
+           hex here and an HSL triple there, free to drift apart.
+           Measured on the navy band: red 5.80:1, gold 8.79:1. */
+        --national-ondark: 349 81% 65%;
+        --gold-ondark: 45 85% 70%;
+
+        /* Two brand families, finished. Before this they were half
+           tokens — `national` had a mark colour and a dark-type tint,
+           `gold` had one surface and no users at all — so 378 raw
+           Tailwind reds and 387 ambers did the actual work.
+           `national` itself (the flag red, #D21034) stays a fixed hex in
+           the Tailwind config: a flag does not change colour in the
+           dark, so marks and fills keep it in both themes. Type cannot:
+           #D21034 measures 3.46:1 on the dark card, so the *-text value
+           below is theme-aware. */
+        --national-text: 349 86% 44%;
+        --national-surface: 349 85% 96%;
+        --national-border: 349 60% 85%;
+        /* Gold is the status and annotation colour — drafts, unreviewed
+           Kreyol, editorial notices. 30% lightness, not amber-500's 50%,
+           because it has to carry type: this measures 5.41:1 on white
+           and 5.19:1 on its own surface. */
+        --gold: 38 92% 30%;
+        --gold-surface: 45 100% 96%;
+        --gold-border: 45 75% 80%;
         --gradient-hero: linear-gradient(135deg, hsl(229 70% 18%) 0%, hsl(229 60% 25%) 50%, hsl(174 72% 35%) 100%);
         --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
         --gradient-accent: linear-gradient(90deg, hsl(229 70% 18%) 0%, hsl(229 60% 30%) 100%);
         --shadow-soft: 0 4px 20px -4px hsla(229, 70%, 18%, 0.1);
         --shadow-card: 0 2px 8px -2px hsla(229, 70%, 18%, 0.08);
         --shadow-elevated: 0 12px 40px -8px hsla(229, 70%, 18%, 0.15);
+        /* The drawer's row card, resting and expanded. They were three
+           literal `rgba()` values inside arbitrary Tailwind shadows in
+           Header.tsx — the only colours in that component not coming
+           from a token, and the only ones that could not follow the
+           theme. */
+        --shadow-row: 0 1px 2px -1px hsla(229, 70%, 18%, 0.04);
+        --shadow-row-open: 0 6px 16px -8px hsla(0, 72%, 51%, 0.18);
     }
 
     .dark {
-        --background: 222 47% 8%;
-        --foreground: 210 40% 98%;
+        --background: 240 20% 5%;
+        --foreground: 0 0% 100%;
 
-        --card: 222 47% 11%;
-        --card-foreground: 210 40% 98%;
+        --card: 240 15% 8%;
+        --card-foreground: 0 0% 100%;
 
-        --popover: 222 47% 11%;
-        --popover-foreground: 210 40% 98%;
+        --popover: 240 15% 8%;
+        --popover-foreground: 0 0% 100%;
 
         /* Brighter blue in dark mode: the previous 50% lightness
            (#2647D9) only reached ~2.8:1 on the near-black dark
            background — too low for text-primary headings, links and
            accents. 62% lifts text-primary to a readable contrast while
            bg-primary buttons (white text) stay legible. */
-        --primary: 229 75% 62%;
-        --primary-foreground: 0 0% 100%;
+        /* Electric on dark serves two jobs: the fill under button labels
+           and the colour of link text on Ground. Lowering lightness fixes
+           the first and breaks the second, so instead it goes lighter and
+           the label on top goes to ink: 5.05:1 either way. */
+        /* Same hue family lifted off the dark page — the navy itself
+           would disappear into it. */
+        --primary: 229 70% 72%;
+        --primary-foreground: 240 5% 4%;
 
-        --secondary: 217 33% 17%;
-        --secondary-foreground: 210 40% 98%;
+        --secondary: 240 15% 14%;
+        --secondary-foreground: 0 0% 100%;
 
-        --muted: 217 33% 17%;
-        --muted-foreground: 215 20% 65%;
+        --muted: 240 12% 14%;
+        /* 15% and 19%, not 13% and 17%. Dark surfaces do not step the
+           way light ones do: the same lightness difference buys less
+           ratio down here, because the whole ramp is compressed near
+           black. 13% measured 1.15:1 against the page while the light
+           band measured 1.22:1 on the same design — tuned per theme so
+           both read as the same step, rather than sharing a number that
+           only looks even in the stylesheet. */
+        --band: 232 30% 15%;
+        /* Lighter than the band here, darker than it in light mode —
+           both are "one more step away from the page", which is the
+           rule the token encodes. 21% so the band→panel step measures
+           1.18:1 here against 1.19:1 in light — same step, different
+           numbers, because the ramp is compressed near black. */
+        --panel: 232 30% 21%;
+        /* 78%: 70% measured 4.15:1 against Ground, just under the 4.5:1
+           small text needs. */
+        /* slate-300 measured 12.67:1 on the dark card; this measures
+           14.03:1, a little brighter so the dark ladder stays legible
+           at 18.8 / 14.0 / 10.6 rather than collapsing the gap between
+           the second weight and the muted one. */
+        --foreground-secondary: 240 8% 88%;
+        --muted-foreground: 240 8% 78%;
 
-        --accent: 217 33% 20%;
-        --accent-foreground: 210 40% 98%;
+        --accent: 240 15% 16%;
+        --accent-foreground: 0 0% 100%;
 
         --teal: 174 72% 50%;
         --teal-foreground: 222 47% 11%;
 
-        --destructive: 0 62% 50%;
+        --destructive: 349 86% 54%;
         --destructive-foreground: 0 0% 100%;
 
-        --border: 217 33% 17%;
-        --input: 217 33% 17%;
-        --ring: 229 70% 50%;
+        --border: 240 10% 18%;
+        --input: 240 10% 18%;
+        --ring: 229 70% 68%;
+        --lavender: 243 40% 22%;
+        --lavender-foreground: 229 75% 86%;
+        --ground: 240 22% 4%;
 
         --sidebar-background: 222 47% 11%;
         --sidebar-foreground: 210 40% 98%;
@@ -175,13 +475,33 @@ button:focus-visible {
         --sidebar-border: 217 33% 17%;
         --sidebar-ring: 229 70% 50%;
 
+        /* Dark mode keeps the hue and drops the field so the band
+           still reads against the page behind it. */
+        --header: 229 60% 11%;
         --navy-dark: 222 47% 6%;
-        --gold-light: 45 100% 96%;
+
+        /* The dark halves. The two type colours are not repeated here:
+           they ARE the on-dark values defined above, because a dark
+           card and a navy band want the same red and the same gold.
+           Written as references rather than copies so the pair cannot
+           drift — they already had, by 2/255, as a hex in the Tailwind
+           config against an HSL triple here.
+           `--national-text` measures 7.42:1 on its own dark surface
+           where the flag red itself would be 3.46:1; gold measures
+           9.65:1 on the dark gold surface. */
+        --national-text: var(--national-ondark);
+        --national-surface: 349 45% 14%;
+        --national-border: 349 40% 30%;
+        --gold: var(--gold-ondark);
+        --gold-surface: 45 40% 14%;
+        --gold-border: 45 35% 30%;
         --gradient-hero: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(229 60% 15%) 50%, hsl(174 50% 25%) 100%);
         --gradient-card: linear-gradient(180deg, hsl(222 47% 11%) 0%, hsl(222 47% 9%) 100%);
         --shadow-soft: 0 4px 20px -4px hsla(0, 0%, 0%, 0.3);
         --shadow-card: 0 2px 8px -2px hsla(0, 0%, 0%, 0.2);
         --shadow-elevated: 0 12px 40px -8px hsla(0, 0%, 0%, 0.4);
+        --shadow-row: 0 1px 2px -1px hsla(0, 0%, 0%, 0.3);
+        --shadow-row-open: 0 6px 16px -8px hsla(0, 72%, 51%, 0.3);
     }
 
     * {
@@ -190,12 +510,12 @@ button:focus-visible {
 
     body {
         @apply bg-background text-foreground antialiased;
-        font-family: 'DM Sans', system-ui, sans-serif;
+        font-family: 'Albert Sans', system-ui, sans-serif;
         overflow-x: hidden;
     }
 
     h1, h2, h3, h4, h5, h6 {
-        font-family: 'DM Sans', system-ui, sans-serif;
+        font-family: 'Albert Sans', system-ui, sans-serif;
         @apply font-bold tracking-tight;
     }
 
@@ -406,10 +726,9 @@ button:focus-visible {
         contain-intrinsic-size: auto 220px;
     }
 
-    /* Smooth scrolling */
-    html {
-        scroll-behavior: smooth;
-    }
+    /* The second `html { scroll-behavior: smooth }` lived here, a
+       duplicate of the one in the base layer. Both are gone; the note
+       up there says why. */
 
     /* Selection style */
     ::selection {
@@ -467,11 +786,6 @@ button:focus-visible {
     /* Search highlight */
     .search-highlight {
         @apply bg-accent/30 text-foreground px-0.5 rounded-sm;
-    }
-
-    /* TOC active state */
-    .toc-active {
-        @apply bg-primary/5 text-primary border-l-2 border-primary;
     }
 
     /* Animated underline */
@@ -568,5 +882,15 @@ button:focus-visible {
 
     @media (prefers-reduced-motion: reduce) {
         .animate-marquee { animation: none; }
+
+        /* tailwindcss-animate's entrance classes were never covered
+           here. The landing page alone fires five of them, so a reader
+           who has asked the OS for less motion still got five blocks
+           sliding up at them. `animation: none` on `.animate-in` leaves
+           the element at its final state, which is what the class is
+           animating towards anyway, so nothing is hidden. */
+        .animate-in,
+        .fade-in,
+        .slide-in-from-bottom-2 { animation: none; }
     }
 }

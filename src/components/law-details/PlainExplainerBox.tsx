@@ -48,7 +48,14 @@ export function PlainExplainerBox({
   return (
     <aside
       className={cn(
-        'mt-5 relative rounded-r-lg border-l-[3px] border-l-amber-400 dark:border-l-amber-500/70 bg-amber-50/50 dark:bg-amber-950/20 p-5',
+        // A full border on a neutral panel, not a coloured left
+        // edge. This was `border-l-[3px] border-l-amber-400` over an
+        // amber wash — the one pattern docs/DESIGN_SYSTEM.md names as
+        // a standing rule, given twice by the owner: "No coloured
+        // left-border accents. Use a surface, a badge or a rule above
+        // — never a stripe down the left edge." The amber went with
+        // it; the box is an explainer, and explainers are neutral now.
+        'mt-5 relative rounded-lg border border-border bg-muted p-5',
         'before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-amber-300/60',
         className,
       )}
@@ -56,16 +63,16 @@ export function PlainExplainerBox({
     >
       <header className="flex items-center gap-2 mb-3">
         <Sparkles
-          className="w-4 h-4 text-amber-600 flex-shrink-0"
+          className="w-4 h-4 text-foreground-secondary flex-shrink-0"
           aria-hidden
         />
-        <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-800 dark:text-amber-300">
+        <h4 className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary">
           {isFr ? 'En clair' : 'Sa li vle di'}
         </h4>
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">
+        <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">
           ·
         </span>
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">
+        <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-amber-700/70 dark:text-amber-400/70">
           {isFr ? 'Note de la rédaction' : 'Nòt redaksyon an'}
         </span>
       </header>
@@ -75,12 +82,12 @@ export function PlainExplainerBox({
           language goes first, the other second (smaller, italic). */}
       <div className="space-y-3">
         {(isFr ? hasFr : hasHt) && (
-          <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200">
+          <p className="text-sm leading-relaxed text-foreground">
             {isFr ? explainerFr : explainerHt}
           </p>
         )}
         {(isFr ? hasHt : hasFr) && (
-          <p className="text-[13px] leading-relaxed italic text-slate-600 dark:text-slate-400">
+          <p className="text-[0.75rem] leading-relaxed italic text-slate-600 dark:text-slate-400">
             {isFr ? explainerHt : explainerFr}
           </p>
         )}

@@ -19,13 +19,13 @@ const STATUS_TONE: Record<string, string> = {
   reviewed:
     'border-blue-300 text-blue-800 bg-blue-50 dark:bg-blue-950/40 dark:text-blue-200 dark:border-blue-800',
   parsed:
-    'border-amber-300 text-amber-800 bg-amber-50 dark:bg-amber-950/40 dark:text-amber-200 dark:border-amber-800',
+    'border-gold-border text-gold bg-gold-surface dark:bg-amber-950/40',
   failed:
-    'border-red-300 text-red-800 bg-red-50 dark:bg-red-950/40 dark:text-red-200 dark:border-red-800',
+    'border-national-border text-national-text bg-national-surface dark:bg-red-950/40',
 }
 
 const DEFAULT_TONE =
-  'border-slate-300 text-slate-700 bg-slate-50 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-600'
+  'border-slate-300 text-foreground-secondary bg-muted dark:border-slate-600'
 
 interface Props {
   /** ``processing_status`` of the issue. */
@@ -45,7 +45,7 @@ export function MoniteurEditorBar({
   const label = STATUS_LABEL[status] ?? status
   const tone = STATUS_TONE[status] ?? DEFAULT_TONE
   return (
-    <div className="animate-in fade-in slide-in-from-bottom-24 duration-500 fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 shadow-2xl backdrop-blur-md">
+    <div className="animate-in fade-in slide-in-from-bottom-24 duration-500 fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 dark:bg-slate-900/95 shadow-2xl backdrop-blur-md">
       <div className="container max-w-7xl px-3 sm:px-4 py-2.5">
         <div className="flex items-center gap-3 overflow-x-auto">
           <div
@@ -58,7 +58,7 @@ export function MoniteurEditorBar({
             <span>{label}</span>
           </div>
           {editorEmail && (
-            <span className="hidden lg:inline text-xs text-slate-500 dark:text-slate-400 truncate min-w-0 flex-shrink">
+            <span className="hidden lg:inline text-xs text-muted-foreground truncate min-w-0 flex-shrink">
               {editorEmail}
             </span>
           )}

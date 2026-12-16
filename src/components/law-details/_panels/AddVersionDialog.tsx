@@ -184,7 +184,7 @@ export function AddVersionDialog({
         <div className="flex flex-col gap-5 mt-2">
           {/* Source-law picker */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr'
                 ? 'Texte qui modifie cet article *'
                 : 'Tèks ki modifye atik sa *'}
@@ -192,10 +192,10 @@ export function AddVersionDialog({
             {picked ? (
               <div className="flex items-center justify-between gap-2 rounded-md border border-emerald-200 bg-emerald-50/40 px-3 py-2">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-slate-900 truncate">
+                  <p className="text-sm font-semibold text-foreground truncate">
                     {picked.title_fr}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[0.75rem] text-muted-foreground">
                     {picked.publication_date
                       ? new Date(picked.publication_date).toLocaleDateString(
                           'fr-FR',
@@ -210,7 +210,7 @@ export function AddVersionDialog({
                     setPicked(null)
                     setPickerQuery('')
                   }}
-                  className="text-slate-400 hover:text-red-600 flex-shrink-0"
+                  className="text-muted-foreground hover:text-national-text flex-shrink-0"
                   aria-label={lang === 'fr' ? 'Changer' : 'Chanje'}
                 >
                   <X className="w-4 h-4" />
@@ -218,7 +218,7 @@ export function AddVersionDialog({
               </div>
             ) : (
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
                 <Input
                   value={pickerQuery}
                   onChange={(e) => setPickerQuery(e.target.value)}
@@ -231,9 +231,9 @@ export function AddVersionDialog({
                   autoFocus
                 />
                 {pickerQuery.trim() && (
-                  <div className="mt-1 rounded-md border border-slate-200 bg-white shadow-sm max-h-56 overflow-y-auto">
+                  <div className="mt-1 rounded-md border border-border bg-white shadow-sm max-h-56 overflow-y-auto">
                     {pickerLoading ? (
-                      <div className="flex items-center gap-2 px-3 py-2 text-xs text-slate-500">
+                      <div className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
                         <Loader2 className="w-3 h-3 animate-spin" />
                         {lang === 'fr' ? 'Recherche…' : 'Ap chèche…'}
                       </div>
@@ -242,7 +242,7 @@ export function AddVersionDialog({
                       // with the typed query so the editor can hop over,
                       // import the missing text, then come back.
                       <div className="px-3 py-2 text-xs">
-                        <p className="text-slate-500 mb-1">
+                        <p className="text-muted-foreground mb-1">
                           {lang === 'fr'
                             ? 'Aucun texte ne correspond à votre recherche.'
                             : 'Pa gen tèks ki koresponn ak rechèch ou a.'}
@@ -272,10 +272,10 @@ export function AddVersionDialog({
                                 'flex flex-col gap-0.5',
                               )}
                             >
-                              <span className="font-semibold text-slate-900 truncate">
+                              <span className="font-semibold text-foreground truncate">
                                 {t.title_fr}
                               </span>
-                              <span className="text-[11px] text-slate-500">
+                              <span className="text-[0.75rem] text-muted-foreground">
                                 {t.publication_date
                                   ? new Date(
                                       t.publication_date,
@@ -299,7 +299,7 @@ export function AddVersionDialog({
 
           {/* Effective from */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? "Date d'entrée en vigueur" : 'Dat antre an vigè'}
             </label>
             <Input
@@ -307,7 +307,7 @@ export function AddVersionDialog({
               value={effectiveFrom}
               onChange={(e) => setEffectiveFrom(e.target.value)}
             />
-            <p className="mt-1 text-[11px] text-slate-500 leading-relaxed">
+            <p className="mt-1 text-[0.75rem] text-muted-foreground leading-relaxed">
               {lang === 'fr'
                 ? 'Optionnel — par défaut, la date de promulgation/publication du texte modificateur.'
                 : 'Opsyonèl — pa default, dat pwomilgasyon/piblikasyon tèks modifikatè a.'}
@@ -316,7 +316,7 @@ export function AddVersionDialog({
 
           {/* Optional title override */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr'
                 ? 'Titre de l’article (FR, optionnel)'
                 : "Tit atik la (FR, opsyonèl)"}
@@ -337,7 +337,7 @@ export function AddVersionDialog({
               preserved. Pre-filled with the current version's body
               so the editor edits the delta, not types from scratch. */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr' ? 'Contenu (FR) *' : 'Kontni (FR) *'}
             </label>
             <RichArticleEditor
@@ -347,7 +347,7 @@ export function AddVersionDialog({
               tone="amber"
               disabled={saving}
             />
-            <p className="mt-1 text-[11px] text-slate-500 leading-relaxed">
+            <p className="mt-1 text-[0.75rem] text-muted-foreground leading-relaxed">
               {lang === 'fr'
                 ? 'Pré-rempli avec la version actuelle — modifiez les parties qui changent.'
                 : 'Pre-ranpli ak vèsyon aktyèl la — modifye pati ki chanje yo.'}
@@ -356,7 +356,7 @@ export function AddVersionDialog({
 
           {/* Content HT */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">
+            <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1.5">
               {lang === 'fr'
                 ? 'Contenu (KW, optionnel)'
                 : 'Kontni (KW, opsyonèl)'}
@@ -370,7 +370,7 @@ export function AddVersionDialog({
             />
           </div>
 
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          {error && <p className="text-xs text-national-text">{error}</p>}
         </div>
 
         <DialogFooter className="mt-4">

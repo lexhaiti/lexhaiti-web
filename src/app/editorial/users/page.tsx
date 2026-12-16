@@ -26,7 +26,6 @@ import {
   X,
 } from 'lucide-react'
 
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import { ErrorBanner } from '@/components/shared/ErrorBanner'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
@@ -42,12 +41,18 @@ import {
 } from '@/lib/api/endpoints'
 import { ApiError } from '@/lib/api/client'
 import { cn } from '@/lib/utils'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 type Role = 'admin' | 'reviewer' | 'editor'
 
 const ROLE_META: Record<
   Role,
-  { fr: string; ht: string; cls: string; Icon: React.ComponentType<{ className?: string }> }
+  {
+    fr: string
+    ht: string
+    cls: string
+    Icon: React.ComponentType<{ className?: string }>
+  }
 > = {
   admin: {
     fr: 'Admin',
@@ -58,7 +63,7 @@ const ROLE_META: Record<
   reviewer: {
     fr: 'Réviseur',
     ht: 'Revize',
-    cls: 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
+    cls: 'bg-gold-surface dark:bg-amber-500/10 text-gold border-gold-border dark:border-amber-500/30',
     Icon: Shield,
   },
   editor: {
@@ -108,7 +113,11 @@ export default function AdminUsersPage() {
     listAdminUsers()
       .then((rows) => setUsers(rows))
       .catch((e) =>
-        setErr(e instanceof ApiError ? `${e.status} — ${(e.body as { detail?: string } | undefined)?.detail ?? e.message}` : String(e)),
+        setErr(
+          e instanceof ApiError
+            ? `${e.status} — ${(e.body as { detail?: string } | undefined)?.detail ?? e.message}`
+            : String(e),
+        ),
       )
       .finally(() => setBusy(false))
   }
@@ -123,10 +132,11 @@ export default function AdminUsersPage() {
     if (!users) return null
     const q = query.trim().toLowerCase()
     if (!q) return users
-    return users.filter((u) =>
-      (u.email || '').toLowerCase().includes(q) ||
-      (u.name || '').toLowerCase().includes(q) ||
-      u.role.toLowerCase().includes(q),
+    return users.filter(
+      (u) =>
+        (u.email || '').toLowerCase().includes(q) ||
+        (u.name || '').toLowerCase().includes(q) ||
+        u.role.toLowerCase().includes(q),
     )
   }, [users, query])
 
@@ -170,7 +180,7 @@ export default function AdminUsersPage() {
     } catch (e) {
       const msg =
         e instanceof ApiError
-          ? (e.body as { detail?: string } | undefined)?.detail ?? e.message
+          ? ((e.body as { detail?: string } | undefined)?.detail ?? e.message)
           : String(e)
       toast((isFr ? 'Erreur : ' : 'Erè : ') + msg)
     } finally {
@@ -191,7 +201,7 @@ export default function AdminUsersPage() {
     } catch (e) {
       const msg =
         e instanceof ApiError
-          ? (e.body as { detail?: string } | undefined)?.detail ?? e.message
+          ? ((e.body as { detail?: string } | undefined)?.detail ?? e.message)
           : String(e)
       toast((isFr ? 'Erreur : ' : 'Erè : ') + msg)
     }
@@ -211,7 +221,7 @@ export default function AdminUsersPage() {
     } catch (e) {
       const msg =
         e instanceof ApiError
-          ? (e.body as { detail?: string } | undefined)?.detail ?? e.message
+          ? ((e.body as { detail?: string } | undefined)?.detail ?? e.message)
           : String(e)
       toast((isFr ? 'Erreur : ' : 'Erè : ') + msg)
       setPendingDelete(null)
@@ -229,13 +239,13 @@ export default function AdminUsersPage() {
   if (!isEditor || !isAdmin) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-2xl">
-          <p className="text-sm text-slate-700 dark:text-slate-200 font-semibold mb-1">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-2xl">
+          <p className="text-sm text-foreground-secondary font-semibold mb-1">
             {isFr ? 'Accès restreint' : 'Aksè limite'}
           </p>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             {isFr
-              ? "La gestion des utilisateurs est réservée aux administrateurs."
+              ? 'La gestion des utilisateurs est réservée aux administrateurs.'
               : 'Jesyon itilizatè yo se pou administratè sèlman.'}
           </p>
           <Link
@@ -243,8 +253,12 @@ export default function AdminUsersPage() {
             className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
             {isEditor
-              ? isFr ? '← Retour au tableau de bord' : '← Tounen nan tablo'
-              : isFr ? 'Se connecter' : 'Konekte'}
+              ? isFr
+                ? '← Retour au tableau de bord'
+                : '← Tounen nan tablo'
+              : isFr
+                ? 'Se connecter'
+                : 'Konekte'}
           </Link>
         </div>
       </div>
@@ -254,31 +268,19 @@ export default function AdminUsersPage() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Navy hero — same band used across the editor surface. */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-12 lg:py-20 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
-              { label: isFr ? 'Utilisateurs' : 'Itilizatè' },
-            ]}
-          />
-          <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white">
-            {isFr ? 'Gestion des utilisateurs' : 'Jesyon itilizatè'}
-          </h1>
-          <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-base lg:text-lg leading-relaxed max-w-3xl">
-            {isFr
-              ? 'Invitez de nouveaux éditeurs, ajustez les rôles et retirez les accès. Les changements prennent effet immédiatement.'
-              : 'Envite nouvo editè yo, ajiste wòl yo, retire aksè yo. Chanjman yo aplike imedyatman.'}
-          </p>
-        </div>
-      </div>
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          { label: isFr ? 'Éditorial' : 'Editoryal', href: '/editorial' },
+          { label: isFr ? 'Utilisateurs' : 'Itilizatè' },
+        ]}
+        title={isFr ? 'Gestion des utilisateurs' : 'Jesyon itilizatè'}
+        subtitle={
+          isFr
+            ? 'Invitez de nouveaux éditeurs, ajustez les rôles et retirez les accès. Les changements prennent effet immédiatement.'
+            : 'Envite nouvo editè yo, ajiste wòl yo, retire aksè yo. Chanjman yo aplike imedyatman.'
+        }
+      />
 
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-12 space-y-6">
         {err && <ErrorBanner density="compact">{err}</ErrorBanner>}
@@ -286,21 +288,23 @@ export default function AdminUsersPage() {
         {/* Search + invite action row */}
         <div className="flex items-center gap-3 flex-wrap">
           <div className="relative flex-1 min-w-[260px]">
-            <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={
-                isFr ? 'Filtrer par email, nom ou rôle…' : 'Filtre pa imèl, non oswa wòl…'
+                isFr
+                  ? 'Filtrer par email, nom ou rôle…'
+                  : 'Filtre pa imèl, non oswa wòl…'
               }
-              className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-700 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+              className="w-full pl-9 pr-9 py-2.5 rounded-lg border border-border bg-card text-sm text-foreground-secondary placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 p-1"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-slate-700 dark:hover:text-slate-200 p-1"
                 aria-label={isFr ? 'Effacer le filtre' : 'Efase filtè'}
               >
                 <X className="w-4 h-4" />
@@ -313,14 +317,22 @@ export default function AdminUsersPage() {
             className={cn(
               'inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors',
               inviting
-                ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
+                ? 'bg-muted text-foreground-secondary border border-border'
                 : 'bg-primary text-white hover:bg-primary/90',
             )}
           >
-            {inviting ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            {inviting ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Plus className="w-4 h-4" />
+            )}
             {inviting
-              ? isFr ? 'Annuler' : 'Anile'
-              : isFr ? 'Inviter un éditeur' : 'Envite yon editè'}
+              ? isFr
+                ? 'Annuler'
+                : 'Anile'
+              : isFr
+                ? 'Inviter un éditeur'
+                : 'Envite yon editè'}
           </button>
         </div>
 
@@ -328,14 +340,14 @@ export default function AdminUsersPage() {
         {inviting && (
           <form
             onSubmit={submitInvite}
-            className="animate-in fade-in slide-in-from-top-2 duration-300 rounded-xl border border-amber-300 dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/10 p-5 space-y-3"
+            className="animate-in fade-in slide-in-from-top-2 duration-300 rounded-lg border border-gold-border dark:border-amber-500/30 bg-amber-50/40 dark:bg-amber-500/10 p-5 space-y-3"
           >
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-800 dark:text-amber-300">
+            <p className="text-xs font-bold uppercase tracking-widest text-gold">
               {isFr ? 'Nouvel éditeur' : 'Nouvo editè'}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <label className="flex flex-col gap-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-primary/70">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-primary/70">
                   {isFr ? 'Email' : 'Imèl'} *
                 </span>
                 <input
@@ -345,11 +357,11 @@ export default function AdminUsersPage() {
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="someone@example.com"
-                  className="w-full h-10 px-3 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full h-10 px-3 rounded-md border border-border bg-card text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-primary/70">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-primary/70">
                   {isFr ? 'Nom' : 'Non'}
                 </span>
                 <input
@@ -357,36 +369,42 @@ export default function AdminUsersPage() {
                   value={inviteName}
                   onChange={(e) => setInviteName(e.target.value)}
                   placeholder={isFr ? '(facultatif)' : '(opsyonèl)'}
-                  className="w-full h-10 px-3 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full h-10 px-3 rounded-md border border-border bg-card text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-primary/70">
+                <span className="text-[0.75rem] font-bold uppercase tracking-widest text-primary/70">
                   {isFr ? 'Rôle' : 'Wòl'}
                 </span>
                 <select
                   value={inviteRole}
                   onChange={(e) => setInviteRole(e.target.value as Role)}
-                  className="w-full h-10 px-3 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full h-10 px-3 rounded-md border border-border bg-card text-sm text-foreground outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 >
-                  <option value="editor">{ROLE_META.editor[isFr ? 'fr' : 'ht']}</option>
-                  <option value="reviewer">{ROLE_META.reviewer[isFr ? 'fr' : 'ht']}</option>
-                  <option value="admin">{ROLE_META.admin[isFr ? 'fr' : 'ht']}</option>
+                  <option value="editor">
+                    {ROLE_META.editor[isFr ? 'fr' : 'ht']}
+                  </option>
+                  <option value="reviewer">
+                    {ROLE_META.reviewer[isFr ? 'fr' : 'ht']}
+                  </option>
+                  <option value="admin">
+                    {ROLE_META.admin[isFr ? 'fr' : 'ht']}
+                  </option>
                 </select>
               </label>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 flex items-start gap-2">
-              <Mail className="w-3.5 h-3.5 mt-0.5 text-slate-400 dark:text-slate-500 flex-shrink-0" />
+            <p className="text-xs text-muted-foreground flex items-start gap-2">
+              <Mail className="w-3.5 h-3.5 mt-0.5 text-muted-foreground flex-shrink-0" />
               {isFr
                 ? "Un e-mail d'invitation avec un lien de connexion (10 min) est envoyé immédiatement après l'ajout."
-                : "Yon imèl envitasyon ak yon lyen koneksyon (10 minit) voye tout swit apre ajoute a."}
+                : 'Yon imèl envitasyon ak yon lyen koneksyon (10 minit) voye tout swit apre ajoute a.'}
             </p>
             <div className="flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setInviting(false)}
                 disabled={busy}
-                className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-slate-400 dark:hover:border-slate-600 disabled:opacity-50"
               >
                 <X className="w-3.5 h-3.5" />
                 {isFr ? 'Annuler' : 'Anile'}
@@ -409,7 +427,7 @@ export default function AdminUsersPage() {
 
         {/* Users table */}
         {filtered === null ? (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-slate-500 dark:text-slate-400 text-center">
+          <div className="rounded-lg border border-border bg-card p-8 text-sm text-muted-foreground text-center">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {isFr ? 'Chargement…' : 'Chaje…'}
           </div>
@@ -417,12 +435,18 @@ export default function AdminUsersPage() {
           <EmptyState
             title={
               query
-                ? isFr ? 'Aucun utilisateur ne correspond' : 'Pa gen itilizatè ki koresponn'
-                : isFr ? 'Aucun éditeur' : 'Pa gen editè'
+                ? isFr
+                  ? 'Aucun utilisateur ne correspond'
+                  : 'Pa gen itilizatè ki koresponn'
+                : isFr
+                  ? 'Aucun éditeur'
+                  : 'Pa gen editè'
             }
             description={
               query
-                ? isFr ? 'Essayez une autre recherche.' : 'Eseye yon lòt rechèch.'
+                ? isFr
+                  ? 'Essayez une autre recherche.'
+                  : 'Eseye yon lòt rechèch.'
                 : isFr
                   ? 'Invitez le premier éditeur ci-dessus pour commencer.'
                   : 'Envite premye editè a anwo pou kòmanse.'
@@ -430,35 +454,50 @@ export default function AdminUsersPage() {
             density="compact"
           />
         ) : (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+          <div className="rounded-lg border border-border bg-card overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50/60 dark:bg-slate-800/60 text-left text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              <thead className="bg-slate-50/60 dark:bg-slate-800/60 text-left text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                 <tr>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Utilisateur' : 'Itilizatè'}</th>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Rôle' : 'Wòl'}</th>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Sessions' : 'Sesyon'}</th>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Dernière connexion' : 'Dènye koneksyon'}</th>
-                  <th className="px-4 py-3 font-bold">{isFr ? 'Ajouté' : 'Ajoute'}</th>
-                  <th className="px-4 py-3 font-bold text-right">{isFr ? 'Actions' : 'Aksyon'}</th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Utilisateur' : 'Itilizatè'}
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Rôle' : 'Wòl'}
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Sessions' : 'Sesyon'}
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Dernière connexion' : 'Dènye koneksyon'}
+                  </th>
+                  <th className="px-4 py-3 font-bold">
+                    {isFr ? 'Ajouté' : 'Ajoute'}
+                  </th>
+                  <th className="px-4 py-3 font-bold text-right">
+                    {isFr ? 'Actions' : 'Aksyon'}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                 {filtered.map((u) => {
                   const meta = ROLE_META[u.role as Role]
                   return (
-                    <tr key={u.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors">
+                    <tr
+                      key={u.id}
+                      className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
+                    >
                       <td className="px-4 py-3">
                         <div className="flex flex-col">
-                          <span className="font-semibold text-slate-900 dark:text-slate-100 truncate">
+                          <span className="font-semibold text-foreground truncate">
                             {u.name || u.email || `#${u.id}`}
                           </span>
                           {u.name && u.email && (
-                            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            <span className="text-xs text-muted-foreground truncate">
                               {u.email}
                             </span>
                           )}
                           {!u.email_verified && (
-                            <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                            <span className="mt-1 inline-flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-wider text-gold">
                               <AlertTriangle className="w-3 h-3" />
                               {isFr ? 'Email non vérifié' : 'Imèl pa verifye'}
                             </span>
@@ -468,15 +507,23 @@ export default function AdminUsersPage() {
                       <td className="px-4 py-3">
                         <select
                           value={u.role}
-                          onChange={(e) => changeRole(u, e.target.value as Role)}
+                          onChange={(e) =>
+                            changeRole(u, e.target.value as Role)
+                          }
                           className={cn(
-                            'text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border outline-none cursor-pointer',
+                            'text-[0.75rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border outline-none cursor-pointer',
                             meta.cls,
                           )}
                         >
-                          <option value="admin">{ROLE_META.admin[isFr ? 'fr' : 'ht']}</option>
-                          <option value="reviewer">{ROLE_META.reviewer[isFr ? 'fr' : 'ht']}</option>
-                          <option value="editor">{ROLE_META.editor[isFr ? 'fr' : 'ht']}</option>
+                          <option value="admin">
+                            {ROLE_META.admin[isFr ? 'fr' : 'ht']}
+                          </option>
+                          <option value="reviewer">
+                            {ROLE_META.reviewer[isFr ? 'fr' : 'ht']}
+                          </option>
+                          <option value="editor">
+                            {ROLE_META.editor[isFr ? 'fr' : 'ht']}
+                          </option>
                         </select>
                       </td>
                       <td className="px-4 py-3 text-slate-600 dark:text-slate-400 tabular-nums">
@@ -492,7 +539,7 @@ export default function AdminUsersPage() {
                         <button
                           type="button"
                           onClick={() => setPendingDelete(u)}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-500/10 px-2 py-1 rounded-md transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-national-text hover:text-national-text hover:bg-national-surface dark:hover:bg-red-500/10 px-2 py-1 rounded-md transition-colors"
                           aria-label={isFr ? 'Supprimer' : 'Efase'}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -518,8 +565,8 @@ export default function AdminUsersPage() {
         description={
           pendingDelete ? (
             <span>
-              {isFr ? 'L\'utilisateur ' : 'Itilizatè '}
-              <span className="font-semibold text-slate-900 dark:text-slate-100">
+              {isFr ? "L'utilisateur " : 'Itilizatè '}
+              <span className="font-semibold text-foreground">
                 {pendingDelete.email}
               </span>{' '}
               {isFr

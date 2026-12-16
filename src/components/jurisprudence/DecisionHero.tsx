@@ -35,14 +35,11 @@ export function DecisionHero({ decision }: Props) {
   const homeLabel = lang === 'fr' ? 'Accueil' : 'Akèy'
 
   return (
-    <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-      {/* Background decorative elements — copied verbatim from LawHero
-          so the page reads as a sibling surface. */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-      </div>
+    // The same `bg-header` field as every other page header. The
+    // decoration really was copied verbatim from LawHero, comment
+    // included — the fourth instance of two blurred discs and a rule
+    // grid, and the last one left.
+    <div className="relative bg-header text-white overflow-hidden border-b border-white/5 dark:border-slate-800 [--ring:0_0%_100%]">
 
       {/* Fixed-menu clearance. */}
       <div aria-hidden className="h-20" />
@@ -77,7 +74,7 @@ export function DecisionHero({ decision }: Props) {
               return (
                 <span
                   key={s.key}
-                  className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90 ring-1 ring-white/10"
+                  className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[0.75rem] font-semibold text-white/90 ring-1 ring-white/10"
                 >
                   {label}
                 </span>
@@ -90,18 +87,18 @@ export function DecisionHero({ decision }: Props) {
         <div className="animate-in fade-in duration-500 delay-300 fill-mode-both flex flex-wrap items-center gap-x-8 gap-y-4">
           {decision.case_number && (
             <MetadataChip
-              icon={<Hash className="w-5 h-5 text-slate-400" />}
+              icon={<Hash className="w-5 h-5 text-muted-foreground" />}
               label={t('jurisprudence.caseNumberLabel')}
               value={decision.case_number}
             />
           )}
           <MetadataChip
-            icon={<Calendar className="w-5 h-5 text-slate-400" />}
+            icon={<Calendar className="w-5 h-5 text-muted-foreground" />}
             label={lang === 'fr' ? 'Date' : 'Dat'}
             value={dateStr}
           />
           {decision.parties_anonymized && (
-            <p className="text-[11px] italic text-white/60 max-w-md leading-relaxed">
+            <p className="text-[0.75rem] italic text-white/60 max-w-md leading-relaxed">
               {t('jurisprudence.anonymized')}
             </p>
           )}
@@ -126,7 +123,7 @@ function MetadataChip({
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-0.5">
+        <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-0.5">
           {label}
         </p>
         <p className="text-white font-bold truncate max-w-[18rem]">{value}</p>

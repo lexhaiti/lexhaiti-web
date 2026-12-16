@@ -127,9 +127,9 @@ export function ArticleSection({
 
   if (isEditor) {
     return (
-      <div className="rounded-2xl border border-dashed border-amber-300 bg-amber-50/40 p-10 text-center">
-        <FileText className="w-10 h-10 text-amber-500 mx-auto mb-3" />
-        <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">
+      <div className="rounded-lg border border-dashed border-gold-border bg-amber-50/40 p-10 text-center">
+        <FileText className="w-10 h-10 text-gold mx-auto mb-3" />
+        <h3 className="text-lg font-bold text-foreground mb-2">
           {currentLang === 'fr'
             ? 'Aucun article détecté'
             : 'Pa gen atik detekte'}
@@ -141,7 +141,7 @@ export function ArticleSection({
         </p>
         <Button
           onClick={onEmptyAddArticle}
-          className="bg-amber-500 hover:bg-amber-600 text-white"
+          className="bg-gold hover:bg-gold text-white"
         >
           {currentLang === 'fr'
             ? 'Ajouter le premier article'

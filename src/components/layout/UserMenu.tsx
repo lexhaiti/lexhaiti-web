@@ -61,7 +61,7 @@ export function AddTextButton({ className }: { className?: string }) {
             'bg-primary text-white shadow-sm',
             'hover:bg-primary/90 hover:shadow-md',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
-            'transition-all',
+            'transition',
             className,
           )}
         >
@@ -120,10 +120,10 @@ export function UserMenu({ className }: { className?: string }) {
           aria-label={`${name} (${role})`}
           className={cn(
             'inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full',
-            'bg-gradient-to-br from-red-500 to-red-700 text-sm font-bold text-white',
+            'bg-gradient-to-br from-national to-red-700 text-sm font-bold text-white',
             'shadow-sm hover:shadow-md hover:ring-2 hover:ring-red-200',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2',
-            'transition-all',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-national focus-visible:ring-offset-2',
+            'transition',
             className,
           )}
         >
@@ -133,11 +133,11 @@ export function UserMenu({ className }: { className?: string }) {
 
       <DropdownMenuContent align="end" sideOffset={8} className="w-64">
         <DropdownMenuLabel className="px-3 py-3">
-          <div className="text-sm font-semibold text-slate-900 truncate">
+          <div className="text-sm font-semibold text-foreground truncate">
             {name}
           </div>
-          <div className="text-xs text-slate-500 truncate">{email}</div>
-          <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <div className="text-xs text-muted-foreground truncate">{email}</div>
+          <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3 h-3" />
             {role}
           </div>
@@ -162,7 +162,7 @@ export function UserMenu({ className }: { className?: string }) {
             setOpen(false)
             void signOut({ callbackUrl: '/' })
           }}
-          className="cursor-pointer text-red-600 focus:text-red-700 focus:bg-red-50"
+          className="cursor-pointer text-national-text focus:text-national-text focus:bg-national-surface"
         >
           <LogOut className="mr-2 h-4 w-4" />
           {t('userMenu.signOut')}
@@ -204,21 +204,21 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
   // Reuse the same Tailwind palette as the desktop UserMenu so the
   // header → drawer transition reads as the same control.
   const linkCls =
-    'flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-slate-700 hover:bg-red-50 hover:text-red-600 transition-colors'
+    'flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-foreground-secondary hover:bg-national-surface hover:text-national-text transition-colors'
 
   return (
     <div className="border-b border-gray-100 pb-4 mb-4">
       {/* Identity card — mirrors the avatar dropdown header on desktop. */}
-      <div className="flex items-center gap-3 rounded-lg px-4 py-3 bg-slate-50">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-red-700 text-white text-sm font-bold shadow-sm">
+      <div className="flex items-center gap-3 rounded-lg px-4 py-3 bg-muted">
+        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-national to-red-700 text-white text-sm font-bold shadow-sm">
           {initial}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-slate-900 truncate">
+          <div className="text-sm font-semibold text-foreground truncate">
             {name}
           </div>
-          <div className="text-xs text-slate-500 truncate">{email}</div>
-          <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+          <div className="text-xs text-muted-foreground truncate">{email}</div>
+          <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3 h-3" />
             {role}
           </div>
@@ -239,7 +239,7 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
 
       {/* Import shortcuts — same set as the desktop "+" dropdown. */}
       <div className="mt-3">
-        <div className="px-4 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+        <div className="px-4 pb-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">
           {t('userMenu.importGroup', { fallback: 'Importer' })}
         </div>
         <div className="space-y-1">
@@ -283,7 +283,7 @@ export function MobileUserSection({ onItemClick }: { onItemClick: () => void }) 
           onItemClick()
           void signOut({ callbackUrl: '/' })
         }}
-        className="mt-3 w-full flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-red-600 hover:bg-red-50 transition-colors"
+        className="mt-3 w-full flex items-center gap-3 rounded-lg px-4 py-3 text-base font-semibold text-national-text hover:bg-national-surface transition-colors"
       >
         <LogOut className="h-4 w-4" />
         {t('userMenu.signOut')}

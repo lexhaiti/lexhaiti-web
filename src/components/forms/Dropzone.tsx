@@ -87,18 +87,18 @@ export function Dropzone({
   return (
     <div className={className}>
       {showSummary ? (
-        <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50/40 px-4 py-3">
+        <div className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50/40 px-4 py-3">
           <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
           <div className="flex-1 min-w-0">
             {fileSelectedLabel && (
-              <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-700 mb-1">
+              <p className="text-[0.75rem] font-bold uppercase tracking-widest text-emerald-700 mb-1">
                 {fileSelectedLabel}
               </p>
             )}
             <p className="text-sm text-slate-800 font-medium truncate">
               {file!.name}
             </p>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               {(file!.size / 1024 / 1024).toFixed(2)} Mo
             </p>
           </div>
@@ -106,7 +106,7 @@ export function Dropzone({
             <button
               type="button"
               onClick={() => onSelect(null)}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:text-red-600 hover:bg-red-50 transition-colors"
+              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:text-national-text hover:bg-national-surface transition-colors"
             >
               <X className="w-3.5 h-3.5" />
               {removeLabel}
@@ -127,15 +127,15 @@ export function Dropzone({
             onFiles(e.dataTransfer.files)
           }}
           className={cn(
-            'flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 cursor-pointer transition-colors',
+            'flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-6 py-10 cursor-pointer transition-colors',
             dragOver
               ? 'border-primary bg-primary/5'
               : error
-                ? 'border-red-300 bg-red-50/40'
-                : 'border-slate-300 bg-slate-50/40 hover:border-slate-400 hover:bg-slate-50',
+                ? 'border-national-border bg-red-50/40'
+                : 'border-border bg-slate-50/40 hover:border-slate-400 hover:bg-slate-50',
           )}
         >
-          <Upload className="w-8 h-8 text-slate-400" />
+          <Upload className="w-8 h-8 text-muted-foreground" />
           {browseLabel ? (
             <p className="text-sm text-slate-600 text-center">
               {prompt}
@@ -144,11 +144,11 @@ export function Dropzone({
               </span>
             </p>
           ) : (
-            <p className="text-sm font-semibold text-slate-700 text-center">
+            <p className="text-sm font-semibold text-foreground-secondary text-center">
               {prompt}
             </p>
           )}
-          <p className="text-[11px] text-slate-400">{formatsLabel}</p>
+          <p className="text-[0.75rem] text-muted-foreground">{formatsLabel}</p>
           <input
             id={inputId}
             ref={inputRef}
@@ -160,7 +160,7 @@ export function Dropzone({
         </label>
       )}
       {error && (
-        <p className="mt-1 text-[11px] text-red-600">{error}</p>
+        <p className="mt-1 text-[0.75rem] text-national-text">{error}</p>
       )}
     </div>
   )

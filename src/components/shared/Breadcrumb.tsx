@@ -42,12 +42,12 @@ export function Breadcrumb({ items, variant = 'dark', className }: Props) {
   const isDark = variant === 'dark'
 
   const linkCls = isDark
-    ? 'text-white/50 hover:text-white'
-    : 'text-slate-500 hover:text-slate-900'
+    ? 'text-white/75 hover:text-white'
+    : 'text-muted-foreground hover:text-foreground'
 
-  const currentCls = isDark ? 'text-white/85' : 'text-slate-900'
+  const currentCls = isDark ? 'text-white/85' : 'text-foreground'
 
-  const sepCls = isDark ? 'text-white/25' : 'text-slate-300'
+  const sepCls = isDark ? 'text-white/25' : 'text-muted-foreground/60'
 
   return (
     <nav
@@ -60,8 +60,20 @@ export function Breadcrumb({ items, variant = 'dark', className }: Props) {
       {items.map((item, i) => {
         const isLast = i === items.length - 1
         const isHomeRoot = i === 0 && item.href === '/'
+        // `py-1.5` on the links only. At text-xs with no padding these
+        // measured 16px tall — under WCAG 2.2 AA's 24px floor (SC
+        // 2.5.8), and these are nav links, so the inline-text exception
+        // does not cover them. 12px of padding takes them to 28.
+        //
+        // Padding rather than a negative margin: the trail wraps at
+        // narrow widths with only `gap-y-1` between rows, and pulling
+        // the boxes outward would make adjacent rows' targets overlap —
+        // trading one 2.5.8 problem for another.
         const cls = cn(
           'inline-flex items-center gap-1 transition-colors',
+          item.href && !isLast
+            ? 'rounded-sm px-1 py-1.5 -mx-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+            : null,
           isLast || !item.href ? currentCls : linkCls,
         )
 

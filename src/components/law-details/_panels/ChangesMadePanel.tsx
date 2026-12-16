@@ -39,12 +39,12 @@ const CHANGE_KIND_LABEL: Record<
   amend: {
     fr: 'Modifié',
     ht: 'Modifye',
-    cls: 'bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
+    cls: 'bg-gold-surface dark:bg-amber-500/10 text-gold border-gold-border dark:border-amber-500/30',
   },
   abrogate: {
     fr: 'Abrogé',
     ht: 'Abwoje',
-    cls: 'bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-300 border-red-200 dark:border-red-500/30',
+    cls: 'bg-national-surface dark:bg-red-500/10 text-national-text border-national-border dark:border-red-500/30',
   },
   replace: {
     fr: 'Remplacé',
@@ -64,7 +64,7 @@ const CHANGE_KIND_LABEL: Record<
   suspend: {
     fr: 'Suspendu',
     ht: 'Sispann',
-    cls: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700',
+    cls: 'bg-muted text-slate-600 dark:text-slate-300 border-border',
   },
   restore: {
     fr: 'Rétabli',
@@ -131,7 +131,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
   }
 
   return (
-    <section className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800">
+    <section className="mt-12 pt-8 border-t border-border">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -141,27 +141,27 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
       >
         <div className="flex items-baseline justify-between mb-5 gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <FileEdit className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+            <FileEdit className="w-4 h-4 text-gold" />
             <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-slate-600 dark:text-slate-300">
               {lang === 'fr'
                 ? 'Modifications apportées'
                 : 'Modifikasyon yo te fè'}
             </h2>
             {rows && rows.length > 0 && (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+              <span className="text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground">
                 {rows.length}
               </span>
             )}
             <ChevronDown
               className={cn(
-                'w-4 h-4 text-slate-400 dark:text-slate-500 transition-transform duration-200',
+                'w-4 h-4 text-muted-foreground transition-transform duration-200',
                 open ? 'rotate-0' : '-rotate-90',
                 'group-hover:text-slate-600 dark:group-hover:text-slate-300',
               )}
               aria-hidden
             />
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 italic">
+          <p className="text-xs text-muted-foreground italic">
             {lang === 'fr'
               ? 'Articles modifiés par ce texte dans d’autres lois.'
               : 'Atik tèks sa modifye nan lòt lwa yo.'}
@@ -172,14 +172,14 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
       <div id="changes-made-panel-body">
 
       {loading && (
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Loader2 className="w-3 h-3 animate-spin" />
           {lang === 'fr' ? 'Chargement…' : 'Ap chaje…'}
         </div>
       )}
 
       {error && (
-        <p className="text-xs text-red-600">
+        <p className="text-xs text-national-text">
           {lang === 'fr'
             ? `Erreur de chargement : ${error}`
             : `Erè chaje : ${error}`}
@@ -187,12 +187,12 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
       )}
 
       {rows && rows.length > 0 && (
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <ul className="divide-y divide-slate-100 dark:divide-slate-800 rounded-lg border border-border bg-card overflow-hidden">
           {rows.map((r) => {
             const kindMeta = CHANGE_KIND_LABEL[r.change_kind] ?? {
               fr: r.change_kind,
               ht: r.change_kind,
-              cls: 'bg-slate-100 text-slate-600 border-slate-200',
+              cls: 'bg-muted text-slate-600 border-border',
             }
             // A change row targets either an article OR a formal block
             // — the populated FK selects which. ``target`` flattens
@@ -230,18 +230,18 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
                     <div className="flex items-center gap-2 flex-wrap mb-0.5">
                       <span
                         className={cn(
-                          'inline-flex items-center px-2 py-0.5 rounded border text-[10px] font-bold uppercase tracking-wider',
+                          'inline-flex items-center px-2 py-0.5 rounded border text-[0.75rem] font-bold uppercase tracking-wider',
                           kindMeta.cls,
                         )}
                       >
                         {kindMeta[lang]}
                       </span>
-                      <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+                      <span className="text-sm font-semibold text-foreground truncate">
                         {r.amended_text_title_fr}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      <span className="text-slate-700 dark:text-slate-300">{target.label}</span>
+                    <p className="text-xs text-muted-foreground">
+                      <span className="text-foreground-secondary">{target.label}</span>
                       {target.versionNumber != null && (
                         <>
                           {' · '}
@@ -258,7 +258,7 @@ export function ChangesMadePanel({ lawSlug, lang }: Props) {
                       )}
                     </p>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-primary group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-primary group-hover:translate-x-0.5 transition flex-shrink-0" />
                 </Link>
               </li>
             )

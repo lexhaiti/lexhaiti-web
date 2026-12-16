@@ -1,120 +1,143 @@
-// Server Component — fetches recent texts at request time and renders
-// the cards server-side. Uses the typed `listTexts()` API client (with
-// the new `recently_updated` server sort) so the previous bare fetch
-// against `/api/v1/legal-texts?sort=recently_updated` is gone.
+// Server Component — no fetching, no client state.
+//
+// The announcement row, modelled on the "actualités" block Légifrance
+// runs under its index: four bordered cards, a badge naming the kind of
+// announcement, the announcement itself as the link, and its date on
+// the bottom edge.
+//
+// It sits between the corpus index and the orientation panel, which is
+// where a reader has finished asking "what is in here" and has not yet
+// asked "how do I read it". On white, not on the band tint: the
+// orientation panel directly below carries a grey aside of its own, and
+// two adjacent greys argue over which one is the surface.
+//
+// The band renders nothing when its newest entry is past the staleness
+// horizon — see STALE_AFTER_MONTHS in the content file for why.
 
 import Link from 'next/link'
-import { ArrowRight, Calendar, FileText } from 'lucide-react'
+
 import { SectionHeading } from '@/components/shared/SectionHeading'
-import { listTexts, type LegalTextListItem } from '@/lib/api/endpoints'
+import UnderstandingPanel from '@/components/home/UnderstandingSection'
 import { getT } from '@/i18n/server'
-import { categoryLabel, categoryBadgeClass } from '@/lib/legal/labels'
+import { cn } from '@/lib/utils'
+import { recentActualites } from '@/content/actualites'
 
-// Copy centralised under `home.actualites.*` in i18n/{fr,ht}.ts.
+// No badge. Légifrance needs one because its announcements arrive from
+// genuinely different places — the gazette, the editor, the ministry —
+// and the reader has to know which before reading. Ours say it in the
+// sentence itself ("Les numéros du Moniteur…", "La recherche avancée…"),
+// so a pill above every card restated the first three words of the card
+// in smaller type. Four cards, two labels, nothing sorted or filtered by
+// them: it was decoration wearing a taxonomy's clothes.
 
-function formatDate(iso: string | null | undefined, lang: 'fr' | 'ht'): string {
-  if (!iso) return ''
-  const d = new Date(iso)
+function formatDate(iso: string, lang: 'fr' | 'ht'): string {
+  const d = new Date(`${iso}T00:00:00Z`)
   if (Number.isNaN(d.getTime())) return ''
   return d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'fr-FR', {
     day: 'numeric',
-    month: 'short',
+    month: 'long',
     year: 'numeric',
+    timeZone: 'UTC',
   })
 }
 
 export default async function ActualitesSection() {
   const t = await getT()
   const lang = t.language
-
-  let items: LegalTextListItem[] = []
-  try {
-    const res = await listTexts({
-      limit: 4,
-      offset: 0,
-      sort: 'recently_updated',
-    })
-    items = res.items.slice(0, 4)
-  } catch {
-    // Soft fail — homepage stays usable even if the API hiccups.
-  }
+  // No early return any more. The orientation panel shares this band,
+  // and it must not disappear because the announcements went stale —
+  // that would take "Comprendre le droit haïtien" off the page along
+  // with them. Only the news block is conditional.
+  const items = recentActualites()
 
   return (
-    <section className="relative w-full bg-slate-50/40 dark:bg-slate-950 py-16 lg:py-20 border-t border-slate-100 dark:border-slate-800">
+    // One band, two blocks: what changed, then where to go next. They
+    // used to be two sections with a hairline between them, which drew
+    // a line directly above "Comprendre le droit haïtien" and split one
+    // thought in half.
+    //
+    // `--band`, the section token. The asides moved to `--panel` so
+    // this one could go back to the colour it is named for; on
+    // `--muted` the band measured 1.10:1 against the paper beside it.
+    <section className="w-full bg-background py-16 lg:py-20">
       <div className="container">
-        <SectionHeading
-          eyebrow={t('home.actualites.eyebrow')}
-          title={t('home.actualites.title')}
-          subtitle={t('home.actualites.subtitle')}
-          action={
-            <Link
-              href="/lois"
-              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 transition-colors group"
-            >
-              {t('home.actualites.seeAll')}
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          }
-        />
+        {items.length > 0 && (
+          <>
+            <SectionHeading
+              title={t('home.actualites.eyebrow')}
+              lead={t('home.actualites.lead')}
+            />
 
-        {items.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-slate-400 italic">{t('home.actualites.empty')}</p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6 animate-in fade-in slide-in-from-bottom-2 duration-500">
-            {items.map((it) => {
-              const title =
-                lang === 'ht' && it.title_ht ? it.title_ht : it.title_fr
-              const desc =
-                lang === 'ht' && it.description_ht
-                  ? it.description_ht
-                  : it.description_fr
-              return (
-                <Link
-                  key={it.slug}
-                  href={`/loi/${it.slug}`}
-                  className="group flex flex-col h-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 lg:p-6 transition-all duration-200 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md hover:-translate-y-0.5"
+            {/* A changelog, not four boxes.
+
+                These are four dated notes about what the site did —
+                "Les numéros du Moniteur de 2024 et 2025 sont transcrits
+                et indexés". They were four bordered cards in a row,
+                which is the same object the Explorer above and the
+                Moniteur above that already use, so three consecutive
+                sections said "card" about three unrelated kinds of
+                thing and the word stopped meaning anything. A card is
+                for something you go and look at. A dated line about a
+                change is a log entry, and a log is a list.
+
+                The date leads because that is how a reader scans a
+                changelog: when, then what. It sits in a fixed column on
+                a desk so the titles align, and stacks above the title
+                on a phone, where a 9rem gutter would leave the sentence
+                a stub.
+
+                One panel, not four free-standing rules. Rules with
+                nothing holding them are a broadsheet device, and this
+                page is not a broadsheet: everything else on it — the
+                gazette issues, the three shelves, the orientation block
+                below — is an object with an edge and the house's one
+                radius. The log is an object too, so it gets the edge
+                and the radius, and the rules move inside it where they
+                are dividers between entries instead of four lines
+                ruled across the page. It stays one object and does not
+                become four cards.
+
+                The gap to the panel below lives on this block, not on
+                the panel: when the announcements go stale the whole
+                thing drops out, and a margin that belonged to the panel
+                would leave its space behind. */}
+            <ul className="mb-12 overflow-hidden rounded-md border border-border bg-card lg:mb-14">
+              {items.map((item, idx) => (
+                <li
+                  key={item.slug}
+                  className={cn(idx > 0 && 'border-t border-border')}
                 >
-                  <div className="flex items-center gap-2 mb-3">
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${categoryBadgeClass(it.category)}`}
+                  <Link
+                    href={item.href}
+                    className="group flex flex-col gap-1 px-5 py-5 transition-colors hover:bg-band focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:-outline-offset-2 sm:flex-row sm:items-baseline sm:gap-8 sm:px-7"
+                  >
+                    <time
+                      dateTime={item.date}
+                      className="shrink-0 text-xs text-muted-foreground sm:w-[9rem]"
                     >
-                      {categoryLabel(it.category, lang)}
+                      {formatDate(item.date, lang)}
+                    </time>
+
+                    {/* No arrow. On a card it marks the whole tile as
+                        a destination; on a row 1200px wide it ends up
+                        stranded 600px past the sentence it belongs to,
+                        pointing at the margin. The title is navy,
+                        underlines on hover, and the row takes a fill —
+                        three signals for one link is already two more
+                        than it needs. */}
+                    <span className="flex-1 text-base font-bold leading-6 text-primary underline-offset-4 group-hover:underline">
+                      {item.title[lang]}
                     </span>
-                    <FileText className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
-                  </div>
-                  <h3 className="text-base lg:text-[15px] font-bold text-primary mb-2 leading-snug line-clamp-2">
-                    {title}
-                  </h3>
-                  {desc && (
-                    <p className="text-xs lg:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3 mb-3">
-                      {desc}
-                    </p>
-                  )}
-                  {(it.updated_at || it.publication_date) && (
-                    <div className="mt-auto flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
-                      <Calendar className="w-3 h-3" />
-                      {formatDate(
-                        it.updated_at ?? it.publication_date,
-                        lang,
-                      )}
-                    </div>
-                  )}
-                </Link>
-              )
-            })}
-          </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
 
-        {/* Mobile "see all" link */}
-        <div className="mt-8 sm:hidden text-center">
-          <Link
-            href="/lois"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
-          >
-            {t('home.actualites.seeAll')}
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+        {/* The second half of the band: six ways into understanding the
+            corpus, and the four help destinations beside them. */}
+        <UnderstandingPanel />
       </div>
     </section>
   )

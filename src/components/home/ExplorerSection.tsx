@@ -1,96 +1,141 @@
 // Server Component — no client state.
+//
+// Rebuilt as a typographic index rather than a grid of icon tiles.
+//
+// The previous version gave each entry a ~176px gradient block with a
+// centred line icon and a number badge. Four of them stacked roughly
+// 700px of decoration directly above the only parts of this page that
+// carry evidence — the Moniteur issues and the recent texts. A landing
+// page for a legal corpus is persuasive in proportion to how much
+// corpus it shows, and an icon of a bank is not corpus.
+//
+// That removal was right about the decoration and wrong about the
+// form. Four 176px gradient blocks with centred line icons and number
+// badges were 700px of nothing; three plain cards are not. /lois — the
+// page every one of these entries opens — presents its corpus as white
+// cards on paper with a tinted icon tile at the top left. A visitor who
+// clicks "Textes constitutionnels" here should land somewhere that
+// looks like where they clicked from, and a ruled list handing off to a
+// card grid breaks that mid-step.
+//
+// So: the house card, stripped to what it needs. The tile and the icon
+// are /lois's own; the radius, the hairline border and the hover are
+// the ones the Moniteur and Actualités cards on this page already use.
+// No gradient wash, no number badge, no shadow, no lift — the parent
+// session was right that those were the problem.
+//
+// ── No numbers on this page ──
+//
+// The three counts that used to sit in the right column ("498
+// articles", "2 047 articles", "1 288 textes") are gone, not
+// corrected. Two of them were real — 2 047 is the Code civil's own
+// article count, which its page states — but as the label for a shelf
+// they said something the corpus does not support, and a landing page
+// that argues with figures is a landing page that is selling. The
+// counts live where the house already puts them: "34 textes trouvés"
+// at the top of /lois, "CONTENU · 2 047 articles" on the text itself.
+// One click away, in their own place.
 
 import Link from 'next/link'
-import { ArrowRight, BookOpen, Landmark, Scale, HelpCircle } from 'lucide-react'
+import { ArrowRight, BookOpen, FileText, Landmark } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { SectionHeading } from '@/components/shared/SectionHeading'
 import { getT } from '@/i18n/server'
 
-const CARDS = [
+// The left column used to hold 01–04. A sequence number only earns its
+// place when the order carries information, and these are three
+// parallel categories, not steps. The slot holds the size of each shelf
+// — the most useful thing a reader can know before clicking.
+// The icons are the ones `src/lib/law-ui/icons.ts` hands every card on
+// /lois for these categories, so the tile a visitor clicks here is the
+// tile that greets them on the other side. They are named here rather
+// than taken from `iconForLaw`, which keys off a whole text (category
+// plus code subcategory); these are shelves, not texts.
+const ENTRIES = [
   {
     key: 'constitutions' as const,
     href: '/lois?category=constitution',
     Icon: Landmark,
-    accent: 'from-primary to-blue-900',
-    number: '01',
   },
-  {
-    key: 'codes' as const,
-    href: '/lois?category=code',
-    Icon: BookOpen,
-    accent: 'from-primary to-slate-800',
-    number: '02',
-  },
-  {
-    key: 'lois' as const,
-    href: '/lois?category=loi',
-    Icon: Scale,
-    accent: 'from-slate-800 to-primary',
-    number: '03',
-  },
-  {
-    key: 'aide' as const,
-    href: '/a-propos',
-    Icon: HelpCircle,
-    accent: 'from-slate-700 to-slate-900',
-    number: '04',
-  },
+  { key: 'codes' as const, href: '/lois?category=code', Icon: BookOpen },
+  { key: 'lois' as const, href: '/lois?category=loi', Icon: FileText },
+  // There was a fourth row, "Aide & glossaire", described as "Foire aux
+  // questions, glossaire des termes juridiques, conseils de recherche et
+  // notice d'utilisation" and pointing at /a-propos — four promises, one
+  // page, none of which that page kept. It is gone rather than
+  // re-pointed: this list is the corpus index, and the shelves it names
+  // are things you can count. Help is not a shelf; it lives in the
+  // orientation panel at the foot of the page, where the FAQ and the
+  // glossary now have pages of their own.
 ]
 
 export default async function ExplorerSection() {
   const t = await getT()
 
   return (
-    <section className="relative w-full bg-white dark:bg-slate-950 py-16 lg:py-24 border-t border-slate-100 dark:border-slate-800">
+    // White, because the two bands either side of it are tinted now.
+    // The page alternates below the hero — band, paper, band, paper —
+    // so each section is bounded by a change of surface rather than by
+    // a rule, and this ruled list reads cleanest on paper.
+    <section className="relative w-full bg-band py-16 lg:py-20">
       <div className="container">
         <SectionHeading title={t('home.explorer.eyebrow')} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6">
-          {CARDS.map((card) => (
+        {/* Three cards, one per shelf, in the grid /lois uses for the
+            texts they open onto. */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {ENTRIES.map((entry) => (
             <Link
-              key={card.key}
-              href={card.href}
+              key={entry.key}
+              href={entry.href}
               className={cn(
-                'group relative flex flex-col rounded-2xl overflow-hidden',
-                'border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900',
-                'hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-lg',
-                'hover:-translate-y-1 transition-all duration-300',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2',
+                // `min-w-0`, or the card refuses to shrink below the
+                // longest word it holds. A grid item's default
+                // `min-width: auto` is its min-content, and at 200%
+                // text zoom "constitutionnelles" is 324px wide against
+                // a 326px column — measured: the track computed to
+                // 395px inside a 326px container and pushed 37px of
+                // the page off the right edge. With the floor removed
+                // the card fits the column and `break-words` lets the
+                // word itself give way, which it must on a phone at
+                // 200% in a language with words this long.
+                'group flex min-w-0 flex-col rounded-md border border-border bg-card',
+                'px-6 py-6',
+                'transition-colors hover:border-primary/40',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               )}
             >
-              {/* Icon header — gradient background with centered icon */}
-              <div
-                className={cn(
-                  'relative flex items-center justify-center h-40 sm:h-44',
-                  'bg-gradient-to-br',
-                  card.accent,
-                )}
-              >
-                {/* Subtle grid texture */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:20px_20px]" />
-                <card.Icon className="relative w-10 h-10 text-white/90 group-hover:scale-110 transition-transform duration-300" />
-                {/* Number badge */}
-                <span className="absolute top-4 right-4 text-[10px] font-bold tracking-widest text-white/40 uppercase">
-                  {card.number}
+              <span className="mb-5 flex items-start justify-between gap-4">
+                {/* Lavender, which is the surface this project already
+                    uses to mark an active row in the law reader, and
+                    navy for the glyph: the tile says "a place you can
+                    go", which is what navy means here. The icon is
+                    decorative — the title beside it names the shelf —
+                    so it carries no label of its own. */}
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lavender">
+                  <entry.Icon aria-hidden className="h-6 w-6 text-primary" />
                 </span>
-              </div>
 
-              {/* Amber accent line */}
-              <div className="h-[2px] w-full bg-amber-400" />
+                <ArrowRight
+                  aria-hidden
+                  className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary"
+                />
+              </span>
 
-              {/* Text content */}
-              <div className="flex flex-col flex-1 p-6">
-                <h3 className="text-base lg:text-lg font-bold text-slate-900 dark:text-slate-100 leading-tight">
-                  {t(`home.explorer.cards.${card.key}.title`)}
-                </h3>
-                <p className="mt-2.5 text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex-1">
-                  {t(`home.explorer.cards.${card.key}.description`)}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  Explorer
-                  <ArrowRight className="w-3 h-3" />
-                </span>
-              </div>
+              <span className="break-words text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary">
+                {t(`home.explorer.cards.${entry.key}.title`)}
+              </span>
+
+              {/* No clamp at any width. `line-clamp-2` held at normal
+                  size but cut these sentences off at 200% text zoom —
+                  content loss under WCAG 1.4.4, on the one part of the
+                  landing page that explains the taxonomy. A card that
+                  grows by a line is cheaper than an explanation that
+                  disappears for the reader who enlarged the type
+                  because they needed to. */}
+              <span className="mt-2 break-words text-sm leading-6 text-muted-foreground">
+                {t(`home.explorer.cards.${entry.key}.description`)}
+              </span>
             </Link>
           ))}
         </div>

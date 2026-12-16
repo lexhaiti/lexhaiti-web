@@ -48,7 +48,7 @@ export function IdentityMasthead({
 
   return (
     <div className="my-6 lg:my-8 flex justify-center">
-      <div className="flex flex-col items-center gap-3 lg:gap-4 text-slate-700 max-w-2xl">
+      <div className="flex flex-col items-center gap-3 lg:gap-4 text-foreground-secondary max-w-2xl">
         {/* Universal Haitian devise banner. Editor can hide
             when the source printing didn't carry it. */}
         {law.show_devise_banner !== false && (
@@ -83,9 +83,9 @@ export function IdentityMasthead({
                   }
                   className={cn(
                     'inline-flex items-center justify-center w-7 h-7 rounded-full',
-                    'bg-white border border-slate-200 shadow-sm',
+                    'bg-white border border-border shadow-sm',
                     'hover:bg-slate-50 hover:border-slate-300',
-                    'text-slate-500 hover:text-blue-600',
+                    'text-muted-foreground hover:text-blue-600',
                   )}
                 >
                   <Pencil className="w-3.5 h-3.5" />
@@ -118,9 +118,9 @@ export function IdentityMasthead({
                   }
                   className={cn(
                     'inline-flex items-center justify-center w-7 h-7 rounded-full',
-                    'bg-white border border-slate-200 shadow-sm',
+                    'bg-white border border-border shadow-sm',
                     'hover:bg-slate-50 hover:border-slate-300',
-                    'text-slate-500 hover:text-rose-600',
+                    'text-muted-foreground hover:text-rose-600',
                   )}
                 >
                   <Eye className="w-3.5 h-3.5" />
@@ -148,9 +148,9 @@ export function IdentityMasthead({
               }
             }}
             className={cn(
-              'inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest',
-              'px-2.5 py-1 rounded-full',
-              'bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700',
+              'inline-flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-widest',
+              'px-2.5 py-1 rounded-md',
+              'bg-muted hover:bg-slate-200 text-muted-foreground hover:text-slate-700',
               'transition-colors',
             )}
           >
@@ -191,7 +191,7 @@ export function IdentityMasthead({
                 }
                 className="!h-auto !p-0 !bg-transparent !border-0 !shadow-none focus:!ring-0 focus:!ring-offset-0 group/trigger hover:!bg-transparent gap-2"
               >
-                <span className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-[0.18em] text-slate-900 leading-tight">
+                <span className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-[0.18em] text-foreground leading-tight">
                   {category[currentLang]}
                 </span>
               </SelectTrigger>
@@ -204,7 +204,7 @@ export function IdentityMasthead({
               </SelectContent>
             </Select>
           ) : (
-            <p className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-[0.18em] text-slate-900 leading-tight">
+            <p className="text-xl sm:text-2xl lg:text-3xl font-black uppercase tracking-[0.18em] text-foreground leading-tight">
               {category[currentLang]}
             </p>
           )}
@@ -238,9 +238,9 @@ export function IdentityMasthead({
               className={cn(
                 'absolute top-0 right-0 opacity-0 group-hover/cat:opacity-100 transition-opacity',
                 'inline-flex items-center justify-center w-7 h-7 rounded-full',
-                'bg-white border border-slate-200 shadow-sm',
+                'bg-white border border-border shadow-sm',
                 'hover:bg-slate-50 hover:border-slate-300',
-                'text-slate-500 hover:text-rose-600',
+                'text-muted-foreground hover:text-rose-600',
               )}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -266,7 +266,7 @@ export function IdentityMasthead({
               }
             }}
             className={cn(
-              'mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-700',
+              'mt-2 inline-flex items-center gap-1 text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground hover:text-slate-700',
               'transition-colors',
             )}
           >
@@ -308,11 +308,11 @@ export function IdentityMasthead({
             }}
           >
             {officialTitleStored ? (
-              <p className="text-sm sm:text-base lg:text-lg font-bold uppercase text-center tracking-wide leading-relaxed text-slate-900 max-w-xl whitespace-pre-line">
+              <p className="text-sm sm:text-base lg:text-lg font-bold uppercase text-center tracking-wide leading-relaxed text-foreground max-w-xl whitespace-pre-line">
                 {officialTitleStored}
               </p>
             ) : (
-              <span className="text-xs sm:text-sm italic text-slate-400">
+              <span className="text-xs sm:text-sm italic text-muted-foreground">
                 {currentLang === 'fr'
                   ? '+ Ajouter le titre officiel (Moniteur)'
                   : '+ Ajoute tit ofisyèl (Moniteur)'}
@@ -349,7 +349,7 @@ export function IdentityMasthead({
             {law.issuing_authority ? (
               <IssuingAuthorityHeader value={law.issuing_authority} />
             ) : (
-              <span className="text-xs sm:text-sm italic text-slate-400">
+              <span className="text-xs sm:text-sm italic text-muted-foreground">
                 {currentLang === 'fr'
                   ? "+ Ajouter l'autorité émettrice"
                   : '+ Ajoute otorite ki bay la'}

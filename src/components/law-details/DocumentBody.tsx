@@ -28,7 +28,7 @@ const RichArticleEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full min-h-[200px] rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 animate-pulse" />
+      <div className="w-full min-h-[200px] rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/60 animate-pulse" />
     ),
   },
 )
@@ -97,13 +97,13 @@ export function DocumentBody({
               : 'Tèks konplè dokiman an…'
           }
         />
-        {error && <p className="text-xs text-red-600">{error}</p>}
+        {error && <p className="text-xs text-national-text">{error}</p>}
         <div className="flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={cancel}
             disabled={saving}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-slate-400 dark:hover:border-slate-600 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-md border border-border bg-white dark:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-foreground-secondary hover:border-slate-400 dark:hover:border-slate-600 disabled:opacity-50"
           >
             <X className="w-3.5 h-3.5" />
             {lang === 'fr' ? 'Annuler' : 'Anile'}
@@ -134,7 +134,7 @@ export function DocumentBody({
       <button
         type="button"
         onClick={startEdit}
-        className="inline-flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50/40 px-4 py-2 text-sm italic text-amber-800 hover:bg-amber-50 hover:border-amber-400 transition-colors"
+        className="inline-flex items-center gap-2 rounded-md border border-dashed border-gold-border bg-amber-50/40 px-4 py-2 text-sm italic text-gold hover:bg-gold-surface hover:border-gold transition-colors"
       >
         <PenLine className="w-4 h-4" />
         {lang === 'fr'
@@ -148,7 +148,7 @@ export function DocumentBody({
     <div className="group/doc relative">
       {/* FR fallback pill — only on HT page when ht is empty */}
       {fallbackToFr && (
-        <p className="mb-3 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 inline-flex">
+        <p className="mb-3 text-[0.75rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-sm px-2 py-0.5 inline-flex">
           {lang === 'ht' ? 'Vèsyon franse' : 'Version française'}
         </p>
       )}
@@ -163,9 +163,9 @@ export function DocumentBody({
           className={cn(
             'absolute -top-1 -right-1 opacity-0 group-hover/doc:opacity-100 transition-opacity',
             'inline-flex items-center justify-center w-8 h-8 rounded-full',
-            'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm',
+            'bg-white dark:bg-slate-800 border border-border shadow-sm',
             'hover:bg-slate-50 dark:hover:bg-slate-700 hover:border-primary dark:hover:border-primary',
-            'text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary',
+            'text-muted-foreground hover:text-primary dark:hover:text-primary',
           )}
         >
           <PenLine className="w-4 h-4" />
@@ -176,8 +176,11 @@ export function DocumentBody({
           className={cn(
             // ``prose`` typography — paragraphs, italics, lists.
             // ``prose-slate`` matches the page's body color.
-            // ``max-w-none`` overrides prose's default narrow column
-            // so the document flows across the available width.
+            // ``max-w-none``: the document flows across the full width
+            // of its container. This was capped at 70ch for a while,
+            // which measured 78 characters per line against the 85 the
+            // eye can track — but it left most of the card empty on a
+            // wide screen, and the owner chose the full width knowingly.
             'prose prose-slate dark:prose-invert max-w-none',
             'prose-p:leading-relaxed prose-p:text-slate-800 dark:prose-p:text-slate-200',
             'prose-strong:text-slate-900 dark:prose-strong:text-slate-100 prose-em:text-slate-700 dark:prose-em:text-slate-300',
@@ -195,7 +198,7 @@ export function DocumentBody({
         />
       ) : (
         // Plain-text fallback — preserve line breaks, no markup.
-        <div className="prose prose-slate dark:prose-invert max-w-none whitespace-pre-wrap text-slate-800 dark:text-slate-200 leading-relaxed">
+        <div className="prose prose-slate dark:prose-invert max-w-none whitespace-pre-wrap text-foreground leading-relaxed">
           {value}
         </div>
       )}

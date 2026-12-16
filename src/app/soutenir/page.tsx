@@ -17,7 +17,7 @@ import {
   Mail,
   ShieldCheck,
 } from 'lucide-react'
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 import { getServerLanguage, getT } from '@/i18n/server'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -69,42 +69,34 @@ export default async function Page() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      {/* Dark hero — same navy treatment used across the site so the
-          donate page reads as part of the institutional surface. */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
+      {/* The header every other sub-page already uses.
 
-        <div className="relative z-10 container py-16 lg:py-24 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
-              { label: isFr ? 'Soutenir' : 'Sipòte' },
-            ]}
-          />
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-widest text-amber-300 mb-6 animate-in fade-in duration-500">
-            <Heart className="w-3.5 h-3.5" />
-            {isFr ? 'Soutenir' : 'Sipòte'}
-          </div>
-
-          <h1 className="text-4xl lg:text-6xl font-black mb-6 leading-tight tracking-tight animate-in fade-in slide-in-from-top-2 duration-500">
-            {isFr
-              ? 'Le droit haïtien, libre — par votre soutien.'
-              : 'Dwa ayisyen an, lib — gras ak sipò ou.'}
-          </h1>
-
-          <p className="text-slate-300 text-lg lg:text-xl leading-relaxed max-w-3xl animate-in fade-in duration-700 [animation-delay:120ms]">
-            {isFr
-              ? "LexHaïti reste gratuit, sans publicité et sans paywall, parce qu'une association à but non lucratif paie chaque mois la note. Votre don finance directement l'hébergement, la numérisation, et l'indépendance éditoriale."
-              : "LexHaïti rete gratis, san piblisite ak san paywall, paske yon asosiyasyon san bi likratif peye chak mwa fakti a. Don ou finanse dirèkteman ebèjman, nimerizasyon, ak endepandans editoryal."}
-          </p>
-        </div>
-      </div>
+          This page had its own, and it was the stack the detector
+          names `hero-eyebrow-chip`: a navy band carrying two
+          500px-wide colour orbs at `blur-[120px]`, a 32px grid
+          overlay, an uppercase pill with a heart in it, and a 60px
+          headline under that. /contact and /legal render
+          StandardPageHeader; this one does too now, so the donate
+          page reads as part of the site instead of as a landing page
+          bolted onto it. The eyebrow is not restyled, it is gone —
+          the quality floor bans it outright, and the headline was
+          always carrying the page on its own. */}
+      <StandardPageHeader
+        title={
+          isFr
+            ? 'Le droit haïtien, libre — par votre soutien.'
+            : 'Dwa ayisyen an, lib — gras ak sipò ou.'
+        }
+        subtitle={
+          isFr
+            ? "LexHaïti reste gratuit, sans publicité et sans paywall, parce qu'une association à but non lucratif paie chaque mois la note. Votre don finance directement l'hébergement, la numérisation, et l'indépendance éditoriale."
+            : "LexHaïti rete gratis, san piblisite ak san paywall, paske yon asosiyasyon san bi likratif peye chak mwa fakti a. Don ou finanse dirèkteman ebèjman, nimerizasyon, ak endepandans editoryal."
+        }
+        breadcrumbs={[
+          { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
+          { label: isFr ? 'Soutenir' : 'Sipòte' },
+        ]}
+      />
 
       {/* What your money funds — three concrete buckets, not abstract
           virtue-signalling. */}
@@ -113,7 +105,7 @@ export default async function Page() {
           <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
             {isFr ? 'Où va l’argent' : 'Kote lajan an ale'}
           </p>
-          <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight">
             {isFr
               ? 'Trois lignes de coût, rien d’autre.'
               : 'Twa liy depans, pa gen lòt.'}
@@ -126,10 +118,10 @@ export default async function Page() {
               className="group animate-in fade-in slide-in-from-bottom-2 duration-500"
               style={{ animationDelay: `${idx * 80}ms` }}
             >
-              <div className="mb-5 inline-flex p-3.5 rounded-xl bg-primary/[0.06] border border-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
+              <div className="mb-5 inline-flex p-3.5 rounded-lg bg-primary/[0.06] border border-primary/10 text-primary transition duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
                 <item.icon className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-bold mb-3 text-slate-900 dark:text-slate-100 leading-tight">
+              <h3 className="text-xl font-bold mb-3 text-foreground leading-tight">
                 {item.title}
               </h3>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{item.body}</p>
@@ -148,7 +140,7 @@ export default async function Page() {
               <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
                 {isFr ? 'Comment donner' : 'Kijan pou bay'}
               </p>
-              <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight mb-5">
+              <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
                 {isFr
                   ? 'Deux canaux, l’un opérationnel, l’autre bientôt.'
                   : 'De kanal — youn ki mache, lòt la byento.'}
@@ -162,17 +154,17 @@ export default async function Page() {
 
             <div className="space-y-4">
               {/* Bank transfer — the channel that actually works today. */}
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 lg:p-7">
+              <div className="rounded-lg border border-border bg-card p-6 lg:p-7">
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                     <Landmark className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-3 flex-wrap mb-1">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                      <h3 className="text-lg font-bold text-foreground">
                         {isFr ? 'Virement bancaire' : 'Vìreman bankè'}
                       </h3>
-                      <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                      <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
                         {isFr ? 'Disponible' : 'Disponib'}
                       </span>
                     </div>
@@ -193,17 +185,17 @@ export default async function Page() {
               </div>
 
               {/* Card / Stripe — placeholder. Honest "coming soon". */}
-              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 lg:p-7">
+              <div className="rounded-lg border border-border bg-card p-6 lg:p-7">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                  <div className="flex-shrink-0 p-2.5 rounded-lg bg-muted text-muted-foreground border border-border">
                     <Heart className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline gap-3 flex-wrap mb-1">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                      <h3 className="text-lg font-bold text-foreground">
                         {isFr ? 'Carte bancaire' : 'Kat bankè'}
                       </h3>
-                      <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                      <span className="text-[0.75rem] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border">
                         {isFr ? 'Bientôt' : 'Byento'}
                       </span>
                     </div>
@@ -228,7 +220,7 @@ export default async function Page() {
           <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
             {isFr ? 'Partenariats institutionnels' : 'Patenarya enstitisyonèl'}
           </p>
-          <h2 className="text-3xl lg:text-4xl font-black text-slate-900 dark:text-slate-100 leading-tight mb-5">
+          <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
             {isFr
               ? 'Financer une vague de numérisation ?'
               : 'Finanse yon vag nimerizasyon?'}
@@ -251,10 +243,11 @@ export default async function Page() {
 
       {/* Closing CTA — back to the corpus, the thing they're funding. */}
       <div className="container pb-24 lg:pb-32">
-        <div className="relative overflow-hidden rounded-[2rem] bg-primary dark:bg-slate-900 text-white animate-in fade-in slide-in-from-bottom-4 duration-700 dark:ring-1 dark:ring-slate-800">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/15 blur-[120px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-red-600/12 blur-[120px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+        {/* The same three decorations the header carried — two blurred
+            orbs and a grid wash — stood in this card too. Gone for the
+            same reason. `rounded-md` is the radius token; `[2rem]` was
+            an arbitrary value nothing else on the site uses. */}
+        <div className="relative overflow-hidden rounded-md bg-primary dark:bg-slate-900 text-white animate-in fade-in slide-in-from-bottom-4 duration-700 dark:ring-1 dark:ring-slate-800">
 
           <div className="relative z-10 px-8 py-16 lg:px-20 lg:py-20 text-center">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black leading-tight max-w-3xl mx-auto">
@@ -265,7 +258,7 @@ export default async function Page() {
             <div className="mt-10 flex justify-center">
               <Link
                 href="/lois"
-                className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-primary dark:text-white px-6 py-3 rounded-md font-semibold transition-all active:scale-[0.99] shadow-sm hover:shadow-md"
+                className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-primary dark:text-white px-6 py-3 rounded-md font-semibold transition active:scale-[0.99] shadow-sm hover:shadow-md"
               >
                 <BookOpen className="w-4 h-4" />
                 {isFr ? 'Explorer le corpus' : 'Eksplore kòpis la'}

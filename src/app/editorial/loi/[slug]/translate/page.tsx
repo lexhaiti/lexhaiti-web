@@ -183,10 +183,10 @@ export default function TranslateLegalTextPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 flex items-start gap-4 max-w-3xl">
-          <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+        <div className="rounded-lg border border-gold-border bg-gold-surface p-6 flex items-start gap-4 max-w-3xl">
+          <AlertTriangle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
           <div>
-            <p className="text-sm text-slate-700 dark:text-slate-300">
+            <p className="text-sm text-foreground-secondary">
               {isFr
                 ? 'Cette page est réservée aux éditeurs connectés.'
                 : 'Paj sa a pou editè ki konekte sèlman.'}
@@ -240,18 +240,18 @@ export default function TranslateLegalTextPage() {
 
       <header className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-red-500 mb-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-national-text mb-2">
             {isFr ? 'Éditeur de traduction' : 'Editè tradiksyon'}
           </p>
-          <h1 className="text-2xl lg:text-3xl font-black text-slate-900 dark:text-slate-100 leading-tight">
+          <h1 className="text-2xl lg:text-3xl font-black text-foreground leading-tight">
             {text.title_fr}
           </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 dark:text-slate-500">
-            <span className="tabular-nums font-bold text-slate-900 dark:text-slate-100">
+          <p className="mt-2 text-sm text-muted-foreground dark:text-slate-500">
+            <span className="tabular-nums font-bold text-foreground">
               {totalHt}
             </span>
-            <span className="text-slate-400 dark:text-slate-500"> / </span>
-            <span className="tabular-nums font-bold text-slate-900 dark:text-slate-100">
+            <span className="text-muted-foreground"> / </span>
+            <span className="tabular-nums font-bold text-foreground">
               {totalFr}
             </span>{' '}
             {isFr
@@ -261,7 +261,7 @@ export default function TranslateLegalTextPage() {
         </div>
         <Link
           href={`/loi/${text.slug}`}
-          className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 dark:border-slate-700 px-4 py-2 text-sm font-semibold text-slate-700 dark:text-slate-300 hover:border-slate-300"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground-secondary hover:border-slate-300"
         >
           <ArrowLeft className="w-4 h-4" />
           {isFr ? 'Retour au texte' : 'Retounen nan tèks la'}
@@ -269,15 +269,15 @@ export default function TranslateLegalTextPage() {
       </header>
 
       {/* Mode toggle */}
-      <div className="inline-flex p-1 rounded-md bg-slate-100 dark:bg-slate-800">
+      <div className="inline-flex p-1 rounded-md bg-muted">
         <button
           type="button"
           onClick={() => setMode('upload')}
           className={cn(
-            'px-3.5 py-1.5 rounded text-sm font-semibold transition-all',
+            'px-3.5 py-1.5 rounded text-sm font-semibold transition',
             mode === 'upload'
-              ? 'bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-slate-100 dark:text-slate-100'
-              : 'text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:text-slate-300',
+              ? 'bg-white dark:bg-slate-700 shadow-sm text-foreground dark:text-slate-100'
+              : 'text-muted-foreground dark:text-slate-500 hover:text-slate-700 dark:text-slate-300',
           )}
         >
           <Upload className="inline w-3.5 h-3.5 -mt-0.5 mr-1.5" />
@@ -287,10 +287,10 @@ export default function TranslateLegalTextPage() {
           type="button"
           onClick={() => setMode('inline')}
           className={cn(
-            'px-3.5 py-1.5 rounded text-sm font-semibold transition-all',
+            'px-3.5 py-1.5 rounded text-sm font-semibold transition',
             mode === 'inline'
-              ? 'bg-white dark:bg-slate-700 shadow-sm text-slate-900 dark:text-slate-100 dark:text-slate-100'
-              : 'text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:text-slate-300',
+              ? 'bg-white dark:bg-slate-700 shadow-sm text-foreground dark:text-slate-100'
+              : 'text-muted-foreground dark:text-slate-500 hover:text-slate-700 dark:text-slate-300',
           )}
         >
           <Languages className="inline w-3.5 h-3.5 -mt-0.5 mr-1.5" />
@@ -300,9 +300,9 @@ export default function TranslateLegalTextPage() {
 
       {/* ── Mode 1: DOCX upload ─────────────────────────────────────── */}
       {mode === 'upload' && !preview && (
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+        <div className="rounded-lg border border-border dark:border-slate-800 bg-card p-6 space-y-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 dark:text-slate-500 mb-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground dark:text-slate-500 mb-2">
               {isFr ? 'Fichier de traduction Kreyòl' : 'Fichye tradiksyon Kreyòl'}
             </p>
             <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
@@ -325,7 +325,7 @@ export default function TranslateLegalTextPage() {
               removeLabel={isFr ? 'Retirer' : 'Retire'}
             />
           </div>
-          {parseError && <p className="text-sm text-red-600">{parseError}</p>}
+          {parseError && <p className="text-sm text-national-text">{parseError}</p>}
           <div className="flex justify-end">
             <button
               type="button"
@@ -347,43 +347,43 @@ export default function TranslateLegalTextPage() {
       {/* ── Mode 1 preview (after parse) ─────────────────────────────── */}
       {mode === 'upload' && preview && (
         <div className="space-y-5">
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+          <div className="rounded-lg border border-border dark:border-slate-800 bg-card p-6">
             <div className="flex items-center gap-3 flex-wrap mb-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-              <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+              <h2 className="text-base font-bold text-foreground">
                 {isFr ? 'Aperçu de l’alignement' : 'Apèsi alyman an'}
               </h2>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                <span className="text-slate-900 dark:text-slate-100">{preview.fr_article_count}</span>
-                <span className="text-slate-400 dark:text-slate-500">FR</span>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-muted text-foreground-secondary">
+                <span className="text-foreground">{preview.fr_article_count}</span>
+                <span className="text-muted-foreground">FR</span>
                 <span className="text-slate-300">·</span>
-                <span className="text-slate-900 dark:text-slate-100">{preview.parsed_ht_count}</span>
-                <span className="text-slate-400 dark:text-slate-500">HT</span>
+                <span className="text-foreground">{preview.parsed_ht_count}</span>
+                <span className="text-muted-foreground">HT</span>
                 <span className="text-slate-300">·</span>
                 <span
                   className={cn(
                     preview.matched_count === preview.fr_article_count
                       ? 'text-emerald-700'
-                      : 'text-amber-700',
+                      : 'text-gold',
                   )}
                 >
                   {preview.matched_count}
                 </span>
-                <span className="text-slate-400 dark:text-slate-500">{isFr ? 'appariés' : 'aliyen'}</span>
+                <span className="text-muted-foreground">{isFr ? 'appariés' : 'aliyen'}</span>
               </span>
             </div>
             {preview.warnings.length > 0 && (
-              <ul className="space-y-1 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md p-3 mb-3">
+              <ul className="space-y-1 text-xs text-gold bg-gold-surface border border-gold-border rounded-md p-3 mb-3">
                 {preview.warnings.map((w, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="mt-1 h-1 w-1 rounded-full bg-amber-700 flex-shrink-0" />
+                    <span className="mt-1 h-1 w-1 rounded-full bg-gold flex-shrink-0" />
                     <span>{w}</span>
                   </li>
                 ))}
               </ul>
             )}
             {applyError && (
-              <p className="text-sm text-red-600 mb-2">{applyError}</p>
+              <p className="text-sm text-national-text mb-2">{applyError}</p>
             )}
             <div className="flex items-center justify-between gap-3">
               <button
@@ -394,7 +394,7 @@ export default function TranslateLegalTextPage() {
                   setApplied(new Set())
                   setApplyError(null)
                 }}
-                className="text-xs font-semibold text-slate-500 dark:text-slate-400 dark:text-slate-500 hover:text-slate-800"
+                className="text-xs font-semibold text-muted-foreground dark:text-slate-500 hover:text-slate-800"
               >
                 {isFr ? 'Recommencer' : 'Rekòmanse'}
               </button>
@@ -425,14 +425,14 @@ export default function TranslateLegalTextPage() {
                 <li
                   key={m.article_id}
                   className={cn(
-                    'rounded-xl border bg-white p-4',
+                    'rounded-lg border bg-white p-4',
                     isApplied
                       ? 'border-emerald-200 bg-emerald-50/30'
                       : !hasHt
-                        ? 'border-amber-200 bg-amber-50/30'
+                        ? 'border-gold-border bg-amber-50/30'
                         : willOverwrite
-                          ? 'border-amber-200'
-                          : 'border-slate-200 dark:border-slate-700',
+                          ? 'border-gold-border'
+                          : 'border-border',
                   )}
                 >
                   <div className="flex items-center gap-3 mb-3">
@@ -440,20 +440,20 @@ export default function TranslateLegalTextPage() {
                       Art. {m.article_number}
                     </span>
                     {isApplied ? (
-                      <span className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[9px] font-bold uppercase tracking-widest bg-emerald-100 text-emerald-700 border border-emerald-200">
+                      <span className="inline-flex items-center gap-1 px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-emerald-100 text-emerald-700 border border-emerald-200">
                         <CheckCircle2 className="w-2.5 h-2.5" />
                         {isFr ? 'Appliqué' : 'Aplike'}
                       </span>
                     ) : !hasHt ? (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[9px] font-bold uppercase tracking-widest bg-amber-50 text-amber-700 border border-amber-200">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border">
                         {isFr ? 'Pas de HT' : 'Pa gen HT'}
                       </span>
                     ) : willOverwrite ? (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[9px] font-bold uppercase tracking-widest bg-amber-50 text-amber-700 border border-amber-200">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-gold-surface text-gold border border-gold-border">
                         {isFr ? 'Écrasera' : 'Ranplase'}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center px-1.5 py-px rounded text-[9px] font-bold uppercase tracking-widest bg-blue-50 text-blue-700 border border-blue-200">
+                      <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-blue-50 text-blue-700 border border-blue-200">
                         {isFr ? 'Nouveau HT' : 'Nouvo HT'}
                       </span>
                     )}
@@ -462,7 +462,7 @@ export default function TranslateLegalTextPage() {
                         type="button"
                         onClick={() => applyRow(m)}
                         disabled={applyingId === m.article_id}
-                        className="ml-auto inline-flex items-center gap-1 rounded-md bg-slate-900 text-white px-2.5 py-1 text-[11px] font-semibold hover:bg-slate-800 disabled:opacity-50"
+                        className="ml-auto inline-flex items-center gap-1 rounded-md bg-slate-900 text-white px-2.5 py-1 text-[0.75rem] font-semibold hover:bg-slate-800 disabled:opacity-50"
                       >
                         {applyingId === m.article_id ? (
                           <Loader2 className="w-3 h-3 animate-spin" />
@@ -475,25 +475,25 @@ export default function TranslateLegalTextPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm leading-relaxed">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">
+                      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                         FR
                       </p>
-                      <p className="text-slate-700 dark:text-slate-300 line-clamp-6">
+                      <p className="text-foreground-secondary line-clamp-6">
                         {m.existing_text_fr ?? (
-                          <em className="text-slate-400 dark:text-slate-500">{isFr ? '(vide)' : '(vid)'}</em>
+                          <em className="text-muted-foreground">{isFr ? '(vide)' : '(vid)'}</em>
                         )}
                       </p>
                     </div>
                     <div className="md:border-l md:pl-4 md:border-slate-100">
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">
+                      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                         HT
                       </p>
                       {hasHt ? (
-                        <p className="text-slate-700 dark:text-slate-300 line-clamp-6">
+                        <p className="text-foreground-secondary line-clamp-6">
                           {m.parsed_content_ht}
                         </p>
                       ) : (
-                        <p className="text-slate-400 dark:text-slate-500 italic">
+                        <p className="text-muted-foreground italic">
                           {isFr
                             ? 'Aucune traduction trouvée pour ce numéro.'
                             : 'Pa jwenn tradiksyon pou nimewo sa a.'}
@@ -526,23 +526,23 @@ export default function TranslateLegalTextPage() {
             return (
               <li
                 key={a.id}
-                className="rounded-xl border border-slate-200 dark:border-slate-700 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
+                className="rounded-lg border border-border dark:border-slate-800 bg-card p-4"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <span className="text-sm font-bold text-primary tabular-nums">
                     Art. {a.number}
                   </span>
                   {initial && initial.trim() ? (
-                    <span className="inline-flex items-center px-1.5 py-px rounded text-[9px] font-bold uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-emerald-50 text-emerald-700 border border-emerald-200">
                       {isFr ? 'Traduit' : 'Tradui'}
                     </span>
                   ) : (
-                    <span className="inline-flex items-center px-1.5 py-px rounded text-[9px] font-bold uppercase tracking-widest bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                    <span className="inline-flex items-center px-1.5 py-px rounded text-[0.75rem] font-bold uppercase tracking-widest bg-muted text-slate-600 dark:text-slate-300 border border-border">
                       {isFr ? 'À traduire' : 'Pou tradui'}
                     </span>
                   )}
                   {d.saved && !dirty && (
-                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
+                    <span className="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-emerald-600">
                       <CheckCircle2 className="w-3 h-3" />
                       {isFr ? 'Enregistré' : 'Sove'}
                     </span>
@@ -552,7 +552,7 @@ export default function TranslateLegalTextPage() {
                       type="button"
                       onClick={() => saveInline(a.id)}
                       disabled={d.saving}
-                      className="ml-auto inline-flex items-center gap-1 rounded-md bg-slate-900 text-white px-2.5 py-1 text-[11px] font-semibold hover:bg-slate-800 disabled:opacity-50"
+                      className="ml-auto inline-flex items-center gap-1 rounded-md bg-slate-900 text-white px-2.5 py-1 text-[0.75rem] font-semibold hover:bg-slate-800 disabled:opacity-50"
                     >
                       {d.saving ? (
                         <Loader2 className="w-3 h-3 animate-spin" />
@@ -565,17 +565,17 @@ export default function TranslateLegalTextPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                       FR
                     </p>
-                    <p className="text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap line-clamp-[12]">
+                    <p className="text-foreground-secondary leading-relaxed whitespace-pre-wrap line-clamp-[12]">
                       {a.content_fr ?? (
-                        <em className="text-slate-400 dark:text-slate-500">{isFr ? '(vide)' : '(vid)'}</em>
+                        <em className="text-muted-foreground">{isFr ? '(vide)' : '(vid)'}</em>
                       )}
                     </p>
                   </div>
                   <div className="md:border-l md:pl-4 md:border-slate-100">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">
+                    <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                       HT
                     </p>
                     <textarea
@@ -589,10 +589,10 @@ export default function TranslateLegalTextPage() {
                           ? 'Tapez ici la traduction Kreyòl…'
                           : 'Tape tradiksyon Kreyòl la la…'
                       }
-                      className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 leading-relaxed outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                      className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-800 leading-relaxed outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                     />
                     {d.error && (
-                      <p className="mt-1 text-xs text-red-600">{d.error}</p>
+                      <p className="mt-1 text-xs text-national-text">{d.error}</p>
                     )}
                   </div>
                 </div>

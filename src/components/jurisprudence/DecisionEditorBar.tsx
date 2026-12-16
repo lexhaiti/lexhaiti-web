@@ -47,10 +47,10 @@ import { cn } from '@/lib/utils'
 import { DecisionEditor } from './DecisionEditor'
 
 const STATUS_TONE: Record<EditorialStatus, string> = {
-  draft: 'bg-amber-100 text-amber-900 border-amber-200',
+  draft: 'bg-gold-surface text-gold border-gold-border',
   pending_review: 'bg-blue-100 text-blue-900 border-blue-200',
   published: 'bg-emerald-100 text-emerald-900 border-emerald-200',
-  rejected: 'bg-red-100 text-red-900 border-red-200',
+  rejected: 'bg-national-surface text-national-text border-national-border',
 }
 
 interface Props {
@@ -140,7 +140,7 @@ export function DecisionEditorBar({
 
   return (
     <>
-      <div className="animate-in fade-in slide-in-from-bottom-24 duration-500 fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 shadow-2xl backdrop-blur-md">
+      <div className="animate-in fade-in slide-in-from-bottom-24 duration-500 fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 shadow-2xl backdrop-blur-md">
         <div className="container max-w-7xl px-3 sm:px-4 py-2.5">
           <div className="flex items-center gap-3 overflow-x-auto">
             {/* Status pill */}
@@ -155,7 +155,7 @@ export function DecisionEditorBar({
             </div>
 
             {editorEmail && (
-              <span className="hidden lg:inline text-xs text-slate-500 truncate min-w-0 flex-shrink">
+              <span className="hidden lg:inline text-xs text-muted-foreground truncate min-w-0 flex-shrink">
                 {editorEmail}
               </span>
             )}
@@ -261,7 +261,7 @@ export function DecisionEditorBar({
                 variant="outline"
                 disabled={pending}
                 onClick={() => setDeleteOpen(true)}
-                className="h-8 px-3 sm:px-4 flex-shrink-0 text-red-600 hover:text-red-700 hover:border-red-300 hover:bg-red-50"
+                className="h-8 px-3 sm:px-4 flex-shrink-0 text-national-text hover:text-national-text hover:border-national-border hover:bg-national-surface"
                 title={t('decisionEditor.bar.deleteDraft')}
               >
                 <Trash2 className="h-3.5 w-3.5 sm:mr-1.5" />
@@ -286,7 +286,7 @@ export function DecisionEditorBar({
           </div>
 
           {showCommentBox && (
-            <div className="animate-in fade-in slide-in-from-top-2 duration-300 mt-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="animate-in fade-in slide-in-from-top-2 duration-300 mt-3 overflow-hidden rounded-lg border border-border bg-muted p-3">
               <Textarea
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}

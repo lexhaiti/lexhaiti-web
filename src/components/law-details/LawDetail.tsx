@@ -1,16 +1,14 @@
 'use client'
 
-import React, {
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react'
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
+import { TooltipProvider } from '@/components/ui/tooltip'
 import {
-  TooltipProvider,
-} from '@/components/ui/tooltip'
-import { usePathname, useParams, useRouter, useSearchParams } from 'next/navigation'
+  usePathname,
+  useParams,
+  useRouter,
+  useSearchParams,
+} from 'next/navigation'
 import type { LegalTextRead } from '@/lib/api/endpoints'
 import { FinalPart } from '@/components/law-details/FinalPart'
 
@@ -99,7 +97,6 @@ import { cn } from '@/lib/utils'
 import { useReaderChrome } from '@/components/layout/ReaderChromeContext'
 import { ReportErrorButton } from '@/components/shared/ReportErrorButton'
 
-
 export default function LawDetail({
   initialData,
 }: {
@@ -136,15 +133,12 @@ export default function LawDetail({
   // eventually render each article's V1 — visual state only for now,
   // backend support pending. The shared toggle paints the active
   // button navy so the user sees which mode they're in.
-  const [viewAsOfDate, setViewAsOfDate] = useState<
-    'today' | 'initial'
-  >('today')
+  const [viewAsOfDate, setViewAsOfDate] = useState<'today' | 'initial'>('today')
   // "Voir les versions dans le temps" panel — opens an accordion
   // below the toolbar with the law-level change history.
   const [chronoOpen, setChronoOpen] = useState(false)
-  const [addHeadingAnchor, setAddHeadingAnchor] = useState<
-    HeadingAnchor | null
-  >(null)
+  const [addHeadingAnchor, setAddHeadingAnchor] =
+    useState<HeadingAnchor | null>(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [pageSearchScope, setPageSearchScope] = useState<'sommaire' | 'code'>(
     'sommaire',
@@ -164,23 +158,23 @@ export default function LawDetail({
   // (entering preview wiped the mode, switching mode dropped preview).
   const isPublicPreview = searchParams?.get('apercu') === '1'
   const isEditor = actuallyIsEditor && !isPublicPreview
-  const { data: law, status, isLoading, isError, refetch } = useLawDetail(
-    slug,
-    initialData,
-  )
+  const {
+    data: law,
+    status,
+    isLoading,
+    isError,
+    refetch,
+  } = useLawDetail(slug, initialData)
 
   // Find current article index
   const currentArticleIndex = useMemo(() => {
     if (!selectedArticle || !law?.articles) return -1
-    return law.articles.findIndex(
-      (a) => a.number === selectedArticle.number,
-    )
+    return law.articles.findIndex((a) => a.number === selectedArticle.number)
   }, [selectedArticle, law?.articles])
 
   // Article counts for the hero "Contenu" stat.
   const hasArticles = !!law?.articles && law.articles.length > 0
-  const isDocumentMode =
-    (law?.display_mode ?? 'articles') === 'document'
+  const isDocumentMode = (law?.display_mode ?? 'articles') === 'document'
   const showStructuralUi = (hasArticles || isEditor) && !isDocumentMode
   const [emptyAddArticleOpen, setEmptyAddArticleOpen] = useState(false)
   const [deviseEditorOpen, setDeviseEditorOpen] = useState(false)
@@ -253,7 +247,9 @@ export default function LawDetail({
     let highest = 0
     let abrogated = 0
     for (const a of law.articles) {
-      const num = String(a.number ?? '').trim().toLowerCase()
+      const num = String(a.number ?? '')
+        .trim()
+        .toLowerCase()
       if (/^(premier|\d+)$/.test(num)) seenTopLevel.add(num)
       const m = num.match(/^(\d+)/)
       if (m) {
@@ -294,7 +290,9 @@ export default function LawDetail({
     let safety = 10
     while (current && safety-- > 0) {
       path.unshift(current)
-      current = current.parent_id ? headingsById.get(current.parent_id) : undefined
+      current = current.parent_id
+        ? headingsById.get(current.parent_id)
+        : undefined
     }
     return path
   }, [selectedArticle, law?.headings, headingsById])
@@ -334,7 +332,15 @@ export default function LawDetail({
       prev: hint(law.articles[currentArticleIndex - 1]),
       next: hint(law.articles[currentArticleIndex + 1]),
     }
-  }, [law?.articles, law?.headings, law?.code_subcategory, currentArticleIndex, selectedArticle?.heading_id, currentLang, headingsById])
+  }, [
+    law?.articles,
+    law?.headings,
+    law?.code_subcategory,
+    currentArticleIndex,
+    selectedArticle?.heading_id,
+    currentLang,
+    headingsById,
+  ])
 
   // Map every heading id → its TOP-LEVEL ancestor id (the root of its
   // branch, parent_id === null). The "Par chapitre" nav steps between
@@ -384,7 +390,8 @@ export default function LawDetail({
     for (const h of tops) {
       const first = firstArticleByTop.get(h.id)
       if (!first) continue
-      const lvl = getLevelLabel(h.level, currentLang, codeSubcategory) ?? h.level
+      const lvl =
+        getLevelLabel(h.level, currentLang, codeSubcategory) ?? h.level
       const num = h.number ? ` ${h.number}` : ''
       const title =
         currentLang === 'ht' && (h as any).title_ht
@@ -394,7 +401,13 @@ export default function LawDetail({
       out.push({ headingId: h.id, label, firstArticle: first })
     }
     return out
-  }, [law?.headings, law?.articles, law?.code_subcategory, currentLang, topAncestorById])
+  }, [
+    law?.headings,
+    law?.articles,
+    law?.code_subcategory,
+    currentLang,
+    topAncestorById,
+  ])
 
   const currentChapterIdx = useMemo(() => {
     if (!selectedArticle?.heading_id) return -1
@@ -421,7 +434,14 @@ export default function LawDetail({
     // the same capitalization rhythm as the surrounding "Tous" /
     // "Article" segments.
     const clean = (s: string | null) =>
-      s ? titleCase(s.toLowerCase().replace(/\s*n[°º].*$/i, '').trim()) : null
+      s
+        ? titleCase(
+            s
+              .toLowerCase()
+              .replace(/\s*n[°º].*$/i, '')
+              .trim(),
+          )
+        : null
     const fr = clean(getLevelLabel(level, 'fr', codeSubcategory))
     const ht = clean(getLevelLabel(level, 'ht', codeSubcategory))
     return {
@@ -560,32 +580,53 @@ export default function LawDetail({
   // Re-bind selectedArticle to the freshest copy whenever law.articles changes.
   useEffect(() => {
     if (!selectedArticle || !law?.articles) return
-    const fresh = law.articles.find(
-      (a: any) => a.id === selectedArticle.id,
-    ) ??
+    const fresh =
+      law.articles.find((a: any) => a.id === selectedArticle.id) ??
       law.articles.find((a: any) => a.number === selectedArticle.number)
     if (fresh && fresh !== selectedArticle) {
       setSelectedArticle(fresh)
     }
   }, [law?.articles, selectedArticle])
 
-  // Default sidebar state — recomputed on EVERY view-mode change.
+  // Is this a desktop-width viewport? Held in state and fed by a
+  // matchMedia listener rather than read once from `innerWidth`.
+  //
+  // It used to be a one-shot `window.innerWidth < 1024` inside the
+  // effect below, whose only dependency was the view mode. On a
+  // tablet that meant the sommaire kept whatever state the previous
+  // orientation had left it in: turn an iPad from portrait to
+  // landscape and the layout gained 360px of width while the
+  // sommaire stayed shut, because nothing re-ran. A listener fires
+  // on every rotation, and because this is a boolean the effect
+  // below only reacts when the 1024px line is actually crossed — a
+  // resize that stays on one side of it will not overrule a reader
+  // who opened or closed the sommaire by hand.
+  const [isDesktopWidth, setIsDesktopWidth] = useState(false)
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const sync = () => setIsDesktopWidth(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+
+  // Default sidebar state — recomputed on every view-mode change and
+  // whenever the viewport crosses the desktop line.
   // Tous / Par chapitre always start with the sommaire hidden so
   // the article cards get the full width; Un article opens it on
-  // desktop so the reader can navigate from the TOC. Mobile always
-  // starts collapsed (the sidebar is an in-page accordion there).
+  // desktop so the reader can navigate from the TOC. Narrow screens
+  // always collapse it (the sidebar is an in-page accordion there).
   // The user can still manually open / close the sommaire within
-  // a mode — the auto-default only kicks in when the mode itself
-  // changes.
+  // a mode — the auto-default only kicks in when the mode or the
+  // orientation changes.
   useEffect(() => {
-    if (typeof window === 'undefined') return
-    const isMobile = window.innerWidth < 1024
-    if (isMobile) {
+    if (!isDesktopWidth) {
       setIsSidebarOpen(false)
       return
     }
     setIsSidebarOpen(viewMode === 'article')
-  }, [viewMode])
+  }, [viewMode, isDesktopWidth])
 
   const handleSidebarToggle = (open: boolean) => {
     setIsSidebarOpen(open)
@@ -791,7 +832,11 @@ export default function LawDetail({
   // Préambule is its own block; the rest of the introductory part is the
   // single combined ``intro_fr/ht`` field (the flat per-kind columns were
   // dropped in migration 0046), handled inside FormalBlocksSection.
-  const preambleDisplay = pickBilingual(law.preamble_fr, law.preamble_ht, currentLang)
+  const preambleDisplay = pickBilingual(
+    law.preamble_fr,
+    law.preamble_ht,
+    currentLang,
+  )
 
   const handleArticleSelect = (article: any) => {
     setSelectedArticle(article)
@@ -864,7 +909,8 @@ export default function LawDetail({
     }
     // Expand the heading in the body tree (tous view) so the target
     // article isn't hidden behind a collapsed ancestor.
-    if (headingCollapse.isCollapsed(heading.id)) headingCollapse.toggle(heading.id)
+    if (headingCollapse.isCollapsed(heading.id))
+      headingCollapse.toggle(heading.id)
     const firstArticle = (law.articles ?? []).find(
       (a: any) => a.heading_id != null && subtree.has(a.heading_id),
     )
@@ -918,186 +964,184 @@ export default function LawDetail({
 
   return (
     <TooltipProvider delayDuration={150}>
-    <div
-      ref={lawDetailRootRef}
-      className={`min-h-screen bg-white dark:bg-slate-950 ${isFullscreen ? 'fixed inset-0 z-50 bg-white dark:bg-slate-950' : ''}`}
-    >
-      {actuallyIsEditor && (
-        <EditorPreviewBanner
-          isPublicPreview={isPublicPreview}
+      <div
+        ref={lawDetailRootRef}
+        className={`min-h-screen bg-white dark:bg-slate-950 ${isFullscreen ? 'fixed inset-0 z-50 bg-white dark:bg-slate-950' : ''}`}
+      >
+        {actuallyIsEditor && (
+          <EditorPreviewBanner
+            isPublicPreview={isPublicPreview}
+            currentLang={currentLang}
+            searchParams={searchParams}
+          />
+        )}
+
+        <LawHero
+          law={law}
+          slug={slug}
+          title={title}
+          description={description}
+          category={category}
           currentLang={currentLang}
-          searchParams={searchParams}
+          language={language}
+          isEditor={isEditor}
+          isDocumentMode={isDocumentMode}
+          articleCounts={articleCounts}
+          refetch={refetch}
         />
-      )}
 
-      <LawHero
-        law={law}
-        slug={slug}
-        title={title}
-        description={description}
-        category={category}
-        currentLang={currentLang}
-        language={language}
-        isEditor={isEditor}
-        isDocumentMode={isDocumentMode}
-        articleCounts={articleCounts}
-        refetch={refetch}
-      />
-
-      {/* Main Content */}
-      <div className="relative container pt-0">
-        <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
-          {showStructuralUi && (
-            <TocSidebar
-              law={law}
-              currentLang={currentLang}
-              isEditor={isEditor}
-              isSidebarOpen={isSidebarOpen}
-              setIsSidebarOpen={handleSidebarToggle}
-              selectedArticle={selectedArticle}
-              pageSearchScope={pageSearchScope}
-              pageSearchQuery={pageSearchQuery}
-              articleBreadcrumb={articleBreadcrumb}
-              preambleRef={preambleRef}
-              visasRef={visasRef}
-              preambleExpanded={preambleExpanded}
-              setPreambleExpanded={setPreambleExpanded}
-              introExpanded={introExpanded}
-              setIntroExpanded={setIntroExpanded}
-              onArticleSelect={handleArticleSelect}
-              onHeadingNavigate={handleHeadingNavigate}
-              onAddHeading={setAddHeadingAnchor}
-              refetch={refetch}
-            />
-          )}
-
-          {/* Main Content Area */}
-          <div className="flex-1 min-w-0 pb-12 sm:pb-16 lg:py-8">
-            {/* Sentinel — once it scrolls up to the header line the
-                ReaderChrome flips ``stickyActive``, which slides the
-                global header away for more reading room and reveals the
-                scroll-to-top button. */}
-            <div ref={toolsSentinelRef} aria-hidden className="h-0" />
-
+        {/* Main Content */}
+        <div className="relative container pt-0">
+          <div className="flex flex-col lg:flex-row gap-6 lg:gap-10">
             {showStructuralUi && (
-              <SearchPanel
+              <TocSidebar
+                law={law}
                 currentLang={currentLang}
+                isEditor={isEditor}
+                isSidebarOpen={isSidebarOpen}
+                setIsSidebarOpen={handleSidebarToggle}
+                selectedArticle={selectedArticle}
                 pageSearchScope={pageSearchScope}
                 pageSearchQuery={pageSearchQuery}
-                onScopeChange={setPageSearchScope}
-                onQueryChange={setPageSearchQuery}
-                isSidebarOpen={isSidebarOpen}
-                onToggleSidebar={() => handleSidebarToggle(!isSidebarOpen)}
-                rightControls={
-                  // Switcher renders for any shape that gives the
-                  // user a real choice — switchable (chaptered) and
-                  // also document (flat short decree, where it
-                  // collapses to Tous + Un article so "Vue article
-                  // unique" can actually swap layouts).
-                  shape !== 'richtext' &&
-                  hasArticles &&
-                  availableModes.length > 1 ? (
-                    <ViewModeSwitcher
-                      mode={viewMode}
-                      available={availableModes}
-                      onChange={setViewMode}
-                      chapitreLabel={chapitreLabel}
-                      lang={currentLang}
-                    />
-                  ) : null
-                }
+                articleBreadcrumb={articleBreadcrumb}
+                preambleRef={preambleRef}
+                visasRef={visasRef}
+                preambleExpanded={preambleExpanded}
+                setPreambleExpanded={setPreambleExpanded}
+                introExpanded={introExpanded}
+                setIntroExpanded={setIntroExpanded}
+                onArticleSelect={handleArticleSelect}
+                onHeadingNavigate={handleHeadingNavigate}
+                onAddHeading={setAddHeadingAnchor}
+                refetch={refetch}
               />
             )}
 
-            {shape !== 'richtext' &&
-              hasArticles &&
-              !(shape === 'switchable' && viewMode === 'article') && (
-                <DocumentToolbar
-                  lang={currentLang}
-                  viewAsOfDate={viewAsOfDate}
-                  onChangeViewAsOfDate={(next) => {
-                    setViewAsOfDate(next)
-                    if (next === 'initial' && law.articles?.[0]) {
-                      const el = document.getElementById(
-                        `article-${String(law.articles[0].number)}`,
-                      )
-                      el?.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start',
-                      })
-                    }
-                  }}
-                  chronoOpen={chronoOpen}
-                  onToggleChrono={() => setChronoOpen((v) => !v)}
-                  hideAbrogated={hideAbrogated}
-                  onToggleHideAbrogated={() =>
-                    setHideAbrogated((v) => !v)
-                  }
-                  onCollapseAll={
-                    (law.headings?.length ?? 0) > 0
-                      ? headingCollapse.collapseAll
-                      : undefined
-                  }
-                  onExpandAll={
-                    (law.headings?.length ?? 0) > 0
-                      ? headingCollapse.expandAll
-                      : undefined
-                  }
-                  // Mobile-only: Sommaire toggle shares a row with the
-                  // Outils dropdown trigger inside DocumentToolbar.
+            {/* Main Content Area */}
+            <div className="flex-1 min-w-0 pb-12 sm:pb-16 lg:py-8">
+              {/* Sentinel — once it scrolls up to the header line the
+                ReaderChrome flips ``stickyActive``, which slides the
+                global header away for more reading room and reveals the
+                scroll-to-top button. */}
+              <div ref={toolsSentinelRef} aria-hidden className="h-0" />
+
+              {showStructuralUi && (
+                <SearchPanel
+                  currentLang={currentLang}
+                  pageSearchScope={pageSearchScope}
+                  pageSearchQuery={pageSearchQuery}
+                  onScopeChange={setPageSearchScope}
+                  onQueryChange={setPageSearchQuery}
                   isSidebarOpen={isSidebarOpen}
                   onToggleSidebar={() => handleSidebarToggle(!isSidebarOpen)}
-                />
-              )}
-
-            {shape !== 'richtext' &&
-              hasArticles &&
-              !(shape === 'switchable' && viewMode === 'article') && (
-                <ChronoTimelinePanel
-                  lawSlug={law.slug}
-                  lang={currentLang}
-                  lawPublicationDate={
-                    law.publication_date ??
-                    law.moniteur_issue_publication_date ??
-                    law.issuing_date ??
-                    null
+                  rightControls={
+                    // Switcher renders for any shape that gives the
+                    // user a real choice — switchable (chaptered) and
+                    // also document (flat short decree, where it
+                    // collapses to Tous + Un article so "Vue article
+                    // unique" can actually swap layouts).
+                    shape !== 'richtext' &&
+                    hasArticles &&
+                    availableModes.length > 1 ? (
+                      <ViewModeSwitcher
+                        mode={viewMode}
+                        available={availableModes}
+                        onChange={setViewMode}
+                        chapitreLabel={chapitreLabel}
+                        lang={currentLang}
+                      />
+                    ) : null
                   }
-                  articles={law.articles ?? []}
-                  headings={law.headings ?? []}
-                  codeSubcategory={law.code_subcategory ?? null}
-                  open={chronoOpen}
-                  onClose={() => setChronoOpen(false)}
                 />
               )}
 
-            {/* IdentityMasthead removed — it re-printed the devise
+              {shape !== 'richtext' &&
+                hasArticles &&
+                !(shape === 'switchable' && viewMode === 'article') && (
+                  <DocumentToolbar
+                    lang={currentLang}
+                    viewAsOfDate={viewAsOfDate}
+                    onChangeViewAsOfDate={(next) => {
+                      setViewAsOfDate(next)
+                      if (next === 'initial' && law.articles?.[0]) {
+                        const el = document.getElementById(
+                          `article-${String(law.articles[0].number)}`,
+                        )
+                        el?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'start',
+                        })
+                      }
+                    }}
+                    chronoOpen={chronoOpen}
+                    onToggleChrono={() => setChronoOpen((v) => !v)}
+                    hideAbrogated={hideAbrogated}
+                    onToggleHideAbrogated={() => setHideAbrogated((v) => !v)}
+                    onCollapseAll={
+                      (law.headings?.length ?? 0) > 0
+                        ? headingCollapse.collapseAll
+                        : undefined
+                    }
+                    onExpandAll={
+                      (law.headings?.length ?? 0) > 0
+                        ? headingCollapse.expandAll
+                        : undefined
+                    }
+                    // Mobile-only: Sommaire toggle shares a row with the
+                    // Outils dropdown trigger inside DocumentToolbar.
+                    isSidebarOpen={isSidebarOpen}
+                    onToggleSidebar={() => handleSidebarToggle(!isSidebarOpen)}
+                  />
+                )}
+
+              {shape !== 'richtext' &&
+                hasArticles &&
+                !(shape === 'switchable' && viewMode === 'article') && (
+                  <ChronoTimelinePanel
+                    lawSlug={law.slug}
+                    lang={currentLang}
+                    lawPublicationDate={
+                      law.publication_date ??
+                      law.moniteur_issue_publication_date ??
+                      law.issuing_date ??
+                      null
+                    }
+                    articles={law.articles ?? []}
+                    headings={law.headings ?? []}
+                    codeSubcategory={law.code_subcategory ?? null}
+                    open={chronoOpen}
+                    onClose={() => setChronoOpen(false)}
+                  />
+                )}
+
+              {/* IdentityMasthead removed — it re-printed the devise
                 + "CONSTITUTION" header that the hero already shows. */}
 
-            <FormalBlocksSection
-              law={law}
-              currentLang={currentLang}
-              isEditor={isEditor}
-              preambleDisplay={preambleDisplay}
-              preambleRef={preambleRef}
-              visasRef={visasRef}
-              preambleExpanded={preambleExpanded}
-              onPreambleExpandedChange={setPreambleExpanded}
-              introExpanded={introExpanded}
-              onIntroExpandedChange={setIntroExpanded}
-              showInitialVersion={viewAsOfDate === 'initial'}
-              refetch={refetch}
-            />
+              <FormalBlocksSection
+                law={law}
+                currentLang={currentLang}
+                isEditor={isEditor}
+                preambleDisplay={preambleDisplay}
+                preambleRef={preambleRef}
+                visasRef={visasRef}
+                preambleExpanded={preambleExpanded}
+                onPreambleExpandedChange={setPreambleExpanded}
+                introExpanded={introExpanded}
+                onIntroExpandedChange={setIntroExpanded}
+                showInitialVersion={viewAsOfDate === 'initial'}
+                refetch={refetch}
+              />
 
-            <div
-              ref={articleViewerRef}
-              className={cn(
-                'mb-2 scroll-mt-24 transition-opacity duration-150',
-                // Dim the outgoing view for the brief beat while the
-                // deferred render builds the incoming one.
-                isViewSwitching && 'opacity-50',
-              )}
-            >
-              {/* ── Article rendering branches by view mode ───────────
+              <div
+                ref={articleViewerRef}
+                className={cn(
+                  'mb-2 scroll-mt-24 transition-opacity duration-150',
+                  // Dim the outgoing view for the brief beat while the
+                  // deferred render builds the incoming one.
+                  isViewSwitching && 'opacity-50',
+                )}
+              >
+                {/* ── Article rendering branches by view mode ───────────
                   - 'article' (current default) → ArticleSection: one
                     focused article with prev/next + full chrome.
                   - 'tous' → ArticleListView: every article inline,
@@ -1107,56 +1151,25 @@ export default function LawDetail({
                     uses ``heading_id`` equality (same direct parent);
                     walking up to a chapter-level ancestor is a future
                     refinement. */}
-              {(() => {
-                // Render off the DEFERRED view mode so a switch doesn't
-                // block on building ~500 cards — the old view stays
-                // painted until the new one is ready.
-                const vm = renderViewMode
-                // Decision table for which renderer takes over:
-                //
-                //   richtext  → ArticleSection (handles document_mode
-                //               internally and reads document_body_*).
-                //   document  → ArticleListView with all articles —
-                //               flat short text feels like a printed
-                //               document when articles flow inline.
-                //   switchable + article → ArticleSection (focused
-                //               viewer, current default).
-                //   switchable + tous → ArticleListView all.
-                //   switchable + chapitre → ArticleListView filtered
-                //               to selectedArticle's direct parent
-                //               heading.
-                if (shape === 'richtext') {
-                  return (
-                    <ArticleSection
-                      law={law}
-                      currentLang={currentLang}
-                      isEditor={isEditor}
-                      isDocumentMode={isDocumentMode}
-                      hasArticles={hasArticles}
-                      selectedArticle={selectedArticle}
-                      currentArticleIndex={currentArticleIndex}
-                      title={title}
-                      articleBreadcrumb={articleBreadcrumb}
-                      blocHints={blocHints}
-                      onPrevious={handlePrevious}
-                      onNext={handleNext}
-                      onShare={handleShare}
-                      onCopyLink={handleCopyLink}
-                      onEmptyAddArticle={() => setEmptyAddArticleOpen(true)}
-                      refetch={refetch}
-                      autoEditId={autoEditId}
-                      onAutoEditHandled={() => setAutoEditId(null)}
-                    />
-                  )
-                }
-                if (shape === 'document') {
-                  // Flat short decree: switcher offers Tous + Un
-                  // article (no chapter). When viewMode is 'article'
-                  // we route to the focused viewer so "Vue article
-                  // unique" actually swaps the layout (used to fall
-                  // back to the list view, which made the link a
-                  // no-op).
-                  if (vm === 'article') {
+                {(() => {
+                  // Render off the DEFERRED view mode so a switch doesn't
+                  // block on building ~500 cards — the old view stays
+                  // painted until the new one is ready.
+                  const vm = renderViewMode
+                  // Decision table for which renderer takes over:
+                  //
+                  //   richtext  → ArticleSection (handles document_mode
+                  //               internally and reads document_body_*).
+                  //   document  → ArticleListView with all articles —
+                  //               flat short text feels like a printed
+                  //               document when articles flow inline.
+                  //   switchable + article → ArticleSection (focused
+                  //               viewer, current default).
+                  //   switchable + tous → ArticleListView all.
+                  //   switchable + chapitre → ArticleListView filtered
+                  //               to selectedArticle's direct parent
+                  //               heading.
+                  if (shape === 'richtext') {
                     return (
                       <ArticleSection
                         law={law}
@@ -1173,9 +1186,83 @@ export default function LawDetail({
                         onNext={handleNext}
                         onShare={handleShare}
                         onCopyLink={handleCopyLink}
-                        onEmptyAddArticle={() =>
-                          setEmptyAddArticleOpen(true)
-                        }
+                        onEmptyAddArticle={() => setEmptyAddArticleOpen(true)}
+                        refetch={refetch}
+                        autoEditId={autoEditId}
+                        onAutoEditHandled={() => setAutoEditId(null)}
+                      />
+                    )
+                  }
+                  if (shape === 'document') {
+                    // Flat short decree: switcher offers Tous + Un
+                    // article (no chapter). When viewMode is 'article'
+                    // we route to the focused viewer so "Vue article
+                    // unique" actually swaps the layout (used to fall
+                    // back to the list view, which made the link a
+                    // no-op).
+                    if (vm === 'article') {
+                      return (
+                        <ArticleSection
+                          law={law}
+                          currentLang={currentLang}
+                          isEditor={isEditor}
+                          isDocumentMode={isDocumentMode}
+                          hasArticles={hasArticles}
+                          selectedArticle={selectedArticle}
+                          currentArticleIndex={currentArticleIndex}
+                          title={title}
+                          articleBreadcrumb={articleBreadcrumb}
+                          blocHints={blocHints}
+                          onPrevious={handlePrevious}
+                          onNext={handleNext}
+                          onShare={handleShare}
+                          onCopyLink={handleCopyLink}
+                          onEmptyAddArticle={() => setEmptyAddArticleOpen(true)}
+                          refetch={refetch}
+                          autoEditId={autoEditId}
+                          onAutoEditHandled={() => setAutoEditId(null)}
+                        />
+                      )
+                    }
+                    return (
+                      <ArticleListView
+                        articles={law.articles ?? []}
+                        headings={law.headings ?? []}
+                        lawSlug={law.slug}
+                        lawShortTitle={lawShortCite(law.title_fr)}
+                        codeSubcategory={law.code_subcategory ?? null}
+                        currentLang={currentLang}
+                        isEditor={isEditor}
+                        lawId={law.id}
+                        onArticleChanged={refetch}
+                        onEditArticle={handleEditArticle}
+                        searchQuery={pageSearchQuery}
+                        searchScope={pageSearchScope}
+                        jumpToArticleNumber={requestedArticleParam}
+                        hideAbrogated={hideAbrogated}
+                        collapsed={headingCollapse.collapsed}
+                        onToggleCollapsed={headingCollapse.toggle}
+                      />
+                    )
+                  }
+                  if (viewMode === 'article') {
+                    return (
+                      <ArticleSection
+                        law={law}
+                        currentLang={currentLang}
+                        isEditor={isEditor}
+                        isDocumentMode={isDocumentMode}
+                        hasArticles={hasArticles}
+                        selectedArticle={selectedArticle}
+                        currentArticleIndex={currentArticleIndex}
+                        title={title}
+                        articleBreadcrumb={articleBreadcrumb}
+                        blocHints={blocHints}
+                        onPrevious={handlePrevious}
+                        onNext={handleNext}
+                        onShare={handleShare}
+                        onCopyLink={handleCopyLink}
+                        onEmptyAddArticle={() => setEmptyAddArticleOpen(true)}
                         refetch={refetch}
                         autoEditId={autoEditId}
                         onAutoEditHandled={() => setAutoEditId(null)}
@@ -1183,282 +1270,240 @@ export default function LawDetail({
                     )
                   }
                   return (
-                    <ArticleListView
-                      articles={law.articles ?? []}
-                      headings={law.headings ?? []}
-                      lawSlug={law.slug}
-                      lawShortTitle={lawShortCite(law.title_fr)}
-                      codeSubcategory={law.code_subcategory ?? null}
-                      currentLang={currentLang}
-                      isEditor={isEditor}
-                      lawId={law.id}
-                      onArticleChanged={refetch}
-                      onEditArticle={handleEditArticle}
-                      searchQuery={pageSearchQuery}
-                      searchScope={pageSearchScope}
-                      jumpToArticleNumber={requestedArticleParam}
-                      hideAbrogated={hideAbrogated}
-                      collapsed={headingCollapse.collapsed}
-                      onToggleCollapsed={headingCollapse.toggle}
-                    />
-                  )
-                }
-                if (viewMode === 'article') {
-                  return (
-                    <ArticleSection
-                      law={law}
-                      currentLang={currentLang}
-                      isEditor={isEditor}
-                      isDocumentMode={isDocumentMode}
-                      hasArticles={hasArticles}
-                      selectedArticle={selectedArticle}
-                      currentArticleIndex={currentArticleIndex}
-                      title={title}
-                      articleBreadcrumb={articleBreadcrumb}
-                      blocHints={blocHints}
-                      onPrevious={handlePrevious}
-                      onNext={handleNext}
-                      onShare={handleShare}
-                      onCopyLink={handleCopyLink}
-                      onEmptyAddArticle={() => setEmptyAddArticleOpen(true)}
-                      refetch={refetch}
-                      autoEditId={autoEditId}
-                      onAutoEditHandled={() => setAutoEditId(null)}
-                    />
-                  )
-                }
-                return (
-                  <>
-                    <ArticleListView
-                      articles={
-                        vm === 'chapitre' && selectedArticle
-                          ? (law.articles ?? []).filter(
-                              (a: any) =>
-                                a.heading_id != null &&
-                                selectedArticle.heading_id != null &&
-                                topAncestorById.get(a.heading_id) ===
-                                  topAncestorById.get(
-                                    selectedArticle.heading_id,
-                                  ),
-                            )
-                          : (law.articles ?? [])
-                      }
-                      headings={law.headings ?? []}
-                      lawSlug={law.slug}
-                      lawShortTitle={lawShortCite(law.title_fr)}
-                      codeSubcategory={law.code_subcategory ?? null}
-                      currentLang={currentLang}
-                      isEditor={isEditor}
-                      lawId={law.id}
-                      lawPublicationDate={
-                        law.publication_date ??
-                        law.moniteur_issue_publication_date ??
-                        null
-                      }
-                      onArticleChanged={refetch}
-                      onEditArticle={handleEditArticle}
-                      searchQuery={pageSearchQuery}
-                      searchScope={pageSearchScope}
-                      jumpToArticleNumber={requestedArticleParam}
-                      hideAbrogated={hideAbrogated}
-                      collapsed={headingCollapse.collapsed}
-                      onToggleCollapsed={headingCollapse.toggle}
-                      showInitialVersion={viewAsOfDate === 'initial'}
-                      initialV1ById={initialVersions.v1ById}
-                      emptyLabel={
-                        vm === 'chapitre'
-                          ? currentLang === 'fr'
-                            ? 'Aucun article dans cette section.'
-                            : 'Pa gen atik nan seksyon sa a.'
-                          : undefined
-                      }
-                    />
-                    {/* Prev/next Titre strip — Par chapitre only, placed
+                    <>
+                      <ArticleListView
+                        articles={
+                          vm === 'chapitre' && selectedArticle
+                            ? (law.articles ?? []).filter(
+                                (a: any) =>
+                                  a.heading_id != null &&
+                                  selectedArticle.heading_id != null &&
+                                  topAncestorById.get(a.heading_id) ===
+                                    topAncestorById.get(
+                                      selectedArticle.heading_id,
+                                    ),
+                              )
+                            : (law.articles ?? [])
+                        }
+                        headings={law.headings ?? []}
+                        lawSlug={law.slug}
+                        lawShortTitle={lawShortCite(law.title_fr)}
+                        codeSubcategory={law.code_subcategory ?? null}
+                        currentLang={currentLang}
+                        isEditor={isEditor}
+                        lawId={law.id}
+                        lawPublicationDate={
+                          law.publication_date ??
+                          law.moniteur_issue_publication_date ??
+                          null
+                        }
+                        onArticleChanged={refetch}
+                        onEditArticle={handleEditArticle}
+                        searchQuery={pageSearchQuery}
+                        searchScope={pageSearchScope}
+                        jumpToArticleNumber={requestedArticleParam}
+                        hideAbrogated={hideAbrogated}
+                        collapsed={headingCollapse.collapsed}
+                        onToggleCollapsed={headingCollapse.toggle}
+                        showInitialVersion={viewAsOfDate === 'initial'}
+                        initialV1ById={initialVersions.v1ById}
+                        emptyLabel={
+                          vm === 'chapitre'
+                            ? currentLang === 'fr'
+                              ? 'Aucun article dans cette section.'
+                              : 'Pa gen atik nan seksyon sa a.'
+                            : undefined
+                        }
+                      />
+                      {/* Prev/next Titre strip — Par chapitre only, placed
                         BELOW the chapter so the reader advances after
                         finishing it. Steps between top-level divisions. */}
-                    {vm === 'chapitre' && currentChapterIdx >= 0 && (
-                      <div className="mt-6">
-                        <ChapterNav
-                          lang={currentLang}
-                          currentLabel={chapters[currentChapterIdx]?.label ?? ''}
-                          prevLabel={
-                            chapters[currentChapterIdx - 1]?.label ?? null
-                          }
-                          nextLabel={
-                            chapters[currentChapterIdx + 1]?.label ?? null
-                          }
-                          index={currentChapterIdx}
-                          total={chapters.length}
-                          onPrev={() => {
-                            const prev = chapters[currentChapterIdx - 1]
-                            if (prev) handleArticleSelect(prev.firstArticle)
-                          }}
-                          onNext={() => {
-                            const next = chapters[currentChapterIdx + 1]
-                            if (next) handleArticleSelect(next.firstArticle)
-                          }}
-                        />
-                      </div>
-                    )}
-                  </>
-                )
-              })()}
-            </div>
+                      {vm === 'chapitre' && currentChapterIdx >= 0 && (
+                        <div className="mt-6">
+                          <ChapterNav
+                            lang={currentLang}
+                            currentLabel={
+                              chapters[currentChapterIdx]?.label ?? ''
+                            }
+                            prevLabel={
+                              chapters[currentChapterIdx - 1]?.label ?? null
+                            }
+                            nextLabel={
+                              chapters[currentChapterIdx + 1]?.label ?? null
+                            }
+                            index={currentChapterIdx}
+                            total={chapters.length}
+                            onPrev={() => {
+                              const prev = chapters[currentChapterIdx - 1]
+                              if (prev) handleArticleSelect(prev.firstArticle)
+                            }}
+                            onNext={() => {
+                              const next = chapters[currentChapterIdx + 1]
+                              if (next) handleArticleSelect(next.firstArticle)
+                            }}
+                          />
+                        </div>
+                      )}
+                    </>
+                  )
+                })()}
+              </div>
 
-            {/* Partie finale — closing formula + signatures as one
+              {/* Partie finale — closing formula + signatures as one
                 combined rich-text field (closing_fr/ht). */}
-            <FinalPart
-              law={law}
-              currentLang={currentLang}
-              isEditor={isEditor}
-              refetch={refetch}
-            />
+              <FinalPart
+                law={law}
+                currentLang={currentLang}
+                isEditor={isEditor}
+                refetch={refetch}
+              />
 
-            {/* Partie finale — additional labelled sections (résolution,
+              {/* Partie finale — additional labelled sections (résolution,
                 ratification, acte de promulgation, approbation, …). The
                 old single closing_addendum block was folded into these
                 (migration 0049, as an `approbation` section). */}
-            <FinalSections
-              law={law}
-              currentLang={currentLang}
-              isEditor={isEditor}
-              refetch={refetch}
-            />
-
-            {/* Reader trust layer (Phase 3): report-error */}
-            <div className="mt-10 flex justify-end">
-              <ReportErrorButton
-                lang={currentLang}
-                target={{ target_type: 'legal_text', target_slug: law.slug }}
+              <FinalSections
+                law={law}
+                currentLang={currentLang}
+                isEditor={isEditor}
+                refetch={refetch}
               />
-            </div>
 
-            {isEditor && (
-              <ChangesMadePanel lawSlug={law.slug} lang={currentLang} />
-            )}
+              {/* Reader trust layer (Phase 3): report-error */}
+              <div className="mt-10 flex justify-end">
+                <ReportErrorButton
+                  lang={currentLang}
+                  target={{ target_type: 'legal_text', target_slug: law.slug }}
+                />
+              </div>
 
-            {isEditor && law && (
-              <EditorBar
-                slug={law.slug}
-                status={
-                  (law.editorial_status ?? 'draft') as
-                    | 'draft'
-                    | 'pending_review'
-                    | 'published'
-                    | 'rejected'
-                }
-                editorEmail={editorUser?.email ?? null}
-                metadata={{
-                  slug: law.slug,
-                  title_fr: law.title_fr,
-                  title_ht: law.title_ht ?? null,
-                  official_title_fr: law.official_title_fr ?? null,
-                  official_title_ht: law.official_title_ht ?? null,
-                  description_fr: law.description_fr ?? null,
-                  description_ht: law.description_ht ?? null,
-                  issuing_date: law.issuing_date ?? null,
-                  promulgation_date: law.promulgation_date ?? null,
-                  publication_date: law.publication_date ?? null,
-                  moniteur_ref: law.moniteur_ref ?? null,
-                  category: law.category,
-                  code_subcategory: law.code_subcategory ?? null,
-                  status: law.status,
-                  official_number: law.official_number ?? null,
-                  issuing_authority: law.issuing_authority ?? null,
-                  abrogated_by: law.abrogated_by
-                    ? {
-                        slug: law.abrogated_by.slug,
-                        title_fr: law.abrogated_by.title_fr,
-                        title_ht: law.abrogated_by.title_ht ?? null,
-                      }
-                    : null,
-                  // Pass current theme tags (auto + editor) so the
-                  // editor can see what's already attached and toggle
-                  // additions / removals.
-                  theme_tags: law.theme_tags ?? [],
-                }}
-                headings={law.headings ?? []}
-                onChanged={refetch}
-              />
-            )}
+              {isEditor && (
+                <ChangesMadePanel lawSlug={law.slug} lang={currentLang} />
+              )}
 
-            {isEditor && law && (
-              <AddHeadingDialog
-                open={addHeadingAnchor !== null}
-                onOpenChange={(o) => {
-                  if (!o) setAddHeadingAnchor(null)
-                }}
-                lawSlug={law.slug}
-                afterHeadingId={
-                  addHeadingAnchor?.kind === 'after'
-                    ? addHeadingAnchor.heading.id
-                    : null
-                }
-                parentId={
-                  addHeadingAnchor?.kind === 'child'
-                    ? addHeadingAnchor.heading.id
-                    : null
-                }
-                anchorLabel={(() => {
-                  if (addHeadingAnchor?.kind === 'after') {
-                    const h = addHeadingAnchor.heading
-                    return (
-                      h.title_fr ||
-                      (h.number ? `Section ${h.number}` : null)
-                    )
+              {isEditor && law && (
+                <EditorBar
+                  slug={law.slug}
+                  status={
+                    (law.editorial_status ?? 'draft') as
+                      | 'draft'
+                      | 'pending_review'
+                      | 'published'
+                      | 'rejected'
                   }
-                  if (addHeadingAnchor?.kind === 'child') {
-                    const h = addHeadingAnchor.heading
-                    return (
-                      h.title_fr ||
-                      (h.number ? `Section ${h.number}` : null)
-                    )
+                  editorEmail={editorUser?.email ?? null}
+                  metadata={{
+                    slug: law.slug,
+                    title_fr: law.title_fr,
+                    title_ht: law.title_ht ?? null,
+                    official_title_fr: law.official_title_fr ?? null,
+                    official_title_ht: law.official_title_ht ?? null,
+                    description_fr: law.description_fr ?? null,
+                    description_ht: law.description_ht ?? null,
+                    issuing_date: law.issuing_date ?? null,
+                    promulgation_date: law.promulgation_date ?? null,
+                    publication_date: law.publication_date ?? null,
+                    moniteur_ref: law.moniteur_ref ?? null,
+                    category: law.category,
+                    code_subcategory: law.code_subcategory ?? null,
+                    status: law.status,
+                    official_number: law.official_number ?? null,
+                    issuing_authority: law.issuing_authority ?? null,
+                    abrogated_by: law.abrogated_by
+                      ? {
+                          slug: law.abrogated_by.slug,
+                          title_fr: law.abrogated_by.title_fr,
+                          title_ht: law.abrogated_by.title_ht ?? null,
+                        }
+                      : null,
+                    // Pass current theme tags (auto + editor) so the
+                    // editor can see what's already attached and toggle
+                    // additions / removals.
+                    theme_tags: law.theme_tags ?? [],
+                  }}
+                  headings={law.headings ?? []}
+                  onChanged={refetch}
+                />
+              )}
+
+              {isEditor && law && (
+                <AddHeadingDialog
+                  open={addHeadingAnchor !== null}
+                  onOpenChange={(o) => {
+                    if (!o) setAddHeadingAnchor(null)
+                  }}
+                  lawSlug={law.slug}
+                  afterHeadingId={
+                    addHeadingAnchor?.kind === 'after'
+                      ? addHeadingAnchor.heading.id
+                      : null
                   }
-                  return null
-                })()}
-                lang={currentLang}
-                onCreated={() => refetch()}
-              />
-            )}
+                  parentId={
+                    addHeadingAnchor?.kind === 'child'
+                      ? addHeadingAnchor.heading.id
+                      : null
+                  }
+                  anchorLabel={(() => {
+                    if (addHeadingAnchor?.kind === 'after') {
+                      const h = addHeadingAnchor.heading
+                      return (
+                        h.title_fr || (h.number ? `Section ${h.number}` : null)
+                      )
+                    }
+                    if (addHeadingAnchor?.kind === 'child') {
+                      const h = addHeadingAnchor.heading
+                      return (
+                        h.title_fr || (h.number ? `Section ${h.number}` : null)
+                      )
+                    }
+                    return null
+                  })()}
+                  lang={currentLang}
+                  onCreated={() => refetch()}
+                />
+              )}
 
-            {isEditor && law && (
-              <AddArticleDialog
-                open={emptyAddArticleOpen}
-                onOpenChange={setEmptyAddArticleOpen}
-                lawSlug={law.slug}
-                lawId={law.id}
-                afterArticleId={null}
-                afterArticleLabel={null}
-                mode="correction"
-                lang={currentLang}
-                onCreated={() => refetch()}
-              />
-            )}
+              {isEditor && law && (
+                <AddArticleDialog
+                  open={emptyAddArticleOpen}
+                  onOpenChange={setEmptyAddArticleOpen}
+                  lawSlug={law.slug}
+                  lawId={law.id}
+                  afterArticleId={null}
+                  afterArticleLabel={null}
+                  mode="correction"
+                  lang={currentLang}
+                  onCreated={() => refetch()}
+                />
+              )}
 
-            {isEditor && law && (
-              <DeviseEditorDialog
-                open={deviseEditorOpen}
-                onOpenChange={setDeviseEditorOpen}
-                lawSlug={law.slug}
-                initialFr={(law as any).devise_fr ?? null}
-                initialHt={(law as any).devise_ht ?? null}
-                onSaved={() => refetch()}
-              />
-            )}
+              {isEditor && law && (
+                <DeviseEditorDialog
+                  open={deviseEditorOpen}
+                  onOpenChange={setDeviseEditorOpen}
+                  lawSlug={law.slug}
+                  initialFr={(law as any).devise_fr ?? null}
+                  initialHt={(law as any).devise_ht ?? null}
+                  onSaved={() => refetch()}
+                />
+              )}
 
-            <RelatedLaws relatedLaws={relatedLaws} currentLang={currentLang} />
-            {/* Modest spacer (h-12) so the last content item doesn't
+              <RelatedLaws
+                relatedLaws={relatedLaws}
+                currentLang={currentLang}
+              />
+              {/* Modest spacer (h-12) so the last content item doesn't
                 sit flush against the floating Sommaire / ScrollToTop
                 pair when the user scrolls all the way to the bottom.
                 Disabled at lg+ where the FABs are less collision-
                 prone. The previous h-24 left an awkward void; h-12
                 is enough to clear the FABs' shadow without the
                 cavernous feel. */}
-            <div aria-hidden className="h-12 lg:h-0" />
+              <div aria-hidden className="h-12 lg:h-0" />
+            </div>
           </div>
         </div>
       </div>
-    </div>
     </TooltipProvider>
   )
 }

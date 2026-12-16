@@ -52,11 +52,11 @@ function SearchBar({
         e.preventDefault()
         onSubmit(value.trim())
       }}
-      className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-200 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-white dark:bg-slate-900 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow"
+      className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-200 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-card shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow"
       role="search"
     >
       <div className="relative flex-1 min-w-0">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
         <input
           type="search"
           value={value}
@@ -67,14 +67,14 @@ function SearchBar({
               : 'Chèche yon lwa, yon nimewo CL, yon Moniteur…'
           }
           aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-          className="w-full h-14 pl-11 pr-4 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
+          className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
           style={{ fontSize: '16px' }}
         />
       </div>
       <button
         type="submit"
         aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-        className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition-all"
+        className="inline-flex items-center gap-2 px-5 sm:px-7 bg-white dark:bg-slate-800 text-header dark:text-white text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.99] transition"
       >
         <Search className="w-4 h-4" aria-hidden />
         <span className="hidden sm:inline">
@@ -103,20 +103,20 @@ function MoniteurCard({
   return (
     <Link
       href={`/moniteur/${moniteurIssueSlug(issue)}`}
-      className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-slate-700/80 dark:bg-slate-900 dark:hover:border-slate-600"
+      className="group flex items-center gap-4 rounded-lg border border-slate-200/80 bg-card p-5 transition hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-slate-700/80 dark:hover:border-slate-600"
     >
-      <div className="flex-shrink-0 p-3 rounded-xl bg-primary/5 border border-primary/10 text-primary dark:bg-primary/10">
+      <div className="flex-shrink-0 p-3 rounded-lg bg-primary/5 border border-primary/10 text-primary dark:bg-primary/10">
         <Newspaper className="w-6 h-6" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">
+        <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
           {lang === 'fr' ? 'Le Moniteur' : 'Moniteur'} ·{' '}
           {highlightMatches(String(issue.year), query)}
         </div>
-        <div className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+        <div className="text-base font-bold text-foreground truncate">
           {highlightMatches(numberDisplay, query)}
         </div>
-        <div className="flex items-center gap-3 mt-1 text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
           {issue.publication_date && (
             <span className="inline-flex items-center gap-1">
               <Calendar className="w-3 h-3" />
@@ -128,7 +128,7 @@ function MoniteurCard({
           )}
         </div>
       </div>
-      <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+      <ArrowRight className="w-4 h-4 text-slate-300 dark:text-slate-600 group-hover:text-primary group-hover:translate-x-0.5 transition" />
     </Link>
   )
 }
@@ -160,16 +160,16 @@ function ArticleHitCard({
   return (
     <Link
       href={`/loi/${hit.text_slug}?view=article&article=${encodeURIComponent(num)}`}
-      className="group flex items-center gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 transition-all hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-slate-700/80 dark:bg-slate-900 dark:hover:border-slate-600"
+      className="group flex items-center gap-4 rounded-lg border border-slate-200/80 bg-card p-5 transition hover:border-slate-300 hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)] dark:border-slate-700/80 dark:hover:border-slate-600"
     >
-      <div className="flex-shrink-0 p-3 rounded-xl bg-primary/5 border border-primary/10 text-primary dark:bg-primary/10">
+      <div className="flex-shrink-0 p-3 rounded-lg bg-primary/5 border border-primary/10 text-primary dark:bg-primary/10">
         <Hash className="w-6 h-6" />
       </div>
       <div className="min-w-0 flex-1">
-        <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1 truncate">
+        <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1 truncate">
           {textTitle}
         </div>
-        <div className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+        <div className="text-base font-bold text-foreground truncate">
           {numLabel}
           {title && (
             <span className="font-semibold text-slate-600 dark:text-slate-300">
@@ -180,12 +180,12 @@ function ArticleHitCard({
         </div>
         {snippet && (
           <div
-            className="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-2 [&_mark]:bg-amber-100 [&_mark]:text-amber-900 dark:[&_mark]:bg-amber-500/30 dark:[&_mark]:text-amber-200"
+            className="mt-1 text-xs text-muted-foreground line-clamp-2 [&_mark]:bg-amber-100 [&_mark]:text-amber-900 dark:[&_mark]:bg-amber-500/30 dark:[&_mark]:text-amber-200"
             dangerouslySetInnerHTML={{ __html: snippet }}
           />
         )}
       </div>
-      <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition-all flex-shrink-0" />
+      <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition flex-shrink-0" />
     </Link>
   )
 }
@@ -417,17 +417,17 @@ function SectionHeader({
   return (
     <div className="flex items-end justify-between gap-4">
       <div className="flex items-center gap-3">
-        <div className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+        <div className="p-2 rounded-lg bg-muted text-foreground-secondary">
           <Icon className="w-4 h-4" />
         </div>
         <div>
           <h2
             id={id}
-            className="text-xs font-bold uppercase tracking-[0.25em] text-slate-500 dark:text-slate-400"
+            className="text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground"
           >
             {label}
           </h2>
-          <p className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5">
+          <p className="text-base font-bold text-foreground mt-0.5">
             {count} {count === 1 ? (lang === 'fr' ? 'résultat' : 'rezilta') : (lang === 'fr' ? 'résultats' : 'rezilta')}
           </p>
         </div>
@@ -469,7 +469,7 @@ function EmptyPrompt({ lang }: { lang: 'fr' | 'ht' }) {
             <Link
               key={ex}
               href={`/recherche?q=${encodeURIComponent(ex)}`}
-              className="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-primary/30 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
+              className="px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-foreground-secondary hover:border-primary/30 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
             >
               {ex}
             </Link>
@@ -504,14 +504,14 @@ function NoResults({ query, lang }: { query: string; lang: 'fr' | 'ht' }) {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/lois"
-            className="inline-flex items-center gap-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition-all active:scale-[0.99]"
+            className="inline-flex items-center gap-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition active:scale-[0.99]"
           >
             {lang === 'fr' ? 'Parcourir tous les textes' : 'Gade tout tèks yo'}
             <ArrowRight className="w-4 h-4" aria-hidden />
           </Link>
           <Link
             href="/recherche/avancee"
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 px-6 py-3 text-sm font-semibold transition-all"
+            className="inline-flex items-center gap-2 rounded-full border border-border hover:border-slate-300 dark:hover:border-slate-600 bg-card text-foreground-secondary px-6 py-3 text-sm font-semibold transition"
           >
             {lang === 'fr' ? 'Recherche avancée' : 'Rechèch avanse'}
           </Link>
@@ -519,7 +519,7 @@ function NoResults({ query, lang }: { query: string; lang: 'fr' | 'ht' }) {
       }
       suggestions={
         <div className="flex flex-col items-center gap-3">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          <p className="text-[0.75rem] font-bold uppercase tracking-wider text-muted-foreground">
             {lang === 'fr' ? 'Essayer plutôt' : 'Eseye olye'}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -527,7 +527,7 @@ function NoResults({ query, lang }: { query: string; lang: 'fr' | 'ht' }) {
               <Link
                 key={s}
                 href={`/recherche?q=${encodeURIComponent(s)}`}
-                className="px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium text-slate-700 dark:text-slate-300 hover:border-primary/30 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
+                className="px-3.5 py-1.5 rounded-full border border-border bg-card text-xs font-medium text-foreground-secondary hover:border-primary/30 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary transition-colors"
               >
                 {s}
               </Link>

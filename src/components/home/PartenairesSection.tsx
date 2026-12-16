@@ -44,18 +44,14 @@ export default async function PartenairesSection() {
     // header + footer + every other section on the landing page.
     // Mixing full-bleed visuals with container-bound content is the
     // pattern used across the site.
-    <section className="relative w-full bg-gradient-to-b from-slate-50/60 via-white to-slate-50/40 dark:from-slate-900/60 dark:via-slate-950 dark:to-slate-900/40 py-20 lg:py-28 border-t border-slate-100 dark:border-slate-800 overflow-hidden">
-      {/* Soft brand-tinted blobs for depth — match the hero's visual
-          rhythm without competing for attention. */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-blue-600/[0.025] blur-[140px] rounded-full" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/[0.02] blur-[120px] rounded-full" />
-      </div>
-
+    <section className="relative w-full overflow-hidden bg-band pb-20 lg:pb-28">
       <div className="container relative z-10">
+        {/* No eyebrow: same banned kicker as the other bands carried.
+            The mark names the section; the sentence under it is the
+            section's claim. */}
         <SectionHeading
-          eyebrow={t('home.partenaires.eyebrow')}
-          title={t('home.partenaires.title')}
+          title={t('home.partenaires.eyebrow')}
+          lead={t('home.partenaires.title')}
           subtitle={t('home.partenaires.subtitle')}
           // Let the headline stretch the full band width — the
           // SectionHeading default (``max-w-3xl``) was capping the
@@ -87,7 +83,7 @@ export default async function PartenairesSection() {
                 // bright rectangles out of the slate-950 page.
                 // Slight inner ring in dark for definition against
                 // the page bg.
-                className="group flex h-24 sm:h-28 w-full max-w-xs items-center justify-center rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-100 px-6 py-4 shadow-sm dark:shadow-black/30 dark:ring-1 dark:ring-slate-800 transition-all hover:border-primary/40 hover:shadow-md"
+                className="group flex h-24 sm:h-28 w-full max-w-xs items-center justify-center rounded-md border border-border bg-white dark:bg-slate-100 px-6 py-4 shadow-sm dark:shadow-black/30 dark:ring-1 dark:ring-slate-800 transition hover:border-primary/40 hover:shadow-md"
               >
                 <Image
                   src={p.logo}
@@ -104,7 +100,7 @@ export default async function PartenairesSection() {
         <div className="mt-12 flex justify-center sm:justify-start">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-primary dark:bg-slate-800 text-white px-7 py-3 text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 transition-colors group shadow-sm"
+            className="inline-flex items-center gap-2 rounded-md bg-primary dark:bg-slate-800 text-white px-7 py-3 text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 transition-colors group shadow-sm"
           >
             {t('home.partenaires.cta')}
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />

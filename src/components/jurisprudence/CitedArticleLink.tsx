@@ -51,23 +51,23 @@ export function CitedArticleLink({ citation, className }: Props) {
             <BookText className="h-4 w-4" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">
+            <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors">
               Article {citation.article_number}
             </p>
             {textTitle && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+              <p className="text-xs text-muted-foreground line-clamp-1">
                 {textTitle}
               </p>
             )}
             {context && (
-              <p className="mt-1 text-xs italic text-slate-400 dark:text-slate-500 line-clamp-2">
+              <p className="mt-1 text-xs italic text-muted-foreground line-clamp-2">
                 « {context} »
               </p>
             )}
           </div>
         </div>
         {isLinked && (
-          <span className="inline-flex items-center gap-1 flex-shrink-0 text-[11px] font-semibold uppercase tracking-wider text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+          <span className="inline-flex items-center gap-1 flex-shrink-0 text-[0.75rem] font-semibold uppercase tracking-wider text-primary opacity-0 group-hover:opacity-100 transition-opacity">
             {t('jurisprudence.viewLaw')}
             <ArrowUpRight className="h-3 w-3" />
           </span>
@@ -77,8 +77,8 @@ export function CitedArticleLink({ citation, className }: Props) {
   )
 
   const baseCls = cn(
-    'group block rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4',
-    'transition-all duration-200',
+    'group block rounded-lg border border-border bg-card p-4',
+    'transition duration-200',
     isLinked && 'hover:border-primary/30 hover:shadow-sm hover:-translate-y-0.5',
     className,
   )

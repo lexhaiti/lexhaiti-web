@@ -50,15 +50,15 @@ export function ConfirmDialog({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
           className={cn(
-            'fixed inset-0 z-50 bg-black/50 backdrop-blur-sm',
+            'fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
           )}
         />
         <DialogPrimitive.Content
           className={cn(
-            'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2',
-            'w-[calc(100vw-2rem)] max-w-md rounded-xl border border-slate-200 bg-white shadow-2xl',
+            'fixed left-1/2 top-1/2 z-[70] -translate-x-1/2 -translate-y-1/2',
+            'w-[calc(100vw-2rem)] max-w-md rounded-lg border border-border bg-white shadow-2xl',
             'dark:border-slate-700 dark:bg-slate-900',
             'data-[state=open]:animate-in data-[state=closed]:animate-out',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
@@ -70,13 +70,13 @@ export function ConfirmDialog({
             <div className="flex items-start gap-3">
               {destructive && (
                 <div className="flex-shrink-0 mt-0.5">
-                  <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center">
-                    <AlertTriangle className="w-4 h-4 text-red-600" />
+                  <div className="w-9 h-9 rounded-full bg-national-surface flex items-center justify-center">
+                    <AlertTriangle className="w-4 h-4 text-national-text" />
                   </div>
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <DialogPrimitive.Title className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                <DialogPrimitive.Title className="text-base font-bold text-foreground leading-snug">
                   {title}
                 </DialogPrimitive.Title>
                 {description && (
@@ -86,7 +86,7 @@ export function ConfirmDialog({
                 )}
               </div>
               <DialogPrimitive.Close
-                className="flex-shrink-0 text-slate-400 hover:text-slate-600 -mt-1 -mr-1"
+                className="flex-shrink-0 text-muted-foreground hover:text-slate-600 -mt-1 -mr-1"
                 aria-label="Fermer"
                 disabled={loading}
               >
@@ -98,8 +98,8 @@ export function ConfirmDialog({
               <DialogPrimitive.Close
                 disabled={loading}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white',
-                  'px-4 py-2 text-sm font-semibold text-slate-700',
+                  'inline-flex items-center gap-1.5 rounded-md border border-border bg-white',
+                  'px-4 py-2 text-sm font-semibold text-foreground-secondary',
                   'hover:border-slate-400 hover:bg-slate-50 transition-colors',
                   'dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800',
                   'disabled:opacity-50 disabled:cursor-not-allowed',
@@ -116,7 +116,7 @@ export function ConfirmDialog({
                 className={cn(
                   'inline-flex items-center gap-1.5 rounded-md px-4 py-2 text-sm font-semibold text-white transition-colors',
                   destructive
-                    ? 'bg-red-600 hover:bg-red-700'
+                    ? 'bg-national hover:bg-national'
                     : 'bg-primary hover:bg-primary/90',
                   'disabled:opacity-50 disabled:cursor-not-allowed',
                 )}

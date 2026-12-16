@@ -731,6 +731,10 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
         id={`toc-article-${article.number}`}
         role="button"
         tabIndex={0}
+        // The left rule used to be the one indicator a screen reader
+        // could never see anyway; now that the fill carries the state
+        // alone visually, say it out loud too.
+        aria-current={isSelected ? 'true' : undefined}
         onClick={() => onArticleSelect(article)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -738,22 +742,26 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             onArticleSelect(article)
           }
         }}
-        className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-left text-sm transition-colors group/item cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 rounded-sm ${
+        // Active entry = the Lavender annotation surface, no left rule.
+        // The fill, the Electric label and the heavier weight already
+        // carry the state three ways over; the rule only added a hard
+        // edge the rest of the reader no longer has.
+        className={`w-full flex items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-sm transition-colors group/item cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
           isSelected
-            ? 'text-red-600 dark:text-red-400 font-semibold'
-            : 'text-gray-600 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400'
+            ? 'bg-lavender text-lavender-foreground font-semibold'
+            : 'text-muted-foreground hover:text-primary hover:bg-muted'
         }`}
       >
         <FileText
           className={`w-3.5 h-3.5 flex-shrink-0 ${
             isSelected
-              ? 'text-red-600 dark:text-red-400'
-              : 'text-gray-400 dark:text-slate-500 group-hover/item:text-red-600 dark:group-hover/item:text-red-400 transition-colors'
+              ? 'text-primary'
+              : 'text-muted-foreground group-hover/item:text-primary transition-colors'
           }`}
         />
         <span
           className={`flex-shrink-0 tabular-nums ${
-            isSelected ? '' : 'text-gray-900 dark:text-slate-200'
+            isSelected ? '' : 'text-foreground'
           }`}
         >
           {formatArticleNumber(article.number, currentLang)}
@@ -772,7 +780,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                 moveArticleBy(article, -1)
               }}
               disabled={isFirst || busy}
-              className="opacity-0 group-hover/item:opacity-100 transition-opacity text-slate-400 hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed"
+              className="opacity-0 group-hover/item:opacity-100 transition-opacity text-muted-foreground hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed"
               aria-label={
                 currentLang === 'fr' ? "Monter l'article" : 'Monte atik la'
               }
@@ -789,7 +797,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                 moveArticleBy(article, 1)
               }}
               disabled={isLast || busy}
-              className="opacity-0 group-hover/item:opacity-100 transition-opacity text-slate-400 hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed"
+              className="opacity-0 group-hover/item:opacity-100 transition-opacity text-muted-foreground hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed"
               aria-label={
                 currentLang === 'fr' ? "Descendre l'article" : 'Desann atik la'
               }
@@ -883,13 +891,13 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
               className="flex-shrink-0 -ml-1 p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
             >
               {isExpanded ? (
-                <ChevronDown className="w-4 h-4 text-red-600" />
+                <ChevronDown className="w-4 h-4 text-national-text" />
               ) : (
                 <ChevronRight
                   className={`w-4 h-4 transition-colors ${
                     isOnActivePath
-                      ? 'text-red-600'
-                      : 'text-gray-400 group-hover:text-red-600'
+                      ? 'text-national-text'
+                      : 'text-gray-400 group-hover:text-national-text'
                   }`}
                 />
               )}
@@ -929,7 +937,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                       }
                     }}
                     className={`w-20 rounded border border-amber-300 bg-amber-50/50 px-1.5 py-0.5 font-black uppercase tracking-widest text-slate-800 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary ${
-                      isTopLevel ? 'text-xs' : 'text-[10px]'
+                      isTopLevel ? 'text-xs' : 'text-[0.75rem]'
                     }`}
                     placeholder={currentLang === 'fr' ? 'II' : 'II'}
                   />
@@ -954,7 +962,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                       cancelEditNumber()
                     }}
                     disabled={numberSaving}
-                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 disabled:opacity-50"
+                    className="text-muted-foreground hover:text-slate-600 dark:hover:text-slate-200 disabled:opacity-50"
                     aria-label={currentLang === 'fr' ? 'Annuler' : 'Anile'}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -963,11 +971,11 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
               ) : (heading.number || isEditor) ? (
                 <span
                   className={`group/num inline-flex items-center gap-1 font-black uppercase tracking-widest transition-colors flex-shrink-0 ${
-                    isTopLevel ? 'text-xs' : 'text-[10px]'
+                    isTopLevel ? 'text-xs' : 'text-[0.75rem]'
                   } ${
                     isOnActivePath
-                      ? 'text-red-600 dark:text-red-400'
-                      : 'text-gray-900 dark:text-slate-200 group-hover:text-red-600 dark:group-hover:text-red-400'
+                      ? 'text-national-text'
+                      : 'text-gray-900 dark:text-slate-200 group-hover:text-national-text'
                   }`}
                 >
                   {heading.number ? (
@@ -978,7 +986,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                       codeSubcategory,
                     )
                   ) : (
-                    <span className="italic text-slate-400 normal-case tracking-normal">
+                    <span className="italic text-muted-foreground normal-case tracking-normal">
                       {currentLang === 'fr'
                         ? '(sans numéro)'
                         : '(san nimewo)'}
@@ -991,7 +999,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         startEditNumber(heading)
                       }}
-                      className="opacity-0 group-hover/num:opacity-100 transition-opacity text-slate-400 hover:text-primary"
+                      className="opacity-0 group-hover/num:opacity-100 transition-opacity text-muted-foreground hover:text-primary"
                       title={
                         currentLang === 'fr'
                           ? 'Modifier le numéro de la section'
@@ -1028,7 +1036,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         tabIndex={0}
                         onClick={(e) => e.stopPropagation()}
                         onKeyDown={(e) => e.stopPropagation()}
-                        className="inline-flex items-center text-slate-400 hover:text-primary cursor-help flex-shrink-0"
+                        className="inline-flex items-center text-muted-foreground hover:text-primary cursor-help flex-shrink-0"
                         aria-label={
                           currentLang === 'fr'
                             ? "Pourquoi 'Préliminaire' ?"
@@ -1050,7 +1058,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
               })()}
               {heading.number && (headingLabel || isEditor) && (
                 <span
-                  className="text-gray-300 flex-shrink-0 text-[10px]"
+                  className="text-gray-300 flex-shrink-0 text-[0.75rem]"
                   aria-hidden
                 >
                   ·
@@ -1085,7 +1093,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         cancelEditHeading()
                       }
                     }}
-                    className="flex-1 min-w-0 rounded-md border border-amber-300 bg-amber-50/50 px-2 py-1 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                    className="flex-1 min-w-0 rounded-md border border-gold-border bg-amber-50/50 px-2 py-1 text-sm text-slate-800 outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                     placeholder={
                       currentLang === 'fr'
                         ? 'Titre de la section…'
@@ -1109,7 +1117,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                     type="button"
                     onClick={cancelEditHeading}
                     disabled={headingSaving}
-                    className="text-slate-400 hover:text-red-600 disabled:opacity-50"
+                    className="text-muted-foreground hover:text-national-text disabled:opacity-50"
                     aria-label={currentLang === 'fr' ? 'Annuler' : 'Anile'}
                   >
                     <X className="w-3.5 h-3.5" />
@@ -1121,8 +1129,8 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                     <span
                       className={`text-sm font-semibold transition-colors line-clamp-2 min-w-0 ${
                         isOnActivePath
-                          ? 'text-red-600 dark:text-red-400'
-                          : 'text-gray-700 dark:text-slate-300 group-hover:text-red-600 dark:group-hover:text-red-400'
+                          ? 'text-national-text'
+                          : 'text-gray-700 dark:text-slate-300 group-hover:text-national-text'
                       }`}
                     >
                       {headingLabel}
@@ -1131,7 +1139,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                           and readers know it isn't translated yet. */}
                       {currentLang === 'ht' && !heading.title_ht && heading.title_fr && (
                         <span
-                          className="ml-1.5 inline-flex align-middle text-[9px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-1 py-0 cursor-help"
+                          className="ml-1.5 inline-flex align-middle text-[0.75rem] font-bold uppercase tracking-wider text-gold bg-gold-surface border border-gold-border rounded-sm px-1 py-0 cursor-help"
                           title="Poko tradwi an kreyòl"
                         >
                           FR
@@ -1143,7 +1151,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                        they can click to add one — the parser sometimes
                        finds the number but not the title (truncated
                        OCR). */
-                    <span className="text-sm italic text-slate-400 line-clamp-2 min-w-0">
+                    <span className="text-sm italic text-muted-foreground line-clamp-2 min-w-0">
                       {currentLang === 'fr' ? 'Sans titre' : 'San tit'}
                     </span>
                   ) : null}
@@ -1154,7 +1162,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         startEditHeading(heading)
                       }}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-primary flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary flex-shrink-0"
                       aria-label={
                         currentLang === 'fr'
                           ? 'Modifier le titre'
@@ -1171,7 +1179,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         onAddSiblingHeading(heading)
                       }}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-emerald-600 flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-emerald-600 flex-shrink-0"
                       aria-label={
                         currentLang === 'fr'
                           ? 'Ajouter une section après celle-ci'
@@ -1193,7 +1201,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                         e.stopPropagation()
                         setPendingDelete(heading)
                       }}
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-red-600 flex-shrink-0"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-national-text flex-shrink-0"
                       aria-label={
                         currentLang === 'fr'
                           ? 'Supprimer cette section'
@@ -1232,7 +1240,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                             moveHeadingBy(node, -1)
                           }}
                           disabled={isFirst || busy}
-                          className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed flex-shrink-0"
+                          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed flex-shrink-0"
                           aria-label={
                             currentLang === 'fr'
                               ? 'Monter cette section'
@@ -1253,7 +1261,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
                             moveHeadingBy(node, 1)
                           }}
                           disabled={isLast || busy}
-                          className="opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed flex-shrink-0"
+                          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary disabled:opacity-30 disabled:hover:text-slate-400 disabled:cursor-not-allowed flex-shrink-0"
                           aria-label={
                             currentLang === 'fr'
                               ? 'Descendre cette section'
@@ -1277,14 +1285,14 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
           </div>
 
           {headingError && editingHeadingId === heading.id && (
-            <p className="text-[11px] text-red-600 ml-6">{headingError}</p>
+            <p className="text-[0.75rem] text-national-text ml-6">{headingError}</p>
           )}
           {numberError && editingNumberHeadingId === heading.id && (
-            <p className="text-[11px] text-red-600 ml-6">{numberError}</p>
+            <p className="text-[0.75rem] text-national-text ml-6">{numberError}</p>
           )}
 
           {headingContent && isExpanded && (
-            <p className="ml-6 text-[11px] text-gray-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+            <p className="ml-6 text-[0.75rem] text-gray-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
               {headingContent}
             </p>
           )}
@@ -1329,7 +1337,7 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
       {!hideInternalHeader && (
       <div className="pb-3 border-b border-gray-200 dark:border-slate-800">
         <div className="flex items-center justify-between mb-4">
-          <div className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
             {currentLang === 'fr' ? 'Sommaire' : 'Somè'}
           </div>
           <div className="flex items-center gap-2">
@@ -1387,12 +1395,12 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             <button
               onClick={onPreambleClick}
               aria-expanded={!!preambleExpanded}
-              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 transition-colors mb-1"
+              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-foreground-secondary hover:text-national-text transition-colors mb-1"
             >
               {preambleExpanded ? (
-                <ChevronDown className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <ChevronDown className="w-4 h-4 text-national-text flex-shrink-0" />
               ) : (
-                <ChevronRight className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-national-text flex-shrink-0" />
               )}
               {/* Kreyòl: "Premye koze" is the canonical translation
                   used in N° 36-A — keep them aligned. The previous
@@ -1405,12 +1413,12 @@ const TableOfContents = forwardRef<TableOfContentsHandle, TableOfContentsProps>(
             <button
               onClick={onIntroClick}
               aria-expanded={!!introExpanded}
-              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 transition-colors mb-1"
+              className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm font-bold text-foreground-secondary hover:text-national-text transition-colors mb-1"
             >
               {introExpanded ? (
-                <ChevronDown className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <ChevronDown className="w-4 h-4 text-national-text flex-shrink-0" />
               ) : (
-                <ChevronRight className="w-4 h-4 text-red-600 flex-shrink-0" />
+                <ChevronRight className="w-4 h-4 text-national-text flex-shrink-0" />
               )}
               <span>
                 {currentLang === 'fr'

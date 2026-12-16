@@ -77,8 +77,8 @@ export default function AnalyticsPage() {
   if (!isEditor) {
     return (
       <div className="container py-12">
-        <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
-          <p className="text-sm text-slate-700 dark:text-slate-200">
+        <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
+          <p className="text-sm text-foreground-secondary">
             {L(
               'Cette page est réservée aux éditeurs connectés.',
               'Paj sa a pou editè ki konekte sèlman.',
@@ -126,10 +126,10 @@ export default function AnalyticsPage() {
       <div className="container py-10 lg:py-12 space-y-8">
         {/* Window selector */}
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
             {L('Période', 'Peryòd')}
           </span>
-          <div className="inline-flex rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div className="inline-flex rounded-lg border border-border overflow-hidden">
             {WINDOWS.map((d) => {
               const active = windowDays === d
               const label =
@@ -142,7 +142,7 @@ export default function AnalyticsPage() {
                   className={`px-3.5 py-1.5 text-sm font-semibold transition-colors ${
                     active
                       ? 'bg-primary text-white'
-                      : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      : 'bg-card text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
                   }`}
                 >
                   {label}
@@ -151,7 +151,7 @@ export default function AnalyticsPage() {
             })}
           </div>
           {refreshing && (
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               {L('Chargement…', 'Chaje…')}
             </span>
@@ -165,7 +165,7 @@ export default function AnalyticsPage() {
                   buildUsageCsv(data),
                 )
               }
-              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
             >
               <Download className="w-4 h-4" />
               {L('Exporter en CSV', 'Ekspòte CSV')}
@@ -176,7 +176,7 @@ export default function AnalyticsPage() {
         {err && <ErrorBanner>{err}</ErrorBanner>}
 
         {!err && initialLoading && (
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-sm text-slate-500 dark:text-slate-400 text-center">
+          <div className="rounded-lg border border-border bg-card p-8 text-sm text-muted-foreground text-center">
             <Loader2 className="inline w-4 h-4 animate-spin mr-2" />
             {L('Chargement des statistiques…', 'Ap chaje estatistik yo…')}
           </div>
@@ -224,9 +224,9 @@ export default function AnalyticsPage() {
                   )}
                 />
               ) : (
-                <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+                <div className="overflow-hidden rounded-lg border border-border">
                   <table className="w-full text-sm">
-                    <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                    <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-border text-left text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
                       <tr>
                         <th className="px-5 py-3 w-10">#</th>
                         <th className="px-5 py-3">{L('Document', 'Dokiman')}</th>
@@ -245,7 +245,7 @@ export default function AnalyticsPage() {
                           key={`${row.event_type}-${row.target_type}-${row.target_id}-${i}`}
                           className="hover:bg-slate-50/40 dark:hover:bg-slate-800/40"
                         >
-                          <td className="px-5 py-3.5 tabular-nums text-slate-400">
+                          <td className="px-5 py-3.5 tabular-nums text-muted-foreground">
                             {i + 1}
                           </td>
                           <td className="px-5 py-3.5 font-medium text-slate-800 dark:text-slate-100">
@@ -264,10 +264,10 @@ export default function AnalyticsPage() {
                                 className="text-primary"
                               />
                             ) : (
-                              <span className="text-xs text-slate-400">—</span>
+                              <span className="text-xs text-muted-foreground">—</span>
                             )}
                           </td>
-                          <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-slate-700 dark:text-slate-200">
+                          <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-foreground-secondary">
                             {row.count}
                           </td>
                         </tr>
@@ -347,12 +347,12 @@ function StatTile({
   icon: React.ComponentType<{ className?: string }>
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+    <div className="rounded-lg border border-border bg-card p-4">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+        <span className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
           {label}
         </span>
-        <Icon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
+        <Icon className="w-4 h-4 text-muted-foreground" />
       </div>
       <div className="mt-2 text-2xl font-black tabular-nums text-slate-900 dark:text-white">
         {value.toLocaleString('fr-FR')}
@@ -415,11 +415,11 @@ function SectionLabel({
       <Icon
         className={`w-4 h-4 ${
           attention
-            ? 'text-amber-500 dark:text-amber-400'
-            : 'text-slate-400 dark:text-slate-500'
+            ? 'text-gold'
+            : 'text-muted-foreground'
         }`}
       />
-      <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+      <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
         {text}
       </h2>
     </header>
@@ -448,14 +448,14 @@ function SearchTable({
   }
   return (
     <div
-      className={`overflow-hidden rounded-xl border ${
+      className={`overflow-hidden rounded-lg border ${
         attention
-          ? 'border-amber-200 dark:border-amber-500/30'
-          : 'border-slate-200 dark:border-slate-800'
+          ? 'border-gold-border dark:border-amber-500/30'
+          : 'border-border'
       }`}
     >
       <table className="w-full text-sm">
-        <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+        <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-border text-left text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
           <tr>
             <th className="px-5 py-3 w-10">#</th>
             <th className="px-5 py-3">{queryLabel}</th>
@@ -468,13 +468,13 @@ function SearchTable({
               key={`${row.query}-${i}`}
               className="hover:bg-slate-50/40 dark:hover:bg-slate-800/40"
             >
-              <td className="px-5 py-3.5 tabular-nums text-slate-400">
+              <td className="px-5 py-3.5 tabular-nums text-muted-foreground">
                 {i + 1}
               </td>
               <td className="px-5 py-3.5 font-medium text-slate-800 dark:text-slate-100 break-words">
                 {row.query}
               </td>
-              <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-slate-700 dark:text-slate-200">
+              <td className="px-5 py-3.5 text-right tabular-nums font-semibold text-foreground-secondary">
                 {row.count}
               </td>
             </tr>

@@ -49,9 +49,9 @@ import type {
 } from '@/lib/api/endpoints'
 import type { components } from '@/lib/api-types'
 import { cn } from '@/lib/utils'
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
 import { diffHtml, type DiffOp } from '@/lib/diff/word-diff'
 import { looksLikeHtml } from '@/components/law-details/_editor/utils'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 
 type ArticleStatus = components['schemas']['ArticleStatus']
 
@@ -70,12 +70,12 @@ const STATUS_PILL: Record<
   },
   abrogated: {
     labelKey: 'amendments.statusAbrogated',
-    cls: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/30',
+    cls: 'bg-national-surface text-national-text border-national-border dark:bg-red-500/10 dark:border-red-500/30',
     icon: XCircle,
   },
   suspended: {
     labelKey: 'amendments.statusSuspended',
-    cls: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30',
+    cls: 'bg-gold-surface text-gold border-gold-border dark:bg-amber-500/10 dark:border-amber-500/30',
     icon: PauseCircle,
   },
   transferred: {
@@ -85,7 +85,7 @@ const STATUS_PILL: Record<
   },
   obsolete: {
     labelKey: 'amendments.statusObsolete',
-    cls: 'bg-slate-50 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    cls: 'bg-muted text-slate-600 border-border dark:text-slate-300',
     icon: Archive,
   },
 }
@@ -202,7 +202,10 @@ function renderInlineDiff(ops: DiffOp[]): React.ReactNode[] {
       continue
     }
     nodes.push(
-      <span key={key++} className="bg-emerald-100/70 dark:bg-emerald-500/20 px-0.5 rounded-sm">
+      <span
+        key={key++}
+        className="bg-emerald-100/70 dark:bg-emerald-500/20 px-0.5 rounded-sm"
+      >
         {op.text}
       </span>,
     )
@@ -215,13 +218,13 @@ function VersionBody({ text }: { text: string | null | undefined }) {
   if (looksLikeHtml(text)) {
     return (
       <div
-        className="article-html text-sm text-slate-700 dark:text-slate-300 leading-relaxed"
+        className="article-html text-sm text-foreground-secondary leading-relaxed"
         dangerouslySetInnerHTML={{ __html: text }}
       />
     )
   }
   return (
-    <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+    <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-line">
       {text}
     </p>
   )
@@ -311,95 +314,81 @@ export default function AmendementsPage() {
     <div className="min-h-screen bg-white dark:bg-slate-950">
       {/* Hero band — same navy treatment used across the law-detail
           pages. Full-width so the breakdown chips have room. */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
-
-        <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-12 lg:py-20 pt-28 lg:pt-36">
-          <Breadcrumb
-            className="mb-6"
-            items={[
-              { label: t('amendments.crumbs.home'), href: '/' },
-              { label: t('amendments.crumbs.laws'), href: '/lois' },
-              {
-                label: t('amendments.crumbs.constitution'),
-                href: '/lois?category=constitution',
-              },
-              { label: t('amendments.crumbs.amendments') },
-            ]}
-          />
-
-          <h1 className="animate-in fade-in slide-in-from-top-2 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white">
-            {t('amendments.title')}
-          </h1>
-          <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-lg lg:text-xl leading-relaxed max-w-3xl">
-            {t('amendments.subtitle')}
-          </p>
-
-          {changes && changes.length > 0 && (
-            <div className="animate-in fade-in duration-500 delay-200 fill-mode-both mt-8 space-y-3 max-w-3xl">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <StatTile
-                  count={modified.length}
-                  labelKey="amendments.sections.modified.short"
-                  color="emerald"
-                  Icon={FileText}
-                  active={filter === 'modified'}
-                  onClick={() =>
-                    setFilter((f) => (f === 'modified' ? null : 'modified'))
-                  }
-                  t={t}
-                />
-                <StatTile
-                  count={added.length}
-                  labelKey="amendments.sections.added.short"
-                  color="sky"
-                  Icon={Plus}
-                  active={filter === 'added'}
-                  onClick={() =>
-                    setFilter((f) => (f === 'added' ? null : 'added'))
-                  }
-                  t={t}
-                />
-                <StatTile
-                  count={abrogated.length}
-                  labelKey="amendments.sections.abrogated.short"
-                  color="rose"
-                  Icon={XCircle}
-                  active={filter === 'abrogated'}
-                  onClick={() =>
-                    setFilter((f) => (f === 'abrogated' ? null : 'abrogated'))
-                  }
-                  t={t}
-                />
-              </div>
-              {filter !== null && (
-                <button
-                  type="button"
-                  onClick={() => setFilter(null)}
-                  className="text-[11px] font-semibold uppercase tracking-widest text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
-                >
-                  ← {t('amendments.showAll')}
-                </button>
-              )}
+      <StandardPageHeader
+        breadcrumbs={[
+          { label: t('amendments.crumbs.home'), href: '/' },
+          { label: t('amendments.crumbs.laws'), href: '/lois' },
+          {
+            label: t('amendments.crumbs.constitution'),
+            href: '/lois?category=constitution',
+          },
+          { label: t('amendments.crumbs.amendments') },
+        ]}
+        title={t('amendments.title')}
+        subtitle={t('amendments.subtitle')}
+      >
+        {changes && changes.length > 0 && (
+          <div className="animate-in fade-in duration-500 delay-200 fill-mode-both mt-8 space-y-3 max-w-3xl">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <StatTile
+                count={modified.length}
+                labelKey="amendments.sections.modified.short"
+                color="emerald"
+                Icon={FileText}
+                active={filter === 'modified'}
+                onClick={() =>
+                  setFilter((f) => (f === 'modified' ? null : 'modified'))
+                }
+                t={t}
+              />
+              <StatTile
+                count={added.length}
+                labelKey="amendments.sections.added.short"
+                color="sky"
+                Icon={Plus}
+                active={filter === 'added'}
+                onClick={() =>
+                  setFilter((f) => (f === 'added' ? null : 'added'))
+                }
+                t={t}
+              />
+              <StatTile
+                count={abrogated.length}
+                labelKey="amendments.sections.abrogated.short"
+                color="rose"
+                Icon={XCircle}
+                active={filter === 'abrogated'}
+                onClick={() =>
+                  setFilter((f) => (f === 'abrogated' ? null : 'abrogated'))
+                }
+                t={t}
+              />
             </div>
-          )}
-        </div>
-      </div>
+            {filter !== null && (
+              <button
+                type="button"
+                onClick={() => setFilter(null)}
+                className="text-[0.75rem] font-semibold uppercase tracking-widest text-slate-300 hover:text-white transition-colors inline-flex items-center gap-1.5"
+              >
+                ← {t('amendments.showAll')}
+              </button>
+            )}
+          </div>
+        )}
+      </StandardPageHeader>
 
       {/* Body — full-width container (was max-w-4xl before). */}
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10 py-10 lg:py-14 space-y-14">
         {loading && (
-          <div className="flex items-center gap-3 text-slate-400">
+          <div className="flex items-center gap-3 text-muted-foreground">
             <Loader2 className="w-5 h-5 animate-spin" />
             <span className="text-sm">{t('amendments.loading')}</span>
           </div>
         )}
 
-        {!loading && error && <ErrorBanner density="compact">{error}</ErrorBanner>}
+        {!loading && error && (
+          <ErrorBanner density="compact">{error}</ErrorBanner>
+        )}
 
         {!loading && !error && changes && changes.length === 0 && (
           <EmptyState
@@ -413,85 +402,91 @@ export default function AmendementsPage() {
           !error &&
           modified.length > 0 &&
           (filter === null || filter === 'modified') && (
-          <Section
-            id="modifies"
-            title={t('amendments.sections.modified.title')}
-            subtitle={t('amendments.sections.modified.subtitle')}
-            count={modified.length}
-            accent="emerald"
-            Icon={FileText}
-            forceOpen={filter === 'modified'}
-          >
-            <div className="space-y-5">
-              {modified.map((row) => (
-                <ModifiedCard
-                  key={row.id}
-                  slug={slug}
-                  row={row}
-                  article={
-                    row.amended_article_id
-                      ? amendedById.get(row.amended_article_id)
-                      : undefined
-                  }
-                  lang={lang}
-                  t={t}
-                  parentRetired={
-                    lawStatus === 'abrogated' || lawStatus === 'historique'
-                  }
-                />
-              ))}
-            </div>
-          </Section>
-        )}
+            <Section
+              id="modifies"
+              title={t('amendments.sections.modified.title')}
+              subtitle={t('amendments.sections.modified.subtitle')}
+              count={modified.length}
+              accent="emerald"
+              Icon={FileText}
+              forceOpen={filter === 'modified'}
+            >
+              <div className="space-y-5">
+                {modified.map((row) => (
+                  <ModifiedCard
+                    key={row.id}
+                    slug={slug}
+                    row={row}
+                    article={
+                      row.amended_article_id
+                        ? amendedById.get(row.amended_article_id)
+                        : undefined
+                    }
+                    lang={lang}
+                    t={t}
+                    parentRetired={
+                      lawStatus === 'abrogated' || lawStatus === 'historique'
+                    }
+                  />
+                ))}
+              </div>
+            </Section>
+          )}
 
         {!loading &&
           !error &&
           added.length > 0 &&
           (filter === null || filter === 'added') && (
-          <Section
-            id="ajoutes"
-            title={t('amendments.sections.added.title')}
-            subtitle={t('amendments.sections.added.subtitle')}
-            count={added.length}
-            accent="sky"
-            Icon={Sparkles}
-            forceOpen={filter === 'added'}
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-              {added.map((row) => (
-                <CompactChangeCard key={row.id} slug={slug} row={row} t={t} accent="sky" />
-              ))}
-            </div>
-          </Section>
-        )}
+            <Section
+              id="ajoutes"
+              title={t('amendments.sections.added.title')}
+              subtitle={t('amendments.sections.added.subtitle')}
+              count={added.length}
+              accent="sky"
+              Icon={Sparkles}
+              forceOpen={filter === 'added'}
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                {added.map((row) => (
+                  <CompactChangeCard
+                    key={row.id}
+                    slug={slug}
+                    row={row}
+                    t={t}
+                    accent="sky"
+                  />
+                ))}
+              </div>
+            </Section>
+          )}
 
         {!loading &&
           !error &&
           abrogated.length > 0 &&
           (filter === null || filter === 'abrogated') && (
-          <Section
-            id="abroges"
-            title={t('amendments.sections.abrogated.title')}
-            subtitle={t('amendments.sections.abrogated.subtitle')}
-            count={abrogated.length}
-            accent="rose"
-            Icon={XCircle}
-            forceOpen={filter === 'abrogated'}
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {abrogated.map((row) => (
-                <CompactChangeCard
-                  key={row.id}
-                  slug={slug}
-                  row={row}
-                  t={t}
-                  accent="rose"
-                  strike
-                />
-              ))}
-            </div>
-          </Section>
-        )}
+            <Section
+              id="abroges"
+              title={t('amendments.sections.abrogated.title')}
+              subtitle={t('amendments.sections.abrogated.subtitle')}
+              count={abrogated.length}
+              accent="rose"
+              Icon={XCircle}
+              forceOpen={filter === 'abrogated'}
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {abrogated.map((row) => (
+                  <CompactChangeCard
+                    key={row.id}
+                    slug={slug}
+                    row={row}
+                    t={t}
+                    accent="rose"
+                    strike
+                  />
+                ))}
+              </div>
+            </Section>
+          )}
       </div>
     </div>
   )
@@ -519,12 +514,14 @@ function StatTile({
   t: Tr
 }) {
   const colorCls = {
-    emerald: 'bg-emerald-500/10 border-emerald-300/30 text-emerald-200 hover:bg-emerald-500/15 hover:border-emerald-300/50',
+    emerald:
+      'bg-emerald-500/10 border-emerald-300/30 text-emerald-200 hover:bg-emerald-500/15 hover:border-emerald-300/50',
     sky: 'bg-sky-500/10 border-sky-300/30 text-sky-200 hover:bg-sky-500/15 hover:border-sky-300/50',
     rose: 'bg-rose-500/10 border-rose-300/30 text-rose-200 hover:bg-rose-500/15 hover:border-rose-300/50',
   }[color]
   const activeColorCls = {
-    emerald: 'bg-emerald-500/25 border-emerald-300 text-white ring-2 ring-emerald-300/50',
+    emerald:
+      'bg-emerald-500/25 border-emerald-300 text-white ring-2 ring-emerald-300/50',
     sky: 'bg-sky-500/25 border-sky-300 text-white ring-2 ring-sky-300/50',
     rose: 'bg-rose-500/25 border-rose-300 text-white ring-2 ring-rose-300/50',
   }[color]
@@ -534,7 +531,7 @@ function StatTile({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'rounded-xl border px-4 py-3 flex items-center gap-3 text-left transition-all',
+        'rounded-lg border px-4 py-3 flex items-center gap-3 text-left transition',
         active ? activeColorCls : colorCls,
       )}
     >
@@ -543,7 +540,7 @@ function StatTile({
         <div className="text-2xl font-black text-white leading-none tabular-nums">
           {count}
         </div>
-        <div className="text-[10px] font-bold uppercase tracking-widest mt-1 truncate">
+        <div className="text-[0.75rem] font-bold uppercase tracking-widest mt-1 truncate">
           {t(labelKey)}
         </div>
       </div>
@@ -592,7 +589,8 @@ function Section({
     rose: 'text-rose-700 dark:text-rose-300',
   }[accent]
   const accentBgCls = {
-    emerald: 'bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30',
+    emerald:
+      'bg-emerald-50 border-emerald-200 dark:bg-emerald-500/10 dark:border-emerald-500/30',
     sky: 'bg-sky-50 border-sky-200 dark:bg-sky-500/10 dark:border-sky-500/30',
     rose: 'bg-rose-50 border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/30',
   }[accent]
@@ -607,10 +605,7 @@ function Section({
         aria-expanded={open}
         aria-controls={panelId}
         disabled={forceOpen}
-        className={cn(
-          'w-full text-left group',
-          !forceOpen && 'cursor-pointer',
-        )}
+        className={cn('w-full text-left group', !forceOpen && 'cursor-pointer')}
       >
         <div className="flex items-center gap-3 mb-1">
           <span
@@ -622,16 +617,16 @@ function Section({
           >
             <Icon className="w-4 h-4" />
           </span>
-          <h2 className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h2 className="text-2xl lg:text-3xl font-bold text-foreground tracking-tight">
             {title}
           </h2>
-          <span className="ml-1 inline-flex items-center text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums">
+          <span className="ml-1 inline-flex items-center text-xs font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
             {count}
           </span>
           {!forceOpen && (
             <ChevronDown
               className={cn(
-                'ml-auto w-5 h-5 text-slate-400 dark:text-slate-500 transition-transform duration-200',
+                'ml-auto w-5 h-5 text-muted-foreground transition-transform duration-200',
                 open ? 'rotate-0' : '-rotate-90',
                 'group-hover:text-slate-600 dark:group-hover:text-slate-300',
               )}
@@ -639,7 +634,9 @@ function Section({
             />
           )}
         </div>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-5 max-w-3xl">{subtitle}</p>
+        <p className="text-sm text-muted-foreground mb-5 max-w-3xl">
+          {subtitle}
+        </p>
       </button>
       {open && <div id={panelId}>{children}</div>}
     </section>
@@ -709,13 +706,9 @@ function ModifiedCard({
   const diffOps = useMemo(() => {
     if (!showDiff || !latest || !oldest) return null
     const a =
-      lang === 'ht' && oldest.text_ht
-        ? oldest.text_ht
-        : (oldest.text_fr ?? '')
+      lang === 'ht' && oldest.text_ht ? oldest.text_ht : (oldest.text_fr ?? '')
     const b =
-      lang === 'ht' && latest.text_ht
-        ? latest.text_ht
-        : (latest.text_fr ?? '')
+      lang === 'ht' && latest.text_ht ? latest.text_ht : (latest.text_fr ?? '')
     return diffHtml(a, b)
   }, [showDiff, oldest, latest, lang])
 
@@ -739,7 +732,7 @@ function ModifiedCard({
   const PillIcon = pill.icon
 
   return (
-    <article className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+    <article className="animate-in fade-in slide-in-from-bottom-2 duration-500 rounded-lg border border-border bg-card overflow-hidden">
       <header className="flex items-baseline justify-between gap-4 px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/40">
         <div className="flex items-baseline gap-3 flex-wrap min-w-0">
           <h3 className="text-lg lg:text-xl font-bold text-primary">
@@ -756,7 +749,7 @@ function ModifiedCard({
             <span
               className={cn(
                 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md',
-                'border text-[10px] font-bold uppercase tracking-wider',
+                'border text-[0.75rem] font-bold uppercase tracking-wider',
                 pill.cls,
               )}
             >
@@ -765,7 +758,7 @@ function ModifiedCard({
             </span>
           )}
         </div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums flex-shrink-0">
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground tabular-nums flex-shrink-0">
           {versions.length || 1} {t('amendments.versionLabel')}
           {(versions.length || 1) > 1 ? 's' : ''}
         </p>
@@ -775,14 +768,14 @@ function ModifiedCard({
 
       {diffOps && (
         <div className="px-6 py-5 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-3 mb-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+          <div className="flex items-center gap-3 mb-3 text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
             <span>{t('amendments.diffLabel')}</span>
             <span className="text-slate-300 dark:text-slate-600">·</span>
             <span>
               v{oldest!.version_number} → v{latest!.version_number}
             </span>
           </div>
-          <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+          <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
             {renderInlineDiff(diffOps)}
           </p>
         </div>
@@ -794,20 +787,20 @@ function ModifiedCard({
         aria-expanded={historyOpen}
         className={cn(
           'w-full flex items-center justify-between gap-3 px-6 py-3 text-left',
-          'text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400',
+          'text-xs font-bold uppercase tracking-widest text-muted-foreground',
           'hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors',
           historyOpen ? 'bg-slate-50/60 dark:bg-slate-800/40' : '',
         )}
       >
         <span className="inline-flex items-center gap-2">
-          <History className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500" />
+          <History className="w-3.5 h-3.5 text-muted-foreground" />
           {historyOpen
             ? t('amendments.hideHistory')
             : t('amendments.showHistory')}
         </span>
         <ChevronDown
           className={cn(
-            'w-3.5 h-3.5 text-slate-400 dark:text-slate-500 transition-transform',
+            'w-3.5 h-3.5 text-muted-foreground transition-transform',
             historyOpen ? 'rotate-180' : '',
           )}
         />
@@ -834,31 +827,33 @@ function ModifiedCard({
                     article. So we drop the per-row pill and keep just
                     Version N sur M · date. */}
                 <div className="flex items-center flex-wrap gap-2 mb-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500 tabular-nums">
+                  <span className="text-[0.75rem] font-semibold uppercase tracking-widest text-muted-foreground tabular-nums">
                     {t('amendments.versionLabel')} {v.version_number}{' '}
-                    <span className="text-slate-300 dark:text-slate-600">{t('amendments.of')}</span>{' '}
+                    <span className="text-slate-300 dark:text-slate-600">
+                      {t('amendments.of')}
+                    </span>{' '}
                     {versions.length}
                   </span>
                   {dateLabel && (
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 italic">
+                    <span className="text-[0.75rem] text-muted-foreground italic">
                       {dateLabel}
                     </span>
                   )}
                 </div>
                 {title && (
-                  <h4 className="text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  <h4 className="text-sm font-bold text-foreground-secondary mb-1">
                     {title}
                   </h4>
                 )}
                 {text ? (
                   <VersionBody text={text} />
                 ) : (
-                  <p className="text-sm text-slate-400 dark:text-slate-500 italic">
+                  <p className="text-sm text-muted-foreground italic">
                     {t('amendments.noText')}
                   </p>
                 )}
                 {v.source_amendment_slug && (
-                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="mt-3 text-xs text-muted-foreground">
                     {t('amendments.amendedBy')}{' '}
                     <Link
                       href={`/loi/${v.source_amendment_slug}`}
@@ -873,7 +868,7 @@ function ModifiedCard({
                   </p>
                 )}
                 {idx === 0 && versions.length > 1 && (
-                  <div className="mt-3 inline-flex items-center gap-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+                  <div className="mt-3 inline-flex items-center gap-1.5 text-[0.75rem] text-muted-foreground">
                     <FileText className="w-3 h-3" />
                     {t('amendments.currentlyApplicable')}
                   </div>
@@ -923,10 +918,10 @@ function CompactChangeCard({
     <Link
       href={`/loi/${slug}?article=${encodeURIComponent(articleNumber)}`}
       className={cn(
-        'relative block rounded-lg border bg-white dark:bg-slate-900 px-4 py-3 transition-all',
+        'relative block rounded-lg border bg-card px-4 py-3 transition',
         'before:content-[""] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px]',
         accentRail,
-        'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm',
+        'border-border hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm',
       )}
     >
       <div className="flex items-baseline justify-between gap-3 mb-1">
@@ -940,16 +935,16 @@ function CompactChangeCard({
           {articleLabel}
         </h3>
         {row.effective_on && (
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 flex-shrink-0">
+          <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-muted-foreground flex-shrink-0">
             {formatDate(row.effective_on)}
           </span>
         )}
       </div>
-      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+      <p className="text-xs text-muted-foreground truncate">
         <span className="font-semibold text-slate-600 dark:text-slate-300">
           {t('amendments.amendedBy')}
         </span>{' '}
-        <span className="text-slate-700 dark:text-slate-200 hover:underline underline-offset-2">
+        <span className="text-foreground-secondary hover:underline underline-offset-2">
           {row.amending_text_title_fr}
         </span>
       </p>
@@ -965,8 +960,8 @@ function CompactChangeCard({
 function AmendingLine({ row, t }: { row: LegalChangeReceivedRead; t: Tr }) {
   return (
     <div className="px-6 py-3 border-b border-slate-100 dark:border-slate-800 bg-amber-50/30 dark:bg-amber-500/5">
-      <p className="text-xs text-slate-700 dark:text-slate-300">
-        <span className="font-semibold text-slate-500 dark:text-slate-400">
+      <p className="text-xs text-foreground-secondary">
+        <span className="font-semibold text-muted-foreground">
           {t('amendments.amendedBy')}
         </span>{' '}
         <Link
@@ -978,16 +973,15 @@ function AmendingLine({ row, t }: { row: LegalChangeReceivedRead; t: Tr }) {
         {row.effective_on && (
           <>
             <span className="text-slate-300 dark:text-slate-600 mx-2">·</span>
-            <span className="text-slate-500 dark:text-slate-400 italic">
-              {t('amendments.inForceSince')}{' '}
-              {formatDate(row.effective_on)}
+            <span className="text-muted-foreground italic">
+              {t('amendments.inForceSince')} {formatDate(row.effective_on)}
             </span>
           </>
         )}
         {row.new_version_number != null && (
           <>
             <span className="text-slate-300 dark:text-slate-600 mx-2">·</span>
-            <span className="text-slate-500 dark:text-slate-400 font-mono">
+            <span className="text-muted-foreground font-mono">
               v{row.new_version_number}
             </span>
           </>

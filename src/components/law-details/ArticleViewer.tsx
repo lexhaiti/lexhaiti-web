@@ -94,7 +94,7 @@ import { isHtmlEffectivelyEmpty, looksLikeHtml } from './_editor/utils'
 // dimensions of the real editor so the layout doesn't jump.
 function EditorLoadingShim() {
   return (
-    <div className="w-full min-h-[160px] rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 animate-pulse" />
+    <div className="w-full min-h-[160px] rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/60 animate-pulse" />
   )
 }
 
@@ -142,15 +142,15 @@ const STATUS_PILL: Record<
 > = {
   in_force: {
     label: { fr: 'En vigueur', ht: 'An vigè' },
-    cls: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    cls: 'bg-lavender text-lavender-foreground border-primary/30',
   },
   abrogated: {
     label: { fr: 'Abrogé', ht: 'Abwoje' },
-    cls: 'bg-red-50 text-red-700 border-red-200',
+    cls: 'bg-national-surface text-national-text border-national-border',
   },
   suspended: {
     label: { fr: 'Suspendu', ht: 'Sispann' },
-    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+    cls: 'bg-gold-surface text-gold border-gold-border',
   },
   transferred: {
     label: { fr: 'Transféré', ht: 'Transfere' },
@@ -158,7 +158,7 @@ const STATUS_PILL: Record<
   },
   obsolete: {
     label: { fr: 'Obsolète', ht: 'Demode' },
-    cls: 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700',
+    cls: 'bg-muted text-slate-600 dark:text-slate-300 border-border',
   },
 }
 
@@ -268,7 +268,7 @@ function renderArticleBody(content: string, currentLang: 'fr' | 'ht') {
         {blocks.map((block, bIdx) =>
           block.isEnum ? (
             <div key={bIdx} className="flex gap-3 mt-2 first:mt-0">
-              <span className="font-semibold text-slate-800 dark:text-slate-200 tabular-nums flex-shrink-0 select-none">
+              <span className="font-semibold text-foreground tabular-nums flex-shrink-0 select-none">
                 {block.marker}
               </span>
               <span className="flex-1">{block.text}</span>
@@ -865,7 +865,7 @@ export default function ArticleViewer({
             {breadcrumb.length > 0 && (
               <ChevronRight className="w-3 h-3 text-gray-300 flex-shrink-0" />
             )}
-            <h2 className="font-bold text-slate-900 dark:text-slate-100 tracking-tight text-sm m-0 whitespace-nowrap flex-shrink-0">
+            <h2 className="font-bold text-foreground tracking-tight text-sm m-0 whitespace-nowrap flex-shrink-0">
               {(() => {
                 // Same FR/HT-aware article-number rendering as the TOC:
                 // FR keeps the canonical ``Article premier``; HT renders
@@ -906,7 +906,7 @@ export default function ArticleViewer({
                         ? '— numéro —'
                         : '— nimewo —'
                     }
-                    inputClassName="font-bold text-slate-900 tracking-tight text-sm w-24"
+                    inputClassName="font-bold text-foreground tracking-tight text-sm w-24"
                     onSave={async (next) => {
                       if (!next) {
                         throw new Error(
@@ -946,7 +946,7 @@ export default function ArticleViewer({
                     currentLang === 'fr' ? "Statut de l'article" : 'Estati atik la'
                   }
                   className={cn(
-                    'h-7 px-2.5 py-0 rounded-full text-[10px] font-bold uppercase tracking-wider border',
+                    'h-7 px-2.5 py-0 rounded-md text-[0.75rem] font-bold uppercase tracking-wider border',
                     statusMeta.cls,
                     'min-w-0 w-auto gap-1',
                   )}
@@ -964,7 +964,7 @@ export default function ArticleViewer({
             ) : (
               <Badge
                 variant="outline"
-                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${statusMeta.cls}`}
+                className={`px-2.5 py-0.5 rounded-md text-[0.75rem] font-bold uppercase tracking-wider border ${statusMeta.cls}`}
               >
                 {statusMeta.label[currentLang]}
               </Badge>
@@ -982,7 +982,7 @@ export default function ArticleViewer({
                         type="button"
                         onClick={a.onClick}
                         aria-label={a.label}
-                        className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-full text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-full text-muted-foreground hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                       >
                         <a.icon className="w-4 h-4" />
                       </button>
@@ -1013,12 +1013,12 @@ export default function ArticleViewer({
             return null
           }
           return (
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-2 flex-wrap">
+            <p className="text-xs text-muted-foreground mb-3 flex items-center gap-2 flex-wrap">
               {showEffective && <span>{effectiveSince}</span>}
               {showVersionBadge && (
                 <>
                   {showEffective && <span className="text-slate-300 dark:text-slate-600">·</span>}
-                  <span className="font-medium text-slate-500 dark:text-slate-400">
+                  <span className="font-medium text-muted-foreground">
                     v{article.version_number}
                   </span>
                 </>
@@ -1050,7 +1050,7 @@ export default function ArticleViewer({
                       {needsSep && (
                         <span className="text-slate-300 dark:text-slate-600">·</span>
                       )}
-                      <span className="text-slate-500 dark:text-slate-400">
+                      <span className="text-muted-foreground">
                         {currentLang === 'fr' ? verbFr : verbHt}
                         <a
                           href={`/loi/${article.source_amendment_slug}`}
@@ -1088,7 +1088,7 @@ export default function ArticleViewer({
                 }
                 placeholder="Titre (FR) — facultatif"
                 aria-label="Titre français"
-                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-amber-300 focus:border-amber-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 dark:placeholder:text-slate-600 placeholder:font-normal placeholder:italic"
+                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-gold-border focus:border-gold focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
               />
               <input
                 type="text"
@@ -1100,7 +1100,7 @@ export default function ArticleViewer({
                 }
                 placeholder="Tit (HT) — opsyonèl"
                 aria-label="Tit kreyòl"
-                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-blue-300 focus:border-blue-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 dark:placeholder:text-slate-600 placeholder:font-normal placeholder:italic"
+                className="w-full text-xl lg:text-2xl font-bold text-gray-900 dark:text-slate-100 leading-tight tracking-tight border-0 border-b-2 border-blue-300 focus:border-blue-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
               />
             </div>
           ) : (
@@ -1124,7 +1124,7 @@ export default function ArticleViewer({
                   ? `Titre (${currentLang.toUpperCase()}) — facultatif`
                   : `Tit (${currentLang.toUpperCase()}) — opsyonèl`
               }
-              className="w-full text-2xl lg:text-3xl font-bold text-gray-900 dark:text-slate-100 mb-3 leading-tight tracking-tight border-0 border-b-2 border-amber-300 focus:border-amber-500 focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 dark:placeholder:text-slate-600 placeholder:font-normal placeholder:italic"
+              className="w-full text-2xl lg:text-3xl font-bold text-gray-900 dark:text-slate-100 mb-3 leading-tight tracking-tight border-0 border-b-2 border-gold-border focus:border-gold focus:ring-0 outline-none px-0 py-1 bg-transparent placeholder:text-slate-300 placeholder:font-normal placeholder:italic"
             />
           )
         ) : (
@@ -1133,7 +1133,7 @@ export default function ArticleViewer({
               className={cn(
                 'text-2xl lg:text-3xl font-bold mb-3 leading-tight tracking-tight',
                 strikeThrough
-                  ? 'text-slate-400 line-through decoration-slate-400/70'
+                  ? 'text-muted-foreground line-through decoration-slate-400/70'
                   : 'text-gray-900 dark:text-slate-100',
               )}
             >
@@ -1161,7 +1161,7 @@ export default function ArticleViewer({
                 {isBilingualEdit ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-amber-700 mb-1.5">
+                      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-gold mb-1.5">
                         Français (FR)
                       </p>
                       <RichArticleEditor
@@ -1178,7 +1178,7 @@ export default function ArticleViewer({
                       />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-blue-700 mb-1.5">
+                      <p className="text-[0.75rem] font-bold uppercase tracking-widest text-blue-700 mb-1.5">
                         Kreyòl (HT)
                       </p>
                       <RichArticleEditor
@@ -1223,7 +1223,7 @@ export default function ArticleViewer({
                   />
                 )}
                 <div className="mt-3 flex items-center justify-between gap-3 flex-wrap">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     {isBilingualEdit
                       ? currentLang === 'fr'
                         ? 'Édition bilingue : remplissez les deux colonnes pour synchroniser FR + HT.'
@@ -1264,9 +1264,9 @@ export default function ArticleViewer({
             ) : (
               <div
                 className={cn(
-                  'max-w-none text-base lg:text-lg leading-relaxed legal-article',
+                  'max-w-none font-[family-name:var(--font-source-serif-4)] text-[1rem] lg:text-lg leading-[1.7] legal-article',
                   strikeThrough
-                    ? 'text-slate-400 line-through decoration-slate-400/70'
+                    ? 'text-muted-foreground line-through decoration-slate-400/70'
                     : 'text-gray-800 dark:text-slate-200',
                 )}
               >
@@ -1278,7 +1278,7 @@ export default function ArticleViewer({
                 article has no Kreyòl body yet, so we showed French
                 instead. Keeps the substitution honest. */}
             {contentFallback && (
-              <p className="mt-3 text-xs italic text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-3 py-1.5 inline-flex items-center gap-1.5">
+              <p className="mt-3 text-xs italic text-gold bg-gold-surface border border-gold-border rounded-md px-3 py-1.5 inline-flex items-center gap-1.5">
                 <Languages className="w-3.5 h-3.5" />
                 {currentLang === 'fr'
                   ? "Affiché en français — version créole pas encore disponible."
@@ -1306,7 +1306,7 @@ export default function ArticleViewer({
               <button
                 type="button"
                 onClick={() => setLangOverride(null)}
-                className="mt-3 ml-3 text-xs italic text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary border border-slate-200 dark:border-slate-700 rounded-md px-3 py-1.5 inline-flex items-center gap-1.5 transition-colors"
+                className="mt-3 ml-3 text-xs italic text-muted-foreground hover:text-primary dark:hover:text-primary border border-border rounded-md px-3 py-1.5 inline-flex items-center gap-1.5 transition-colors"
               >
                 <Languages className="w-3.5 h-3.5" />
                 {currentLang === 'fr'
@@ -1384,7 +1384,7 @@ export default function ArticleViewer({
               <button
                 type="button"
                 onClick={() => setAddVersionOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-gold-surface text-gold border border-gold-border hover:bg-gold-surface hover:border-gold-border transition-colors"
                 title={
                   currentLang === 'fr'
                     ? 'Créer une nouvelle version anchored à une loi modifiante'
@@ -1410,7 +1410,7 @@ export default function ArticleViewer({
                   setAddArticleMode('amendment')
                   setAddArticleOpen(true)
                 }}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-gold-surface text-gold border border-gold-border hover:bg-gold-surface hover:border-gold-border transition-colors"
                 title={
                   currentLang === 'fr'
                     ? 'Insérer un nouvel article via amendement (ex. Article 9-1, 9 bis…)'
@@ -1435,7 +1435,7 @@ export default function ArticleViewer({
                   setAddArticleMode('correction')
                   setAddArticleOpen(true)
                 }}
-                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-foreground-secondary border border-border hover:border-slate-400 dark:hover:border-slate-600 hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
                 title={
                   currentLang === 'fr'
                     ? 'Le parser a oublié un article du texte original ? Ajoutez-le ici.'
@@ -1586,7 +1586,7 @@ export default function ArticleViewer({
             onClick={onPrevious}
             disabled={!hasPrevious}
             aria-label={currentLang === 'fr' ? 'Article précédent' : 'Atik anvan'}
-            className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-2xl"
+            className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-lg"
           >
             <ChevronLeft className="w-4 h-4 sm:mr-2 group-hover:-translate-x-1 transition-transform" />
             <span className="hidden sm:inline text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-slate-400">
@@ -1594,7 +1594,7 @@ export default function ArticleViewer({
             </span>
           </Button>
 
-          <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 tabular-nums">
+          <span className="text-sm font-semibold text-foreground-secondary tabular-nums">
             {(() => {
               // Strip any leading "Article" / "Atik" so we can re-prefix
               // consistently in the active language.
@@ -1611,7 +1611,7 @@ export default function ArticleViewer({
             onClick={onNext}
             disabled={!hasNext}
             aria-label={currentLang === 'fr' ? 'Article suivant' : 'Atik apre'}
-            className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-2xl"
+            className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-lg"
           >
             <span className="hidden sm:inline text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-slate-400">
               {currentLang === 'fr' ? 'Article suivant' : 'Atik apre'}
@@ -1767,19 +1767,19 @@ function AccordionTrigger({
       disabled={disabled}
       aria-expanded={open}
       title={disabled ? disabledTitle : undefined}
-      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all border ${
+      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition border ${
         disabled
-          ? 'bg-slate-50 dark:bg-slate-900 text-slate-400 dark:text-slate-600 border-slate-200 dark:border-slate-800 cursor-not-allowed'
+          ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
             ? 'bg-primary text-white border-primary'
-            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary'
+            : 'bg-white dark:bg-slate-800 text-foreground-secondary border-border hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary'
       }`}
     >
       <Icon className="w-4 h-4" />
       <span className="font-medium">{label}</span>
       {typeof count === 'number' && count > 0 && (
         <span
-          className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+          className={`text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full ${
             open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'
           }`}
         >

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { ArrowRight, ChevronDown } from 'lucide-react'
+import { ArrowRight, ChevronDown, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 
 import { Button } from '@/components/ui/button'
@@ -18,7 +18,6 @@ import {
   MobileUserSection,
   UserMenu,
 } from '@/components/layout/UserMenu'
-import { useSession } from 'next-auth/react'
 
 // --- Utility: Check Active State ---
 // Active when (a) the pathname matches, and (b) every query param the link
@@ -61,43 +60,80 @@ function isPathActive(
   return true
 }
 
-// --- Hamburger Icon ---
-// A three-bar mark with intentional asymmetry — top bar full width,
-// middle slightly shorter, bottom medium. Looks like a stylized
-// document outline (it's a legal portal — the menu glyph hints at
-// the corpus structure underneath) instead of a generic burger. On
-// open the bars cross-fade to an X, with the middle bar fading out
-// before the others rotate so the morph doesn't feel cluttered.
-function AnimatedHamburger({ isOpen }: { isOpen: boolean }) {
+// --- Menu mark ---
+// Lucide's Menu / X, cross-faded. The previous mark was three hand-rolled
+// bars at 24 / 16 / 20px, asymmetric on purpose to suggest a document
+// outline — but at 24px that intent does not survive: it reads as three
+// bars someone failed to line up, and its 2px rounded spans sat beside a
+// page drawn entirely in Lucide's 2px stroke. One icon set, one weight.
+// The rotation gives the swap a direction without animating geometry
+// that has to land exactly.
+// The menu glyph: three rounded squares and a circle on a 2x2 grid.
+// Not in Lucide — the circle in the fourth cell is the whole point of
+// the mark — so it is authored to sit in the same system: 24x24 box,
+// 2px stroke, round joins, 3px margins, and the circle's r=4 giving it
+// the same 8px footprint as each square so the grid stays even.
+function GridMark({ className }: { className?: string }) {
   return (
-    <div className="relative w-6 h-6 flex flex-col items-center justify-center gap-[5px]">
-      <motion.span
-        animate={isOpen ? { rotate: 45, y: 7, width: 24 } : { rotate: 0, y: 0, width: 24 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="h-[2px] bg-current rounded-full origin-center"
-      />
-      <motion.span
-        animate={isOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1, width: 16 }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
-        className="h-[2px] bg-current rounded-full origin-center"
-        style={{ width: 16 }}
-      />
-      <motion.span
-        animate={isOpen ? { rotate: -45, y: -7, width: 24 } : { rotate: 0, y: 0, width: 20 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="h-[2px] bg-current rounded-full origin-center"
-      />
-    </div>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <rect x="3" y="3" width="8" height="8" rx="2.5" />
+      <rect x="13" y="3" width="8" height="8" rx="2.5" />
+      <rect x="3" y="13" width="8" height="8" rx="2.5" />
+      <circle cx="17" cy="17" r="4" />
+    </svg>
+  )
+}
+
+function MenuMark({ isOpen }: { isOpen: boolean }) {
+  // CSS, not framer-motion. Driving the cross-fade from `animate` meant
+  // neither layer carried an opacity until hydration ran, so the
+  // server-rendered markup painted the X on top of the Menu — the same
+  // trap as the header's old slide-in, caught by reading the SSR HTML.
+  // Classes put the right state in the markup; the transition is then
+  // just decoration on top of something already correct.
+  const layer =
+    'absolute inset-0 flex items-center justify-center transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none'
+  // `size-8`, not `h-8 w-8`. Button's base class carries
+  // `[&_svg:not([class*='size-'])]:size-4`, which outranks a plain
+  // h-/w- pair on specificity — the mark asked for 24px and the
+  // browser drew 16. Spelling the size with `size-` both sets it and
+  // opts the svg out of that rule. 32px against the 48px emblem:
+  // the mark is an outline and the emblem a filled disc, so matching
+  // their heights outright would make the mark the louder of the two.
+  return (
+    <span className="relative block size-8">
+      <span
+        className={cn(
+          layer,
+          isOpen ? 'opacity-0 -rotate-90' : 'opacity-100 rotate-0',
+        )}
+      >
+        <GridMark className="size-8" />
+      </span>
+      <span
+        className={cn(
+          layer,
+          isOpen ? 'opacity-100 rotate-0' : 'opacity-0 rotate-90',
+        )}
+      >
+        <X className="size-8" aria-hidden />
+      </span>
+    </span>
   )
 }
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeMegaMenu, setActiveMegaMenu] = useState<string | null>(null)
-  // Used by the mobile drawer to hide the "Connexion éditoriale" link
-  // when the user is already signed in — that link only makes sense
-  // for visitors; signed-in editors get the new MobileUserSection.
-  const { status: authStatus } = useSession()
   const [scrolled, setScrolled] = useState(false)
 
   const pathname = usePathname()
@@ -111,6 +147,20 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // Any navigation closes the drawer. Every link inside it used to
+  // carry its own `closeMenu`, which works right up until one doesn't
+  // — the logo in the drawer's own header was exactly that link, and
+  // it left the panel sitting over the page it had just opened. This
+  // makes closing a property of navigating rather than something each
+  // link has to remember. The logo also calls setMobileOpen(false)
+  // directly, because tapping it on `/` navigates to the route you
+  // are already on: the pathname never changes and this effect never
+  // fires.
+  useEffect(() => {
+    setMobileOpen(false)
+    setActiveMegaMenu(null)
+  }, [pathname, searchParams])
+
   const handleMegaMenuOpen = (labelKey: string) => setActiveMegaMenu(labelKey)
   const handleMegaMenuClose = () => setActiveMegaMenu(null)
 
@@ -118,7 +168,10 @@ export default function Header() {
     <>
       <motion.header
         className={cn(
-          'fixed top-0 z-50 w-full transition-all duration-300',
+          // `site-header` carries `container-type: inline-size` so the
+          // brand lockup can ask how wide this bar is in units of its
+          // own text. See the note in globals.css.
+          'site-header fixed top-0 z-50 w-full transition duration-300',
           // 1. Enforce consistent height/padding so it doesn't narrow
           'h-20',
 
@@ -134,28 +187,63 @@ export default function Header() {
           // Solid white avoids that boundary problem at the cost of a
           // touch less polish — worth the trade since the dark headers
           // are the most common landing surfaces.
-          scrolled
-            ? 'bg-white dark:bg-slate-900 shadow-sm'
-            : 'bg-white dark:bg-slate-900',
+          scrolled ? 'bg-card shadow-sm' : 'bg-card',
         )}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
+        // No entrance animation. It used to slide in from y:-100,
+        // which means the site's entire navigation sits off-screen
+        // until the client runtime boots and framer-motion runs it
+        // back. Any failure on that path — a blocked dev resource, a
+        // chunk that 404s, JS disabled — leaves the header parked
+        // above the viewport with no way to get it back. A nav bar is
+        // not worth a half-second flourish that can hide it.
       >
         {/* Permanent red gradient — visual brand spine that anchors the header
             and merges seamlessly with the megamenu's own top accent when open. */}
-        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-red-500 via-red-600 to-red-500" />
+        <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-national via-national to-national" />
 
-        <div className="h-full flex items-center justify-between w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
+        {/* Same `container` as every page body (globals.css caps it at
+            max-w-7xl). The bar used to be full-bleed with its own
+            padding scale, so on a wide display the logo and nav sat far
+            outside the text column they belong to — a 2432px header over
+            a 1216px page. */}
+        <div className="container h-full flex items-center justify-between">
           {/* 1. LOGO (Always Visible) */}
-          <div className="flex-shrink-0 z-20 relative">
+          {/* The shrink lock is back. It was lifted to buy room at
+              200% text zoom and restored within the hour: unlocked,
+              the wordmark overflowed its own box by 89px at normal
+              size. The zoom headroom came from the gutter and the
+              emblem instead, both now in pixels. */}
+          <div className="relative z-20 flex-shrink-0">
             <BrandLogo
-              titleClassName="text-slate-900 dark:text-slate-100 font-extrabold text-2xl tracking-tighter"
-              taglineClassName=" text-[10px] font-bold uppercase tracking-widest mt-0.5"
-              // Uses the BrandLogo default size (48px mobile / 56px
-              // from sm+) — no override needed. Slightly bigger than
-              // the pre-emblem brand mark; gives the new engraved
-              // detail room to read at iPhone glance distance.
+              // One step down the scale on each side of the 1440 break:
+              // 16px below it, 20px above. It was 20/28. The scale is
+              // 12/14/16/20/28, so these are its own steps rather than
+              // numbers picked to look right — `text-lg` and `text-xl`
+              // are both 20px here, which is why the smaller value is
+              // `text-base`.
+              //
+              // The wordmark and the emblem still change at the same
+              // width: 28px lettering next to a 48px badge read as two
+              // lockups fighting, and so would 20px next to 56px. See
+              // BrandLogo for why that width is 1440 and not a named
+              // breakpoint.
+              titleClassName="text-foreground font-black text-base tracking-tighter min-[1440px]:text-xl"
+              // `tracking-wider`, not `widest`. 12px is the bottom of
+              // the type scale, so the tagline cannot get smaller —
+              // but it can get narrower, and its width is what the
+              // lockup's width actually is: measured at 375px, the
+              // whole mark was 201px with an 85px wordmark and a
+              // 145px tagline under it. Dropping the wordmark a step
+              // alone changed nothing about the mark's footprint.
+              // `brand-tagline` is the hook for the container query in
+              // globals.css that drops this line under heavy text
+              // zoom. The note there explains why it is a container
+              // query and not a media query.
+              taglineClassName=" brand-tagline text-xs font-bold uppercase tracking-wider mt-0.5"
+              // Uses the BrandLogo default size (48px, 56px from
+              // 1440px) — no override needed. Slightly bigger than the pre-emblem
+              // brand mark; gives the new engraved detail room to read
+              // at iPhone glance distance.
               showTagline={true}
               taglineKey={t('nav.logoTagline')}
             />
@@ -181,8 +269,11 @@ export default function Header() {
                     'group relative flex items-center gap-1 text-sm font-bold uppercase tracking-wide transition-colors h-full',
                     isPathActive(pathname, searchParams, item.href!) ||
                       activeMegaMenu === item.labelKey
-                      ? 'text-red-600'
-                      : 'text-slate-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400',
+                      ? // The active item had no dark variant, so it stayed
+                        // red-600 on slate-900 at 3.74:1 — the one nav state
+                        // that never got the dark pass its own hover rule did.
+                        'text-national-text'
+                      : 'text-foreground hover:text-national-text',
                   )}
                 >
                   {t(item.labelKey)}
@@ -206,8 +297,7 @@ export default function Header() {
             {(() => {
               const activeItem = MENU_DATA.find(
                 (item) =>
-                  item.type === 'megamenu' &&
-                  item.labelKey === activeMegaMenu,
+                  item.type === 'megamenu' && item.labelKey === activeMegaMenu,
               )
               if (!activeItem) return null
               return (
@@ -217,24 +307,22 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -5 }}
                   transition={{ duration: 0.15, ease: 'easeOut' }}
-                  className="fixed left-0 right-0 top-20 bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800 shadow-xl z-40"
-                  onMouseEnter={() =>
-                    handleMegaMenuOpen(activeItem.labelKey)
-                  }
+                  className="fixed left-0 right-0 top-20 bg-card border-b border-gray-100 dark:border-slate-800 shadow-xl z-40"
+                  onMouseEnter={() => handleMegaMenuOpen(activeItem.labelKey)}
                   onMouseLeave={handleMegaMenuClose}
                 >
                   {/* Red Accent Line at top of menu */}
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-500" />
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-national via-national to-national" />
 
                   <div className="container mx-auto px-4 py-8">
                     <div className="flex gap-12">
                       {/* Left: Section Info */}
                       <div className="w-1/4 pr-8 border-r border-gray-100 dark:border-slate-800">
-                        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-slate-100 mb-2">
+                        <h2 className="text-2xl font-black text-foreground mb-2">
                           {t(activeItem.labelKey)}
                         </h2>
                         {activeItem.descriptionKey && (
-                          <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                          <p className="text-sm text-muted-foreground leading-relaxed">
                             {t(activeItem.descriptionKey)}
                           </p>
                         )}
@@ -242,7 +330,7 @@ export default function Header() {
                           <Link
                             href="/lois"
                             onClick={handleMegaMenuClose}
-                            className="inline-flex items-center text-sm font-bold text-red-600 hover:text-red-700 hover:underline"
+                            className="inline-flex items-center text-sm font-bold text-national-text hover:text-national-text hover:underline"
                           >
                             {t('menu.footer.viewAllTexts')}{' '}
                             <ArrowRight className="ml-1 h-4 w-4" />
@@ -254,8 +342,8 @@ export default function Header() {
                       <div className="flex-1 grid grid-cols-3 gap-8">
                         {activeItem.columns?.map((column, colIndex) => (
                           <div key={colIndex} className="space-y-4">
-                            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-                              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                            <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                              <span className="w-1.5 h-1.5 rounded-full bg-national" />
                               {t(column.titleKey)}
                             </h3>
                             <ul className="space-y-2">
@@ -266,11 +354,11 @@ export default function Header() {
                                     onClick={handleMegaMenuClose}
                                     className="group block py-1"
                                   >
-                                    <span className="text-sm font-semibold text-slate-700 dark:text-slate-300 transition-colors group-hover:text-red-600 dark:group-hover:text-red-400">
+                                    <span className="text-sm font-semibold text-foreground-secondary transition-colors group-hover:text-national-text">
                                       {t(subItem.labelKey)}
                                     </span>
                                     {subItem.descriptionKey && (
-                                      <p className="text-xs text-slate-400 dark:text-slate-500 group-hover:text-slate-500 dark:group-hover:text-slate-400 line-clamp-1">
+                                      <p className="text-xs text-muted-foreground group-hover:text-slate-500 dark:group-hover:text-slate-400 line-clamp-1">
                                         {t(subItem.descriptionKey)}
                                       </p>
                                     )}
@@ -299,15 +387,42 @@ export default function Header() {
               <UserMenu />
             </div>
 
-            {/* Theme toggle — editorial-only. ``ThemeToggle`` checks
-                ``useEditorMode`` itself and renders nothing for
-                public visitors, so the chip never lands in a
-                visitor's navbar even though the import is shared. */}
-            <ThemeToggle />
+            {/* Theme toggle — desktop-only from here. (An older comment
+                called it editorial-only, claiming the component checks
+                ``useEditorMode`` and renders nothing for the public. It
+                does not: ThemeToggle.tsx has no such check, and display
+                settings are for every reader.) On a phone the
+                bar was carrying four controls; display settings are a
+                set-once preference, so it moves into the drawer and
+                leaves the language switcher — which a bilingual corpus
+                genuinely needs one tap away — in the bar. */}
+            <div className="hidden xl:block">
+              <ThemeToggle />
+            </div>
 
-            {/* Language switcher — always visible. Flag only on mobile,
-                flag + full name on sm+. */}
-            <LanguageSwitcher variant="responsive" />
+            {/* Language switcher — in the bar at every width, immediately
+                left of the menu button. A bilingual corpus is the one
+                control worth a permanent slot: a reader on the wrong
+                language can't use the page at all, and burying that two
+                taps deep in the drawer costs more than the space it
+                saves. Display settings stay in the drawer; they are set
+                once and never again.
+
+                The overrides exist because the trigger now sits beside a
+                48px button: `h-12` below xl matches it (and replaces the
+                component's own `sm:h-9`, which would otherwise win on
+                tablet by media query), while xl+ keeps the tighter 36px
+                pill where the menu button is gone. `hover:bg-transparent`
+                drops the grey square from the borderless mobile state,
+                where it was the same square the menu mark had removed —
+                the bordered sm+ pill keeps its fill, since a button with
+                an edge is allowed to light up inside it. */}
+            <div className="hidden xl:block">
+              <LanguageSwitcher
+                variant="responsive"
+                triggerClassName="h-9 hover:bg-transparent dark:hover:bg-transparent"
+              />
+            </div>
 
             {/* Mobile Trigger */}
             <Button
@@ -316,10 +431,10 @@ export default function Header() {
               aria-label={mobileOpen ? t('nav.menuClose') : t('nav.menuOpen')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
-              className="xl:hidden h-11 w-11 rounded-xl text-slate-700 hover:bg-slate-100 hover:text-red-600 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-red-400"
+              className="xl:hidden h-12 w-12 rounded-md text-foreground-secondary transition-colors hover:bg-transparent hover:text-national-text dark:hover:bg-transparent"
               onClick={() => setMobileOpen(true)}
             >
-              <AnimatedHamburger isOpen={mobileOpen} />
+              <MenuMark isOpen={mobileOpen} />
             </Button>
           </div>
         </div>
@@ -346,11 +461,12 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 z-[61] w-full md:w-1/2 bg-white dark:bg-slate-900 shadow-2xl xl:hidden flex flex-col"
+              className="fixed inset-y-0 right-0 z-[61] w-full md:w-1/2 bg-card shadow-2xl xl:hidden flex flex-col"
             >
               <div className="flex items-center justify-between p-5 border-b border-gray-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
                 <BrandLogo
-                  titleClassName="text-slate-900 dark:text-slate-100 font-bold text-lg"
+                  onClick={() => setMobileOpen(false)}
+                  titleClassName="text-foreground font-bold text-lg"
                   taglineClassName="hidden"
                 />
                 <Button
@@ -358,9 +474,12 @@ export default function Header() {
                   size="icon"
                   aria-label={t('nav.menuClose')}
                   onClick={() => setMobileOpen(false)}
-                  className="h-11 w-11 rounded-full hover:bg-white dark:hover:bg-slate-800 hover:text-red-600 dark:hover:text-red-400"
+                  className="h-12 w-12 rounded-md transition-colors hover:bg-transparent hover:text-national-text dark:hover:bg-transparent"
                 >
-                  <AnimatedHamburger isOpen={true} />
+                  {/* Same `size-` spelling and same 32px as the bar's
+                      mark: the drawer header carries the same 48px
+                      emblem, so open and closed read at one scale. */}
+                  <X className="size-8" aria-hidden />
                 </Button>
               </div>
 
@@ -372,9 +491,7 @@ export default function Header() {
                     where mobile users had no way to log out or hit
                     the import shortcuts that the desktop "+" /
                     avatar buttons provide. */}
-                <MobileUserSection
-                  onItemClick={() => setMobileOpen(false)}
-                />
+                <MobileUserSection onItemClick={() => setMobileOpen(false)} />
                 {MENU_DATA.map((item, index) => (
                   <MobileMenuItem
                     key={index}
@@ -387,26 +504,64 @@ export default function Header() {
                     (subagent audit found these gaps): advanced search +
                     editor sign-in. Both live in the footer/header on
                     desktop only. */}
-                <div className="mt-6 pt-6 border-t border-gray-100 dark:border-slate-800 space-y-2">
-                  <Link
-                    href="/recherche/avancee"
-                    onClick={() => setMobileOpen(false)}
-                    className="block rounded-lg px-4 py-3 text-base font-bold text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-                  >
-                    {t('nav.advancedSearch')}
-                  </Link>
-                  {authStatus !== 'authenticated' && (
-                    <Link
-                      href="/sign-in"
-                      onClick={() => setMobileOpen(false)}
-                      className="block rounded-lg px-4 py-3 text-base font-bold text-slate-700 dark:text-slate-200 hover:bg-red-50 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors"
-                    >
-                      {t('nav.editorSignIn')}
-                    </Link>
-                  )}
+                {/* No rule above these two. They were fenced off as
+                    "settings", but they are rows of the same list in
+                    the same card, and the line only announced a
+                    section that isn't one. The parent's `space-y-2`
+                    gives them the same gap every other row gets. */}
+                <div className="space-y-2">
+                  {/* "Recherche avancée" was listed here and is gone at
+                      the owner's request: the hero already carries the
+                      search, one screen up, so this was the same door
+                      twice. /recherche/avancee still works for anyone
+                      who has the link. The editor sign-in link went the
+                      same way earlier; /sign-in is likewise unadvertised,
+                      not removed. */}
+
+                  {/* Language. It sat in the bar for a while and is back
+                      here: wherever there is a drawer, the bar is the
+                      scarcest row on the site, and a control set once per
+                      visit does not need a permanent seat in it. At xl+,
+                      where no drawer exists, the bar keeps it. Only ever
+                      one of the two is rendered. */}
+                  <LanguageSwitcher
+                    variant="wide"
+                    align="start"
+                    className="block w-full"
+                    triggerClassName={cn(
+                      MOBILE_ROW_CARD,
+                      // `h-auto` undoes the variant's own `h-12 sm:h-12`,
+                      // which would otherwise hold this row 4px short of
+                      // the cards above it.
+                      'h-auto w-full justify-between px-4 py-3.5',
+                    )}
+                  />
+
+                  {/* Both controls in this drawer open an overlay of
+                      their own — the language switcher a dropdown, the
+                      display settings a dialog — and both were
+                      unusable on a phone until now: every overlay
+                      primitive in components/ui sat at `z-50` while
+                      this drawer sits at `z-61`, so the menu and the
+                      dialog opened BEHIND the panel they were opened
+                      from. Measured: the menu rendered at 180×74 with
+                      `aria-expanded="true"`, invisible and untappable.
+                      The primitives are at `z-[70]` now. The layer
+                      order is header 50, drawer 60/61, overlays 70. */}
+                  {/* Display settings, moved off the bar. Given a label
+                      so it reads as a row among rows — an unlabelled icon
+                      under a column of text links looks like something
+                      that fell out of the bar, which is exactly what it
+                      is. It renders for every reader, signed in or not. */}
+                  <ThemeToggle
+                    label={t('theme.openSettings')}
+                    className={cn(
+                      MOBILE_ROW_CARD,
+                      'flex w-full items-center justify-between px-4 py-3.5',
+                    )}
+                  />
                 </div>
               </div>
-
             </motion.div>
           </>
         )}
@@ -414,6 +569,24 @@ export default function Header() {
     </>
   )
 }
+
+/**
+ * The drawer's row look, in one place.
+ *
+ * The navigation cards (ACCUEIL, CONSTITUTION, …) and the two controls
+ * at the foot of the list — language and display settings — are rows of
+ * the same list, so they are rows of the same shape. The controls used
+ * to be borderless text, which read as leftovers that had fallen out of
+ * the toolbar rather than as entries a reader is meant to tap.
+ */
+const MOBILE_ROW_CARD = [
+  'rounded-md border border-slate-200/70 dark:border-slate-800 bg-card',
+  'shadow-row',
+  'text-base font-semibold text-foreground',
+  'hover:border-national-border dark:hover:border-red-900/50',
+  'hover:bg-red-50/50 dark:hover:bg-red-950/30 hover:text-national-text',
+  'transition duration-200 active:scale-[0.99]',
+].join(' ')
 
 // --- MOBILE SUB-COMPONENT ---
 function MobileMenuItem({
@@ -431,20 +604,12 @@ function MobileMenuItem({
       <Link
         href={item.href}
         onClick={closeMenu}
-        className={cn(
-          'group relative block rounded-xl px-4 py-3.5',
-          'text-base font-semibold text-slate-800 dark:text-slate-200',
-          'border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900',
-          'shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
-          'hover:border-red-200 dark:hover:border-red-900/50 hover:bg-red-50/50 dark:hover:bg-red-950/30 hover:text-red-700 dark:hover:text-red-400',
-          'transition-all duration-200',
-          'active:scale-[0.99]',
-        )}
+        className={cn('group relative block px-4 py-3.5', MOBILE_ROW_CARD)}
       >
         <span className="relative z-10">{t(item.labelKey)}</span>
         {/* Subtle red accent bar on hover — slides in from the left. */}
         <span
-          className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-0.5 rounded-r-full bg-red-500 opacity-0 transition-opacity group-hover:opacity-100"
+          className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-0.5 rounded-r-full bg-national opacity-0 transition-opacity group-hover:opacity-100"
           aria-hidden
         />
       </Link>
@@ -454,11 +619,11 @@ function MobileMenuItem({
   return (
     <div
       className={cn(
-        'rounded-xl border bg-white dark:bg-slate-900 overflow-hidden',
-        'transition-all duration-200',
+        'rounded-md border bg-card overflow-hidden',
+        'transition duration-200',
         isOpen
-          ? 'border-red-200 dark:border-red-900/50 shadow-[0_6px_16px_-8px_rgba(220,38,38,0.18)]'
-          : 'border-slate-200/70 dark:border-slate-800 shadow-[0_1px_2px_-1px_rgba(15,23,42,0.04)]',
+          ? 'border-national-border dark:border-red-900/50 shadow-row-open'
+          : 'border-slate-200/70 dark:border-slate-800 shadow-row',
       )}
     >
       <button
@@ -467,24 +632,26 @@ function MobileMenuItem({
         className={cn(
           'flex w-full items-center justify-between px-4 py-3.5',
           'text-left transition-colors',
-          isOpen ? 'bg-red-50/40 dark:bg-red-950/30' : 'bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800',
+          isOpen
+            ? 'bg-red-50/40 dark:bg-red-950/30'
+            : 'bg-card hover:bg-slate-50 dark:hover:bg-slate-800',
         )}
       >
         <span
           className={cn(
             'text-base font-semibold transition-colors',
-            isOpen ? 'text-red-700 dark:text-red-400' : 'text-slate-800 dark:text-slate-200',
+            isOpen ? 'text-national-text' : 'text-foreground',
           )}
         >
           {t(item.labelKey)}
         </span>
         <span
           className={cn(
-            'inline-flex items-center justify-center w-7 h-7 rounded-full',
-            'transition-all duration-300',
+            'inline-flex items-center justify-center w-7 h-7 rounded-md',
+            'transition duration-300',
             isOpen
-              ? 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400'
-              : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400',
+              ? 'bg-national-surface dark:bg-red-900/40 text-national-text'
+              : 'bg-muted text-muted-foreground',
           )}
         >
           <ChevronDown
@@ -511,7 +678,7 @@ function MobileMenuItem({
             <div className="px-4 pb-4 pt-3 space-y-5 border-t border-red-100/60 dark:border-red-900/40 bg-gradient-to-b from-red-50/30 dark:from-red-950/20 to-transparent">
               {item.columns?.map((column: any, colIndex: number) => (
                 <div key={colIndex}>
-                  <h4 className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-red-600/80">
+                  <h4 className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-red-600/80">
                     {t(column.titleKey)}
                   </h4>
                   <div className="space-y-0.5">
@@ -523,10 +690,10 @@ function MobileMenuItem({
                         className={cn(
                           'flex items-center justify-between gap-2',
                           'py-2 px-2 rounded-md',
-                          'text-sm font-medium text-slate-700 dark:text-slate-300',
+                          'text-sm font-medium text-foreground-secondary',
                           'hover:bg-white dark:hover:bg-slate-800 hover:text-red-700 dark:hover:text-red-400',
                           'transition-colors duration-150',
-                          'active:bg-red-50 dark:active:bg-red-950/40',
+                          'active:bg-national-surface dark:active:bg-red-950/40',
                         )}
                       >
                         <span>{t(subItem.labelKey)}</span>

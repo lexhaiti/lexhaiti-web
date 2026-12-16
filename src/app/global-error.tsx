@@ -12,7 +12,7 @@ export default function GlobalError({
       <body>
         <div className="min-h-screen flex items-center justify-center bg-white px-4">
           <div className="text-center max-w-md">
-            <h1 className="text-4xl font-black text-slate-900 mb-3">
+            <h1 className="text-4xl font-black text-foreground mb-3">
               Erreur inattendue
             </h1>
             <p className="text-slate-600 mb-6">
@@ -28,13 +28,13 @@ export default function GlobalError({
               </button>
               <a
                 href="/"
-                className="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+                className="px-5 py-2.5 rounded-lg border border-border text-foreground-secondary font-semibold hover:bg-slate-50 transition-colors"
               >
                 Accueil
               </a>
             </div>
             {error.digest && (
-              <p className="mt-6 text-xs text-slate-400 font-mono">
+              <p className="mt-6 text-xs text-muted-foreground font-mono">
                 {error.digest}
               </p>
             )}

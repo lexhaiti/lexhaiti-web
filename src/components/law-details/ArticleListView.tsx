@@ -379,7 +379,7 @@ export function ArticleListView({
   // ─── Empty state ─────────────────────────────────────────────────
   if (filteredArticles.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+      <div className="rounded-lg border border-dashed border-border bg-slate-50/40 dark:bg-slate-900/40 p-10 text-center text-sm text-muted-foreground">
         {q
           ? isFr
             ? `Aucun article ne correspond à « ${searchQuery} ».`
@@ -556,7 +556,7 @@ const HeadingBanner = memo(function HeadingBanner({
       className={cn(
         'group/heading w-full text-left flex items-start gap-3 transition-colors',
         'mt-10 mb-4 first:mt-0',
-        'rounded-xl border border-primary/20 dark:border-slate-700 bg-gradient-to-r from-primary/[0.05] to-transparent dark:from-slate-800/60 dark:to-transparent',
+        'rounded-lg border border-primary/20 dark:border-slate-700 bg-gradient-to-r from-primary/[0.05] to-transparent dark:from-slate-800/60 dark:to-transparent',
         'px-4 py-3 hover:border-primary/40 dark:hover:border-slate-600',
       )}
     >
@@ -618,12 +618,12 @@ const HeadingChip = memo(function HeadingChip({
         aria-expanded={!collapsed}
         className={cn(
           'inline-flex items-start gap-2 px-3 py-1.5 rounded-md max-w-full',
-          'text-slate-700 dark:text-slate-300 hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors',
+          'text-foreground-secondary hover:text-primary dark:hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors',
         )}
       >
         <ChevronDown
           className={cn(
-            'w-3.5 h-3.5 flex-shrink-0 mt-0.5 transition-transform text-slate-400',
+            'w-3.5 h-3.5 flex-shrink-0 mt-0.5 transition-transform text-muted-foreground',
             collapsed && '-rotate-90',
           )}
           aria-hidden
@@ -631,11 +631,11 @@ const HeadingChip = memo(function HeadingChip({
         {/* Mirror the banner: stack on mobile so the chip stays
             compact when a section title is long. */}
         <div className="min-w-0 flex flex-col sm:flex-row sm:items-center sm:gap-2 text-left">
-          <span className="font-semibold uppercase tracking-[0.16em] text-[12px] text-primary/80 whitespace-nowrap">
+          <span className="font-semibold uppercase tracking-[0.16em] text-[0.75rem] text-primary/80 whitespace-nowrap">
             {numberLabel}
           </span>
           {title && (
-            <span className="text-[13px] font-medium text-slate-700 dark:text-slate-300">
+            <span className="text-[0.75rem] font-medium text-foreground-secondary">
               <span className="hidden sm:inline">— </span>
               {title}
             </span>
@@ -755,14 +755,26 @@ const ArticleCard = memo(function ArticleCard({
         // not the list wrapper — so a collapsed heading (card not
         // rendered) reserves zero space instead of an intrinsic-size
         // placeholder, which was leaving big gaps between headings.
-        'article-cv group rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6',
-        'transition-shadow hover:shadow-[0_2px_12px_-4px_rgba(15,23,42,0.08)]',
+        // Hairline rule, the system radius, no shadow. It read as a
+        // record rather than a card before; the owner asked for the
+        // radius so the reading view matches every other surface on the
+        // site. Hover darkens the rule instead of lifting.
+        'article-cv group rounded-md border border-border bg-card p-5 sm:p-6',
+        'transition-colors hover:border-foreground/40',
         // Scroll-margin keeps the article title clear of the sticky
         // header + toolbar (~80px header + ~50px tools row = ~130px)
         // when we ``scrollIntoView(block:'start')`` from the URL
         // ?article=N jump. 8rem = 128px — close enough.
         'scroll-mt-32',
-        isAbrogated && 'opacity-70',
+        // A repealed article is dimmed by its SURFACE, never by the
+        // opacity of its text. `opacity-70` on the whole card measured
+        // 1.6:1 on the article body — WCAG AA wants 4.5:1 — and it was
+        // exactly the wrong text to make unreadable: checking what used
+        // to be in force is ordinary legal work, not an edge case, and
+        // the "Abrogé" badge already states the status in words.
+        // `bg-muted` keeps the card legible as "no longer in force" at
+        // a glance while the provision stays quotable.
+        isAbrogated && 'bg-muted',
       )}
     >
       {/* Single header row — heading-path breadcrumb on the left
@@ -778,7 +790,7 @@ const ArticleCard = memo(function ArticleCard({
               aria-label={
                 isFr ? 'Position dans le texte' : 'Pozisyon nan tèks la'
               }
-              className="flex items-center gap-1.5 min-w-0 text-[12px] text-slate-500 dark:text-slate-400"
+              className="flex items-center gap-1.5 min-w-0 text-[0.75rem] text-muted-foreground"
             >
               {/* Ancestors as ONE truncating string — shows leading text
                   + ellipsis on narrow screens (e.g. "Titre I › Chapi…")
@@ -799,7 +811,7 @@ const ArticleCard = memo(function ArticleCard({
                 </>
               )}
               {/* Article number — always fully visible. */}
-              <span className="font-bold uppercase tracking-widest text-primary text-[12px] tabular-nums whitespace-nowrap flex-shrink-0">
+              <span className="font-bold uppercase tracking-widest text-primary text-[0.75rem] tabular-nums whitespace-nowrap flex-shrink-0">
                 {breadcrumbCrumbs[breadcrumbCrumbs.length - 1].label}
               </span>
             </nav>
@@ -807,19 +819,30 @@ const ArticleCard = memo(function ArticleCard({
           {(isAbrogated || title) && (
             <div className="mt-1.5 flex items-center gap-2 flex-wrap">
               {isAbrogated && (
-                <span className="inline-flex items-center rounded-full bg-red-50 dark:bg-red-950/40 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700 dark:text-red-300 border border-red-200 dark:border-red-900">
+                <span className="inline-flex items-center rounded-full bg-national-surface dark:bg-red-950/40 px-2 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-national-text border border-national-border">
                   {isFr ? 'Abrogé' : 'Abwoje'}
                 </span>
               )}
               {title && (
-                <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">
+                <h3 className="text-sm font-semibold text-foreground-secondary truncate">
                   {title}
                 </h3>
               )}
             </div>
           )}
         </div>
-        <div className="hidden sm:inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+        {/* Citing is the one thing this product exists for, and this row
+            carried it. It used to be `hidden sm:` — absent on a phone
+            entirely — and above that `opacity-0` until hover, a state a
+            touch screen never reaches. So on the device half the readers
+            arrive with, the citation button did not exist.
+            Now: always rendered, and revealed on hover ONLY where a
+            hovering pointer exists. `@media (hover: hover)` keeps the
+            quiet reading list the author built for mouse users over 498
+            articles; `hover: none` gets the buttons permanently. The
+            `focus-within` rule is unconditional, so the keyboard path
+            works in both. */}
+        <div className="inline-flex items-center gap-1 transition-opacity focus-within:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100">
           {lawShortTitle && (
             <CiteArticleButton
               articleNumber={numStr}
@@ -831,7 +854,7 @@ const ArticleCard = memo(function ArticleCard({
           )}
           <Link
             href={`/loi/${lawSlug}?view=article&article=${encodeURIComponent(numStr)}`}
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"
+            className="inline-flex items-center gap-1 text-[0.75rem] font-semibold text-muted-foreground hover:text-primary dark:hover:text-primary px-2 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors"
             aria-label={
               isFr
                 ? `Vue article unique — ${numStr}`
@@ -851,11 +874,11 @@ const ArticleCard = memo(function ArticleCard({
 
       {body ? (
         <div
-          className="prose prose-sm prose-slate dark:prose-invert max-w-none prose-p:leading-relaxed prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
+          className="prose prose-slate dark:prose-invert max-w-none font-[family-name:var(--font-source-serif-4)] text-[1rem] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
           dangerouslySetInnerHTML={{ __html: body }}
         />
       ) : (
-        <p className="text-sm italic text-slate-400 dark:text-slate-500">
+        <p className="text-sm italic text-muted-foreground">
           {isFr ? 'Texte indisponible.' : 'Tèks pa disponib.'}
         </p>
       )}

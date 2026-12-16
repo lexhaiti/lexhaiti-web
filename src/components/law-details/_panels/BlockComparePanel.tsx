@@ -84,7 +84,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
 
   if (versions.length < 2) {
     return (
-      <p className="mt-3 px-5 py-3 text-xs italic text-slate-400">
+      <p className="mt-3 px-5 py-3 text-xs italic text-muted-foreground">
         {isFr
           ? 'Aucune comparaison possible — une seule version pour le moment.'
           : 'Pa gen konparezon posib — sèlman yon vèsyon pou kounye a.'}
@@ -96,7 +96,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
 
   return (
     <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+      <p className="text-xs text-muted-foreground mb-4">
         {isFr
           ? 'Sélectionnez deux versions pour comparer.'
           : 'Chwazi de vèsyon pou konpare.'}
@@ -123,7 +123,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
             setToId(tmp)
           }}
           aria-label={isFr ? 'Inverser les versions' : 'Echanje vèsyon yo'}
-          className="text-slate-400 hover:text-slate-700 flex-shrink-0"
+          className="text-muted-foreground hover:text-slate-700 flex-shrink-0"
         >
           <ArrowLeftRight className="w-4 h-4" />
         </button>
@@ -143,32 +143,32 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
       </div>
 
       {isSameVersion ? (
-        <p className="text-xs italic text-slate-400">
+        <p className="text-xs italic text-muted-foreground">
           {isFr
             ? 'Choisissez deux versions différentes pour afficher les différences.'
             : 'Chwazi de vèsyon diferan pou wè diferans yo.'}
         </p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-gray-200 dark:border-slate-700 p-4 bg-white dark:bg-slate-900">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
+          <div className="rounded-lg border border-border p-4 bg-card">
+            <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
               v{fromVersion?.version_number}
               {fromVersion?.effective_from
                 ? ` — ${fromVersion.effective_from}`
                 : ''}
             </div>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'old')}
             </p>
           </div>
-          <div className="rounded-xl border border-gray-200 dark:border-slate-700 p-4 bg-white dark:bg-slate-900">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
+          <div className="rounded-lg border border-border p-4 bg-card">
+            <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
               v{toVersion?.version_number}
               {toVersion?.effective_from
                 ? ` — ${toVersion.effective_from}`
                 : ''}
             </div>
-            <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
+            <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'new')}
             </p>
           </div>

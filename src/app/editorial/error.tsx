@@ -12,9 +12,9 @@ export default function EditorialError({
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4 pt-20">
       <div className="text-center max-w-md">
-        <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center">
+        <div className="mx-auto mb-4 w-12 h-12 rounded-full bg-gold-surface flex items-center justify-center">
           <svg
-            className="w-6 h-6 text-amber-600"
+            className="w-6 h-6 text-gold"
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={1.5}
@@ -27,7 +27,7 @@ export default function EditorialError({
             />
           </svg>
         </div>
-        <h2 className="text-2xl font-bold text-slate-900 mb-2">
+        <h2 className="text-2xl font-bold text-foreground mb-2">
           Erreur dans l&apos;éditeur
         </h2>
         <p className="text-slate-600 mb-6">
@@ -42,13 +42,13 @@ export default function EditorialError({
           </button>
           <Link
             href="/editorial"
-            className="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition-colors"
+            className="px-5 py-2.5 rounded-lg border border-border text-foreground-secondary font-semibold hover:bg-slate-50 transition-colors"
           >
             Tableau de bord
           </Link>
         </div>
         {error.digest && (
-          <p className="mt-6 text-xs text-slate-400 font-mono">
+          <p className="mt-6 text-xs text-muted-foreground font-mono">
             {error.digest}
           </p>
         )}

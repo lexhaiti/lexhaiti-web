@@ -68,7 +68,7 @@ export function ParserProfileChip({ entry, onSaved, disabled }: Props) {
 
   return (
     <div className="inline-flex items-center gap-1.5">
-      <span className="text-[11px] uppercase tracking-wider font-bold text-slate-400">
+      <span className="text-[0.75rem] uppercase tracking-wider font-bold text-muted-foreground">
         {t('editorial.moniteur.review.parserProfile', {
           fallback: 'Profil',
         })}
@@ -84,11 +84,11 @@ export function ParserProfileChip({ entry, onSaved, disabled }: Props) {
             fallback: 'Choisir le profil de parseur',
           })}
           className={cn(
-            'h-7 pl-2 pr-7 rounded-md border bg-white text-[11px] font-semibold uppercase tracking-wider',
+            'h-7 pl-2 pr-7 rounded-md border bg-white text-[0.75rem] font-semibold uppercase tracking-wider',
             'cursor-pointer transition-colors',
             effective === null
-              ? 'border-slate-300 text-slate-500'
-              : 'border-amber-300 text-amber-800 bg-amber-50',
+              ? 'border-border text-muted-foreground'
+              : 'border-gold-border text-gold bg-gold-surface',
             'disabled:opacity-50 disabled:cursor-not-allowed',
             'focus:outline-none focus:ring-2 focus:ring-primary/30',
           )}
@@ -107,19 +107,19 @@ export function ParserProfileChip({ entry, onSaved, disabled }: Props) {
           ))}
         </select>
         {pending && (
-          <Loader2 className="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 animate-spin text-amber-600 pointer-events-none" />
+          <Loader2 className="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 animate-spin text-gold pointer-events-none" />
         )}
       </div>
       {effective !== null && !pending && (
         <Sparkles
-          className="w-3 h-3 text-amber-600"
+          className="w-3 h-3 text-gold"
           aria-label={t('editorial.moniteur.review.parserProfilePinnedAria', {
             fallback: 'Profil épinglé manuellement',
           })}
         />
       )}
       {error && (
-        <span className="text-[11px] text-red-600 ml-1">{error}</span>
+        <span className="text-[0.75rem] text-national-text ml-1">{error}</span>
       )}
     </div>
   )

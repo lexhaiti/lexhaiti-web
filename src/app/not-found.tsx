@@ -80,7 +80,7 @@ export default async function NotFound() {
             <Compass className="h-10 w-10" aria-hidden />
           </div>
 
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3">
             {t('notFound.eyebrow')}
           </p>
 
@@ -88,7 +88,7 @@ export default async function NotFound() {
             {t('notFound.title')}
           </h1>
 
-          <div className="mx-auto h-[3px] w-12 bg-amber-400 mb-6" />
+          <div className="mx-auto h-[3px] w-12 bg-gold mb-6" />
 
           <p className="text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto">
             {t('notFound.body')}
@@ -101,25 +101,25 @@ export default async function NotFound() {
             action="/recherche"
             method="get"
             role="search"
-            className="mt-10 flex items-stretch gap-0 rounded-lg overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] focus-within:ring-2 focus-within:ring-primary/30 focus-within:border-primary transition-all"
+            className="mt-10 flex items-stretch gap-0 rounded-lg overflow-hidden bg-card border border-border shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] focus-within:ring-2 focus-within:ring-primary/30 focus-within:border-primary transition"
           >
             <div className="relative flex-1 min-w-0">
               <Search
                 aria-hidden
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none"
               />
               <input
                 type="search"
                 name="q"
                 placeholder={t('notFound.searchPlaceholder')}
                 aria-label={t('notFound.searchPlaceholder')}
-                className="w-full h-14 pl-11 pr-4 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
+                className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
                 style={{ fontSize: '16px' }}
               />
             </div>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary text-white text-sm font-semibold hover:bg-primary/90 active:scale-[0.99] transition-all"
+              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary text-white text-sm font-semibold hover:bg-primary/90 active:scale-[0.99] transition"
             >
               <Search className="w-4 h-4" aria-hidden />
               <span className="hidden sm:inline">
@@ -145,7 +145,7 @@ export default async function NotFound() {
             Same hover treatment as the home Explorer cards so the
             visual language stays consistent across the site. */}
         <div className="mt-20 mx-auto max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-400 text-center mb-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground text-center mb-6">
             {t('notFound.popular')}
           </p>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -153,17 +153,17 @@ export default async function NotFound() {
               <Link
                 key={href}
                 href={href}
-                className="group flex flex-col items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-5 hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                className="group flex flex-col items-center gap-3 rounded-lg border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5 transition"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white transition-colors">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-slate-600 dark:text-slate-300 group-hover:bg-primary group-hover:text-white transition-colors">
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 text-center group-hover:text-primary transition-colors">
+                <span className="text-sm font-semibold text-foreground-secondary text-center group-hover:text-primary transition-colors">
                   {t(labelKey)}
                 </span>
                 <ArrowRight
                   aria-hidden
-                  className="w-3.5 h-3.5 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition-all"
+                  className="w-3.5 h-3.5 text-slate-300 group-hover:text-primary group-hover:translate-x-0.5 transition"
                 />
               </Link>
             ))}

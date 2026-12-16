@@ -54,7 +54,7 @@ export function EditorialFilter({
     <div
       className={cn(
         'inline-flex items-center rounded-full',
-        'border border-amber-200 bg-amber-50/70 backdrop-blur-sm',
+        'border border-gold-border bg-amber-50/70 backdrop-blur-sm',
         'p-0.5 shadow-sm h-9',
       )}
       role="group"
@@ -74,7 +74,7 @@ export function EditorialFilter({
             className={cn(
               'flex items-center gap-1.5 h-8 px-3 rounded-full',
               'text-xs font-bold uppercase tracking-wider',
-              'transition-all',
+              'transition',
               active
                 ? 'bg-slate-900 text-white shadow-md'
                 : 'text-amber-900/80 hover:text-slate-900 hover:bg-white/60',
@@ -90,10 +90,10 @@ export function EditorialFilter({
             {typeof count === 'number' && (
               <span
                 className={cn(
-                  'ml-0.5 rounded-full px-1.5 py-0.5 text-[10px] tabular-nums leading-none',
+                  'ml-0.5 rounded-full px-1.5 py-0.5 text-xs tabular-nums leading-none',
                   active
                     ? 'bg-white/20 text-white'
-                    : 'bg-amber-100 text-amber-900',
+                    : 'bg-gold-surface text-gold',
                 )}
               >
                 {count}

@@ -202,10 +202,10 @@ function FilterContent({
                   })
                 }
                 className={cn(
-                  'px-4 py-3 rounded-xl text-sm font-medium transition-all text-left border',
+                  'px-4 py-3 rounded-lg text-sm font-medium transition text-left border',
                   (filters.category ?? 'all') === cat.value
                     ? 'bg-primary text-white border-primary shadow-md'
-                    : 'bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-slate-300 border-gray-100 dark:border-slate-700 hover:border-gray-300 dark:hover:border-slate-600 hover:bg-gray-100 dark:hover:bg-slate-700',
+                    : 'bg-muted text-gray-600 dark:text-slate-300 border-gray-100 dark:border-slate-700 hover:border-gray-300 dark:hover:border-slate-600 hover:bg-gray-100 dark:hover:bg-slate-700',
                 )}
               >
                 {cat.label[lang]}
@@ -225,7 +225,7 @@ function FilterContent({
               value={filters.codeSubcategory ?? 'all'}
               onValueChange={(v) => patch({ codeSubcategory: v })}
             >
-              <SelectTrigger className="w-full h-12 rounded-xl bg-gray-50 dark:bg-slate-800 border-gray-200 dark:border-slate-700">
+              <SelectTrigger className="w-full h-12 rounded-lg bg-muted border-border">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -248,7 +248,7 @@ function FilterContent({
             value={filters.year ?? 'all'}
             onValueChange={(v) => patch({ year: v })}
           >
-            <SelectTrigger className="w-full h-12 rounded-xl bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-muted border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -272,10 +272,10 @@ function FilterContent({
                 key={s.value}
                 onClick={() => patch({ status: s.value })}
                 className={cn(
-                  'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all border',
+                  'px-4 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition border',
                   (filters.status ?? 'all') === s.value
                     ? 'bg-primary text-white border-primary shadow-md'
-                    : 'bg-white dark:bg-slate-800 text-gray-500 dark:text-slate-300 border-gray-200 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-600 hover:text-gray-700 dark:hover:text-slate-100',
+                    : 'bg-white dark:bg-slate-800 text-gray-500 dark:text-slate-300 border-border hover:border-gray-400 dark:hover:border-slate-600 hover:text-gray-700 dark:hover:text-slate-100',
                 )}
               >
                 {s.label[lang]}
@@ -297,7 +297,7 @@ function FilterContent({
             value={currentTheme}
             onValueChange={(v) => onThemesChange(v === 'all' ? [] : [v])}
           >
-            <SelectTrigger className="w-full h-12 rounded-xl bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-muted border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -319,7 +319,7 @@ function FilterContent({
             value={filters.sort ?? 'newest'}
             onValueChange={(v) => patch({ sort: v })}
           >
-            <SelectTrigger className="w-full h-12 rounded-xl bg-gray-50 border-gray-200">
+            <SelectTrigger className="w-full h-12 rounded-lg bg-muted border-border">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -334,19 +334,19 @@ function FilterContent({
       </div>
 
       {/* Action Buttons */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 bg-white dark:bg-slate-900 border-t dark:border-slate-800 flex gap-3">
+      <div className="absolute bottom-0 left-0 right-0 p-4 bg-card border-t dark:border-slate-800 flex gap-3">
         {activeFiltersCount > 0 && (
           <Button
             variant="outline"
             onClick={onReset}
-            className="flex-1 h-12 rounded-xl border-gray-200 dark:border-slate-700 font-bold"
+            className="flex-1 h-12 rounded-lg border-border font-bold"
           >
             <RotateCcw className="w-4 h-4 mr-2" />
             {t('filters.reset')}
           </Button>
         )}
         <SheetTrigger asChild>
-          <Button className="flex-[2] h-12 rounded-xl bg-primary hover:bg-primary/90 text-white font-bold">
+          <Button className="flex-[2] h-12 rounded-lg bg-primary hover:bg-primary/90 text-white font-bold">
             {lang === 'fr' ? 'Appliquer' : 'Aplike'}
           </Button>
         </SheetTrigger>
@@ -424,10 +424,10 @@ export default function LawFilters({
 
   const triggerCls = (active: boolean) =>
     cn(
-      'rounded-full h-9 text-sm transition-all',
+      'rounded-md h-9 text-sm transition',
       active
         ? 'bg-primary text-white border-primary hover:bg-primary/90 shadow-sm [&_svg]:text-white/60'
-        : 'bg-white dark:bg-slate-900 border-gray-200 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-600 text-gray-700 dark:text-slate-200',
+        : 'bg-card border-border hover:border-gray-400 dark:hover:border-slate-600 text-gray-700 dark:text-slate-200',
     )
 
   return (
@@ -557,7 +557,7 @@ export default function LawFilters({
             variant="ghost"
             size="sm"
             onClick={handleReset}
-            className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 rounded-full h-9 px-3"
+            className="text-muted-foreground hover:text-slate-900 dark:hover:text-slate-100 rounded-md h-9 px-3"
           >
             <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
             {t('filters.reset')}
@@ -571,10 +571,10 @@ export default function LawFilters({
           <Button
             variant="outline"
             className={cn(
-              'lg:hidden w-full justify-between rounded-xl h-11',
+              'lg:hidden w-full justify-between rounded-lg h-11',
               activeFiltersCount > 0
                 ? 'bg-primary text-white border-primary hover:bg-primary/90'
-                : 'border-gray-200 dark:border-slate-700',
+                : 'border-border',
             )}
           >
             <span className="flex items-center gap-2">
@@ -582,7 +582,7 @@ export default function LawFilters({
               {t('filters.title')}
             </span>
             {activeFiltersCount > 0 && (
-              <Badge className="bg-white/20 text-white ml-2 rounded-full px-2.5 border-0">
+              <Badge className="bg-white/20 text-white ml-2 px-2.5 border-0">
                 {activeFiltersCount}
               </Badge>
             )}
@@ -593,7 +593,7 @@ export default function LawFilters({
           side="bottom"
           className="h-[85vh] rounded-t-[2rem] p-0 overflow-hidden border-none"
         >
-          <div className="flex flex-col h-full bg-white dark:bg-slate-900">
+          <div className="flex flex-col h-full bg-card">
             <div className="p-6 pb-2">
               <div className="w-12 h-1.5 bg-gray-200 dark:bg-slate-700 rounded-full mx-auto mb-6" />
               <SheetHeader className="text-left">

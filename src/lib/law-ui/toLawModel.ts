@@ -1,7 +1,6 @@
 import type { components } from '@/lib/api-types'
 import { type LucideIcon, Sparkles } from 'lucide-react'
 import { badgeForLaw, type LawBadge } from './badges'
-import { colorFromSlug } from './colors'
 import { iconForLaw } from './icons'
 import { statsForLaw } from './stats'
 import { formatLongDate as formatLongDateRaw } from '@/lib/format/date'
@@ -16,7 +15,9 @@ export type LawCardModel = {
   subtitle?: string
   description?: string
   icon: LucideIcon
-  color: string
+  // No colour. Every card used to carry one of ten hues chosen by
+  // hashing the slug; the card paints itself in the house navy now,
+  // from `--primary`, so there is nothing per-text to hand down.
   badge: LawBadge
   stats: { label: string; value: string | number }[]
 }
@@ -24,7 +25,10 @@ export type LawCardModel = {
 /** Adapter wrapper: returns `undefined` instead of an empty string when
  *  the date is missing, so the calling code can `??` cleanly into the
  *  `moniteur_ref` fallback. */
-function formatLongDate(iso: string | undefined, lang: 'fr' | 'ht'): string | undefined {
+function formatLongDate(
+  iso: string | undefined,
+  lang: 'fr' | 'ht',
+): string | undefined {
   if (!iso) return undefined
   const out = formatLongDateRaw(iso, lang)
   return out === '' ? undefined : out
@@ -62,7 +66,6 @@ export function toLawCardModel(args: {
       href: '#',
       title: 'Loading...',
       icon: Sparkles as LucideIcon,
-      color: '#CBD5E1',
       badge: { text: 'Loading', variant: 'default' },
       stats: [],
     }
@@ -106,7 +109,6 @@ export function toLawCardModel(args: {
       category: item.category,
       code_subcategory: item.code_subcategory,
     }),
-    color: colorFromSlug(item.slug),
     badge: badgeForLaw({
       status: item.status,
       category: item.category,

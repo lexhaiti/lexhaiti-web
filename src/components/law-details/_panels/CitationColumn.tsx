@@ -18,15 +18,15 @@ const RELATION_META: Record<
 > = {
   vise: {
     label: { fr: 'vise', ht: 'vize' },
-    cls: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
+    cls: 'bg-muted text-foreground-secondary',
   },
   modifie: {
     label: { fr: 'modifie', ht: 'modifye' },
-    cls: 'bg-amber-100 text-amber-800',
+    cls: 'bg-gold-surface text-gold',
   },
   abroge: {
     label: { fr: 'abroge', ht: 'abwoje' },
-    cls: 'bg-red-100 text-red-700',
+    cls: 'bg-national-surface text-national-text',
   },
   applique: {
     label: { fr: 's’applique à', ht: 'aplike a' },
@@ -46,7 +46,7 @@ const RELATION_META: Record<
   },
   annulation: {
     label: { fr: 'annulation', ht: 'anilasyon' },
-    cls: 'bg-red-100 text-red-700',
+    cls: 'bg-national-surface text-national-text',
   },
 }
 
@@ -76,9 +76,9 @@ export function CitationColumn({
 
   const arrowIcon =
     direction === 'outbound' ? (
-      <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+      <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground" />
     ) : (
-      <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+      <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
     )
 
   return (
@@ -89,15 +89,15 @@ export function CitationColumn({
           <h4 className="text-sm font-bold text-slate-800 dark:text-slate-100 tracking-tight">
             {title}
           </h4>
-          <span className="text-xs font-medium text-slate-400">
+          <span className="text-xs font-medium text-muted-foreground">
             ({entries.length})
           </span>
         </div>
       </div>
-      <p className="text-xs text-slate-500 mb-4">{subtitle}</p>
+      <p className="text-xs text-muted-foreground mb-4">{subtitle}</p>
 
       {entries.length === 0 ? (
-        <p className="text-sm text-slate-400 italic">
+        <p className="text-sm text-muted-foreground italic">
           {currentLang === 'fr' ? 'Aucun lien.' : 'Pa gen lyen.'}
         </p>
       ) : (
@@ -106,7 +106,7 @@ export function CitationColumn({
             <li key={relation}>
               <div className="mb-1.5">
                 <span
-                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[0.75rem] font-bold uppercase tracking-wider ${
                     RELATION_META[relation as CitationEntry['relation']].cls
                   }`}
                 >
@@ -128,12 +128,12 @@ export function CitationColumn({
                         {c.target_label}
                       </a>
                     ) : (
-                      <span className="font-medium text-slate-800 dark:text-slate-200">
+                      <span className="font-medium text-foreground">
                         {c.target_label}
                       </span>
                     )}
                     {c.note && (
-                      <span className="text-slate-500"> — {c.note}</span>
+                      <span className="text-muted-foreground"> — {c.note}</span>
                     )}
                   </li>
                 ))}

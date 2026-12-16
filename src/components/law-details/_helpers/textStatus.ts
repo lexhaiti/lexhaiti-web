@@ -49,22 +49,22 @@ export const TEXT_STATUS_PILL: Record<
 > = {
   in_force: {
     label: { fr: 'En vigueur', ht: 'An vigè' },
-    cls: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+    cls: 'bg-white/15 text-white border-white/40',
     icon: CheckCircle,
   },
   abrogated: {
     label: { fr: 'Abrogée', ht: 'Abwoje' },
-    cls: 'bg-red-500/10 text-red-400 border-red-500/20',
+    cls: 'bg-rose-400/20 text-rose-100 border-rose-300/40',
     icon: XCircle,
   },
   suspended: {
     label: { fr: 'Suspendue', ht: 'Sispann' },
-    cls: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
+    cls: 'bg-background text-foreground border-foreground',
     icon: PauseCircle,
   },
   partially_abrogated: {
     label: { fr: 'Partiellement abrogée', ht: 'Pasyèlman abwoje' },
-    cls: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
+    cls: 'bg-background text-foreground border-foreground',
     icon: AlertTriangle,
   },
   historique: {
@@ -81,7 +81,7 @@ export const TEXT_STATUS_PILL: Record<
   // Amber = provisional (binding intent, not yet operative).
   signed: {
     label: { fr: 'Signée', ht: 'Siyen' },
-    cls: 'bg-amber-500/10 text-amber-300 border-amber-500/20',
+    cls: 'bg-background text-foreground border-foreground',
     icon: PenLine,
   },
   // Ratified by the legislator but not yet promulgated — committed
@@ -89,14 +89,14 @@ export const TEXT_STATUS_PILL: Record<
   // (provisional) and ``in_force`` (active).
   ratified: {
     label: { fr: 'Ratifiée', ht: 'Ratifye' },
-    cls: 'bg-sky-500/10 text-sky-300 border-sky-500/20',
+    cls: 'bg-background text-muted-foreground border-border',
     icon: ScrollText,
   },
   // A party (Haiti or another signatory) has formally withdrawn —
   // treaty equivalent of an abrogated domestic act.
   denounced: {
     label: { fr: 'Dénoncée', ht: 'Denonse' },
-    cls: 'bg-red-500/10 text-red-400 border-red-500/20',
+    cls: 'bg-rose-400/20 text-rose-100 border-rose-300/40',
     icon: ShieldOff,
   },
 }

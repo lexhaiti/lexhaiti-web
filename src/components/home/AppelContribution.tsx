@@ -9,19 +9,22 @@ export default async function AppelContribution() {
   const t = await getT()
 
   return (
-    <section className="relative w-full bg-white dark:bg-slate-950 py-16 lg:py-20 border-t border-slate-100 dark:border-slate-800">
+    <section className="relative w-full bg-band py-16 lg:py-20">
       <div className="container">
-        <div className="relative rounded-2xl bg-primary dark:bg-slate-900 p-8 sm:p-10 lg:p-14 overflow-hidden dark:ring-1 dark:ring-slate-800">
+        {/* The same institutional field as the page headers and the
+            footer. On Ground it was a second, near-black dark on a
+            page that already had a navy one two sections below. */}
+        <div className="relative overflow-hidden rounded-md bg-header p-8 sm:p-10 lg:p-14 [--ring:0_0%_100%]">
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-12">
             <div className="flex-1">
-              <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+              <h2 className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white">
+                <span aria-hidden className="h-2.5 w-2.5 shrink-0 bg-national" />
                 {t('home.appelContribution.eyebrow')}
-              </p>
-              <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight tracking-tight">
-                {t('home.appelContribution.heading')}
               </h2>
-              <div className="mt-5 h-[3px] w-16 bg-amber-400" />
-              <p className="mt-5 text-white/80 text-sm sm:text-base leading-relaxed max-w-2xl">
+              <p className="mt-4 max-w-2xl text-2xl font-black leading-[1.3125] tracking-[-0.02em] text-white sm:text-2xl">
+                {t('home.appelContribution.heading')}
+              </p>
+              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
                 {t('home.appelContribution.body')}
               </p>
             </div>
@@ -30,7 +33,7 @@ export default async function AppelContribution() {
               <Link href="/contact" className="w-full sm:w-auto">
                 <Button
                   size="lg"
-                  className="w-full sm:w-auto h-12 rounded-full bg-white dark:bg-slate-800 text-primary dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 px-7 font-semibold transition-colors"
+                  className="w-full sm:w-auto h-12 rounded-md bg-white px-7 font-bold text-ground transition-colors hover:bg-slate-200"
                 >
                   <MailIcon className="mr-2 w-4 h-4" />
                   {t('home.appelContribution.contact')}
@@ -40,7 +43,7 @@ export default async function AppelContribution() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="w-full sm:w-auto h-12 rounded-full border-white/30 bg-transparent text-white hover:bg-white/10 hover:border-white/50 hover:text-white px-7 font-medium transition-colors"
+                  className="w-full sm:w-auto h-12 rounded-md border-white/40 bg-transparent px-7 font-bold text-white transition-colors hover:border-white hover:bg-white/10 hover:text-white"
                 >
                   {t('home.appelContribution.mission')}
                   <ArrowRight className="ml-2 w-4 h-4" />

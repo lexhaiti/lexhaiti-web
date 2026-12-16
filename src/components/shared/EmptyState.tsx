@@ -61,7 +61,7 @@ export function EmptyState({
           <p
             className={cn(
               'text-xs font-bold uppercase tracking-widest mb-4',
-              isAttention ? 'text-red-500 dark:text-red-400' : 'text-slate-400 dark:text-slate-500',
+              isAttention ? 'text-national-text' : 'text-muted-foreground',
             )}
           >
             {eyebrow}
@@ -69,13 +69,13 @@ export function EmptyState({
         )}
 
         {title && (
-          <h2 className="text-2xl lg:text-3xl font-black text-slate-900 dark:text-slate-100 mb-4 tracking-tight leading-tight">
+          <h2 className="text-2xl lg:text-3xl font-black text-foreground mb-4 tracking-tight leading-tight">
             {title}
           </h2>
         )}
 
         {description && (
-          <p className="text-sm lg:text-base text-slate-500 dark:text-slate-400 leading-relaxed mx-auto max-w-md">
+          <p className="text-sm lg:text-base text-muted-foreground leading-relaxed mx-auto max-w-md">
             {description}
           </p>
         )}

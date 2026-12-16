@@ -272,7 +272,7 @@ export function BulkArticlesDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="bulk-heading"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               Bloc cible (titre / section)
             </label>
@@ -299,7 +299,7 @@ export function BulkArticlesDialog({
               </SelectContent>
             </Select>
             {insertAtRoot && (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted-foreground">
                 Articles attaches directement au texte (pas de titre
                 ni de section). Pour proclamations, discours, actes.
               </p>
@@ -310,7 +310,7 @@ export function BulkArticlesDialog({
           <div className="space-y-1.5">
             <label
               htmlFor="bulk-paste"
-              className="text-sm font-medium text-slate-700"
+              className="text-sm font-medium text-foreground-secondary"
             >
               JSON des articles
             </label>
@@ -324,7 +324,7 @@ export function BulkArticlesDialog({
             />
             <div className="flex items-center gap-2 text-xs">
               {parsed === null && (
-                <span className="text-slate-500">
+                <span className="text-muted-foreground">
                   Tableau JSON ou objet {`{"items": [...]}`}, jusqu’à
                   200 articles par lot.
                 </span>
@@ -337,7 +337,7 @@ export function BulkArticlesDialog({
                 </span>
               )}
               {parsed && !parsed.ok && (
-                <span className="text-red-700 inline-flex items-center gap-1">
+                <span className="text-national-text inline-flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   {parsed.error}
                 </span>
@@ -347,7 +347,7 @@ export function BulkArticlesDialog({
 
           {/* Server-side error */}
           {error && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900 inline-flex items-start gap-2">
+            <div className="rounded-md border border-national-border bg-national-surface px-3 py-2 text-sm text-national-text inline-flex items-start gap-2">
               <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
               <span>{error}</span>
             </div>

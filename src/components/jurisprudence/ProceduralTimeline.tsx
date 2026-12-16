@@ -40,23 +40,23 @@ export function ProceduralTimeline({ steps }: Props) {
           >
             <span
               aria-hidden
-              className="absolute -left-[1.4rem] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-white dark:bg-slate-900 ring-2 ring-primary/40"
+              className="absolute -left-[1.4rem] top-1 flex h-5 w-5 items-center justify-center rounded-full bg-card ring-2 ring-primary/40"
             >
               <Landmark className="h-2.5 w-2.5 text-primary" />
             </span>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-1">
+            <div className="rounded-lg border border-border bg-card p-4">
+              <p className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                 {courtLabel(t, step.court)}
               </p>
-              <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              <p className="text-sm font-bold text-foreground">
                 {label ?? formatLongDate(step.date, lang, step.date)}
               </p>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {label
                   ? formatLongDate(step.date, lang, step.date)
                   : null}
                 {step.case_number && (
-                  <span className="ml-2 inline-flex items-center gap-1 text-slate-400 dark:text-slate-500">
+                  <span className="ml-2 inline-flex items-center gap-1 text-muted-foreground">
                     · N° {step.case_number}
                   </span>
                 )}

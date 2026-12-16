@@ -48,7 +48,7 @@ const RichArticleEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full min-h-[140px] rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/60 animate-pulse" />
+      <div className="w-full min-h-[140px] rounded-md border border-border bg-slate-50/60 dark:bg-slate-800/60 animate-pulse" />
     ),
   },
 )
@@ -143,7 +143,7 @@ export function FinalSections({
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-full border border-dashed border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-600 hover:border-primary hover:text-primary transition-colors dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+          className="inline-flex items-center gap-2 rounded-full border border-dashed border-border bg-card px-4 py-2 text-sm font-semibold text-slate-600 hover:border-primary hover:text-primary transition-colors dark:text-slate-300"
         >
           <Plus className="w-4 h-4" />
           {isFr ? 'Ajouter une section finale' : 'Ajoute yon seksyon final'}
@@ -227,9 +227,9 @@ function SectionBlock({
   return (
     <div
       className={cn(
-        'group rounded-xl border bg-white dark:bg-slate-900 transition-all duration-200 overflow-hidden',
+        'group rounded-lg border bg-card transition duration-200 overflow-hidden',
         expanded
-          ? 'border-slate-200 dark:border-slate-700 shadow-sm'
+          ? 'border-border shadow-sm'
           : 'border-slate-200/80 dark:border-slate-700/80 hover:border-slate-300 dark:hover:border-slate-600 hover:shadow-sm',
       )}
     >
@@ -240,7 +240,7 @@ function SectionBlock({
           'relative flex items-stretch',
           expanded
             ? 'bg-gradient-to-r from-primary/5 via-white to-white dark:from-primary/15 dark:via-slate-900 dark:to-slate-900'
-            : 'bg-white dark:bg-slate-900 hover:bg-slate-50/60 dark:hover:bg-slate-800/60',
+            : 'bg-card hover:bg-slate-50/60 dark:hover:bg-slate-800/60',
         )}
       >
         {/* Left accent rail — spans the whole header row. */}
@@ -259,20 +259,20 @@ function SectionBlock({
         >
           <ChevronDown
             className={cn(
-              'w-4 h-4 text-slate-400 flex-shrink-0 transition-transform duration-200',
+              'w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-200',
               expanded ? 'rotate-0 text-primary' : '-rotate-90',
             )}
           />
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-700 dark:text-slate-200 flex-shrink-0">
+          <span className="text-[0.75rem] font-bold uppercase tracking-[0.18em] text-foreground-secondary flex-shrink-0">
             {title}
           </span>
           {!expanded && hasContent && (
-            <span className="text-sm text-slate-500 dark:text-slate-400 italic truncate min-w-0 flex-1">
+            <span className="text-sm text-muted-foreground italic truncate min-w-0 flex-1">
               {snippet}
             </span>
           )}
           {!expanded && !hasContent && (
-            <span className="text-xs text-slate-400 italic truncate">
+            <span className="text-xs text-muted-foreground italic truncate">
               {isFr ? 'Vide — à compléter' : 'Vid — pou ranpli'}
             </span>
           )}
@@ -281,14 +281,14 @@ function SectionBlock({
         {isEditor && (
           <div className="flex items-center gap-0.5 pr-2 flex-shrink-0">
             {busy && (
-              <Loader2 className="w-4 h-4 animate-spin text-slate-400 mr-0.5" />
+              <Loader2 className="w-4 h-4 animate-spin text-muted-foreground mr-0.5" />
             )}
             <button
               type="button"
               onClick={onEdit}
               aria-label={isFr ? 'Modifier la section' : 'Modifye seksyon'}
               title={isFr ? 'Modifier' : 'Modifye'}
-              className="p-1.5 text-slate-400 hover:text-primary transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-primary transition-colors"
             >
               <Pencil className="w-4 h-4" />
             </button>
@@ -298,7 +298,7 @@ function SectionBlock({
               disabled={busy || index === 0}
               aria-label={isFr ? 'Monter' : 'Monte'}
               title={isFr ? 'Monter' : 'Monte'}
-              className="p-1.5 text-slate-400 hover:text-primary disabled:opacity-30 transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-primary disabled:opacity-30 transition-colors"
             >
               <ChevronUp className="w-4 h-4" />
             </button>
@@ -308,7 +308,7 @@ function SectionBlock({
               disabled={busy || index === total - 1}
               aria-label={isFr ? 'Descendre' : 'Desann'}
               title={isFr ? 'Descendre' : 'Desann'}
-              className="p-1.5 text-slate-400 hover:text-primary disabled:opacity-30 transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-primary disabled:opacity-30 transition-colors"
             >
               <ChevronDown className="w-4 h-4" />
             </button>
@@ -318,7 +318,7 @@ function SectionBlock({
               disabled={busy}
               aria-label={isFr ? 'Supprimer la section' : 'Efase seksyon'}
               title={isFr ? 'Supprimer' : 'Efase'}
-              className="p-1.5 text-slate-400 hover:text-red-600 disabled:opacity-30 transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-national-text disabled:opacity-30 transition-colors"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -340,11 +340,11 @@ function SectionBlock({
               {hasContent ? (
                 looksLikeHtml(content) ? (
                   <div
-                    className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed formal-block-html"
+                    className="text-sm text-foreground-secondary leading-relaxed formal-block-html"
                     dangerouslySetInnerHTML={{ __html: content }}
                   />
                 ) : (
-                  <div className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
+                  <div className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
                     {content}
                   </div>
                 )
@@ -352,7 +352,7 @@ function SectionBlock({
                 <button
                   type="button"
                   onClick={onEdit}
-                  className="inline-flex items-center gap-2 rounded-md border border-dashed border-amber-300 bg-amber-50/40 px-4 py-2 text-sm italic text-amber-800 hover:bg-amber-50 hover:border-amber-400 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-md border border-dashed border-gold-border bg-amber-50/40 px-4 py-2 text-sm italic text-gold hover:bg-gold-surface hover:border-gold transition-colors"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   {isFr
@@ -477,14 +477,14 @@ function SectionFormDialog({
         <div className="space-y-4">
           {/* Type */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {isFr ? 'Type' : 'Tip'}
             </label>
             <select
               value={type}
               disabled={saving}
               onChange={(e) => setType(e.target.value as SectionType)}
-              className="w-full h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 dark:text-slate-200 dark:border-slate-700 dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
+              className="w-full h-10 rounded-lg border border-border bg-white px-3 text-sm font-semibold text-foreground-secondary dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
             >
               {TYPE_ORDER.map((t) => (
                 <option key={t} value={t}>
@@ -496,9 +496,9 @@ function SectionFormDialog({
 
           {/* Label */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {isFr ? 'Intitulé' : 'Tit'}
-              <span className="ml-1 font-normal normal-case tracking-normal text-slate-400">
+              <span className="ml-1 font-normal normal-case tracking-normal text-muted-foreground">
                 {isFr ? '(facultatif)' : '(opsyonèl)'}
               </span>
             </label>
@@ -508,9 +508,9 @@ function SectionFormDialog({
               disabled={saving}
               onChange={(e) => setLabel(e.target.value)}
               placeholder={SECTION_TYPE_LABELS[type][currentLang]}
-              className="w-full h-10 rounded-lg border border-slate-200 px-3 text-sm text-slate-700 dark:text-slate-200 dark:border-slate-700 dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
+              className="w-full h-10 rounded-lg border border-border px-3 text-sm text-foreground-secondary dark:bg-slate-800 outline-none focus:border-primary disabled:opacity-50"
             />
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[0.75rem] text-muted-foreground">
               {isFr
                 ? 'Laissez vide pour utiliser l’intitulé par défaut du type.'
                 : 'Kite vid pou itilize tit pa defo a.'}
@@ -519,9 +519,9 @@ function SectionFormDialog({
 
           {/* Content */}
           <div className="space-y-1">
-            <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {isFr ? 'Contenu' : 'Kontni'}
-              <span className="ml-1 font-normal normal-case tracking-normal text-slate-400">
+              <span className="ml-1 font-normal normal-case tracking-normal text-muted-foreground">
                 {currentLang === 'ht' ? '(Kreyòl)' : '(Français)'}
               </span>
             </label>
@@ -539,7 +539,7 @@ function SectionFormDialog({
             />
           </div>
 
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          {error && <p className="text-xs text-national-text">{error}</p>}
         </div>
 
         <DialogFooter className="gap-2">
@@ -547,7 +547,7 @@ function SectionFormDialog({
             type="button"
             onClick={() => onOpenChange(false)}
             disabled={saving}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-600 hover:border-slate-400 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-slate-600 hover:border-slate-400 disabled:opacity-50 dark:text-slate-300 dark:hover:border-slate-600"
           >
             {isFr ? 'Annuler' : 'Anile'}
           </button>

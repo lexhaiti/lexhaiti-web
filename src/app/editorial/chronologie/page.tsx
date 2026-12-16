@@ -56,7 +56,7 @@ const STATUS_PILL: Record<
   { cls: string; label_fr: string; label_ht: string }
 > = {
   unknown: {
-    cls: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700',
+    cls: 'bg-muted text-foreground-secondary border-border',
     label_fr: 'Inconnu',
     label_ht: 'Pa konnen',
   },
@@ -71,7 +71,7 @@ const STATUS_PILL: Record<
     label_ht: 'Aboli',
   },
   superseded: {
-    cls: 'bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-500/30',
+    cls: 'bg-gold-surface dark:bg-amber-500/10 text-gold border-gold-border dark:border-amber-500/30',
     label_fr: 'Remplacé',
     label_ht: 'Ranplase',
   },
@@ -318,8 +318,8 @@ export default function ChronologiePage() {
       <Fragment>
         {PageHeader}
         <div className="container py-12">
-          <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-6 max-w-3xl">
-            <p className="text-sm text-slate-700 dark:text-slate-200">
+          <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-gold-surface dark:bg-amber-500/10 p-6 max-w-3xl">
+            <p className="text-sm text-foreground-secondary">
               {isFr
                 ? 'Cette page est réservée aux éditeurs connectés.'
                 : 'Paj sa a pou editè ki konekte sèlman.'}
@@ -336,9 +336,9 @@ export default function ChronologiePage() {
       <div className="container py-8 lg:py-10 space-y-6">
 
       {/* In-force status caveat — central to the editorial brief. */}
-      <div className="rounded-xl border border-amber-200 dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4 flex items-start gap-3">
-        <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
-        <div className="text-sm text-amber-900 dark:text-amber-200">
+      <div className="rounded-lg border border-gold-border dark:border-amber-500/30 bg-amber-50/60 dark:bg-amber-500/10 p-4 flex items-start gap-3">
+        <AlertTriangle className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
+        <div className="text-sm text-gold">
           <p className="font-semibold mb-1">
             {isFr
               ? 'Statut « en vigueur » : vérification éditoriale en cours.'
@@ -392,7 +392,7 @@ export default function ChronologiePage() {
       )}
 
       {/* Filters */}
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
+      <div className="rounded-lg border border-border bg-card p-4 space-y-3">
         <div className="flex flex-wrap gap-3 items-end">
           {/* Chapter — the 5 top-level divisions */}
           <div className="flex-1 min-w-[220px]">
@@ -406,7 +406,7 @@ export default function ChronologiePage() {
                 // Drop section when chapter changes — they're tied.
                 setSection(undefined)
               }}
-              className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100"
+              className="w-full h-9 px-3 rounded-md border border-border bg-card text-sm text-foreground"
             >
               <option value="">
                 {isFr ? 'Tous les chapitres' : 'Tout chapit yo'}
@@ -426,7 +426,7 @@ export default function ChronologiePage() {
             <select
               value={section ?? ''}
               onChange={(e) => setSection(e.target.value || undefined)}
-              className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100"
+              className="w-full h-9 px-3 rounded-md border border-border bg-card text-sm text-foreground"
             >
               <option value="">
                 {isFr ? 'Toutes les sections' : 'Tout seksyon yo'}
@@ -453,7 +453,7 @@ export default function ChronologiePage() {
                     | undefined,
                 )
               }
-              className="w-full h-9 px-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100"
+              className="w-full h-9 px-3 rounded-md border border-border bg-card text-sm text-foreground"
             >
               <option value="">{isFr ? 'Tous' : 'Tout'}</option>
               {STATUS_OPTIONS.map((s) => (
@@ -473,7 +473,7 @@ export default function ChronologiePage() {
               placeholder="1804"
               value={yearFrom}
               onChange={(e) => setYearFrom(e.target.value)}
-              className="w-24 h-9 px-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 tabular-nums"
+              className="w-24 h-9 px-3 rounded-md border border-border bg-card text-sm text-foreground tabular-nums"
             />
           </div>
           <div>
@@ -485,7 +485,7 @@ export default function ChronologiePage() {
               placeholder="2000"
               value={yearTo}
               onChange={(e) => setYearTo(e.target.value)}
-              className="w-24 h-9 px-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 tabular-nums"
+              className="w-24 h-9 px-3 rounded-md border border-border bg-card text-sm text-foreground tabular-nums"
             />
           </div>
           {/* Imported toggle */}
@@ -505,7 +505,7 @@ export default function ChronologiePage() {
                 const v = e.target.value
                 setOnlyImported(v === '' ? undefined : v === 'yes')
               }}
-              className="h-9 px-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100"
+              className="h-9 px-3 rounded-md border border-border bg-card text-sm text-foreground"
             >
               <option value="">{isFr ? 'Tous' : 'Tout'}</option>
               <option value="yes">{isFr ? 'Oui' : 'Wi'}</option>
@@ -518,7 +518,7 @@ export default function ChronologiePage() {
               {isFr ? 'Recherche' : 'Rechèch'}
             </label>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500 pointer-events-none" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
               <input
                 type="search"
                 value={q}
@@ -528,7 +528,7 @@ export default function ChronologiePage() {
                     ? 'ex : impôt, séparation des biens, …'
                     : 'eg : taks, separasyon byen, …'
                 }
-                className="w-full h-9 pl-9 pr-3 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100"
+                className="w-full h-9 pl-9 pr-3 rounded-md border border-border bg-card text-sm text-foreground"
               />
             </div>
           </div>
@@ -537,11 +537,11 @@ export default function ChronologiePage() {
 
       {/* Result list */}
       {items === null ? (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-12 text-center">
+        <div className="rounded-lg border border-border bg-card p-12 text-center">
           <Loader2 className="inline w-6 h-6 animate-spin text-slate-300 dark:text-slate-600" />
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-slate-50/50 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-600 dark:text-slate-300">
+        <div className="rounded-lg border border-slate-200 bg-slate-50/50 dark:bg-slate-900/40 p-10 text-center text-sm text-slate-600 dark:text-slate-300">
           {isFr ? 'Aucune entrée.' : 'Pa gen antre.'}
         </div>
       ) : (
@@ -564,9 +564,9 @@ export default function ChronologiePage() {
             }}
           />
 
-          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+          <div className="rounded-lg border border-border bg-card overflow-hidden">
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <thead className="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-muted-foreground">
                 <tr>
                   <th className="text-left px-3 py-2 font-semibold">
                     #
@@ -594,24 +594,24 @@ export default function ChronologiePage() {
                     key={it.id}
                     className="border-t border-slate-100 dark:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800/40"
                   >
-                    <td className="px-3 py-2 text-xs text-slate-400 dark:text-slate-500 tabular-nums">
+                    <td className="px-3 py-2 text-xs text-muted-foreground tabular-nums">
                       {it.display_order + 1}
                     </td>
                     <td className="px-3 py-2 align-top">
                       <p className="text-slate-800">{it.description_fr}</p>
                       {it.section && (
-                        <p className="text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-500 mt-1">
+                        <p className="text-[0.75rem] uppercase tracking-widest text-muted-foreground mt-1">
                           {it.section}
                         </p>
                       )}
                     </td>
-                    <td className="px-3 py-2 align-top text-slate-700 dark:text-slate-300 whitespace-nowrap text-xs tabular-nums">
+                    <td className="px-3 py-2 align-top text-foreground-secondary whitespace-nowrap text-xs tabular-nums">
                       {it.act_date ? (
                         new Date(it.act_date).toLocaleDateString(
                           isFr ? 'fr-FR' : 'fr-FR',
                         )
                       ) : (
-                        <span className="text-slate-400 dark:text-slate-500">
+                        <span className="text-muted-foreground">
   {it.act_date_raw ?? '—'}
                         </span>
                       )}
@@ -621,7 +621,7 @@ export default function ChronologiePage() {
                         <>
                           N° {it.moniteur_number}
                           {it.moniteur_date && (
-                            <span className="block text-slate-400 dark:text-slate-500">
+                            <span className="block text-muted-foreground">
                               {new Date(it.moniteur_date).toLocaleDateString(
                                 'fr-FR',
                               )}
@@ -629,7 +629,7 @@ export default function ChronologiePage() {
                           )}
                         </>
                       ) : (
-                        <span className="text-slate-400 dark:text-slate-500">—</span>
+                        <span className="text-muted-foreground">—</span>
                       )}
                     </td>
                     <td className="px-3 py-2 align-top">
@@ -730,14 +730,14 @@ function PaginationBar({
   const totalPages = Math.max(1, Math.ceil(total / pageSize))
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-2.5">
       <div className="text-sm text-slate-600 dark:text-slate-300">
-        <span className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+        <span className="font-semibold text-foreground tabular-nums">
           {(offset + 1).toLocaleString()}–
           {(offset + itemCount).toLocaleString()}
         </span>{' '}
         / {total.toLocaleString()}{' '}
-        <span className="text-slate-400 dark:text-slate-500">
+        <span className="text-muted-foreground">
   ({isFr ? 'page' : 'paj'}{' '}
           <span className="tabular-nums">{pageNumber}</span>/
           <span className="tabular-nums">{totalPages}</span>)
@@ -745,12 +745,12 @@ function PaginationBar({
       </div>
 
       <div className="flex items-center gap-3">
-        <label className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+        <label className="text-xs text-muted-foreground flex items-center gap-1.5">
           {isFr ? 'Par page :' : 'Pa paj :'}
           <select
             value={pageSize}
             onChange={(e) => onPageSizeChange(Number(e.target.value))}
-            className="h-8 px-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 tabular-nums"
+            className="h-8 px-2 rounded-md border border-border bg-card text-sm text-foreground tabular-nums"
           >
             {PAGE_SIZE_OPTIONS.map((n) => (
               <option key={n} value={n}>
@@ -760,14 +760,14 @@ function PaginationBar({
           </select>
         </label>
 
-        <div className="inline-flex shadow-sm rounded-md border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="inline-flex shadow-sm rounded-md border border-border overflow-hidden">
           <button
             type="button"
             onClick={onFirst}
             disabled={atStart}
             aria-label={isFr ? 'Première page' : 'Premye paj'}
             className={cn(
-              'h-8 w-8 inline-flex items-center justify-center bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200',
+              'h-8 w-8 inline-flex items-center justify-center bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-border text-foreground-secondary',
               'disabled:opacity-30 disabled:cursor-not-allowed',
             )}
           >
@@ -778,7 +778,7 @@ function PaginationBar({
             onClick={onPrev}
             disabled={atStart}
             className={cn(
-              'h-8 px-3 inline-flex items-center justify-center text-sm font-semibold bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200',
+              'h-8 px-3 inline-flex items-center justify-center text-sm font-semibold bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-r border-border text-foreground-secondary',
               'disabled:opacity-30 disabled:cursor-not-allowed',
             )}
           >
@@ -801,7 +801,7 @@ function PaginationBar({
             disabled={atEnd}
             aria-label={isFr ? 'Dernière page' : 'Dènye paj'}
             className={cn(
-              'h-8 w-8 inline-flex items-center justify-center bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border-l border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200',
+              'h-8 w-8 inline-flex items-center justify-center bg-card hover:bg-slate-50 dark:hover:bg-slate-800 border-l border-border text-foreground-secondary',
               'disabled:opacity-30 disabled:cursor-not-allowed',
             )}
           >
@@ -825,19 +825,19 @@ function StatTile({
   tone?: 'slate' | 'emerald' | 'amber'
 }) {
   const tones = {
-    slate: 'text-slate-500 dark:text-slate-400',
+    slate: 'text-muted-foreground',
     emerald: 'text-emerald-600',
-    amber: 'text-amber-600',
+    amber: 'text-gold',
   } as const
   return (
-    <div className="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3">
+    <div className="rounded-lg border border-border bg-card p-3">
       <div className={cn('flex items-center gap-1.5', tones[tone])}>
         <Icon className="w-3.5 h-3.5" />
-        <span className="text-[10px] font-bold uppercase tracking-widest">
+        <span className="text-[0.75rem] font-bold uppercase tracking-widest">
           {label}
         </span>
       </div>
-      <p className="mt-1 text-xl font-black text-slate-900 dark:text-slate-100 tabular-nums">
+      <p className="mt-1 text-xl font-black text-foreground tabular-nums">
         {value}
       </p>
     </div>

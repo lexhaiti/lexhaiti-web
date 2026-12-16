@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import LawFilters from '@/components/all-laws/LawFilter'
 import { CardStyle, LawCard } from '@/components/shared/LawCard'
 import type { DisplayItem } from '@/lib/hooks/useAllTexts'
-import { Breadcrumb } from '@/components/shared/Breadcrumb'
+import { StandardPageHeader } from '@/components/shared/StandardPageHeader'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { themeDescription, themeLabel } from '@/lib/themes'
 import { useEditorMode } from '@/lib/hooks/useEditorMode'
@@ -187,65 +187,46 @@ export function AllLawsUI({
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
-      {/* Header */}
-      <div className="relative bg-primary dark:bg-slate-900 text-white overflow-hidden border-b border-white/5 dark:border-slate-800">
-        {/* Background Decorative Elements */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-red-600/5 blur-[120px] rounded-full pointer-events-none" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px]" />
-        </div>
+      {/* The shared page header. This file used to carry its own copy of
+          the whole band — wrapper, nav spacer, container, breadcrumb,
+          h1, subtitle — which is how it drifted onto `bg-primary` and
+          kept the blur-blob decoration after the others lost it. The
+          page-specific parts (search, editor row) come through as
+          children.
 
-        {/* Spacer reserving the fixed menu nav's height (h-20). Keeping the
-            menu reservation separate from the inner padding lets us use
-            balanced py-* below for symmetric top/bottom space inside the
-            dark band. */}
-        <div aria-hidden className="h-20" />
-        <div className="relative z-10 container py-12 lg:py-20">
-          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[300px] bg-white/5 blur-[100px] rounded-full pointer-events-none" />
-
-          <Breadcrumb
-            className="mb-6"
-            items={buildBreadcrumbs(
-              lang,
-              filters.category,
-              filters.codeSubcategory,
-              themes,
-            )}
-          />
-
-          {/* Title block — fills the container width; the search bar
-              below has its own width cap for input UX. */}
-          <div>
-            <h1 className="animate-in fade-in slide-in-from-top-3 duration-500 text-4xl lg:text-6xl font-black mb-4 leading-tight tracking-tight text-white drop-shadow-sm">
-              {activeSearchTerm ? (
-                <span className="flex items-center gap-3">
-                  <Search className="w-8 h-8 lg:w-12 lg:h-12 text-red-600" />
-                  {activeSearchTerm}
-                </span>
-              ) : (
-                filterTitle(filters, themes, lang) ??
-                (t?.('allLaws.title') ??
-                (lang === 'fr'
-                  ? 'Tous les textes juridiques'
-                  : 'Tout tèks jiridik yo'))
-              )}
-            </h1>
-            <p className="animate-in fade-in duration-500 delay-100 fill-mode-both text-slate-300 text-lg lg:text-xl leading-relaxed">
-              {filterSubtitle(themes, lang) ??
-                t?.('allLaws.subtitle') ??
-                (lang === 'fr'
-                  ? "Explorez l'ensemble de la législation haïtienne."
-                  : 'Eksplore tout lejislasyon ayisyen an.')}
-            </p>
-
-            {/* No header-level result count — the count lives in the
-                filter bar below, next to the filter controls where it
-                actually responds to filter changes. Keeping both led
-                to two mismatched numbers ("35 RÉSULTATS" / "24 textes
-                trouvés") because one was the API total and the other
-                was the paginated batch size. */}
-          </div>
+          No header-level result count: the count lives in the filter bar
+          below, next to the controls that actually change it. Having
+          both produced two mismatched numbers, the API total against the
+          paginated batch size. */}
+      <StandardPageHeader
+        breadcrumbs={buildBreadcrumbs(
+          lang,
+          filters.category,
+          filters.codeSubcategory,
+          themes,
+        )}
+        title={
+          activeSearchTerm ? (
+            <span className="flex items-center gap-3">
+              <Search className="w-8 h-8 lg:w-12 lg:h-12 text-national" />
+              {activeSearchTerm}
+            </span>
+          ) : (
+            (filterTitle(filters, themes, lang) ??
+            t?.('allLaws.title') ??
+            (lang === 'fr'
+              ? 'Tous les textes juridiques'
+              : 'Tout tèks jiridik yo'))
+          )
+        }
+        subtitle={
+          filterSubtitle(themes, lang) ??
+          t?.('allLaws.subtitle') ??
+          (lang === 'fr'
+            ? "Explorez l'ensemble de la législation haïtienne."
+            : 'Eksplore tout lejislasyon ayisyen an.')
+        }
+      >
 
           {/* Search — matches the home hero design: solid white pill input
               with deep navy submit, italic placeholder, full width up to a
@@ -256,10 +237,10 @@ export function AllLawsUI({
               e.preventDefault()
               onSearch?.()
             }}
-            className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-white dark:bg-slate-900 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow"
+            className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-card shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow"
           >
             <div className="relative flex-1 min-w-0">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
@@ -273,14 +254,14 @@ export function AllLawsUI({
                 aria-label={
                   lang === 'fr' ? 'Rechercher un texte' : 'Chèche yon tèks'
                 }
-                className="w-full h-14 pl-11 pr-4 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 placeholder:italic placeholder:text-sm text-base outline-none"
+                className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
                 style={{ fontSize: '16px' }}
               />
             </div>
             <button
               type="submit"
               aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition-all"
+              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-white dark:bg-slate-800 text-header dark:text-white text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.99] transition"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">
@@ -303,7 +284,7 @@ export function AllLawsUI({
               {editorialSlot}
               <Link
                 href="/editorial/import?type=legal_text"
-                className="inline-flex items-center gap-1.5 rounded-md bg-amber-400 text-slate-900 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-md bg-gold text-foreground px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 {t?.('allLaws.importButton') ??
@@ -313,8 +294,7 @@ export function AllLawsUI({
               </Link>
             </div>
           )}
-        </div>
-      </div>
+      </StandardPageHeader>
 
       {/* Filters Bar */}
       <div className="bg-white dark:bg-slate-950 border-b dark:border-slate-800 sticky top-16 lg:top-20 z-30">
@@ -335,15 +315,15 @@ export function AllLawsUI({
             </div>
 
             {/* View Toggle */}
-            <div className="hidden lg:flex items-center gap-1 bg-gray-100 dark:bg-slate-800 p-1 rounded-full px-2">
+            <div className="hidden lg:flex items-center gap-1 bg-gray-100 dark:bg-slate-800 p-1 rounded-md px-2">
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => onViewModeChange('grid')}
                 className={
                   cardStyle === 'grid'
-                    ? 'bg-white dark:bg-slate-700 shadow-sm rounded-full'
-                    : 'rounded-full'
+                    ? 'bg-white dark:bg-slate-700 shadow-sm rounded-md'
+                    : 'rounded-md'
                 }
                 aria-pressed={cardStyle === 'grid'}
                 aria-label={t?.('allLaws.view.grid') ?? 'Grid'}
@@ -356,8 +336,8 @@ export function AllLawsUI({
                 onClick={() => onViewModeChange('list')}
                 className={
                   cardStyle === 'list'
-                    ? 'bg-white dark:bg-slate-700 shadow-sm rounded-full'
-                    : 'rounded-full'
+                    ? 'bg-white dark:bg-slate-700 shadow-sm rounded-md'
+                    : 'rounded-md'
                 }
                 aria-pressed={cardStyle === 'list'}
                 aria-label={t?.('allLaws.view.list') ?? 'List'}
@@ -376,10 +356,10 @@ export function AllLawsUI({
             instead of competing with filter chrome for horizontal space. */}
         {!isLoading && laws.length > 0 && (
           <div className="mb-6 flex items-baseline gap-2 text-sm">
-            <span className="text-base font-bold text-slate-900 dark:text-slate-100 tabular-nums">
+            <span className="text-base font-bold text-foreground tabular-nums">
               {typeof total === 'number' ? total : laws.length}
             </span>
-            <span className="text-slate-500 dark:text-slate-400">
+            <span className="text-muted-foreground">
               {(typeof total === 'number' ? total : laws.length) === 1
                 ? lang === 'fr' ? 'texte trouvé' : 'tèks jwenn'
                 : lang === 'fr' ? 'textes trouvés' : 'tèks jwenn'}
@@ -419,7 +399,7 @@ export function AllLawsUI({
                 <Button
                   onClick={onLoadMore}
                   variant="outline"
-                  className="min-w-[200px] rounded-full"
+                  className="min-w-[200px] rounded-md"
                   disabled={isLoading}
                 >
                   {isLoading ? (
@@ -494,7 +474,7 @@ export function AllLawsUI({
                         })
                         onThemesChange?.([])
                       }}
-                      className="inline-flex items-center gap-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition-all active:scale-[0.99]"
+                      className="inline-flex items-center gap-2 rounded-md bg-slate-900 hover:bg-slate-800 text-white px-7 py-3 text-sm font-bold transition active:scale-[0.99]"
                     >
                       {lang === 'fr'
                         ? 'Réinitialiser les filtres'

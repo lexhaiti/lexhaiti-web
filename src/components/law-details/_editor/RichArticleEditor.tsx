@@ -287,11 +287,11 @@ const TONE: Record<
   { border: string; ring: string; bg: string; toolbar: string; active: string }
 > = {
   amber: {
-    border: 'border-amber-200 focus-within:border-amber-500',
+    border: 'border-gold-border focus-within:border-gold',
     ring: 'focus-within:ring-2 focus-within:ring-amber-100',
     bg: 'bg-amber-50/30',
-    toolbar: 'border-amber-200 bg-amber-50/40',
-    active: 'bg-amber-200 text-amber-900',
+    toolbar: 'border-gold-border bg-amber-50/40',
+    active: 'bg-gold-surface text-gold',
   },
   blue: {
     border: 'border-blue-200 focus-within:border-blue-500',
@@ -364,7 +364,7 @@ export function RichArticleEditor({
           // parse so leading spaces show up while the editor is open.
           'prose prose-slate max-w-none px-4 py-3 outline-none min-h-[8rem]',
           'text-base leading-relaxed text-gray-900 whitespace-pre-wrap',
-          'placeholder:text-slate-400 placeholder:italic',
+          'placeholder:text-muted-foreground placeholder:italic',
           // Make empty ``<p></p>`` paragraphs render with a visible
           // height in the editor — otherwise the blank lines the
           // editor types collapse on screen and look as if the Enter
@@ -563,7 +563,7 @@ export function RichArticleEditor({
               .updateAttributes('orderedList', { listStyle: e.target.value })
               .run()
           }
-          className="h-8 rounded border border-slate-200 bg-white/70 px-1.5 text-xs text-slate-600 outline-none disabled:opacity-40"
+          className="h-8 rounded border border-border bg-white/70 px-1.5 text-xs text-slate-600 outline-none disabled:opacity-40"
         >
           {ORDERED_LIST_STYLES.map((s) => (
             <option key={s.value} value={s.value}>
@@ -833,7 +833,7 @@ function TextToolButton({
       onClick={onClick}
       className={cn(
         'inline-flex items-center justify-center h-8 px-1.5 rounded',
-        'text-[11px] font-semibold text-slate-600 hover:bg-white/70',
+        'text-[0.75rem] font-semibold text-slate-600 hover:bg-white/70',
         'transition-colors whitespace-nowrap',
       )}
     >

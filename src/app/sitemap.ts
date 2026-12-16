@@ -15,6 +15,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/jurisprudence`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE}/recherche`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE}/thematiques`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE}/faq`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE}/glossaire`, changeFrequency: 'monthly', priority: 0.5 },
+    // The six explainers existed and were reachable, but no crawler was
+    // ever told about them. They are the plain-language layer of the
+    // corpus, so they are exactly the pages a citizen's search should find.
+    { url: `${SITE}/comprendre`, changeFrequency: 'monthly', priority: 0.5 },
+    ...[
+      'constitution-lois-decrets',
+      'ce-que-publie-le-moniteur',
+      'entree-en-vigueur',
+      'numerotation-et-citation',
+      'textes-abroges-versions',
+      'pratique-editoriale',
+    ].map((slug) => ({
+      url: `${SITE}/comprendre/${slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.4,
+    })),
     { url: `${SITE}/a-propos`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${SITE}/contact`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE}/soutenir`, changeFrequency: 'monthly', priority: 0.4 },

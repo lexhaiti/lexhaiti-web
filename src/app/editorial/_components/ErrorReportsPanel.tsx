@@ -42,22 +42,22 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
   return (
     <section className="space-y-3">
       <header className="flex items-center gap-2">
-        <Flag className="w-4 h-4 text-red-500" />
-        <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+        <Flag className="w-4 h-4 text-national-text" />
+        <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
           {isFr ? 'Signalements de lecteurs' : 'Siyalman lektè'}
         </h2>
-        <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 text-[11px] font-bold">
+        <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-national-surface text-national-text text-[0.75rem] font-bold">
           {reports.length}
         </span>
       </header>
-      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+      <div className="rounded-lg border border-border bg-card overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
         {reports.map((r) => (
           <div key={r.id} className="px-4 py-3 flex items-start gap-3">
             <div className="flex-1 min-w-0">
-              <p className="text-sm text-slate-700 dark:text-slate-200">
+              <p className="text-sm text-foreground-secondary">
                 {r.message}
               </p>
-              <p className="mt-0.5 text-[11px] text-slate-400 truncate">
+              <p className="mt-0.5 text-[0.75rem] text-muted-foreground truncate">
                 {r.target_type}
                 {r.location ? ` · ${r.location}` : ''}
                 {r.reporter_email ? ` · ${r.reporter_email}` : ''}
@@ -92,7 +92,7 @@ export function ErrorReportsPanel({ isFr }: { isFr: boolean }) {
                 type="button"
                 onClick={() => act(r.id, 'dismissed')}
                 disabled={busyId === r.id}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 text-slate-500 bg-white px-2.5 py-1 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-md border border-border text-muted-foreground bg-white px-2.5 py-1 text-xs font-semibold hover:bg-slate-50 disabled:opacity-50"
               >
                 <X className="w-3.5 h-3.5" />
                 {isFr ? 'Rejeter' : 'Rejte'}

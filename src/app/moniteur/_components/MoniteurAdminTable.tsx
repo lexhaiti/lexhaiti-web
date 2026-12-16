@@ -41,7 +41,7 @@ const STATUS_PILL: Record<
 > = {
   uploaded: {
     labelKey: 'editorial.moniteur.list.statusUploaded',
-    cls: 'bg-slate-100 text-slate-700 border-slate-200',
+    cls: 'bg-muted text-foreground-secondary border-border',
     icon: FileText,
   },
   ocr_pending: {
@@ -51,7 +51,7 @@ const STATUS_PILL: Record<
   },
   parsed: {
     labelKey: 'editorial.moniteur.list.statusParsed',
-    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+    cls: 'bg-gold-surface text-gold border-gold-border',
     icon: Clock,
   },
   reviewed: {
@@ -66,7 +66,7 @@ const STATUS_PILL: Record<
   },
   failed: {
     labelKey: 'editorial.moniteur.list.statusFailed',
-    cls: 'bg-red-50 text-red-700 border-red-200',
+    cls: 'bg-national-surface text-national-text border-national-border',
     icon: AlertTriangle,
   },
 }
@@ -154,7 +154,7 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
       )}
 
       {!issues && !error && (
-        <div className="flex items-center gap-2 text-slate-400">
+        <div className="flex items-center gap-2 text-muted-foreground">
           <Loader2 className="w-4 h-4 animate-spin" />
           <span className="text-sm">{t('editorial.moniteur.list.loading')}</span>
         </div>
@@ -163,15 +163,15 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
       {error && <ErrorBanner density="compact">{error}</ErrorBanner>}
 
       {issues && issues.length === 0 && (
-        <div className="rounded-xl border border-slate-200 bg-slate-50/50 px-6 py-10 text-center text-sm text-slate-600">
+        <div className="rounded-lg border border-border bg-slate-50/50 px-6 py-10 text-center text-sm text-slate-600">
           {t('editorial.moniteur.list.empty')}
         </div>
       )}
 
       {issues && issues.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-slate-200">
+        <div className="overflow-hidden rounded-lg border border-border">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50/70 border-b border-slate-200 text-left text-[11px] font-bold uppercase tracking-widest text-slate-500">
+            <thead className="bg-slate-50/70 border-b border-border text-left text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground">
               <tr>
                 <th className="px-5 py-3">{t('editorial.moniteur.list.columns.issue')}</th>
                 <th className="px-5 py-3">{t('editorial.moniteur.list.columns.date')}</th>
@@ -192,7 +192,7 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
                           "Spécial N° 5" — otherwise we'd render the
                           duplicate "n° Spécial N° 5". */}
                       {/^[0-9]/.test(it.number) ? `N° ${it.number}` : it.number}{' '}
-                      <span className="text-slate-400 font-normal">/ {it.year}</span>
+                      <span className="text-muted-foreground font-normal">/ {it.year}</span>
                     </td>
                     <td className="px-5 py-4 text-slate-600">
                       {formatDate(it.publication_date)}
@@ -201,7 +201,7 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
                       <span
                         className={cn(
                           'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md',
-                          'border text-[11px] font-bold uppercase tracking-wider',
+                          'border text-[0.75rem] font-bold uppercase tracking-wider',
                           pill.cls,
                         )}
                       >
@@ -269,7 +269,7 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
                                 void refetchIssues()
                               })
                             }}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-emerald-50 hover:text-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-emerald-50 hover:text-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             {parsing.has(it.id) ? (
                               <Loader2 className="w-4 h-4 animate-spin" />
@@ -302,7 +302,7 @@ export function MoniteurAdminTable({ showImportButton = true }: Props) {
                               setError(String(e))
                             }
                           }}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground hover:bg-national-surface hover:text-national-text transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>

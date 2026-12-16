@@ -81,14 +81,19 @@ function statusBadgeMeta(badge?: {
 
 function badgeClass(tone: 'success' | 'warning' | 'danger' | 'neutral') {
   switch (tone) {
+    // In force is the normal state of a text, not news, so it reads in
+    // the neutral tone. It was emerald — the only colour on the card
+    // that belonged to no part of the house, where `warning` already
+    // sits on the gold tokens and `danger` on the national red. The
+    // tick stays; it is the word that is no longer shouted.
     case 'success':
-      return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30'
+      return 'bg-muted text-gray-600 border-border dark:text-slate-300'
     case 'warning':
-      return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30'
+      return 'bg-gold-surface text-gold border-gold-border dark:bg-amber-500/10 dark:border-amber-500/30'
     case 'danger':
-      return 'bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/30'
+      return 'bg-national-surface text-national-text border-national-border dark:bg-red-500/10 dark:border-red-500/30'
     default:
-      return 'bg-gray-50 text-gray-600 border-gray-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+      return 'bg-muted text-gray-600 border-border dark:text-slate-300'
   }
 }
 
@@ -103,8 +108,8 @@ function subtitleIconFor(subtitle?: string): LucideIcon {
 export function LawCard(props: Props) {
   const { cardStyle: cardStyleProp, query: highlightQuery, language } = props
 
-  // Plain function call — no useMemo. Models are cheap (icon/color
-  // lookup + bilingual field selection); React's reconciler handles
+  // Plain function call — no useMemo. Models are cheap (icon lookup
+  // + bilingual field selection); React's reconciler handles
   // the rest. RSC compatibility note above explains the rationale.
   const model =
     'displayItem' in props
@@ -119,7 +124,7 @@ export function LawCard(props: Props) {
 
   const cardStyle: CardStyle = cardStyleProp ?? 'grid'
 
-  const { href, title, subtitle, description, color, badge, stats } = model
+  const { href, title, subtitle, description, badge, stats } = model
   const Icon: LucideIcon = model.icon
 
   // Snippet rendering — only when card was fed from a SearchHit.
@@ -128,14 +133,26 @@ export function LawCard(props: Props) {
     ? (props.displayItem.data as SearchHit)
     : null
 
-  // CSS variables let group-hover utilities reference the dynamic
-  // per-card colour without inline-style on every element.
+  // CSS variables let group-hover utilities reference the card's
+  // accent without an inline style on every element.
+  //
+  // The accent used to be one of ten hues picked by hashing the slug —
+  // "random-looking but still harmonious", said the file that is now
+  // deleted. Two laws side by side carried two colours and a reader
+  // took that for a distinction in law; there was none. One of the ten
+  // was `#DC2626`, a second red in a house that has exactly one.
+  //
+  // It is the house navy now, and because `--primary` is a token
+  // rather than a hex it follows the theme: 229 70% 17% on white,
+  // 229 70% 72% on the dark page. The inline hex never could.
+  // The four alphas are the ones the hex suffixes meant — 15, 30, 20
+  // and 10 of 255 — so only the hue has moved.
   const activeStyle = {
-    '--card-theme': color,
-    '--card-theme-light': `${color}15`,
-    '--card-theme-medium': `${color}30`,
-    '--card-theme-strong': `${color}20`,
-    '--card-theme-tint': `${color}10`,
+    '--card-theme': 'hsl(var(--primary))',
+    '--card-theme-light': 'hsl(var(--primary) / 0.08)',
+    '--card-theme-medium': 'hsl(var(--primary) / 0.19)',
+    '--card-theme-strong': 'hsl(var(--primary) / 0.125)',
+    '--card-theme-tint': 'hsl(var(--primary) / 0.06)',
   } as React.CSSProperties
 
   const badgeText = badge?.text ?? 'Texte'
@@ -151,7 +168,7 @@ export function LawCard(props: Props) {
         <div
           style={activeStyle}
           className={cn(
-            'relative overflow-hidden rounded-xl bg-white dark:bg-slate-900 transition-all duration-300',
+            'relative overflow-hidden rounded-lg bg-card transition duration-300',
             'border border-gray-100 dark:border-slate-800 hover:border-[var(--card-theme-medium)]',
             'shadow-sm hover:shadow-md hover:shadow-[var(--card-theme-light)]',
             'hover:-translate-y-0.5',
@@ -167,13 +184,13 @@ export function LawCard(props: Props) {
                 <div
                   className={cn(
                     'relative flex h-10 w-10 items-center justify-center rounded-full',
-                    'border border-white/60 shadow-sm transition-all duration-500 backdrop-blur-md',
+                    'border border-white/60 shadow-sm transition duration-500 backdrop-blur-md',
                     'group-hover:scale-105 group-hover:rotate-3',
                     'bg-[var(--card-theme-light)]',
                   )}
-                  style={{ boxShadow: `0 2px 8px ${color}15` }}
+                  style={{ boxShadow: '0 2px 8px var(--card-theme-light)' }}
                 >
-                  <Icon className="h-5 w-5 relative z-10" style={{ color }} />
+                  <Icon className="h-5 w-5 relative z-10 text-[var(--card-theme)]" />
                 </div>
               </div>
 
@@ -214,7 +231,7 @@ export function LawCard(props: Props) {
                                 return (
                                   <div
                                     key={si}
-                                    className="text-xs border-l-2 border-red-500/30 pl-3 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-r-lg"
+                                    className="text-xs px-3 py-1.5 bg-gray-50/50 dark:bg-slate-800/50 rounded-md"
                                   >
                                     <p className="font-bold text-gray-900 dark:text-slate-100 mb-1">
                                       Article {snippet.article.number}
@@ -249,7 +266,7 @@ export function LawCard(props: Props) {
                       className={cn(
                         'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wider border',
                         badgeClass(tone),
-                        'transition-all duration-300 group-hover:shadow-sm',
+                        'transition duration-300 group-hover:shadow-sm',
                       )}
                     >
                       {StatusIcon && <StatusIcon className="h-3.5 w-3.5" />}
@@ -262,7 +279,10 @@ export function LawCard(props: Props) {
                 {description && (
                   <div className="md:hidden mb-3">
                     <p className="text-sm text-gray-600 dark:text-slate-300 line-clamp-2">
-                      <HighlightText text={description} query={highlightQuery} />
+                      <HighlightText
+                        text={description}
+                        query={highlightQuery}
+                      />
                     </p>
                   </div>
                 )}
@@ -284,13 +304,13 @@ export function LawCard(props: Props) {
                   {/* Action affordance — scales + tints on group hover. */}
                   <div
                     className={cn(
-                      'relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 border',
+                      'relative flex h-10 w-10 items-center justify-center rounded-full transition duration-300 border',
                       'group-hover:scale-110 group-hover:rotate-[5deg] group-hover:bg-[var(--card-theme-strong)]',
                     )}
                     style={{
-                      backgroundColor: `${color}10`,
-                      color,
-                      borderColor: `${color}20`,
+                      backgroundColor: 'var(--card-theme-tint)',
+                      color: 'var(--card-theme)',
+                      borderColor: 'var(--card-theme-strong)',
                     }}
                   >
                     <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
@@ -317,7 +337,7 @@ export function LawCard(props: Props) {
       <div
         style={activeStyle}
         className={cn(
-          'relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-white dark:bg-slate-900 transition-all duration-500',
+          'relative flex h-full flex-col justify-between overflow-hidden rounded-lg bg-card transition duration-500',
           'border border-gray-100 dark:border-slate-800 hover:border-[var(--card-theme-medium)]',
           'shadow-sm hover:shadow-xl hover:shadow-[var(--card-theme-light)]',
           'hover:-translate-y-1',
@@ -336,19 +356,19 @@ export function LawCard(props: Props) {
                 'bg-[var(--card-theme-light)]',
               )}
             >
-              <Icon className="h-7 w-7" style={{ color }} />
+              <Icon className="h-7 w-7 text-[var(--card-theme)]" />
             </div>
 
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider border',
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider border',
                 badgeClass(tone),
                 badgeVariant === 'outline' && 'bg-transparent shadow-none',
               )}
             >
               {StatusIcon ? <StatusIcon className="h-3.5 w-3.5" /> : null}
               {badgeVariant === 'glowing' && tone === 'neutral' ? (
-                <Sparkles className="h-3 w-3 fill-amber-500 text-amber-500" />
+                <Sparkles className="h-3 w-3 fill-amber-500 text-gold" />
               ) : null}
               {badgeText}
             </span>
@@ -360,7 +380,7 @@ export function LawCard(props: Props) {
             </h3>
 
             {subtitle && (
-              <div className="mb-4 inline-block rounded-full bg-gray-50 dark:bg-slate-800 px-3 py-1 text-xs font-medium text-gray-500 dark:text-slate-400 border border-gray-100 dark:border-slate-700">
+              <div className="mb-4 inline-block rounded-full bg-muted px-3 py-1 text-xs font-medium text-gray-500 dark:text-slate-400 border border-gray-100 dark:border-slate-700">
                 {subtitle}
               </div>
             )}
@@ -375,13 +395,11 @@ export function LawCard(props: Props) {
               <div className="space-y-2 mt-2">
                 {hit.snippets.slice(0, 1).map((snippet, si) => {
                   const sContent =
-                    language === 'ht'
-                      ? snippet.snippet_ht
-                      : snippet.snippet_fr
+                    language === 'ht' ? snippet.snippet_ht : snippet.snippet_fr
                   return (
                     <div
                       key={si}
-                      className="text-[11px] border-l-2 border-red-500/30 pl-2 py-0.5 bg-gray-50/50 dark:bg-slate-800/50 rounded-r-lg italic text-gray-600 dark:text-slate-300 line-clamp-2"
+                      className="text-xs px-2 py-1 bg-gray-50/50 dark:bg-slate-800/50 rounded-md italic text-gray-600 dark:text-slate-300 line-clamp-2"
                     >
                       &quot;
                       <HighlightText
@@ -401,7 +419,9 @@ export function LawCard(props: Props) {
               <div className="flex gap-6">
                 {(stats ?? []).slice(0, 2).map((stat, i) => (
                   <div key={i} className="flex flex-col">
-                    <span className="text-[10px] uppercase text-gray-400 dark:text-slate-500 font-semibold tracking-wide leading-tight">
+                    {/* ANNÉE / TYPE / STATUT name the value under them, so they are
+    content, not decoration. At gray-400 they measured 2.6:1. */}
+                    <span className="text-xs uppercase text-gray-500 dark:text-slate-400 font-semibold tracking-wide leading-tight">
                       {stat.label}
                     </span>
                     <span className="text-sm font-bold text-gray-700 dark:text-slate-200 leading-tight font-mono">
@@ -413,13 +433,13 @@ export function LawCard(props: Props) {
 
               <div
                 className={cn(
-                  'relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 border',
+                  'relative flex h-10 w-10 items-center justify-center rounded-full transition duration-300 border',
                   'group-hover:scale-110 group-hover:rotate-[5deg] group-hover:bg-[var(--card-theme-strong)]',
                 )}
                 style={{
-                  backgroundColor: `${color}10`,
-                  color,
-                  borderColor: `${color}20`,
+                  backgroundColor: 'var(--card-theme-tint)',
+                  color: 'var(--card-theme)',
+                  borderColor: 'var(--card-theme-strong)',
                 }}
               >
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />

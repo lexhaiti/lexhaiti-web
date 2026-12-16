@@ -351,11 +351,11 @@ export function ChronoTimelinePanel({
       aria-label={
         isFr ? 'Versions dans le temps' : 'Vèsyon yo nan tan'
       }
-      className="mb-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/40 dark:bg-slate-900/40 p-5 scroll-mt-[15rem] sm:scroll-mt-[10rem]"
+      className="mb-6 rounded-lg border border-border bg-slate-50/40 dark:bg-slate-900/40 p-5 scroll-mt-[15rem] sm:scroll-mt-[10rem]"
     >
       <header className="flex items-center gap-2 mb-4">
         <CalendarClock className="w-4 h-4 text-primary" aria-hidden />
-        <h2 className="text-sm font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-foreground-secondary">
           {isFr
             ? 'Les différentes versions dans le temps'
             : 'Diferan vèsyon yo nan tan'}
@@ -363,18 +363,18 @@ export function ChronoTimelinePanel({
       </header>
 
       {loading && (
-        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 py-4">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground py-4">
           <Loader2 className="w-4 h-4 animate-spin" />
           {isFr ? 'Chargement de l’historique…' : 'Chajman istwa…'}
         </div>
       )}
 
       {error && (
-        <p className="text-xs text-red-600 py-2">{error}</p>
+        <p className="text-xs text-national-text py-2">{error}</p>
       )}
 
       {loaded && !loading && events.length === 0 && (
-        <p className="text-sm italic text-slate-500 dark:text-slate-400 py-2">
+        <p className="text-sm italic text-muted-foreground py-2">
           {isFr
             ? 'Aucune modification recensée pour ce texte.'
             : 'Pa gen modifikasyon pou tèks sa a.'}
@@ -424,7 +424,7 @@ export function ChronoTimelinePanel({
                 <span
                   aria-hidden
                   className={cn(
-                    'absolute left-3 -translate-x-1/2 mt-3 w-3 h-3 rounded-full bg-white dark:bg-slate-900 border-[3px] z-10',
+                    'absolute left-3 -translate-x-1/2 mt-3 w-3 h-3 rounded-full bg-card border-[3px] z-10',
                     isInitialYear ? 'border-emerald-500' : 'border-primary',
                   )}
                 />
@@ -433,7 +433,7 @@ export function ChronoTimelinePanel({
                     <span className="text-sm font-bold text-primary">
                       {yg.year}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-800 border border-emerald-200">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-emerald-800 border border-emerald-200">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden />
                       {isFr ? 'Version initiale' : 'Vèsyon inisyal'}
                     </span>
@@ -447,7 +447,7 @@ export function ChronoTimelinePanel({
                   >
                     <span className="text-sm font-bold text-primary">
                       {yg.year}{' '}
-                      <span className="font-medium text-slate-500 dark:text-slate-400">
+                      <span className="font-medium text-muted-foreground">
                         — {amendmentCount}{' '}
                         {amendmentCount > 1
                           ? isFr
@@ -461,7 +461,7 @@ export function ChronoTimelinePanel({
                     <ChevronRight
                       aria-hidden
                       className={cn(
-                        'w-4 h-4 text-slate-400 transition-transform',
+                        'w-4 h-4 text-muted-foreground transition-transform',
                         yearOpen && 'rotate-90',
                       )}
                     />
@@ -485,16 +485,16 @@ export function ChronoTimelinePanel({
                             <ChevronRight
                               aria-hidden
                               className={cn(
-                                'w-3.5 h-3.5 text-slate-400 transition-transform',
+                                'w-3.5 h-3.5 text-muted-foreground transition-transform',
                                 dateOpen && 'rotate-90',
                               )}
                             />
-                            <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+                            <span className="text-sm font-semibold text-foreground">
                               {formatDateLong(dg.date, lang)}
                             </span>
                           </button>
                           {dateOpen && (
-                            <ul className="mt-1 ml-6 space-y-3 text-[13px] text-slate-700 dark:text-slate-300">
+                            <ul className="mt-1 ml-6 space-y-3 text-[0.75rem] text-foreground-secondary">
                               {amendGroups
                                 .filter((g) => !g.isCreation)
                                 .map((g, idx) => {
@@ -548,13 +548,13 @@ export function ChronoTimelinePanel({
                                               : ''}
                                           </Link>
                                         ) : (
-                                          <span className="italic text-slate-500 dark:text-slate-400">
+                                          <span className="italic text-muted-foreground">
                                             {isFr
                                               ? 'Texte modificateur inconnu'
                                               : 'Tèks modifikatè enkoni'}
                                           </span>
                                         )}{' '}
-                                        <span className="font-semibold text-slate-700 dark:text-slate-300">
+                                        <span className="font-semibold text-foreground-secondary">
                                           {isFr ? 'a modifié :' : 'modifye :'}
                                         </span>
                                       </p>
@@ -589,7 +589,7 @@ export function ChronoTimelinePanel({
                                               key={bIdx}
                                               className="leading-snug"
                                             >
-                                              <span className="text-slate-500 dark:text-slate-400 mr-1">
+                                              <span className="text-muted-foreground mr-1">
                                                 {b.numbers.length > 1
                                                   ? isFr
                                                     ? 'Articles'
@@ -608,7 +608,7 @@ export function ChronoTimelinePanel({
                                                 </Link>
                                               ))}
                                               {headingLabel && (
-                                                <span className="text-slate-500 dark:text-slate-400">
+                                                <span className="text-muted-foreground">
                                                   — {headingLabel}
                                                 </span>
                                               )}
