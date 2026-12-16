@@ -287,7 +287,16 @@ export const fr = {
         // reads there. Verbatim and from the beginning would be
         // `« Tous les hommes y naissent… »`; verbatim and entire is
         // 374px, which breaks the row of shortcuts over two lines.
-        libres: '« Tous les hommes naissent libres… »',
+        // Verbatim again, 16.12.2026. The shortened form was a
+        // concession to a row it had to share with four other doors;
+        // the owner has now given it a line of its own, full width,
+        // and asked for the rest of the sentence. The rest of the
+        // sentence is this one — article 3 of the 1801 constitution,
+        // the `y` included. Not « naissent et demeurent libres et
+        // égaux en droits », which is the French declaration of 1789
+        // and a different text.
+        libres:
+          '« Tous les hommes y naissent, vivent et meurent libres et Français »',
         // The fifth door, 16.12.2026: the gazette gave its place to the
         // alphabetical index. Lowercase adjective, as French sets it —
         // `menu.codes.indexAZ` in the header capitalises it, and that

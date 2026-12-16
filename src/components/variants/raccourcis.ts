@@ -63,14 +63,6 @@ export const RACCOURCIS = [
     href: '/loi/acte-de-l-independance-1804',
     fallback: 'Acte de l’Indépendance',
   },
-  // The citation that stood here — « Tous les hommes naissent
-  // libres… », article 3 of Toussaint Louverture's 1801 constitution —
-  // was struck out on 16.12.2026 at the owner's word: "ich würde tous
-  // les hommes libres entfernen und schauen, dass ich so nur 4 Sachen
-  // habe". Four doors, two to a line on a phone, each line the width
-  // of the field above them. The `citation` role and the red it wears
-  // are still in variants.css, unused, because they are one word away
-  // if the quote ever comes back.
   {
     // The fifth door was the gazette, which the owner added to the row
     // herself. On 16.12.2026 she replaced it: "Ich würde Le Moniteur
@@ -95,5 +87,26 @@ export const RACCOURCIS = [
     key: 'index',
     href: '/lois?sort=alphabetical',
     fallback: 'Index alphabétique',
+  },
+  {
+    key: 'libres',
+    // Last, and alone on its line: on a phone the four doors above it
+    // are a two-column grid and this one spans both columns, which is
+    // what the owner asked for on 16.12.2026 — "put the one tous les
+    // hommes naissent libres as one button all the width, down".
+    //
+    // It is also verbatim now. It stood shortened while it shared a
+    // line with four others and had 374px it could not have; a row of
+    // its own is exactly the room the whole article needs, so the
+    // dots are gone and the `y` is back.
+    //
+    // The one that is not a document's name, and the one that wears
+    // the flag's red. variants.css reads this.
+    role: 'citation' as const,
+    // `?article=3`, the house's own form for an article inside a text
+    // (see `rt-art-ref` in LawDetail), not a `#` fragment.
+    href: '/loi/constitution-de-1801-toussaint-louverture?article=3',
+    fallback:
+      '« Tous les hommes y naissent, vivent et meurent libres et Français »',
   },
 ] as const

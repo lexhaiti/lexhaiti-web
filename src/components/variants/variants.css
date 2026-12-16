@@ -2786,3 +2786,82 @@ body:has(.variant-root) footer > div.absolute.h-px {
     white-space: normal;
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   THE BAR'S SECOND DOOR, AND THE DOORS' OWN NAME
+   ══════════════════════════════════════════════════════════════════
+
+   Both written 16.12.2026, at the owner's word. The advanced link now
+   stands inside the field, immediately left of the button, "that they
+   belongs together"; the four shortcuts under it have a heading.
+   ------------------------------------------------------------------ */
+
+[data-hero='seuil'] .corpus-field .corpus-advanced,
+[data-hero='panorama'] .corpus-field .corpus-advanced,
+[data-hero='frame'] .corpus-field .corpus-advanced {
+  /* It is a link in a row of form controls, so it takes the row's
+     middle and none of its growth: the input keeps every pixel the
+     link does not need. */
+  flex: none;
+  align-self: center;
+  white-space: nowrap;
+  padding-inline: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* The name over the four doors. Quiet: it labels the row, it is not a
+   second title for the page, and the welcome above it is the only
+   thing on this screen that gets to be large. */
+[data-corpus] .corpus-doors-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+@media (max-width: 767px) {
+  /* 390px has no room for a link between what you type and the
+     button. The field wraps it onto a line of its own inside the same
+     box, right-aligned, where it still reads as part of the bar
+     rather than as a heading for the doors. */
+  [data-hero='panorama'] .corpus-field {
+    flex-wrap: wrap;
+  }
+
+  [data-hero='panorama'] .corpus-input {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  [data-hero='panorama'] .corpus-field .corpus-advanced {
+    order: 3;
+    width: 100%;
+    justify-content: flex-end;
+    padding-block: 0.375rem;
+    padding-inline: 0.375rem 0.5rem;
+  }
+
+  /* The citation takes the whole width, on a line of its own under
+     the four: "put the one tous les hommes naissent libres as one
+     button all the width, down". It is last in `raccourcis.ts`, so
+     spanning both columns is the whole of it. */
+  [data-hero='panorama'] .corpus-pastille[data-role='citation'] {
+    grid-column: 1 / -1;
+  }
+
+  [data-hero='panorama'] .corpus-doors-title {
+    /* Lined up with the doors under it, which carry the field's own
+       12px overhang on each side — and left, not centred: the label
+       over the field, "Rechercher sur LexHaïti", stands at the same
+       edge, and these two are the same kind of thing. The row around
+       it centres its children, so it has to stretch before its own
+       alignment means anything. */
+    /* `.corpus-facts` is a WRAPPING ROW, not a column, so `align-self`
+       was pointing at the cross axis and did nothing visible. A basis
+       of the whole row is what gives the label its own line; only
+       then does its own alignment mean anything. */
+    flex: 0 0 100%;
+    margin-inline: -0.75rem;
+    text-align: start;
+  }
+}

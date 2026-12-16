@@ -207,6 +207,24 @@ export default function CorpusHero() {
                 aria-describedby={hint ? 'corpus-hint' : undefined}
                 className="corpus-input"
               />
+              {/* The second door, inside the bar and immediately left of
+                the button, 16.12.2026 at the owner's word: "the bouton
+                recherche avancée should be left of the search button,
+                that they belongs together."
+
+                It stood centred on the row under the field, between
+                the search and the doors, where it read as a heading
+                for the doors rather than as part of the search — the
+                thing this file's own notes warned about once before.
+
+                On a phone the field wraps it onto a line of its own
+                inside the same box: 390px has no room for a link
+                between what you type and the button, and taking the
+                room from the input would cut the placeholder further
+                than it is already cut. */}
+              <Link href="/recherche/avancee" className="corpus-advanced">
+                {t('home.hero.advancedSwitchShort')}
+              </Link>
               {/* Magnifier first, then the word — the reading order of
                 every search button that has both, Légifrance's
                 included. Below 640px the word is there for the screen
@@ -249,18 +267,25 @@ export default function CorpusHero() {
               the page, no prop through the shell, no string in the
               catalogues. */}
           <div className="corpus-facts">
-            <Link href="/recherche/avancee" className="corpus-advanced">
-              {t('home.hero.advancedSwitchShort')}
-            </Link>
+            {/* The doors get a name, 16.12.2026: "maybe you have like
+                quick access as title for the 4 button".
+
+                The string was already here and already said it — the
+                nav has carried `entriesLead` as its `aria-label` all
+                along, which is the same words read out to a screen
+                reader and shown to nobody else. It is a heading now,
+                and the nav is named BY it rather than carrying a
+                second copy of it. */}
+            <p id="corpus-doors-title" className="corpus-doors-title">
+              {t('home.hero.entriesLead', { fallback: 'Accès rapides' })}
+            </p>
             {/* The five named texts, as pastilles. They sit on the
                 line the field leaves behind instead of under it, so
                 the hero's height does not move at all — the row was
                 already there, carrying one link and a great deal of
                 white. */}
             <nav
-              aria-label={t('home.hero.entriesLead', {
-                fallback: 'Accès rapides',
-              })}
+              aria-labelledby="corpus-doors-title"
               className="corpus-pastilles"
             >
               {RACCOURCIS.map((item) => (
