@@ -2691,8 +2691,26 @@ body:has(.variant-root) footer > div.absolute.h-px {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   LE PANORAMA ON A PHONE
+   LE PANORAMA ON A PHONE — AND ON A TABLET HELD UPRIGHT
    ══════════════════════════════════════════════════════════════════
+
+   The cut was at 767px until 16.12.2026, when the owner saw the page
+   on a tablet in portrait: "Tablet Portrait sieht gar nicht gut aus,
+   weil ich so einen großen weißen Bereich habe. Nach dem Navigations-
+   menü bis du Bienvenue". Measured at 768 x 1024, the plate's first
+   row stood at 405px — the welcome began 485px down the screen.
+
+   The cause is the one these rules were written for, only worse. The
+   plate is a screen tall and shares its slack through `0.85fr`; the
+   drawing at its foot is sized by the page's WIDTH. An upright tablet
+   is the narrow-and-tall case: little ink at the foot, a great deal of
+   screen above it, and every pixel of the difference lands in that
+   first row. So the cut moves to 1023px and an upright tablet gets
+   what the phone gets — the plate as tall as what stands on it.
+
+   1023 and not 1024: a tablet on its side is 1024 wide and keeps the
+   desk's row, which is what she asked for ("auf Tablet Landscape
+   sieht gut aus").
 
    Written 16.12.2026, after the owner saw the landing page on her
    phone: "es oben zu viele weiß. Das könnte noch nach oben
@@ -2720,7 +2738,7 @@ body:has(.variant-root) footer > div.absolute.h-px {
    order is what decides them.
    ------------------------------------------------------------------ */
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   [data-hero='panorama'] .corpus-plate {
     grid-template-rows:
       3rem auto auto auto auto
@@ -2822,8 +2840,8 @@ body:has(.variant-root) footer > div.absolute.h-px {
   display: none;
 }
 
-/* Nothing above this line reaches a wide screen's layout. */
-@media (max-width: 767px) {
+/* Nothing above this line reaches a desk's layout. */
+@media (max-width: 1023px) {
   /* The link leaves the shortcuts' line — where four doors in two
      columns need every pixel — and takes a line of its own directly
      under the field, right-aligned, so it reads with the search
