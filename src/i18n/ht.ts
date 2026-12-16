@@ -248,7 +248,8 @@ export const ht = {
         // room for 72 characters, so the pastille cuts it with an
         // ellipsis; on a phone it has a line of its own and reads
         // whole.
-        libres: 'Tous les êtres humains naissent libres et égaux en dignité et en droits.',
+        libres:
+          'Tous les êtres humains naissent libres et égaux en dignité et en droits.',
         // The fifth door, 16.12.2026: the gazette gave its place to
         // the alphabetical index. No new Creole was invented for it —
         // this is the wording already in this catalogue at

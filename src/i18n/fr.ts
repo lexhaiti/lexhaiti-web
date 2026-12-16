@@ -303,7 +303,8 @@ export const fr = {
         // room for 72 characters, so the pastille cuts it with an
         // ellipsis; on a phone it has a line of its own and reads
         // whole.
-        libres: 'Tous les êtres humains naissent libres et égaux en dignité et en droits.',
+        libres:
+          'Tous les êtres humains naissent libres et égaux en dignité et en droits.',
         // The fifth door, 16.12.2026: the gazette gave its place to the
         // alphabetical index. Lowercase adjective, as French sets it —
         // `menu.codes.indexAZ` in the header capitalises it, and that
