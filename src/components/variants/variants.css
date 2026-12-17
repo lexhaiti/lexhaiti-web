@@ -2830,6 +2830,38 @@ body:has(.variant-root) footer > div.absolute.h-px {
   text-overflow: ellipsis;
 }
 
+/* TWO WORDINGS, ONE LINE. The quotation is in the markup twice — the
+   whole sentence and a copy that stops after « égaux » — and this is
+   what chooses between them. Hiding one with `display: none` hides it
+   from a screen reader as well, so exactly one is read out whatever
+   the width.
+
+   The desk reads the whole sentence. It is cut here too, by the
+   `max-width` above, and that cut is the row's own design: a 17rem
+   pastille beside four doors, with the rest one tap away.
+
+   Below 31.25rem it is not a design but a fault. 17.12.2026: on a
+   390px phone the plate holds about forty-eight characters, the
+   sentence is seventy-two, and it broke off four letters into
+   « dignité » — "égaux en d…". 500px is where the long line stops
+   fitting (a phone's plate is its width less about 42px of plate and
+   padding, and the sentence wants roughly 446px of it), so that is
+   where the short one takes over. Every phone in use is under it;
+   a tablet, which has the room, keeps the whole sentence. */
+.corpus-pastille-short {
+  display: none;
+}
+
+@media (max-width: 31.25rem) {
+  .corpus-pastille-long {
+    display: none;
+  }
+
+  .corpus-pastille-short {
+    display: inline;
+  }
+}
+
 /* The heading over the doors exists for the phone only. On a wide
    screen the row never had one and gets none: without this it would
    still print, unstyled, which is the very change that was rolled

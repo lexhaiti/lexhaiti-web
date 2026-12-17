@@ -286,9 +286,38 @@ export default function CorpusHero() {
                   data-role={'role' in item ? item.role : undefined}
                   className="corpus-pastille"
                 >
-                  {t(`home.hero.entries.${item.key}`, {
-                    fallback: item.fallback,
-                  })}
+                  {/* The quotation carries two wordings and every
+                      other door one. A narrow plate cannot hold the
+                      whole sentence — it used to break off inside
+                      « dignité » — so the phone reads a copy that
+                      stops after « égaux », and the desk, which has
+                      the room, still reads it whole.
+
+                      Both are in the markup and `variants.css` hides
+                      one of them with `display: none`, which takes it
+                      away from a screen reader too: whichever width
+                      this is, exactly one sentence is read out. A
+                      `useMediaQuery` would have had the server render
+                      one wording and the browser swap it, which is a
+                      flash of the wrong line on every first paint. */}
+                  {'fallbackShort' in item ? (
+                    <>
+                      <span className="corpus-pastille-long">
+                        {t(`home.hero.entries.${item.key}`, {
+                          fallback: item.fallback,
+                        })}
+                      </span>
+                      <span className="corpus-pastille-short">
+                        {t(`home.hero.entries.${item.key}Court`, {
+                          fallback: item.fallbackShort,
+                        })}
+                      </span>
+                    </>
+                  ) : (
+                    t(`home.hero.entries.${item.key}`, {
+                      fallback: item.fallback,
+                    })
+                  )}
                 </Link>
               ))}
             </nav>

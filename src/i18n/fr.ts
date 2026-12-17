@@ -305,6 +305,13 @@ export const fr = {
         // whole.
         libres:
           'Tous les êtres humains naissent libres et égaux en dignité et en droits.',
+        // The phone's copy of the line above, 17.12.2026. The plate of
+        // a 390px screen holds about forty-eight characters and the
+        // sentence is seventy-two, so it broke off inside « dignité »
+        // — "égaux en d…". It stops after « égaux » now, where the
+        // sentence itself has a joint. French in both catalogues, for
+        // the same reason the line above is.
+        libresCourt: 'Tous les êtres humains naissent libres et égaux…',
         // The fifth door, 16.12.2026: the gazette gave its place to the
         // alphabetical index. Lowercase adjective, as French sets it —
         // `menu.codes.indexAZ` in the header capitalises it, and that

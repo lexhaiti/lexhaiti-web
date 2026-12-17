@@ -128,5 +128,17 @@ export const RACCOURCIS = [
     href: '/loi/declaration-universelle-des-droits-de-l-homme-1948?article=premier',
     fallback:
       '« Tous les êtres humains naissent libres et égaux en dignité et en droits »',
+    // The same sentence, cut at a word, for a screen too narrow to
+    // hold it. Asked for on 17.12.2026: on a phone the line ran out
+    // of plate inside « dignité » and broke off there — "égaux en d…"
+    // — which reads as a fault rather than as a quotation continuing
+    // on the other side. It now stops where the sentence has a joint,
+    // after « égaux », and the ellipsis says the rest is one tap away.
+    //
+    // No new source and no new wording: these are the first eight
+    // words of the same article, in the United Nations' own French.
+    // The desk still shows the whole sentence; only the narrow screen
+    // reads this one, and `variants.css` is what chooses between them.
+    fallbackShort: '« Tous les êtres humains naissent libres et égaux… »',
   },
 ] as const
