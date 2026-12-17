@@ -52,10 +52,7 @@ import {
 } from '@/lib/api/endpoints'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { EditableHeroField } from '@/components/law-details/_helpers/EditableHeroField'
-import {
-  mapRefItems,
-  type SiblingArticle,
-} from './citation-mapping'
+import { mapRefItems, type SiblingArticle } from './citation-mapping'
 import dynamic from 'next/dynamic'
 import { VersionsPanel, type VersionEntry } from './_panels/VersionsPanel'
 import { ComparePanel } from './_panels/ComparePanel'
@@ -215,7 +212,10 @@ function splitParagraphIntoBlocks(paragraph: string): BodyBlock[] {
   for (let i = 0; i < matches.length; i++) {
     const m = matches[i]
     const start = m.index ?? 0
-    const end = i + 1 < matches.length ? matches[i + 1].index ?? paragraph.length : paragraph.length
+    const end =
+      i + 1 < matches.length
+        ? (matches[i + 1].index ?? paragraph.length)
+        : paragraph.length
     const segment = paragraph.slice(start, end).trim()
     const inner = segment.match(/^(\d+°|\d+\)|[a-z]\))\s+([\s\S]*)$/)
     if (inner) {
@@ -432,11 +432,7 @@ export default function ArticleViewer({
       onArticleSaved?.()
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e)
-      toast(
-        currentLang === 'fr'
-          ? `Échec : ${msg}`
-          : `Echèk : ${msg}`,
-      )
+      toast(currentLang === 'fr' ? `Échec : ${msg}` : `Echèk : ${msg}`)
     } finally {
       setStatusSaving(false)
     }
@@ -511,14 +507,8 @@ export default function ArticleViewer({
     }
   }, [article?.id])
 
-  const outboundEntries = useMemo(
-    () => mapRefItems(refOutgoing),
-    [refOutgoing],
-  )
-  const inboundEntries = useMemo(
-    () => mapRefItems(refIncoming),
-    [refIncoming],
-  )
+  const outboundEntries = useMemo(() => mapRefItems(refOutgoing), [refOutgoing])
+  const inboundEntries = useMemo(() => mapRefItems(refIncoming), [refIncoming])
 
   // Map the backend ArticleVersionRead shape into the VersionEntry the
   // VersionsPanel consumes. When the PARENT TEXT is retired
@@ -570,6 +560,29 @@ export default function ArticleViewer({
       .reverse() // newest first, matches timeline reading order
   }, [versions, defaultStatus, currentLang])
 
+  // Auto-open the editor when the parent navigated here via a list-view
+  // "Modifier" click (edit-from-any-view). Fires once per focus, then
+  // clears the signal so re-renders don't re-trigger it.
+  //
+  // This sits ABOVE the `if (!article)` return on purpose. React counts the
+  // hooks of every render and refuses a render that calls more than the one
+  // before: with the effect below the return, the first render (no article
+  // chosen yet) ended early and the next one -- the article a ?article=
+  // deep link selects -- called one hook more and threw the whole page away.
+  // The guards inside keep the behaviour the same wherever it stands.
+  useEffect(() => {
+    if (
+      isEditor &&
+      autoEditId != null &&
+      article?.id === autoEditId &&
+      !editing
+    ) {
+      startEdit('mono')
+      onAutoEditHandled?.()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoEditId, article?.id, isEditor])
+
   if (!article) {
     return (
       <div className="animate-in fade-in duration-500 p-12 text-center">
@@ -618,7 +631,10 @@ export default function ArticleViewer({
   const strikeThrough =
     !wholeTextNonCurrent &&
     (article.status === 'abrogated' || article.status === 'obsolete')
-  const effectiveSince = formatEffectiveSince(article.effective_from, currentLang)
+  const effectiveSince = formatEffectiveSince(
+    article.effective_from,
+    currentLang,
+  )
 
   const handleCopyText = () => {
     navigator.clipboard.writeText(`${title || ''}\n\n${content || ''}`)
@@ -671,16 +687,6 @@ export default function ArticleViewer({
       bodyHtDraft: article.content_ht ?? '',
     })
   }
-  // Auto-open the editor when the parent navigated here via a list-view
-  // "Modifier" click (edit-from-any-view). Fires once per focus, then
-  // clears the signal so re-renders don't re-trigger it.
-  useEffect(() => {
-    if (isEditor && autoEditId != null && article?.id === autoEditId && !editing) {
-      startEdit('mono')
-      onAutoEditHandled?.()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [autoEditId, article?.id, isEditor])
   const cancelEdit = () => {
     setEditing(null)
   }
@@ -701,7 +707,8 @@ export default function ArticleViewer({
       const draftBody =
         lang === 'fr' ? editing.bodyFrDraft : editing.bodyHtDraft
       const original = lang === 'fr' ? article.title_fr : article.title_ht
-      const originalBody = lang === 'fr' ? article.content_fr : article.content_ht
+      const originalBody =
+        lang === 'fr' ? article.content_fr : article.content_ht
 
       const trimmedTitle = draftTitle.trim()
       const trimmedBody = draftBody.trim()
@@ -724,8 +731,9 @@ export default function ArticleViewer({
           )
           return
         }
-        ;(patch as Record<string, string | null>)[textField] =
-          bodyIsEmpty ? null : trimmedBody
+        ;(patch as Record<string, string | null>)[textField] = bodyIsEmpty
+          ? null
+          : trimmedBody
       }
     }
 
@@ -787,8 +795,7 @@ export default function ArticleViewer({
                 : currentLang === 'fr'
                   ? 'Voir en français'
                   : 'Wè an franse',
-            onClick: () =>
-              setLangOverride(displayLang === 'fr' ? 'ht' : 'fr'),
+            onClick: () => setLangOverride(displayLang === 'fr' ? 'ht' : 'fr'),
           },
         ]
       : []),
@@ -902,16 +909,14 @@ export default function ArticleViewer({
                         : 'Chanje nimewo atik la'
                     }
                     emptyPlaceholder={
-                      currentLang === 'fr'
-                        ? '— numéro —'
-                        : '— nimewo —'
+                      currentLang === 'fr' ? '— numéro —' : '— nimewo —'
                     }
                     inputClassName="font-bold text-foreground tracking-tight text-sm w-24"
                     onSave={async (next) => {
                       if (!next) {
                         throw new Error(
                           currentLang === 'fr'
-                            ? "Le numéro ne peut pas être vide"
+                            ? 'Le numéro ne peut pas être vide'
                             : 'Nimewo a pa ka vid',
                         )
                       }
@@ -939,11 +944,15 @@ export default function ArticleViewer({
               <Select
                 value={status}
                 disabled={statusSaving}
-                onValueChange={(next) => handleStatusChange(next as ArticleStatus)}
+                onValueChange={(next) =>
+                  handleStatusChange(next as ArticleStatus)
+                }
               >
                 <SelectTrigger
                   aria-label={
-                    currentLang === 'fr' ? "Statut de l'article" : 'Estati atik la'
+                    currentLang === 'fr'
+                      ? "Statut de l'article"
+                      : 'Estati atik la'
                   }
                   className={cn(
                     'h-7 px-2.5 py-0 rounded-md text-[0.75rem] font-bold uppercase tracking-wider border',
@@ -1017,7 +1026,11 @@ export default function ArticleViewer({
               {showEffective && <span>{effectiveSince}</span>}
               {showVersionBadge && (
                 <>
-                  {showEffective && <span className="text-slate-300 dark:text-slate-600">·</span>}
+                  {showEffective && (
+                    <span className="text-slate-300 dark:text-slate-600">
+                      ·
+                    </span>
+                  )}
                   <span className="font-medium text-muted-foreground">
                     v{article.version_number}
                   </span>
@@ -1048,7 +1061,9 @@ export default function ArticleViewer({
                   return (
                     <>
                       {needsSep && (
-                        <span className="text-slate-300 dark:text-slate-600">·</span>
+                        <span className="text-slate-300 dark:text-slate-600">
+                          ·
+                        </span>
                       )}
                       <span className="text-muted-foreground">
                         {currentLang === 'fr' ? verbFr : verbHt}
@@ -1145,7 +1160,6 @@ export default function ArticleViewer({
         {/* Modification provenance ("Modifié par …") will render here
             once the citation graph is wired in. Hidden for now —
             shipping the mock data confused visitors. */}
-
       </div>
 
       {/* Article body — status is already conveyed by the pill above
@@ -1254,9 +1268,7 @@ export default function ArticleViewer({
                       ) : (
                         <Pencil className="w-3.5 h-3.5 mr-1" />
                       )}
-                      {currentLang === 'fr'
-                        ? 'Enregistrer'
-                        : 'Anrejistre'}
+                      {currentLang === 'fr' ? 'Enregistrer' : 'Anrejistre'}
                     </Button>
                   </div>
                 </div>
@@ -1281,8 +1293,8 @@ export default function ArticleViewer({
               <p className="mt-3 text-xs italic text-gold bg-gold-surface border border-gold-border rounded-md px-3 py-1.5 inline-flex items-center gap-1.5">
                 <Languages className="w-3.5 h-3.5" />
                 {currentLang === 'fr'
-                  ? "Affiché en français — version créole pas encore disponible."
-                  : "Afiche an franse — vèsyon kreyòl la poko disponib."}
+                  ? 'Affiché en français — version créole pas encore disponible.'
+                  : 'Afiche an franse — vèsyon kreyòl la poko disponib.'}
               </p>
             )}
             {/* Plain-language explainer — appears under the formal text
@@ -1339,7 +1351,9 @@ export default function ArticleViewer({
               isEditor) && (
               <AccordionTrigger
                 icon={Layers}
-                label={currentLang === 'fr' ? 'Textes liés' : 'Tèks ki gen rapò'}
+                label={
+                  currentLang === 'fr' ? 'Textes liés' : 'Tèks ki gen rapò'
+                }
                 count={outboundEntries.length + inboundEntries.length}
                 open={openPanel === 'links'}
                 onClick={() => togglePanel('links')}
@@ -1393,7 +1407,9 @@ export default function ArticleViewer({
               >
                 <Plus className="w-4 h-4" />
                 <span className="font-medium">
-                  {currentLang === 'fr' ? 'Ajouter une version' : 'Ajoute yon vèsyon'}
+                  {currentLang === 'fr'
+                    ? 'Ajouter une version'
+                    : 'Ajoute yon vèsyon'}
                 </span>
               </button>
             )}
@@ -1459,7 +1475,7 @@ export default function ArticleViewer({
                 className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-white dark:bg-slate-800 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900 hover:bg-red-50 dark:hover:bg-red-950/40 hover:border-red-300 dark:hover:border-red-800 transition-colors"
                 title={
                   currentLang === 'fr'
-                    ? "Supprimer cet article du texte (parser-cleanup)"
+                    ? 'Supprimer cet article du texte (parser-cleanup)'
                     : 'Efase atik sa nan tèks la (netwaye pasè)'
                 }
               >
@@ -1562,10 +1578,7 @@ export default function ArticleViewer({
                   exit={{ opacity: 0, height: 0 }}
                   className="overflow-hidden"
                 >
-                  <ComparePanel
-                    versions={versions}
-                    currentLang={currentLang}
-                  />
+                  <ComparePanel versions={versions} currentLang={currentLang} />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1585,7 +1598,9 @@ export default function ArticleViewer({
             variant="ghost"
             onClick={onPrevious}
             disabled={!hasPrevious}
-            aria-label={currentLang === 'fr' ? 'Article précédent' : 'Atik anvan'}
+            aria-label={
+              currentLang === 'fr' ? 'Article précédent' : 'Atik anvan'
+            }
             className="h-auto py-2 px-3 sm:px-4 text-gray-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-slate-800 group disabled:opacity-40 disabled:cursor-not-allowed rounded-lg"
           >
             <ChevronLeft className="w-4 h-4 sm:mr-2 group-hover:-translate-x-1 transition-transform" />
@@ -1780,7 +1795,9 @@ function AccordionTrigger({
       {typeof count === 'number' && count > 0 && (
         <span
           className={`text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full ${
-            open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'
+            open
+              ? 'bg-white/20 text-white'
+              : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'
           }`}
         >
           {count}
@@ -1794,4 +1811,3 @@ function AccordionTrigger({
     </button>
   )
 }
-

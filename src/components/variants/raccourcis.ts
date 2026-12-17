@@ -22,30 +22,36 @@
  *
  * What is here was checked against the running API, text by text:
  * `constitution-1987`, `code-civil` and `acte-de-l-independance-1804`
- * all exist, and `constitution-de-1801-toussaint-louverture` holds the
- * article the fourth door quotes.
+ * all exist, and `declaration-universelle-des-droits-de-l-homme-1948`
+ * holds the article the fourth door quotes, under the number
+ * `premier`.
  *
  * FOUR NAMES AND A SENTENCE. The first three and the last name what
  * they are; the fourth is a sentence, and where it comes from is what the reader
  * finds on the other side. It is the only line on the page that asks
  * to be clicked out of curiosity rather than need, and the sentence
- * earns it: article 3 of the constitution Toussaint Louverture
- * sanctioned on 3 July 1801 abolishes servitude on the territory for
- * ever — « Tous les hommes y naissent, vivent et meurent libres ».
- * The drawing above the field carries a broken chain. This is the
- * article that goes under it.
+ * earns it: article 1 of the Universal Declaration of Human Rights,
+ * proclaimed in Paris on 10 December 1948 — « Tous les êtres humains
+ * naissent libres et égaux en dignité et en droits ». The drawing above
+ * the field carries a broken chain. This is the article that goes
+ * under it.
  *
- * It is a stand-in, by the owner's decision. She asked for article 1
- * of the Universal Declaration of Human Rights, which says the same
- * thing 147 years later and is not in the corpus — the category
- * `convention` exists in the API's own enum and holds nothing yet.
- * When that text is imported, this entry's `href` and label change and
- * nothing else does; that is why they sit in a list rather than in the
- * component.
+ * It stood on article 3 of the constitution Toussaint Louverture
+ * sanctioned on 3 July 1801 — « Tous les hommes y naissent, vivent et
+ * meurent libres et Français » — while the Declaration was missing from
+ * the corpus. The owner asked for the Declaration from the start; on
+ * 17.12.2026 its preamble and all thirty articles were imported in the
+ * official French wording of the United Nations, and the category
+ * `convention`, which had held nothing, now holds it. This entry moved
+ * then, and nothing else did; that is why these lines sit in a list
+ * rather than in the component.
+ *
+ * Article 1 carries the number `premier`, as the 1987 constitution's
+ * does in this house, so the link reads `?article=premier`.
  *
  * The fourth label stays French in every catalogue. It is a quotation
- * from a French text, and translating a 1801 constitution into Creole
- * here would be inventing a source that does not exist.
+ * from a French text, and translating the United Nations' own wording
+ * into Creole here would be inventing a source that does not exist.
  */
 export const RACCOURCIS = [
   {
@@ -109,16 +115,18 @@ export const RACCOURCIS = [
     //
     // It is also verbatim now. It stood shortened while it shared a
     // line with four others and had 374px it could not have; a row of
-    // its own is exactly the room the whole article needs, so the
-    // dots are gone and the `y` is back.
+    // its own is exactly the room the whole article needs.
     //
     // The one that is not a document's name, and the one that wears
     // the flag's red. variants.css reads this.
     role: 'citation' as const,
-    // `?article=3`, the house's own form for an article inside a text
-    // (see `rt-art-ref` in LawDetail), not a `#` fragment.
-    href: '/loi/constitution-de-1801-toussaint-louverture?article=3',
+    // `?article=premier`, the house's own form for an article inside a
+    // text (see `rt-art-ref` in LawDetail), not a `#` fragment. The
+    // Declaration's first article is numbered `premier`, not `1`, and
+    // `normalizeArticleNumber` does not treat the two as the same, so
+    // the word is what belongs here.
+    href: '/loi/declaration-universelle-des-droits-de-l-homme-1948?article=premier',
     fallback:
-      '« Tous les hommes y naissent, vivent et meurent libres et Français »',
+      '« Tous les êtres humains naissent libres et égaux en dignité et en droits »',
   },
 ] as const
