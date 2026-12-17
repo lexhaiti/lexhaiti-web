@@ -171,13 +171,13 @@ export default async function PublieRecemmentSection() {
                 title={t('home.moniteurRecent.errorTitle')}
                 description={t('home.moniteurRecent.error')}
                 density="compact"
-                className="bg-card"
+                className="col-span-full bg-card"
               />
             ) : issues.length === 0 ? (
               <EmptyState
                 description={t('home.moniteurRecent.empty')}
                 density="compact"
-                className="bg-card"
+                className="col-span-full bg-card"
               />
             ) : (
               issues.map((issue) => (
@@ -203,61 +203,142 @@ export default async function PublieRecemmentSection() {
               twice. It is also lighter, which matters: this block holds
               four entries of running text, and the darker panel was
               taking contrast away from them for no reason. */}
-          <aside className="rounded-md bg-lavender px-6 py-7 sm:px-7">
-            {/* `text-balance`: this title wraps to two lines at the
-                aside's width and left "LexHaïti" alone on the second,
-                25% of the line above it. */}
-            <h2 className="text-balance text-lg font-black tracking-[-0.01em] text-foreground sm:text-xl">
-              {t('home.publieRecemment.asideTitle')}
-            </h2>
+          {/* EQUAL HEIGHT BY CONSTRUCTION, from `lg` up.
 
-            {recentFailed ? (
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                {t('home.actualites.error')}
-              </p>
-            ) : recent.length === 0 ? (
-              <p className="mt-5 text-sm italic leading-relaxed text-muted-foreground">
-                {t('home.actualites.empty')}
-              </p>
-            ) : (
-              <ul className="mt-2">
-                {recent.map((it) => {
-                  const title =
-                    lang === 'ht' && it.title_ht ? it.title_ht : it.title_fr
-                  const date = formatDate(
-                    it.updated_at ?? it.publication_date,
-                    lang,
-                  )
-                  return (
-                    <li key={it.slug} className="border-t border-border/70">
-                      <Link
-                        href={`/loi/${it.slug}`}
-                        className="group block py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {/* 11px, not 10. "Loi constitutionnelle" set in
-                            10px tracked caps is the smallest functional
-                            text on the page and the one that tells a
-                            reader what kind of text they are looking at. */}
-                        <span className="block text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                          {categoryLabel(it.category, lang)}
-                        </span>
-                        <span className="mt-1 block text-sm font-medium leading-6 text-foreground transition-colors group-hover:text-primary">
-                          {title}
-                        </span>
-                        {date && (
-                          // Labelled, because an unlabelled 2026 date
-                          // beside a 1987 Constitution reads as an
-                          // amendment date to a legal reader.
-                          <span className="mt-0.5 block text-xs text-muted-foreground">
-                            {t('home.publieRecemment.updatedOn')} {date}
-                          </span>
-                        )}
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
+              The band used to end on a step. The card grid carries
+              `self-start` and stops where its content stops; the aside
+              did not, and grew with whatever the API happened to
+              return — 43px of overhang at 1512, 115px at 1024, and a
+              different number tomorrow, because the step was a
+              function of the data rather than of the design.
+
+              Tuning the content was the tempting fix and the wrong
+              one: capping the titles brought the step down to 19px and
+              left it content-dependent. "The same height whatever the
+              content" only holds if one of the two heights is DERIVED
+              from the other.
+
+              So the aside stops contributing to the row's height. Its
+              content moves into an absolutely positioned child, which
+              measures zero in the grid, so the row is the card
+              column's own height and the aside fills it. The gazette
+              sets the measure and the feed of what we touched follows
+              — which is also the right way round editorially: Le
+              Moniteur is the authority on this band.
+
+              Only from `lg`. Below it the two are stacked rows of a
+              single column, nothing can be level with anything, and
+              the frame would be a cage for no reason. The card column
+              keeps `self-start` and its cards keep their own heights,
+              so nothing that the comment above defends is undone. */}
+          <aside className="rounded-md bg-lavender lg:relative lg:h-full lg:overflow-hidden">
+            <div className="flex flex-col px-6 py-7 sm:px-7 lg:absolute lg:inset-0">
+              {/* `text-balance`: this title wraps to two lines at the
+                  aside's width and left "LexHaïti" alone on the second,
+                  25% of the line above it. */}
+              <h2 className="text-balance text-lg font-black tracking-[-0.01em] text-foreground sm:text-xl">
+                {t('home.publieRecemment.asideTitle')}
+              </h2>
+
+              {recentFailed ? (
+                <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                  {t('home.actualites.error')}
+                </p>
+              ) : recent.length === 0 ? (
+                <p className="mt-5 text-sm italic leading-relaxed text-muted-foreground">
+                  {t('home.actualites.empty')}
+                </p>
+              ) : (
+                // What the frame costs: an entry can be cut off. Two
+                // things keep that rare and legible. Each title is
+                // capped at two lines, so one very long title cannot
+                // eat the panel — the longest in the corpus today runs
+                // four lines. And what still overruns fades into the
+                // lavender rather than being guillotined mid-word. The
+                // fade is painted in the panel's own colour, so when
+                // nothing overruns it is invisible.
+                //
+                // No scrollbar. A scroll area inside a page that
+                // already scrolls is hostile on touch, and the link
+                // below is the honest way to the rest.
+                <div className="relative mt-2 min-h-0 flex-1 lg:overflow-hidden">
+                  <ul>
+                    {recent.map((it) => {
+                      const title =
+                        lang === 'ht' && it.title_ht ? it.title_ht : it.title_fr
+                      const date = formatDate(
+                        it.updated_at ?? it.publication_date,
+                        lang,
+                      )
+                      return (
+                        <li key={it.slug} className="border-t border-border/70">
+                          <Link
+                            href={`/loi/${it.slug}`}
+                            className="group block py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            {/* 11px, not 10. "Loi constitutionnelle" set in
+                                10px tracked caps is the smallest functional
+                                text on the page and the one that tells a
+                                reader what kind of text they are looking at. */}
+                            <span className="block text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                              {categoryLabel(it.category, lang)}
+                            </span>
+                            {/* No `block` beside `line-clamp-2`.
+                                The clamp works by switching the span to
+                                `display: -webkit-box`, and `block` won
+                                that fight — measured here with a 270-
+                                character title, which set seven lines
+                                and pushed three entries out of the
+                                frame. The clamp is what keeps clipping
+                                rare, so it has to actually clamp. */}
+                            <span className="mt-1 line-clamp-2 text-sm font-medium leading-6 text-foreground transition-colors group-hover:text-primary">
+                              {title}
+                            </span>
+                            {date && (
+                              // Labelled, because an unlabelled 2026 date
+                              // beside a 1987 Constitution reads as an
+                              // amendment date to a legal reader.
+                              <span className="mt-0.5 block text-xs text-muted-foreground">
+                                {t('home.publieRecemment.updatedOn')} {date}
+                              </span>
+                            )}
+                          </Link>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-10 bg-gradient-to-t from-lavender to-transparent lg:block"
+                  />
+                </div>
+              )}
+
+              {/* The exit this column never had.
+
+                  The card grid has had one since the band was built;
+                  the aside invited a reader into a feed and then
+                  stopped. That was tolerable while nothing was hidden.
+                  It stops being tolerable the moment the frame can cut
+                  an entry, so the link ships with the frame rather
+                  than after it: it leads to the same feed, complete.
+
+                  `mt-auto` pins it to the floor of the frame, which
+                  also gives the panel a real bottom edge instead of
+                  ending wherever the list happens to stop. */}
+              <div className="mt-auto border-t border-border/70">
+                <Link
+                  href="/lois?sort=recently_updated"
+                  className="group flex items-center gap-2 py-3.5 text-sm font-bold uppercase tracking-wide text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {t('home.publieRecemment.asideCta')}
+                  <ArrowRight
+                    aria-hidden
+                    className="size-4 transition-transform group-hover:translate-x-0.5"
+                  />
+                </Link>
+              </div>
+            </div>
           </aside>
         </div>
       </div>

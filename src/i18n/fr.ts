@@ -358,6 +358,10 @@ export const fr = {
       asideTitle: 'Récemment ajouté ou modifié sur LexHaïti',
       // Labels the date, which used to stand bare beside a 1987 text.
       updatedOn: 'Mis à jour le',
+      // The aside's own exit, added with the fixed frame that can now
+      // clip an entry. It leads to the same feed, complete:
+      // /lois?sort=recently_updated.
+      asideCta: 'Toutes les mises à jour',
     },
     understanding: {
       title: 'Comprendre le droit haïtien',
