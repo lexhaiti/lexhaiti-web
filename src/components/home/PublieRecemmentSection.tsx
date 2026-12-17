@@ -98,12 +98,21 @@ export default async function PublieRecemmentSection() {
     // were created on 21 July and only published on 17 December. What
     // a reader means by "added to LexHaïti" is the day they could
     // first read it, not the day a row appeared in our database.
+    // Five, not four. Measured on 18.12.2026 at 1512px: the frame had
+    // 122px of lavender standing empty under the fourth entry, and an
+    // entry is 97px. Glory asked for the room to be used — "4 oder 5,
+    // je nachdem ob sie reinpassen" — and five is what fits.
+    //
+    // It stays a request for five, not a promise of five: the frame
+    // takes its height from the card column, so on a narrow desktop,
+    // or when a title runs to two lines, the fifth fades out at the
+    // bottom. That is the frame doing its job, not a defect.
     const res = await listTexts({
-      limit: 4,
+      limit: 5,
       offset: 0,
       sort: 'recently_published',
     })
-    recent = res.items.slice(0, 4)
+    recent = res.items.slice(0, 5)
   } catch {
     recentFailed = true
   }
