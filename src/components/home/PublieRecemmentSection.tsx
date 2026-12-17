@@ -314,30 +314,29 @@ export default async function PublieRecemmentSection() {
                 </div>
               )}
 
-              {/* The exit this column never had.
+              {/* NO EXIT LINK HERE, and that is the owner's call,
+                  made on 17.12.2026 in these words: "Das brauche ich
+                  nicht, wirklich nicht. Wir machen nur, was ich
+                  zuletzt gefuegt habe, aber alles wollen wir nicht
+                  zeigen."
 
-                  The card grid has had one since the band was built;
-                  the aside invited a reader into a feed and then
-                  stopped. That was tolerable while nothing was hidden.
-                  It stops being tolerable the moment the frame can cut
-                  an entry, so the link ships with the frame rather
-                  than after it: it leads to the same feed, complete.
+                  One shipped for an hour. The reasoning was that a
+                  frame which can cut an entry owes the reader a way to
+                  the rest. The owner's reasoning is about what this
+                  column IS: the few things she has just added, not a
+                  doorway into the whole corpus. The band already has
+                  one exit, to /moniteur, on its heading line; a second
+                  one here would make the page argue with itself about
+                  where a reader should go next.
 
-                  `mt-auto` pins it to the floor of the frame, which
-                  also gives the panel a real bottom edge instead of
-                  ending wherever the list happens to stop. */}
-              <div className="mt-auto border-t border-border/70">
-                <Link
-                  href="/lois?sort=recently_updated"
-                  className="group flex items-center gap-2 py-3.5 text-sm font-bold uppercase tracking-wide text-primary underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {t('home.publieRecemment.asideCta')}
-                  <ArrowRight
-                    aria-hidden
-                    className="size-4 transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link>
-              </div>
+                  What that costs, written down so nobody has to
+                  rediscover it: when the card column is short — one
+                  published issue, say — the frame is short too, and
+                  the last entry fades out with no link to follow. The
+                  entries themselves stay clickable, and the fade reads
+                  as "there is more" rather than as a hard cut. The
+                  guard against it is the two-line cap on the titles,
+                  which keeps each entry's height bounded. */}
             </div>
           </aside>
         </div>

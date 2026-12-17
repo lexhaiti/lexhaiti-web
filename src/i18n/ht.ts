@@ -286,8 +286,6 @@ export const ht = {
       cta: 'Wè nimewo ki disponib yo',
       asideTitle: 'Sa ki ajoute oswa modifye dènyèman sou LexHaïti',
       updatedOn: 'Mizajou nan dat',
-      // See the note in fr.ts: the aside's own exit.
-      asideCta: 'Tout mizajou yo',
     },
     understanding: {
       title: 'Konprann dwa ayisyen an',
