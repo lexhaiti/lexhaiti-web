@@ -98,21 +98,29 @@ export default async function PublieRecemmentSection() {
     // were created on 21 July and only published on 17 December. What
     // a reader means by "added to LexHaïti" is the day they could
     // first read it, not the day a row appeared in our database.
-    // Five, not four. Measured on 18.12.2026 at 1512px: the frame had
-    // 122px of lavender standing empty under the fourth entry, and an
-    // entry is 97px. Glory asked for the room to be used — "4 oder 5,
-    // je nachdem ob sie reinpassen" — and five is what fits.
+    // Four. Glory asked for the empty lavender under the last entry to
+    // be used — "4 oder 5, je nachdem ob sie reinpassen" — so five was
+    // tried, shipped, and measured against the LIVE corpus. It does not
+    // fit, and the number here has to answer to the real titles:
     //
-    // It stays a request for five, not a promise of five: the frame
-    // takes its height from the card column, so on a narrow desktop,
-    // or when a title runs to two lines, the fifth fades out at the
-    // bottom. That is the frame doing its job, not a defect.
+    //   frame            421px
+    //   four entries     388px   ->  33px left over
+    //   five entries     479px   ->  58px short
+    //
+    // The fifth did not merely fade, it left its category label — a
+    // bare "DÉCRET" over nothing — which reads as a bug, not as "there
+    // is more". The 122px hole that started this was measured on the
+    // dev database, whose titles are short; live titles run to two
+    // lines and four of them nearly fill the frame on their own.
+    //
+    // So: five only if the entries shrink to one line each, and that
+    // would cut legal titles mid-clause. Four, and 33px of air.
     const res = await listTexts({
-      limit: 5,
+      limit: 4,
       offset: 0,
       sort: 'recently_published',
     })
-    recent = res.items.slice(0, 5)
+    recent = res.items.slice(0, 4)
   } catch {
     recentFailed = true
   }
