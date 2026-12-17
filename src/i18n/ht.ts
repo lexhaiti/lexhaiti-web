@@ -284,8 +284,10 @@ export const ht = {
       // See the note in fr.ts: a colon in place of the em dash.
       lead: 'Le Moniteur : Jounal ofisyèl Repiblik d’Ayiti a.',
       cta: 'Wè nimewo ki disponib yo',
-      asideTitle: 'Sa ki ajoute oswa modifye dènyèman sou LexHaïti',
-      updatedOn: 'Mizajou nan dat',
+      // See the note in fr.ts: the column shows what was added, so
+      // "oswa modifye" went with it.
+      asideTitle: 'Sa ki ajoute dènyèman sou LexHaïti',
+      addedOn: 'Ajoute nan dat',
     },
     understanding: {
       title: 'Konprann dwa ayisyen an',

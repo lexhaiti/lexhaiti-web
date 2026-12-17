@@ -355,9 +355,13 @@ export const fr = {
       // the rest of this catalogue sets ('Exemples rapides :').
       lead: 'Le Moniteur : Journal officiel de la République d’Haïti.',
       cta: 'Voir les numéros disponibles',
-      asideTitle: 'Récemment ajouté ou modifié sur LexHaïti',
+      // "ou modifié" went when the column stopped sorting by
+      // `updated_at` on 17.12.2026. The heading promised two things
+      // and the list delivered one of them; now it promises what it
+      // shows.
+      asideTitle: 'Récemment ajouté sur LexHaïti',
       // Labels the date, which used to stand bare beside a 1987 text.
-      updatedOn: 'Mis à jour le',
+      addedOn: 'Ajouté le',
     },
     understanding: {
       title: 'Comprendre le droit haïtien',

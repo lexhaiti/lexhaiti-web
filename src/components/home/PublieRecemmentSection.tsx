@@ -87,10 +87,21 @@ export default async function PublieRecemmentSection() {
   let recent: LegalTextListItem[] = []
   let recentFailed = false
   try {
+    // `recently_published`, not `recently_updated`. The owner's words
+    // on 17.12.2026: "wir zeigen die 4 letzten Texte, die hinzugefügt
+    // wurden". The column was sorted by `updated_at`, so correcting a
+    // typo in the 1987 Constitution would have lifted it to the top of
+    // "recently added" — which is not what the heading promises and
+    // not what she asked for.
+    //
+    // Published, not created: three of the four entries live today
+    // were created on 21 July and only published on 17 December. What
+    // a reader means by "added to LexHaïti" is the day they could
+    // first read it, not the day a row appeared in our database.
     const res = await listTexts({
       limit: 4,
       offset: 0,
-      sort: 'recently_updated',
+      sort: 'recently_published',
     })
     recent = res.items.slice(0, 4)
   } catch {
@@ -266,8 +277,15 @@ export default async function PublieRecemmentSection() {
                     {recent.map((it) => {
                       const title =
                         lang === 'ht' && it.title_ht ? it.title_ht : it.title_fr
+                      // `published_at`, to match the sort. NOT
+                      // `publication_date`, which is the law's own
+                      // date of publication — 1948 for the Universal
+                      // Declaration — and would read as a lie under a
+                      // line that says "added on". `created_at` is the
+                      // fallback, because a row can in principle be
+                      // listed before `published_at` is filled in.
                       const date = formatDate(
-                        it.updated_at ?? it.publication_date,
+                        it.published_at ?? it.created_at,
                         lang,
                       )
                       return (
@@ -295,11 +313,13 @@ export default async function PublieRecemmentSection() {
                               {title}
                             </span>
                             {date && (
-                              // Labelled, because an unlabelled 2026 date
-                              // beside a 1987 Constitution reads as an
-                              // amendment date to a legal reader.
+                              // Labelled, because an unlabelled 2026
+                              // date beside a 1987 Constitution reads
+                              // as an amendment date to a legal
+                              // reader. The label now says "added",
+                              // which is what the date actually is.
                               <span className="mt-0.5 block text-xs text-muted-foreground">
-                                {t('home.publieRecemment.updatedOn')} {date}
+                                {t('home.publieRecemment.addedOn')} {date}
                               </span>
                             )}
                           </Link>
