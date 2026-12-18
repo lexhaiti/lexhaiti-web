@@ -489,7 +489,7 @@ export function EditableFormalBlock({
                 <>
                   <span className="text-primary/40">·</span>
                   <span className="font-medium normal-case tracking-normal text-primary">
-                    {currentVersionPill.from}
+                    {formatLongDate(currentVersionPill.from, isFr ? 'fr' : 'ht')}
                   </span>
                 </>
               )}
@@ -529,7 +529,7 @@ export function EditableFormalBlock({
                       <span className="text-slate-300 dark:text-slate-600">·</span>
                       <span className="italic">
                         {isFr ? 'En vigueur depuis le ' : 'An vigè depi '}
-                        {liveVersion.effective_from}
+                        {formatLongDate(liveVersion.effective_from, isFr ? 'fr' : 'ht')}
                       </span>
                     </>
                   )}
