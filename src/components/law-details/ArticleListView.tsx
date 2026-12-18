@@ -867,7 +867,7 @@ const ArticleCard = memo(function ArticleCard({
             aria-label={
               isFr
                 ? `Vue article unique — ${numStr}`
-                : `Vi sèl atik — ${numStr}`
+                : `Wè yon sèl atik — ${numStr}`
             }
             title={
               isFr
@@ -875,7 +875,7 @@ const ArticleCard = memo(function ArticleCard({
                 : 'Louvri atik sa a an mòd fokis (URL pou pataje)'
             }
           >
-            {isFr ? 'Vue article unique' : 'Vi sèl atik'}
+            {isFr ? 'Vue article unique' : 'Wè yon sèl atik'}
             <ArrowUpRight className="w-3 h-3" />
           </Link>
         </div>
