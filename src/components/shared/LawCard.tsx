@@ -169,8 +169,16 @@ export function LawCard(props: Props) {
           style={activeStyle}
           className={cn(
             'relative overflow-hidden rounded-lg bg-card transition duration-300',
-            'border border-gray-100 dark:border-slate-800 hover:border-[var(--card-theme-medium)]',
-            'shadow-sm hover:shadow-md hover:shadow-[var(--card-theme-light)]',
+            // `border-border`, the house token, not the raw Tailwind
+            // grey this card alone was using; and no drop shadow,
+            // because no other card on the site has one. Measured
+            // 18.12.2026 across /lois, /recherche, /moniteur, the
+            // home page and the article card: every one of them is a
+            // 6px box with a `border-border` hairline and no shadow,
+            // and this component was the single exception. The hover
+            // still answers — the edge takes the card's theme colour
+            // and the card lifts — it just no longer answers twice.
+            'border border-border hover:border-[var(--card-theme-medium)]',
             'hover:-translate-y-0.5',
           )}
         >
@@ -338,8 +346,9 @@ export function LawCard(props: Props) {
         style={activeStyle}
         className={cn(
           'relative flex h-full flex-col justify-between overflow-hidden rounded-lg bg-card transition duration-500',
-          'border border-gray-100 dark:border-slate-800 hover:border-[var(--card-theme-medium)]',
-          'shadow-sm hover:shadow-xl hover:shadow-[var(--card-theme-light)]',
+          // Same hairline and same absence of a shadow as the list
+          // variant above, and for the same reason.
+          'border border-border hover:border-[var(--card-theme-medium)]',
           'hover:-translate-y-1',
         )}
       >

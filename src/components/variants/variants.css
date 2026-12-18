@@ -102,7 +102,14 @@
   --muted-foreground: 222 13% 36%;
   --card-foreground: 224 44% 10%;
 
-  --border: 220 16% 76%;
+  /* The site's own hairline, not this skin's. 18.12.2026, the owner:
+     "I need consistent layout all over the website." The Moniteur
+     card is one component, and it was rendering #b8bfcc here and
+     #c9c9cf on /moniteur — the same card, two edges — because this
+     line overrode the token it reads. `globals.css` sets
+     `240 6% 80%`; so does this now. Every other colour of this skin
+     is untouched. */
+  --border: 240 6% 80%;
   --primary: 229 70% 26%;
   --primary-foreground: 0 0% 100%;
 
