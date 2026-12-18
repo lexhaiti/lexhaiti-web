@@ -56,7 +56,6 @@ function SearchBar({
       role="search"
     >
       <div className="relative flex-1 min-w-0">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
         <input
           type="search"
           value={value}
@@ -67,14 +66,14 @@ function SearchBar({
               : 'Chèche yon lwa, yon nimewo CL, yon Moniteur…'
           }
           aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-          className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
+          className="w-full h-14 px-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
           style={{ fontSize: '16px' }}
         />
       </div>
       <button
         type="submit"
         aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-        className="inline-flex items-center gap-2 px-5 sm:px-7 bg-white dark:bg-slate-800 text-header dark:text-white text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.99] transition"
+        className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition"
       >
         <Search className="w-4 h-4" aria-hidden />
         <span className="hidden sm:inline">

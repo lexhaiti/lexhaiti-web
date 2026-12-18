@@ -288,11 +288,13 @@ export default function MoniteurListClient() {
         {/* Search bar inside header — same pattern as /lois */}
         <div className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-card shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow">
           <div className="relative flex-1 min-w-0">
-            {/* `slate-400` measured 2.6:1 on this white field — under
-                3:1 for a non-text indicator (SC 1.4.11), and the
-                placeholder beside it was the same colour at 2.6:1
-                against a 4.5:1 requirement. The muted token is 6.8:1. */}
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+            {/* The magnifier that used to stand here is gone. Two of
+                them on one bar — one as decoration on the left, one
+                on the submit button — read as two controls, and the
+                owner could not tell which was the button. The home
+                hero already carries one, on the thing that searches;
+                so does Légifrance's bar. The placeholder keeps the
+                muted token (6.8:1) it was given for contrast. */}
             <input
               type="search"
               value={query}
@@ -305,7 +307,7 @@ export default function MoniteurListClient() {
               aria-label={
                 isFr ? 'Rechercher dans le Moniteur' : 'Chèche nan Moniteur'
               }
-              className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
+              className="w-full h-14 px-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
               style={{ fontSize: '16px' }}
             />
           </div>

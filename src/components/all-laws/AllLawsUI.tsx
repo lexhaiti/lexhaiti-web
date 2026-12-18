@@ -231,7 +231,16 @@ export function AllLawsUI({
           {/* Search — matches the home hero design: solid white pill input
               with deep navy submit, italic placeholder, full width up to a
               comfortable max. Replaces the previous glass-effect + red CTA
-              pattern for visual consistency across pages. */}
+              pattern for visual consistency across pages.
+
+              ONE magnifier, and it is on the button. There were two:
+              a decorative one at the left of the field and a second
+              inside the submit, which on a narrow screen is nothing
+              but that icon — so the bar showed the same glyph twice
+              and neither looked more clickable than the other. The
+              submit also drew on the field's own white; it now takes
+              the house blue, as /moniteur and /jurisprudence already
+              did, so the button is a button at a glance. */}
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -240,7 +249,6 @@ export function AllLawsUI({
             className="animate-in fade-in slide-in-from-bottom-2 duration-500 delay-300 fill-mode-both mt-8 max-w-3xl flex items-stretch gap-0 rounded-lg overflow-hidden bg-card shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] ring-1 ring-white/15 dark:ring-white/10 focus-within:ring-2 focus-within:ring-amber-300/60 transition-shadow"
           >
             <div className="relative flex-1 min-w-0">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
@@ -254,14 +262,14 @@ export function AllLawsUI({
                 aria-label={
                   lang === 'fr' ? 'Rechercher un texte' : 'Chèche yon tèks'
                 }
-                className="w-full h-14 pl-11 pr-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
+                className="w-full h-14 px-4 bg-transparent text-foreground placeholder:text-muted-foreground placeholder:italic placeholder:text-sm text-base outline-none"
                 style={{ fontSize: '16px' }}
               />
             </div>
             <button
               type="submit"
               aria-label={lang === 'fr' ? 'Rechercher' : 'Chèche'}
-              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-white dark:bg-slate-800 text-header dark:text-white text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-[0.99] transition"
+              className="inline-flex items-center gap-2 px-5 sm:px-7 bg-primary dark:bg-slate-800 text-white text-sm font-semibold hover:bg-primary/90 dark:hover:bg-slate-700 active:scale-[0.99] transition"
             >
               <Search className="w-4 h-4" aria-hidden="true" />
               <span className="hidden sm:inline">
