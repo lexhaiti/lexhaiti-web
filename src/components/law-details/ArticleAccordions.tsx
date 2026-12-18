@@ -54,6 +54,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { formatLongDate } from '@/lib/format/date'
 import { useToast } from '@/components/ui/toast-simple'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import {
@@ -751,29 +752,17 @@ function ModifiedByLine({
       : sourceAmendmentTitleHt || sourceAmendmentTitleFr) ?? null
   if (!title) return null
 
-  // Format yyyy-mm-dd → "19 juin 2012". Date-fns-free for the
-  // smaller bundle: just Intl + a fallback to the raw string when
-  // parsing fails (the editor occasionally enters non-ISO dates).
-  let formattedDate: string | null = null
-  if (effectiveFrom) {
-    try {
-      const d = new Date(effectiveFrom)
-      if (!Number.isNaN(d.getTime())) {
-        formattedDate = new Intl.DateTimeFormat(
-          isFr ? 'fr-FR' : 'fr-FR',
-          {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          },
-        ).format(d)
-      } else {
-        formattedDate = effectiveFrom
-      }
-    } catch {
-      formattedDate = effectiveFrom
-    }
-  }
+  // "2012-06-19" → "19 juin 2012" / "19 jen 2012". The version before
+  // this one passed ``isFr ? 'fr-FR' : 'fr-FR'`` to Intl — both branches
+  // identical — so a Kreyòl reader was shown a French month name
+  // ("19 JUIN 2012") while the version pill one line above, which uses
+  // this same helper, correctly said "19 jen 2012". It also parsed with
+  // ``new Date()``, which reads a bare ISO date as UTC and prints it in
+  // the reader's zone: west of Greenwich that shows the day before, and
+  // server and client can disagree. ``formatLongDate`` reads the string
+  // itself, so neither happens, and it returns a non-ISO value unchanged
+  // exactly as the old catch-branch did.
+  const formattedDate = formatLongDate(effectiveFrom, lang) || null
 
   const href = sourceAmendmentSlug
     ? sourceAmendmentArticleNumber
