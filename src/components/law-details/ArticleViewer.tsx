@@ -1794,7 +1794,13 @@ function AccordionTrigger({
       <span className="font-medium">{label}</span>
       {typeof count === 'number' && count > 0 && (
         <span
-          className={`text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full ${
+          // Fixed 20px box, matching the `text-sm` line beside it.
+          // `py-0.5` made the badge 24 and pushed this chip to 42px
+          // while "Comparer", which carries no count, stayed at 38.
+          // Same defect, same fix as the list view's PillTrigger in
+          // ArticleAccordions.tsx — the two components render the same
+          // three controls in different views.
+          className={`inline-flex items-center justify-center h-5 min-w-5 px-1.5 text-[0.75rem] font-bold leading-none rounded-full ${
             open
               ? 'bg-white/20 text-white'
               : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'

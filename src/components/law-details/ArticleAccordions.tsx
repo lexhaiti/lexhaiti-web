@@ -684,7 +684,13 @@ function PillTrigger({
       {typeof count === 'number' && count > 0 && (
         <span
           className={cn(
-            'text-[0.75rem] font-bold px-1.5 py-0.5 rounded-sm',
+            // Fixed 20px box, matching the `text-sm` line beside it.
+            // With `py-0.5` the badge measured 24 and pushed the whole
+            // chip to 42px while its countless neighbour "Comparer"
+            // stayed at 38 — two buttons in one row, same padding, same
+            // type, 4px apart. `min-w` keeps a single digit from
+            // reading as a cramped dot.
+            'inline-flex items-center justify-center h-5 min-w-5 px-1.5 text-[0.75rem] font-bold leading-none rounded-sm',
             open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
           )}
         >
