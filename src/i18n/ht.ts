@@ -262,16 +262,6 @@ export const ht = {
         // this text also to become more. It should not stop at
         // endroit, but I want the whole article premier."
         //
-        // Three wordings now, one per amount of plate: this one on a
-        // desk, where the citation takes a line of its own under the
-        // four doors and reads over two lines; the single sentence
-        // above on a tablet, where that line holds one line of text;
-        // the eight words on a phone. Not a word of it is ours — it
-        // is article 1 of the Universal Declaration in the United
-        // Nations' own French, read out of this site's own corpus at
-        // /loi/declaration-universelle-des-droits-de-l-homme-1948.
-        libresEntier:
-          'Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.',
         // The fifth door, 16.12.2026: the gazette gave its place to
         // the alphabetical index. No new Creole was invented for it —
         // this is the wording already in this catalogue at

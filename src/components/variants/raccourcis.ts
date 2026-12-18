@@ -140,15 +140,5 @@ export const RACCOURCIS = [
     // The desk still shows the whole sentence; only the narrow screen
     // reads this one, and `variants.css` is what chooses between them.
     fallbackShort: '« Tous les êtres humains naissent libres et égaux… »',
-    // And the whole article, for a desk. 18.12.2026: "I want the
-    // whole article premier." On that screen the citation leaves the
-    // doors' line, takes one of its own and reads over two lines —
-    // the only width with the 1124px the sentence pair would want on
-    // one. Below it, nothing changes: a tablet keeps the single
-    // sentence, a phone the eight words.
-    fallbackFull:
-      '« Tous les êtres humains naissent libres et égaux en dignité et en '
-      + 'droits. Ils sont doués de raison et de conscience et doivent agir '
-      + 'les uns envers les autres dans un esprit de fraternité. »',
   },
 ] as const
