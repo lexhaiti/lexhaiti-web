@@ -243,14 +243,9 @@ function SectionBlock({
             : 'bg-card hover:bg-slate-50/60 dark:hover:bg-slate-800/60',
         )}
       >
-        {/* Left accent rail — spans the whole header row. */}
-        <span
-          aria-hidden="true"
-          className={cn(
-            'absolute left-0 top-0 bottom-0 w-[3px] transition-colors',
-            expanded ? 'bg-primary' : 'bg-transparent group-hover:bg-slate-200',
-          )}
-        />
+        {/* No coloured left rail here — see EditableFormalBlock for the
+            same note. The expanded state is carried by the header
+            gradient above and by the chevron. */}
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
