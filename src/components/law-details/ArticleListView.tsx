@@ -127,10 +127,7 @@ interface Props {
 
 // Lowercase + strip diacritics for substring matching.
 function normalize(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+  return value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 }
 
 // Article-number → display label. Uppercase form is what every code
@@ -239,10 +236,7 @@ export function ArticleListView({
       // ``position`` on each ancestor heading + the article's own
       // position. ``?? 0`` is a defensive fallback for headings that
       // somehow lack a position (shouldn't happen in practice).
-      return [
-        ...path.map((h) => (h as any).position ?? 0),
-        a.position ?? 0,
-      ]
+      return [...path.map((h) => (h as any).position ?? 0), a.position ?? 0]
     }
     const cmp = (ka: number[], kb: number[]) => {
       const n = Math.max(ka.length, kb.length)
@@ -345,7 +339,14 @@ export function ArticleListView({
   useEffect(() => {
     setRenderCount(baseRenderCount)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, collapsed, hideAbrogated, articles, showInitialVersion, baseRenderCount])
+  }, [
+    q,
+    collapsed,
+    hideAbrogated,
+    articles,
+    showInitialVersion,
+    baseRenderCount,
+  ])
 
   // The number of rows actually rendered this pass. When searching we
   // render everything; otherwise we clamp to the growing window, but
@@ -425,8 +426,7 @@ export function ArticleListView({
         if (showBreak) lastPath = path
 
         // Hidden by collapse? (Search active suspends collapse.)
-        const hiddenByAncestor =
-          !q && path.some((h) => collapsed.has(h.id))
+        const hiddenByAncestor = !q && path.some((h) => collapsed.has(h.id))
 
         return (
           <div key={a.id ?? `${a.number}`}>
@@ -455,11 +455,8 @@ export function ArticleListView({
                 const isRoot = h.parent_id == null
                 const collapsedNow = collapsed.has(h.id)
                 const lvl =
-                  getLevelLabel(
-                    h.level,
-                    lang,
-                    codeSubcategory ?? null,
-                  ) ?? h.level
+                  getLevelLabel(h.level, lang, codeSubcategory ?? null) ??
+                  h.level
                 const numberLabel = h.number ? `${lvl} ${h.number}` : lvl
                 const headingTitle =
                   (lang === 'ht' && (h as any).title_ht
@@ -711,17 +708,15 @@ const ArticleCard = memo(function ArticleCard({
   // through and keep their current text (which is their V1 anyway).
   const useInitial = showInitialVersion && !!initialV1
   const body = useInitial
-    ? (((lang === 'ht' ? initialV1!.text_ht : null) ??
-        initialV1!.text_fr) ??
-      '')
+    ? ((lang === 'ht' ? initialV1!.text_ht : null) ?? initialV1!.text_fr ?? '')
     : ((lang === 'ht' ? a.content_ht : null) ?? a.content_fr ?? '')
   const title = useInitial
     ? ((lang === 'ht' ? initialV1!.title_ht : null) ??
       initialV1!.title_fr ??
       null)
-    : (lang === 'ht' ? (a as any).title_ht : null) ??
-    (a as any).title_fr ??
-    null
+    : ((lang === 'ht' ? (a as any).title_ht : null) ??
+      (a as any).title_fr ??
+      null)
   const versionDate = (a as any).effective_from ?? null
 
   /** The article embed carries the amending-law fields, but the
@@ -747,8 +742,7 @@ const ArticleCard = memo(function ArticleCard({
   const breadcrumbCrumbs = useMemo(() => {
     const crumbs: Array<{ key: string; label: string }> = []
     for (const h of headingPath) {
-      const lvl =
-        getLevelLabel(h.level, lang, codeSubcategory) ?? h.level
+      const lvl = getLevelLabel(h.level, lang, codeSubcategory) ?? h.level
       crumbs.push({
         key: `h-${h.id}`,
         label: h.number ? `${lvl} ${h.number}` : lvl,
@@ -902,12 +896,8 @@ const ArticleCard = memo(function ArticleCard({
         amendment.source_amendment_title_ht) && (
         <ModifiedByLine
           sourceAmendmentSlug={amendment.source_amendment_slug ?? null}
-          sourceAmendmentTitleFr={
-            amendment.source_amendment_title_fr ?? null
-          }
-          sourceAmendmentTitleHt={
-            amendment.source_amendment_title_ht ?? null
-          }
+          sourceAmendmentTitleFr={amendment.source_amendment_title_fr ?? null}
+          sourceAmendmentTitleHt={amendment.source_amendment_title_ht ?? null}
           sourceAmendmentArticleNumber={
             amendment.source_amendment_article_number ?? null
           }

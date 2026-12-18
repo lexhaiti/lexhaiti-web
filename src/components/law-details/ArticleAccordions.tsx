@@ -187,13 +187,7 @@ export function ArticleAccordions({
         setCitationsLoaded(true)
       })
       .finally(() => setCitationsLoading(false))
-  }, [
-    openPanel,
-    isEditor,
-    citationsLoaded,
-    citationsLoading,
-    articleId,
-  ])
+  }, [openPanel, isEditor, citationsLoaded, citationsLoading, articleId])
 
   const outboundEntries = useMemo<CitationEntry[]>(
     () => mapRefItems(refOutgoing),
@@ -221,8 +215,7 @@ export function ArticleAccordions({
   // lost by waiting.
   useEffect(() => {
     const hasHistory = (versionNumber ?? 1) > 1
-    const wantsNow =
-      openPanel === 'versions' || openPanel === 'compare'
+    const wantsNow = openPanel === 'versions' || openPanel === 'compare'
     const needLoad =
       !versionsLoaded &&
       !versionsLoading &&
@@ -348,7 +341,7 @@ export function ArticleAccordions({
             count={
               versionsLoaded
                 ? versionEntries.length || undefined
-                : versionNumber ?? undefined
+                : (versionNumber ?? undefined)
             }
             open={openPanel === 'versions'}
             onClick={() => togglePanel('versions')}
@@ -443,9 +436,7 @@ export function ArticleAccordions({
             }
           >
             <Trash2 className="w-4 h-4" />
-            <span className="font-medium">
-              {isFr ? 'Supprimer' : 'Efase'}
-            </span>
+            <span className="font-medium">{isFr ? 'Supprimer' : 'Efase'}</span>
           </button>
         )}
       </div>
@@ -524,10 +515,7 @@ export function ArticleAccordions({
               {versionsLoading && !versionsLoaded ? (
                 <PanelSpinner lang={currentLang} />
               ) : versions.length >= 2 ? (
-                <ComparePanel
-                  versions={versions}
-                  currentLang={currentLang}
-                />
+                <ComparePanel versions={versions} currentLang={currentLang} />
               ) : (
                 <p className="text-xs italic text-muted-foreground py-2">
                   {isFr
@@ -663,17 +651,16 @@ function PillTrigger({
             // type, 4px apart. `min-w` keeps a single digit from
             // reading as a cramped dot.
             'inline-flex items-center justify-center h-5 min-w-5 px-1.5 text-[0.75rem] font-bold leading-none rounded-sm',
-            open ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
+            open
+              ? 'bg-white/20 text-white'
+              : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
           )}
         >
           {count}
         </span>
       )}
       <ChevronRight
-        className={cn(
-          'w-3.5 h-3.5 transition-transform',
-          open && 'rotate-90',
-        )}
+        className={cn('w-3.5 h-3.5 transition-transform', open && 'rotate-90')}
       />
     </button>
   )
@@ -687,4 +674,3 @@ function PanelSpinner({ lang }: { lang: 'fr' | 'ht' }) {
     </div>
   )
 }
-
