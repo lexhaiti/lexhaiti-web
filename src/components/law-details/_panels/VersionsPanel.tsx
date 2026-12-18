@@ -215,8 +215,16 @@ export function VersionsPanel({
                 >
                   v{v.version}
                 </span>
+                {/* `rounded-md`, not `rounded-full`. This was the one
+                    in-force badge on the site drawn as a capsule: the
+                    same sentence in the article card (ModifiedByLine)
+                    and in the focused view both sit at the house 6px.
+                    It also reads badly here, where the long historical
+                    label ("version en vigueur du … au …") wraps to a
+                    second line and a capsule's round ends then line up
+                    with nothing. */}
                 <span
-                  className={`text-[0.75rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${pillCls}`}
+                  className={`text-[0.75rem] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${pillCls}`}
                 >
                   {pillLabel}
                 </span>
