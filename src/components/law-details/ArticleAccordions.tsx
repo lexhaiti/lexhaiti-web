@@ -314,8 +314,13 @@ export function ArticleAccordions({
       ? 'cet article'
       : 'atik sa a'
 
+  // No rule above this strip. The focused single-article view renders
+  // the same three controls with `pt-5` and no border, so the line was
+  // the list view's own invention — and the pills already carry their
+  // own outline, which made it a second edge stacked on a first. The
+  // spacing is unchanged.
   return (
-    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+    <div className="mt-5 pt-4">
       <div className="flex items-center gap-2 flex-wrap">
         {isEditor && onEdit && (
           <PillTrigger
