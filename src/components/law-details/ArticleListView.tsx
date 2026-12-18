@@ -784,7 +784,16 @@ const ArticleCard = memo(function ArticleCard({
           article number as a bold "ART. PREMIER" row right under
           the breadcrumb — pure duplication, gone. */}
       <header className="mb-3 flex items-start justify-between gap-3 flex-wrap">
-        <div className="min-w-0 flex-1">
+        {/* `w-full` below `sm` is what keeps the article number off the
+            buttons. The row was already `flex-wrap`, but `flex-1` on this
+            block meant it never wrapped: it shrank instead, and the number
+            inside it is `flex-shrink-0 whitespace-nowrap` with nothing
+            clipping the overflow. At 375px that put "Art. premier" and the
+            "Citer" button on the same 49 pixels of screen, printing over
+            each other. Full width here forces the buttons onto their own
+            line on a phone; from `sm` up the old flex-1 row is restored
+            unchanged. */}
+        <div className="min-w-0 w-full sm:w-auto sm:flex-1">
           {breadcrumbCrumbs.length > 0 && (
             <nav
               aria-label={
