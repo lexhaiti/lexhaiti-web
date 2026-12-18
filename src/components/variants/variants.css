@@ -153,6 +153,120 @@
   accent-color: hsl(var(--primary));
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   2b · LE CORPUS, AFTER DARK
+   18.12.2026, the owner: "Make sure you haben einen Dunkelmodus auch
+   Landingpage."
+
+   Nothing here is invented. Every value is this site's own dark
+   palette from `globals.css` — the one the header, the footer and
+   every other page have worn all along — carried across so the hero
+   stops being the one room with the lights on. The light skin leans a
+   degree blue (hue 220 against the house 240) and the dark half keeps
+   that lean where the house leaves room for it; where the house has a
+   decided value, such as the lavender pair or the periwinkle primary,
+   the house wins, because a second dark navy nobody asked for is how
+   two dark worlds start.
+
+   The one thing that is not a colour: the drawing. On paper it is
+   mixed with `multiply` so the strokes sink into the sheet; on a dark
+   ground `multiply` would erase it outright. `screen` is the inverse
+   operation and makes the same strokes glow instead — which is what
+   the note over `.corpus-skyline` in CorpusHero.tsx has said since
+   before there was a dark skin to use it.
+   ══════════════════════════════════════════════════════════════════ */
+
+.dark [data-variant='corpus'],
+.dark [data-variant='corpus-image'],
+.dark [data-variant='corpus-banner'],
+.dark [data-variant='corpus-overlap'] {
+  /* The grounds. `--background` sits a shade above the house's
+     `240 20% 5%` and keeps the skin's blue lean, because this page is
+     one tall surface with a drawing along its foot and 5% swallowed
+     the lower strokes. `--card` is lifted the same way so a card
+     still reads as a card laid on it. */
+  --background: 224 22% 7%;
+  --card: 224 18% 11%;
+  --band: 232 30% 15%;
+  --panel: 232 30% 21%;
+  --muted: 232 16% 16%;
+
+  /* The lavender pair, straight from the house. It carries the
+     in-force badge, and a badge that means the same thing on two
+     pages must not be two colours. */
+  --lavender: 243 40% 22%;
+  --lavender-foreground: 229 75% 86%;
+
+  /* The inks. House values, unchanged. */
+  --foreground: 0 0% 100%;
+  --foreground-secondary: 240 8% 88%;
+  --muted-foreground: 240 8% 78%;
+  --card-foreground: 0 0% 100%;
+  /* Lighter than the house's `240 10% 18%`, and the number was
+     measured rather than chosen. That 18% was drawn for borders on
+     the site's own `240 20% 5%` ground; here the cards and the search
+     field sit on a lifted 11%, and an 18% hairline against 11% reads
+     at 1.21:1 — the field lost its edge entirely, which is how this
+     was found. The light skin's own hairline, `240 6% 80%` on white,
+     reads at 1.69:1; 27% puts the dark one at the same presence
+     instead of guessing at a value that merely looks darker. */
+  --border: 240 8% 27%;
+
+  /* Navy cannot be the action colour here: at 26% lightness it is
+     darker than the ground it would sit on. The house already solved
+     this — in the dark theme `--primary` is a periwinkle at 72%, and
+     `--corpus-rule`, the 2px line under the field, reads `--primary`,
+     so the rule follows without a second declaration. That line is
+     the reason the half-dark page was banned; this is what repairs
+     it. */
+  --primary: 229 70% 72%;
+  --primary-foreground: 240 5% 4%;
+
+  /* The submit is a filled periwinkle block, so its type goes dark.
+     `--corpus-submit-bg` and `-border` already read `--primary` and
+     need no restating; only the ink and the hover do. */
+  --corpus-submit-ink: hsl(240 5% 4%);
+  --corpus-submit-hover: hsl(229 70% 80%);
+
+  --variant-selection: hsl(229 70% 72% / 0.3);
+
+  /* The drawing: `screen` instead of `multiply`, and quieter. At 0.62
+     a screened drawing on a 7% ground is a bright band across the
+     foot of the page; this is the same drawing at a whisper. */
+  --corpus-skyline-blend: screen;
+  --corpus-skyline-opacity: 0.3;
+
+  /* The hero's own drawing, turned inside out. See the filter on
+     `.corpus-hero::before`. */
+  --corpus-art-invert: 1;
+  --corpus-art-flip: 180deg;
+
+  /* The two surfaces written as literals in the light skin, because
+     there the paper simply IS white: the ground the photographic
+     heroes fade into, and the plate the pastilles are drawn on. Both
+     follow the card now, which is what keeps the seam between a
+     drawing and the page invisible on this side too. */
+  --corpus-ground: 224 22% 7%;
+  /* Not `var(--corpus-drawing-paper)`: that is the white the drawing
+     ends on, and there is no white row to meet here — the drawing is
+     screened into the ground instead. */
+  --corpus-paper: hsl(var(--card));
+}
+
+/* The field is the largest object on the page and the only one with a
+   literal white in its rule. It takes the card's surface, so the box
+   still stands out from the ground without being a lamp. */
+.dark [data-variant='corpus-overlap'] .corpus-field {
+  background: hsl(var(--card));
+}
+
+/* The inverted sheet drops out of the ground instead of sitting on it
+   as a black rectangle: screened, a black pixel contributes nothing
+   and only the lit ink is left. */
+.dark [data-variant='corpus-overlap'] .corpus-hero::before {
+  mix-blend-mode: screen;
+}
+
 /* ── Shared structure ──
    Keyed on the attribute both corpus skins carry, so a rule written
    once cannot drift between them. */
@@ -1665,7 +1779,14 @@ body:has(.variant-root) footer > div.absolute.h-px {
      now in the bar end on white, but the bar still writes this
      together with --photo-image, because a drawing that ends on
      anything else would bring the seam back. */
-  --corpus-paper: #ffffff;
+  /* The drawing's own paper when the bar writes one (it is sampled
+     from the file's bottom row and arrives as `--corpus-drawing-paper`
+     on the root), and white when nothing does — which is what every
+     drawing in the list ends on. Written this way round so the dark
+     skin below can take the hero off the paper entirely: an inline
+     style beats any rule, so the value has to arrive under a name the
+     stylesheet is free to ignore. */
+  --corpus-paper: var(--corpus-drawing-paper, #ffffff);
   /* A flat white over the drawing, off by default. It is a layer of
      the picture rather than a box on top of it, so it cannot reach
      the welcome or the search standing below. */
@@ -1826,8 +1947,18 @@ body:has(.variant-root) footer > div.absolute.h-px {
     center top,
     center calc(-1 * var(--corpus-crop));
   /* Both layers at once, which is harmless: the veil is white, and
-     neither turning nor saturating white changes it. */
-  filter: hue-rotate(var(--corpus-tone)) saturate(var(--corpus-sat));
+     neither turning nor saturating white changes it.
+     `--corpus-art-invert` is 0 on paper and 1 after dark, where the
+     drawing has to be turned inside out: the file is dark ink on a
+     white sheet, and that sheet is a lit rectangle on a dark page.
+     Inverted, the sheet goes black and the ink goes light — and the
+     extra 180deg puts the hue back, because inverting blue gives
+     yellow. The dark skin adds `mix-blend-mode: screen` so the black
+     sheet drops out of the ground entirely and only the ink is left,
+     glowing. */
+  filter: invert(var(--corpus-art-invert, 0))
+    hue-rotate(calc(var(--corpus-tone) + var(--corpus-art-flip, 0deg)))
+    saturate(var(--corpus-sat));
   z-index: 0;
 }
 
