@@ -1578,7 +1578,11 @@ export default function ArticleViewer({
                   exit={{ opacity: 0, height: 0 }}
                   className="overflow-hidden"
                 >
-                  <ComparePanel versions={versions} currentLang={currentLang} />
+                  <ComparePanel
+                    versions={versions}
+                    currentLang={currentLang}
+                    defaultFromDate={lawPublicationDate ?? null}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1782,7 +1786,18 @@ function AccordionTrigger({
       disabled={disabled}
       aria-expanded={open}
       title={disabled ? disabledTitle : undefined}
-      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition border ${
+      // 6px, not a pill, and `px-3` on a phone. Three reasons, in
+      // order of weight. These are the same two controls the list view
+      // renders through ArticleAccordions' PillTrigger, which has been
+      // 6px all along — one control wearing two shapes depending on how
+      // the reader reached the article. Second, 22 of the 28 buttons
+      // visible on this page measure 6px; the round ones are icon
+      // circles and floating actions, things with no word in them, so a
+      // pill carrying a label reads as a status badge rather than
+      // something to press. Third, it is what makes them fit: at `px-4`
+      // the pair measured 163 + 145 + 8 = 316 against a 311px row and
+      // wrapped onto two lines. At `px-3` that is 300.
+      className={`inline-flex items-center gap-2 rounded-md px-3 sm:px-4 py-2 text-sm transition border ${
         disabled
           ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
@@ -1794,7 +1809,13 @@ function AccordionTrigger({
       <span className="font-medium">{label}</span>
       {typeof count === 'number' && count > 0 && (
         <span
-          className={`text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full ${
+          // Fixed 20px box, matching the `text-sm` line beside it.
+          // `py-0.5` made the badge 24 and pushed this chip to 42px
+          // while "Comparer", which carries no count, stayed at 38.
+          // Same defect, same fix as the list view's PillTrigger in
+          // ArticleAccordions.tsx — the two components render the same
+          // three controls in different views.
+          className={`inline-flex items-center justify-center h-5 min-w-5 px-1.5 text-[0.75rem] font-bold leading-none rounded-sm ${
             open
               ? 'bg-white/20 text-white'
               : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'

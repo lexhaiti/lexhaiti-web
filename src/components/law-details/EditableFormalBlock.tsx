@@ -42,7 +42,11 @@ import {
 
 import { cn } from '@/lib/utils'
 import { formatLongDate } from '@/lib/format/date'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import {
   listBlockVersions,
   type BlockVersionRead,
@@ -264,7 +268,9 @@ export function EditableFormalBlock({
   // the live version was introduced by an amending law.
   const liveVersion = (() => {
     if (versions.length === 0) return null
-    return versions.find((v) => v.editorial_status === 'published') ?? versions[0]
+    return (
+      versions.find((v) => v.editorial_status === 'published') ?? versions[0]
+    )
   })()
   const currentVersionPill = liveVersion
     ? {
@@ -285,8 +291,9 @@ export function EditableFormalBlock({
       : null
   const showingInitial = showInitialVersion && !!v1Version
   const displayValue = showingInitial
-    ? ((isFr ? v1Version!.text_fr : (v1Version!.text_ht ?? v1Version!.text_fr)) ??
-      value)
+    ? ((isFr
+        ? v1Version!.text_fr
+        : (v1Version!.text_ht ?? v1Version!.text_fr)) ?? value)
     : value
 
   // Compact variant — unchanged from before; the redesign focuses on
@@ -309,11 +316,25 @@ export function EditableFormalBlock({
           />
           {error && <p className="text-xs text-national-text">{error}</p>}
           <div className="flex items-center justify-end gap-2">
-            <button type="button" onClick={cancel} disabled={saving} className={cancelBtnCls}>
+            <button
+              type="button"
+              onClick={cancel}
+              disabled={saving}
+              className={cancelBtnCls}
+            >
               <X className="w-3 h-3" /> {isFr ? 'Annuler' : 'Anile'}
             </button>
-            <button type="button" onClick={save} disabled={saving} className={saveBtnCls}>
-              {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
+            <button
+              type="button"
+              onClick={save}
+              disabled={saving}
+              className={saveBtnCls}
+            >
+              {saving ? (
+                <Loader2 className="w-3 h-3 animate-spin" />
+              ) : (
+                <Check className="w-3 h-3" />
+              )}
               {isFr ? 'Enregistrer' : 'Sove'}
             </button>
           </div>
@@ -347,16 +368,28 @@ export function EditableFormalBlock({
               className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-primary flex-shrink-0 mt-0.5"
               aria-label={
                 align === 'center'
-                  ? isFr ? 'Aligner à gauche' : 'Aliyen agoch'
-                  : isFr ? 'Centrer' : 'Mete nan mitan'
+                  ? isFr
+                    ? 'Aligner à gauche'
+                    : 'Aliyen agoch'
+                  : isFr
+                    ? 'Centrer'
+                    : 'Mete nan mitan'
               }
               title={
                 align === 'center'
-                  ? isFr ? 'Aligner à gauche' : 'Aliyen agoch'
-                  : isFr ? 'Centrer' : 'Mete nan mitan'
+                  ? isFr
+                    ? 'Aligner à gauche'
+                    : 'Aliyen agoch'
+                  : isFr
+                    ? 'Centrer'
+                    : 'Mete nan mitan'
               }
             >
-              {align === 'center' ? <AlignLeft className="w-3.5 h-3.5" /> : <AlignCenter className="w-3.5 h-3.5" />}
+              {align === 'center' ? (
+                <AlignLeft className="w-3.5 h-3.5" />
+              ) : (
+                <AlignCenter className="w-3.5 h-3.5" />
+              )}
             </button>
           )}
           {isEditor && (
@@ -385,7 +418,9 @@ export function EditableFormalBlock({
           className="inline-flex items-center gap-2 rounded-md border border-dashed border-gold-border bg-amber-50/40 px-4 py-1.5 text-xs italic text-gold hover:bg-gold-surface hover:border-gold transition-colors"
         >
           <PenLine className="w-3 h-3" />
-          {isFr ? `Ajouter — ${title.toLowerCase()}` : `Ajoute — ${title.toLowerCase()}`}
+          {isFr
+            ? `Ajouter — ${title.toLowerCase()}`
+            : `Ajoute — ${title.toLowerCase()}`}
         </button>
       ) : null}
     </div>
@@ -420,14 +455,11 @@ export function EditableFormalBlock({
             : 'bg-card hover:bg-slate-50/60 dark:hover:bg-slate-800/60',
         )}
       >
-        {/* Left accent rail — animates in when expanded. */}
-        <span
-          aria-hidden="true"
-          className={cn(
-            'absolute left-0 top-0 bottom-0 w-[3px] transition-colors',
-            expanded ? 'bg-primary' : 'bg-transparent group-hover:bg-slate-200 dark:group-hover:bg-slate-700',
-          )}
-        />
+        {/* No coloured left rail here. A coloured left edge as an accent
+            is ruled out for this interface — see the same note in
+            MoniteurDetailClient and PlainExplainerBox. The expanded state
+            is already carried by the header gradient above and by the
+            chevron below, which rotates and turns navy. */}
         <ChevronDown
           className={cn(
             'w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-200',
@@ -450,8 +482,8 @@ export function EditableFormalBlock({
             </TooltipTrigger>
             <TooltipContent side="top" sideOffset={4}>
               {isFr
-                ? "Pas encore traduit en créole. Texte affiché en français."
-                : "Poko tradwi an kreyòl. Tèks la afiche an franse."}
+                ? 'Pas encore traduit en créole. Texte affiché en français.'
+                : 'Poko tradwi an kreyòl. Tèks la afiche an franse.'}
             </TooltipContent>
           </Tooltip>
         )}
@@ -489,7 +521,10 @@ export function EditableFormalBlock({
                 <>
                   <span className="text-primary/40">·</span>
                   <span className="font-medium normal-case tracking-normal text-primary">
-                    {currentVersionPill.from}
+                    {formatLongDate(
+                      currentVersionPill.from,
+                      isFr ? 'fr' : 'ht',
+                    )}
                   </span>
                 </>
               )}
@@ -512,114 +547,129 @@ export function EditableFormalBlock({
               {/* "Modifié par X · En vigueur depuis Y" line — shows
                   whenever the live version was introduced by an
                   amending law. Matches the article-viewer pattern. */}
-              {!editing && !showingInitial && liveVersion?.source_amendment_slug && (
-                <p className="mb-3 text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
-                  <span>
-                    {isFr ? 'Modifié par ' : 'Modifye pa '}
-                    <a
-                      href={`/loi/${liveVersion.source_amendment_slug}`}
-                      className="font-semibold text-primary hover:underline underline-offset-2"
-                    >
-                      {liveVersion.source_amendment_title_fr ??
-                        (isFr ? 'la loi modifiante' : 'lwa modifikatè a')}
-                    </a>
-                  </span>
-                  {liveVersion.effective_from && (
-                    <>
-                      <span className="text-slate-300 dark:text-slate-600">·</span>
-                      <span className="italic">
-                        {isFr ? 'En vigueur depuis le ' : 'An vigè depi '}
-                        {liveVersion.effective_from}
-                      </span>
-                    </>
-                  )}
-                </p>
-              )}
+              {!editing &&
+                !showingInitial &&
+                liveVersion?.source_amendment_slug && (
+                  <p className="mb-3 text-xs text-muted-foreground flex items-center gap-2 flex-wrap">
+                    <span>
+                      {isFr ? 'Modifié par ' : 'Modifye pa '}
+                      <a
+                        href={`/loi/${liveVersion.source_amendment_slug}`}
+                        className="font-semibold text-primary hover:underline underline-offset-2"
+                      >
+                        {liveVersion.source_amendment_title_fr ??
+                          (isFr ? 'la loi modifiante' : 'lwa modifikatè a')}
+                      </a>
+                    </span>
+                    {liveVersion.effective_from && (
+                      <>
+                        <span className="text-slate-300 dark:text-slate-600">
+                          ·
+                        </span>
+                        <span className="italic">
+                          {isFr ? 'En vigueur depuis le ' : 'An vigè depi '}
+                          {formatLongDate(
+                            liveVersion.effective_from,
+                            isFr ? 'fr' : 'ht',
+                          )}
+                        </span>
+                      </>
+                    )}
+                  </p>
+                )}
               {/* Action row — sits between the header and the content
                   so affordances are obvious without scrolling. The
                   chip set adapts: public sees Versions/Comparer only
                   when there's history; editors always see them. */}
-              {!editing && (showVersionsChip || showCompareChip || isEditor) && (
-                <div className="flex items-center gap-2 flex-wrap mb-3">
-                  {showVersionsChip && (
-                    <button
-                      type="button"
-                      onClick={() => setVersionsExpanded((v) => !v)}
-                      aria-pressed={versionsExpanded}
-                      className={cn(actionChipCls, versionsExpanded && actionChipActiveCls)}
-                      title={isFr ? 'Historique des versions' : 'Istwa vèsyon'}
-                    >
-                      <Clock className="w-3 h-3" />
-                      {isFr ? 'Versions' : 'Vèsyon'}
-                      {versions.length > 0 && (
-                        <span
-                          className={cn(
-                            'text-[0.75rem] font-bold px-1 rounded',
-                            versionsExpanded
-                              ? 'bg-white/20 text-white'
-                              : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
-                          )}
-                        >
-                          {versions.length}
-                        </span>
-                      )}
-                    </button>
-                  )}
-                  {showCompareChip && (
-                    <button
-                      type="button"
-                      onClick={() => setCompareExpanded((v) => !v)}
-                      disabled={!canCompare}
-                      aria-pressed={compareExpanded}
-                      title={
-                        canCompare
-                          ? isFr ? 'Comparer deux versions' : 'Konpare de vèsyon'
-                          : isFr
-                            ? 'Disponible dès la seconde version'
-                            : 'Disponib depi dezyèm vèsyon an'
-                      }
-                      className={cn(
-                        actionChipCls,
-                        compareExpanded && actionChipActiveCls,
-                        !canCompare && actionChipDisabledCls,
-                      )}
-                    >
-                      <GitCompare className="w-3 h-3" />
-                      {isFr ? 'Comparer' : 'Konpare'}
-                    </button>
-                  )}
-                  {isEditor && canVersion && (
-                    <button
-                      type="button"
-                      onClick={() => setAddVersionOpen(true)}
-                      className={addVersionChipCls}
-                      title={
-                        isFr
-                          ? 'Ajouter une nouvelle version, ancrée à une loi modifiante'
-                          : 'Ajoute yon nouvo vèsyon, ankre nan yon lwa modifikatè'
-                      }
-                    >
-                      <Plus className="w-3 h-3" />
-                      {isFr ? 'Ajouter une version' : 'Ajoute yon vèsyon'}
-                    </button>
-                  )}
-                  {isEditor && hasContent && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setEditing(true)
-                        setDraft(value ?? '')
-                        setError(null)
-                      }}
-                      className={editChipCls}
-                      aria-label={isFr ? 'Modifier' : 'Modifye'}
-                    >
-                      <PenLine className="w-3 h-3" />
-                      {isFr ? 'Modifier' : 'Modifye'}
-                    </button>
-                  )}
-                </div>
-              )}
+              {!editing &&
+                (showVersionsChip || showCompareChip || isEditor) && (
+                  <div className="flex items-center gap-2 flex-wrap mb-3">
+                    {showVersionsChip && (
+                      <button
+                        type="button"
+                        onClick={() => setVersionsExpanded((v) => !v)}
+                        aria-pressed={versionsExpanded}
+                        className={cn(
+                          actionChipCls,
+                          versionsExpanded && actionChipActiveCls,
+                        )}
+                        title={
+                          isFr ? 'Historique des versions' : 'Istwa vèsyon'
+                        }
+                      >
+                        <Clock className="w-3 h-3" />
+                        {isFr ? 'Versions' : 'Vèsyon'}
+                        {versions.length > 0 && (
+                          <span
+                            className={cn(
+                              'text-[0.75rem] font-bold px-1 rounded',
+                              versionsExpanded
+                                ? 'bg-white/20 text-white'
+                                : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300',
+                            )}
+                          >
+                            {versions.length}
+                          </span>
+                        )}
+                      </button>
+                    )}
+                    {showCompareChip && (
+                      <button
+                        type="button"
+                        onClick={() => setCompareExpanded((v) => !v)}
+                        disabled={!canCompare}
+                        aria-pressed={compareExpanded}
+                        title={
+                          canCompare
+                            ? isFr
+                              ? 'Comparer deux versions'
+                              : 'Konpare de vèsyon'
+                            : isFr
+                              ? 'Disponible dès la seconde version'
+                              : 'Disponib depi dezyèm vèsyon an'
+                        }
+                        className={cn(
+                          actionChipCls,
+                          compareExpanded && actionChipActiveCls,
+                          !canCompare && actionChipDisabledCls,
+                        )}
+                      >
+                        <GitCompare className="w-3 h-3" />
+                        {isFr ? 'Comparer' : 'Konpare'}
+                      </button>
+                    )}
+                    {isEditor && canVersion && (
+                      <button
+                        type="button"
+                        onClick={() => setAddVersionOpen(true)}
+                        className={addVersionChipCls}
+                        title={
+                          isFr
+                            ? 'Ajouter une nouvelle version, ancrée à une loi modifiante'
+                            : 'Ajoute yon nouvo vèsyon, ankre nan yon lwa modifikatè'
+                        }
+                      >
+                        <Plus className="w-3 h-3" />
+                        {isFr ? 'Ajouter une version' : 'Ajoute yon vèsyon'}
+                      </button>
+                    )}
+                    {isEditor && hasContent && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditing(true)
+                          setDraft(value ?? '')
+                          setError(null)
+                        }}
+                        className={editChipCls}
+                        aria-label={isFr ? 'Modifier' : 'Modifye'}
+                      >
+                        <PenLine className="w-3 h-3" />
+                        {isFr ? 'Modifier' : 'Modifye'}
+                      </button>
+                    )}
+                  </div>
+                )}
 
               {/* Content / editor / empty-state slot. */}
               {editing ? (
@@ -636,13 +686,29 @@ export function EditableFormalBlock({
                     tone="amber"
                     disabled={saving}
                   />
-                  {error && <p className="text-xs text-national-text">{error}</p>}
+                  {error && (
+                    <p className="text-xs text-national-text">{error}</p>
+                  )}
                   <div className="flex items-center justify-end gap-2">
-                    <button type="button" onClick={cancel} disabled={saving} className={cancelBtnCls}>
+                    <button
+                      type="button"
+                      onClick={cancel}
+                      disabled={saving}
+                      className={cancelBtnCls}
+                    >
                       <X className="w-3 h-3" /> {isFr ? 'Annuler' : 'Anile'}
                     </button>
-                    <button type="button" onClick={save} disabled={saving} className={saveBtnCls}>
-                      {saving ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
+                    <button
+                      type="button"
+                      onClick={save}
+                      disabled={saving}
+                      className={saveBtnCls}
+                    >
+                      {saving ? (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      ) : (
+                        <Check className="w-3 h-3" />
+                      )}
                       {isFr ? 'Enregistrer' : 'Sove'}
                     </button>
                   </div>
@@ -675,7 +741,9 @@ export function EditableFormalBlock({
                   className="inline-flex items-center gap-2 rounded-md border border-dashed border-gold-border bg-amber-50/40 px-4 py-2 text-sm italic text-gold hover:bg-gold-surface hover:border-gold transition-colors"
                 >
                   <PenLine className="w-3.5 h-3.5" />
-                  {isFr ? `Ajouter — ${title.toLowerCase()}` : `Ajoute — ${title.toLowerCase()}`}
+                  {isFr
+                    ? `Ajouter — ${title.toLowerCase()}`
+                    : `Ajoute — ${title.toLowerCase()}`}
                 </button>
               ) : null}
 
@@ -798,7 +866,7 @@ function BlockVersionsTimeline({
     return (
       <p className="mt-3 px-5 py-3 text-xs text-muted-foreground italic">
         {isFr
-          ? "Aucune version enregistrée pour ce bloc."
+          ? 'Aucune version enregistrée pour ce bloc.'
           : 'Pa gen vèsyon anrejistre pou blòk sa a.'}
       </p>
     )
@@ -816,20 +884,26 @@ function BlockVersionsTimeline({
         const isLast = idx === versions.length - 1
         const fromIso = v.effective_from
         const toIso = v.effective_to
-        const from = fromIso ? formatLongDate(fromIso, isFr ? 'fr' : 'ht', '—') : '—'
+        const from = fromIso
+          ? formatLongDate(fromIso, isFr ? 'fr' : 'ht', '—')
+          : '—'
         const to = toIso ? formatLongDate(toIso, isFr ? 'fr' : 'ht', '—') : null
         return (
           <li key={v.id} className={isLast ? '' : 'pb-3'}>
             <span
               className={cn(
                 'absolute -left-[0.4rem] w-3 h-3 rounded-full border-[2.5px] flex items-center justify-center bg-card',
-                isCurrent ? 'border-emerald-500' : 'border-slate-300 dark:border-slate-600',
+                isCurrent
+                  ? 'border-emerald-500'
+                  : 'border-slate-300 dark:border-slate-600',
               )}
             >
               <span
                 className={cn(
                   'w-1 h-1 rounded-full',
-                  isCurrent ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-600',
+                  isCurrent
+                    ? 'bg-emerald-500'
+                    : 'bg-slate-300 dark:bg-slate-600',
                 )}
               />
             </span>
@@ -837,15 +911,21 @@ function BlockVersionsTimeline({
               <span
                 className={cn(
                   'text-[0.75rem] font-bold uppercase tracking-widest',
-                  isCurrent ? 'text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground',
+                  isCurrent
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : 'text-muted-foreground',
                 )}
               >
                 v{v.version_number}
               </span>
               <span className="text-xs font-semibold text-foreground-secondary">
                 {to
-                  ? isFr ? `Du ${from} au ${to}` : `${from} – ${to}`
-                  : isFr ? `Depuis le ${from}` : `Depi ${from}`}
+                  ? isFr
+                    ? `Du ${from} au ${to}`
+                    : `${from} – ${to}`
+                  : isFr
+                    ? `Depuis le ${from}`
+                    : `Depi ${from}`}
               </span>
               {isCurrent && (
                 <span className="text-[0.75rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">

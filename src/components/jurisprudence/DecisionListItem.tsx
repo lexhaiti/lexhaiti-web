@@ -57,12 +57,9 @@ export function DecisionListItem({ decision }: Props) {
           'hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5',
         )}
       >
-        {/* Left accent rail — scales in from the top on hover. */}
-        <span
-          aria-hidden
-          className="absolute left-0 top-0 bottom-0 w-1 origin-top scale-y-0 bg-primary transition-transform duration-300 group-hover:scale-y-100"
-        />
-
+        {/* No coloured left rail here — see EditableFormalBlock for the
+            same note. Hover is already carried by the border colour, the
+            shadow and the lift on the <article> above. */}
         <div className="p-5 sm:p-6">
           {/* Top row: court + chamber / date */}
           <header className="flex flex-wrap items-start justify-between gap-3 mb-3">

@@ -529,7 +529,10 @@ export function ChronoTimelinePanel({
                                   return (
                                     <li
                                       key={idx}
-                                      className="border-l-2 border-primary/30 pl-3"
+                                      // No coloured left edge — see
+                                      // EditableFormalBlock. The indent
+                                      // alone groups the entry.
+                                      className="pl-3"
                                     >
                                       <p className="leading-snug">
                                         {g.amendingLawSlug ? (

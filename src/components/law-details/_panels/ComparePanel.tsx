@@ -22,12 +22,20 @@ import {
 } from '@/components/ui/select'
 import type { ArticleVersionRead } from '@/lib/api/endpoints'
 import { diffHtml, type DiffOp } from '@/lib/diff/word-diff'
+import { formatLongDate } from '@/lib/format/date'
 
 interface ComparePanelProps {
   /** Full version rows including body text. Newest-first ordering is
    *  preserved from the parent; the diff doesn't care about order. */
   versions: ArticleVersionRead[]
   currentLang: 'fr' | 'ht'
+  /** Fallback date for a version whose ``effective_from`` is blank —
+   *  typically the parent LegalText's publication_date. The first
+   *  version of an imported article usually carries no date of its
+   *  own, and without this it read as a bare "v1" while the timeline
+   *  beside it showed the law's own date. Same prop, same meaning and
+   *  same source as ``VersionsPanel``'s. */
+  defaultFromDate?: string | null
 }
 
 /**
@@ -71,7 +79,22 @@ function renderSide(ops: DiffOp[], side: 'old' | 'new') {
   return nodes
 }
 
-export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
+export function ComparePanel({
+  versions,
+  currentLang,
+  defaultFromDate,
+}: ComparePanelProps) {
+  // "v2 — 19 juin 2012", never "v2 — 2012-06-19". The raw ISO string
+  // was being pasted straight into the label here and in the two
+  // column heads, which is the one place on the article page the
+  // long-form date had not reached.
+  const label = (v: { version_number: number; effective_from?: string | null } | undefined) => {
+    if (!v) return ''
+    const iso = v.effective_from || defaultFromDate || null
+    const date = iso ? formatLongDate(iso, currentLang, '') : ''
+    return `v${v.version_number}${date ? ` — ${date}` : ''}`
+  }
+
   // Default selection: compare the previous version (versions[1]) against
   // the latest (versions[0]). Parent passes them newest-first.
   const [fromId, setFromId] = useState<number>(
@@ -110,8 +133,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
           <SelectContent>
             {versions.map((v) => (
               <SelectItem key={v.id} value={String(v.id)}>
-                v{v.version_number}
-                {v.effective_from ? ` — ${v.effective_from}` : ''}
+                {label(v)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -139,8 +161,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
           <SelectContent>
             {versions.map((v) => (
               <SelectItem key={v.id} value={String(v.id)}>
-                v{v.version_number}
-                {v.effective_from ? ` — ${v.effective_from}` : ''}
+                {label(v)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -157,10 +178,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-lg border border-border p-4 bg-card">
             <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
-              v{fromVersion?.version_number}
-              {fromVersion?.effective_from
-                ? ` — ${fromVersion.effective_from}`
-                : ''}
+              {label(fromVersion)}
             </div>
             <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'old')}
@@ -168,10 +186,7 @@ export function ComparePanel({ versions, currentLang }: ComparePanelProps) {
           </div>
           <div className="rounded-lg border border-border p-4 bg-card">
             <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
-              v{toVersion?.version_number}
-              {toVersion?.effective_from
-                ? ` — ${toVersion.effective_from}`
-                : ''}
+              {label(toVersion)}
             </div>
             <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'new')}

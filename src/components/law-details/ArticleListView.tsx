@@ -47,6 +47,7 @@ import { articleNumberEquals } from '@/lib/legal/articleNumber'
 import { CiteArticleButton } from './CiteArticleButton'
 import { PlainExplainerBox } from './PlainExplainerBox'
 import { ArticleAccordions } from './ArticleAccordions'
+import { ModifiedByLine } from './_panels/ModifiedByLine'
 import type { components } from '@/lib/api-types'
 
 type ArticleEmbed = components['schemas']['ArticleEmbed']
@@ -126,10 +127,7 @@ interface Props {
 
 // Lowercase + strip diacritics for substring matching.
 function normalize(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+  return value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 }
 
 // Article-number → display label. Uppercase form is what every code
@@ -238,10 +236,7 @@ export function ArticleListView({
       // ``position`` on each ancestor heading + the article's own
       // position. ``?? 0`` is a defensive fallback for headings that
       // somehow lack a position (shouldn't happen in practice).
-      return [
-        ...path.map((h) => (h as any).position ?? 0),
-        a.position ?? 0,
-      ]
+      return [...path.map((h) => (h as any).position ?? 0), a.position ?? 0]
     }
     const cmp = (ka: number[], kb: number[]) => {
       const n = Math.max(ka.length, kb.length)
@@ -344,7 +339,14 @@ export function ArticleListView({
   useEffect(() => {
     setRenderCount(baseRenderCount)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, collapsed, hideAbrogated, articles, showInitialVersion, baseRenderCount])
+  }, [
+    q,
+    collapsed,
+    hideAbrogated,
+    articles,
+    showInitialVersion,
+    baseRenderCount,
+  ])
 
   // The number of rows actually rendered this pass. When searching we
   // render everything; otherwise we clamp to the growing window, but
@@ -424,8 +426,7 @@ export function ArticleListView({
         if (showBreak) lastPath = path
 
         // Hidden by collapse? (Search active suspends collapse.)
-        const hiddenByAncestor =
-          !q && path.some((h) => collapsed.has(h.id))
+        const hiddenByAncestor = !q && path.some((h) => collapsed.has(h.id))
 
         return (
           <div key={a.id ?? `${a.number}`}>
@@ -454,11 +455,8 @@ export function ArticleListView({
                 const isRoot = h.parent_id == null
                 const collapsedNow = collapsed.has(h.id)
                 const lvl =
-                  getLevelLabel(
-                    h.level,
-                    lang,
-                    codeSubcategory ?? null,
-                  ) ?? h.level
+                  getLevelLabel(h.level, lang, codeSubcategory ?? null) ??
+                  h.level
                 const numberLabel = h.number ? `${lvl} ${h.number}` : lvl
                 const headingTitle =
                   (lang === 'ht' && (h as any).title_ht
@@ -710,18 +708,26 @@ const ArticleCard = memo(function ArticleCard({
   // through and keep their current text (which is their V1 anyway).
   const useInitial = showInitialVersion && !!initialV1
   const body = useInitial
-    ? (((lang === 'ht' ? initialV1!.text_ht : null) ??
-        initialV1!.text_fr) ??
-      '')
+    ? ((lang === 'ht' ? initialV1!.text_ht : null) ?? initialV1!.text_fr ?? '')
     : ((lang === 'ht' ? a.content_ht : null) ?? a.content_fr ?? '')
   const title = useInitial
     ? ((lang === 'ht' ? initialV1!.title_ht : null) ??
       initialV1!.title_fr ??
       null)
-    : (lang === 'ht' ? (a as any).title_ht : null) ??
-    (a as any).title_fr ??
-    null
+    : ((lang === 'ht' ? (a as any).title_ht : null) ??
+      (a as any).title_fr ??
+      null)
   const versionDate = (a as any).effective_from ?? null
+
+  /** The article embed carries the amending-law fields, but the
+   *  generated API type doesn't list them yet. One narrow cast here,
+   *  named, instead of a scattering of ``as any`` at the use site. */
+  const amendment = a as unknown as {
+    source_amendment_slug?: string | null
+    source_amendment_title_fr?: string | null
+    source_amendment_title_ht?: string | null
+    source_amendment_article_number?: string | null
+  }
   const articleUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/loi/${lawSlug}?view=article&article=${encodeURIComponent(numStr)}`
@@ -736,8 +742,7 @@ const ArticleCard = memo(function ArticleCard({
   const breadcrumbCrumbs = useMemo(() => {
     const crumbs: Array<{ key: string; label: string }> = []
     for (const h of headingPath) {
-      const lvl =
-        getLevelLabel(h.level, lang, codeSubcategory) ?? h.level
+      const lvl = getLevelLabel(h.level, lang, codeSubcategory) ?? h.level
       crumbs.push({
         key: `h-${h.id}`,
         label: h.number ? `${lvl} ${h.number}` : lvl,
@@ -780,11 +785,20 @@ const ArticleCard = memo(function ArticleCard({
       {/* Single header row — heading-path breadcrumb on the left
           (always visible, doubles as the article-number label since
           its last crumb is "Art. premier"), action buttons on the
-          right (hover-visible). The previous version repeated the
+          right (also always visible). The previous version repeated the
           article number as a bold "ART. PREMIER" row right under
           the breadcrumb — pure duplication, gone. */}
-      <header className="mb-3 flex items-start justify-between gap-3 flex-wrap">
-        <div className="min-w-0 flex-1">
+      <header className="mb-2 flex items-baseline justify-between gap-3 flex-wrap">
+        {/* `w-full` below `sm` is what keeps the article number off the
+            buttons. The row was already `flex-wrap`, but `flex-1` on this
+            block meant it never wrapped: it shrank instead, and the number
+            inside it is `flex-shrink-0 whitespace-nowrap` with nothing
+            clipping the overflow. At 375px that put "Art. premier" and the
+            "Citer" button on the same 49 pixels of screen, printing over
+            each other. Full width here forces the buttons onto their own
+            line on a phone; from `sm` up the old flex-1 row is restored
+            unchanged. */}
+        <div className="min-w-0 w-full sm:w-auto sm:flex-1">
           {breadcrumbCrumbs.length > 0 && (
             <nav
               aria-label={
@@ -836,13 +850,14 @@ const ArticleCard = memo(function ArticleCard({
             entirely — and above that `opacity-0` until hover, a state a
             touch screen never reaches. So on the device half the readers
             arrive with, the citation button did not exist.
-            Now: always rendered, and revealed on hover ONLY where a
-            hovering pointer exists. `@media (hover: hover)` keeps the
-            quiet reading list the author built for mouse users over 498
-            articles; `hover: none` gets the buttons permanently. The
-            `focus-within` rule is unconditional, so the keyboard path
-            works in both. */}
-        <div className="inline-flex items-center gap-1 transition-opacity focus-within:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100">
+            Then it was revealed on hover only where a hovering pointer
+            exists. That fixed the phone but left a mouse reader looking
+            at an empty 30px strip between the article number and the
+            in-force badge: the buttons held their place the whole time
+            and showed nothing. Reserved space that reads as a gap is
+            worse than a visible control, so they are simply always
+            there now, in every pointer mode. */}
+        <div className="inline-flex items-center gap-1">
           {lawShortTitle && (
             <CiteArticleButton
               articleNumber={numStr}
@@ -858,7 +873,7 @@ const ArticleCard = memo(function ArticleCard({
             aria-label={
               isFr
                 ? `Vue article unique — ${numStr}`
-                : `Vi sèl atik — ${numStr}`
+                : `Wè yon sèl atik — ${numStr}`
             }
             title={
               isFr
@@ -866,11 +881,31 @@ const ArticleCard = memo(function ArticleCard({
                 : 'Louvri atik sa a an mòd fokis (URL pou pataje)'
             }
           >
-            {isFr ? 'Vue article unique' : 'Vi sèl atik'}
+            {isFr ? 'Vue article unique' : 'Wè yon sèl atik'}
             <ArrowUpRight className="w-3 h-3" />
           </Link>
         </div>
       </header>
+
+      {/* In-force badge + "Modifié par …", on their own line between the
+          header and the text. They used to sit at the foot of the card,
+          inside the Versions / Comparer strip; the owner asked for them
+          higher up, and the real Légifrance (art. 1240 Code civil,
+          checked 18.12.2026) puts exactly this pair directly under the
+          article number, above the text, with the buttons last. */}
+      {(amendment.source_amendment_title_fr ||
+        amendment.source_amendment_title_ht) && (
+        <ModifiedByLine
+          sourceAmendmentSlug={amendment.source_amendment_slug ?? null}
+          sourceAmendmentTitleFr={amendment.source_amendment_title_fr ?? null}
+          sourceAmendmentTitleHt={amendment.source_amendment_title_ht ?? null}
+          sourceAmendmentArticleNumber={
+            amendment.source_amendment_article_number ?? null
+          }
+          effectiveFrom={versionDate ?? lawPublicationDate ?? null}
+          lang={lang}
+        />
+      )}
 
       {body ? (
         <div
@@ -897,19 +932,6 @@ const ArticleCard = memo(function ArticleCard({
           currentTextFr={a.content_fr ?? null}
           currentTextHt={a.content_ht ?? null}
           currentTitleFr={(a as any).title_fr ?? null}
-          currentEffectiveFrom={versionDate}
-          sourceAmendmentSlug={
-            (a as any).source_amendment_slug ?? null
-          }
-          sourceAmendmentTitleFr={
-            (a as any).source_amendment_title_fr ?? null
-          }
-          sourceAmendmentTitleHt={
-            (a as any).source_amendment_title_ht ?? null
-          }
-          sourceAmendmentArticleNumber={
-            (a as any).source_amendment_article_number ?? null
-          }
           lawId={lawId}
           lawPublicationDate={lawPublicationDate}
           lawSlug={lawSlug}
