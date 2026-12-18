@@ -785,10 +785,10 @@ const ArticleCard = memo(function ArticleCard({
       {/* Single header row — heading-path breadcrumb on the left
           (always visible, doubles as the article-number label since
           its last crumb is "Art. premier"), action buttons on the
-          right (hover-visible). The previous version repeated the
+          right (also always visible). The previous version repeated the
           article number as a bold "ART. PREMIER" row right under
           the breadcrumb — pure duplication, gone. */}
-      <header className="mb-3 flex items-start justify-between gap-3 flex-wrap">
+      <header className="mb-2 flex items-baseline justify-between gap-3 flex-wrap">
         {/* `w-full` below `sm` is what keeps the article number off the
             buttons. The row was already `flex-wrap`, but `flex-1` on this
             block meant it never wrapped: it shrank instead, and the number
@@ -850,13 +850,14 @@ const ArticleCard = memo(function ArticleCard({
             entirely — and above that `opacity-0` until hover, a state a
             touch screen never reaches. So on the device half the readers
             arrive with, the citation button did not exist.
-            Now: always rendered, and revealed on hover ONLY where a
-            hovering pointer exists. `@media (hover: hover)` keeps the
-            quiet reading list the author built for mouse users over 498
-            articles; `hover: none` gets the buttons permanently. The
-            `focus-within` rule is unconditional, so the keyboard path
-            works in both. */}
-        <div className="inline-flex items-center gap-1 transition-opacity focus-within:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100">
+            Then it was revealed on hover only where a hovering pointer
+            exists. That fixed the phone but left a mouse reader looking
+            at an empty 30px strip between the article number and the
+            in-force badge: the buttons held their place the whole time
+            and showed nothing. Reserved space that reads as a gap is
+            worse than a visible control, so they are simply always
+            there now, in every pointer mode. */}
+        <div className="inline-flex items-center gap-1">
           {lawShortTitle && (
             <CiteArticleButton
               articleNumber={numStr}
