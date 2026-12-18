@@ -671,7 +671,16 @@ function PillTrigger({
       aria-expanded={open}
       title={disabled ? disabledTitle : undefined}
       className={cn(
-        'inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm transition border',
+        // `px-3` on a phone, matching ArticleViewer's AccordionTrigger
+        // — the same two controls, rendered by the other component when
+        // the reader opens a single article. They were 12px there and
+        // 16px here, which is the kind of difference nobody names and
+        // everybody feels. Note this does NOT put them on one line in
+        // this view: the chip row sits indented inside the article card
+        // and measures 269px, where even at `px-3` the pair needs 280.
+        // Wrapping here is the honest consequence of a narrower column,
+        // not a styling fault.
+        'inline-flex items-center gap-2 rounded-md px-3 sm:px-4 py-2 text-sm transition border',
         disabled
           ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
