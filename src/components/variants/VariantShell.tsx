@@ -160,31 +160,24 @@ export default function VariantShell({
     }
   }, [])
 
-  // The header and the footer live in SiteShell, OUTSIDE this root, so
-  // no `[data-variant]` rule can reach them. This design has committed
-  // to a light world, so the document is asked for light by the same
-  // `.dark` class next-themes already uses. Nothing in Header.tsx or
-  // the theme provider is touched, and the previous state is put back
-  // on unmount.
+  // THE DARK LATCH IS GONE. 18.12.2026, the owner: "Make sure you haben
+  // einen Dunkelmodus auch Landingpage."
   //
-  // Setting the class once was not enough: next-themes writes `.dark`
-  // back whenever the reader uses the header's own theme control. The
-  // result was a half-dark page — dark header and body, light hero,
-  // and the field's gold rule at 1.31:1 against its own ground, which
-  // is to say invisible. So the class is watched rather than set.
-  useEffect(() => {
-    const root = document.documentElement
-    const wasDark = root.classList.contains('dark')
-    root.classList.remove('dark')
-    const observer = new MutationObserver(() => {
-      if (root.classList.contains('dark')) root.classList.remove('dark')
-    })
-    observer.observe(root, { attributes: true, attributeFilter: ['class'] })
-    return () => {
-      observer.disconnect()
-      root.classList.toggle('dark', wasDark)
-    }
-  }, [])
+  // What stood here: an effect that stripped `.dark` from the document
+  // and a MutationObserver that stripped it again every time the
+  // header's theme control wrote it back. It was not stubbornness —
+  // this skin had no dark values at all, so a reader who asked for
+  // dark got a dark header and footer around a white hero, with the
+  // field's rule at 1.31:1 against its own ground. Holding the page
+  // light was the lesser fault.
+  //
+  // It is no longer the lesser fault, because the skin now has a dark
+  // half: `variants.css` carries a `.dark [data-variant='corpus…']`
+  // block derived from the site's own dark palette in `globals.css`,
+  // and the skyline switches from `multiply` to `screen` there, which
+  // is what the note above the drawing in CorpusHero always said it
+  // would do. So the class is left alone, next-themes drives this page
+  // like every other, and nothing here touches the document any more.
 
   // Who is driving. A text input matches `:focus-visible` even when it
   // was clicked, because the browser assumes typing follows either way —
@@ -241,7 +234,18 @@ export default function VariantShell({
                a fallback for anyone rendering the variant without this
                bar. */
             '--photo-image': `url('${current.file}')`,
-            '--corpus-paper': current.paper,
+            /* The drawing's own paper, under its own name. It used to
+               be written straight into `--corpus-paper`, which the
+               hero is painted in — and an inline style beats every
+               rule in the stylesheet, so the dark skin could not
+               repaint the hero however specific it made itself. The
+               colour is a property of the picture, not of the theme,
+               so it keeps being written here; `variants.css` now
+               decides whether the hero uses it (light, where the seam
+               between drawing and page must disappear) or the card
+               colour (dark, where the drawing is screened and there
+               is no white row to match). */
+            '--corpus-drawing-paper': current.paper,
             /* And the ink, which is the one of the three the layout
                reads: the band's height is built from it, so a drawing
                that stops higher or lower moves the band with it and
