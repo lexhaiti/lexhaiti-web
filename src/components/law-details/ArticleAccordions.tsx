@@ -631,16 +631,24 @@ function PillTrigger({
       aria-expanded={open}
       title={disabled ? disabledTitle : undefined}
       className={cn(
-        // `px-3` on a phone, matching ArticleViewer's AccordionTrigger
-        // — the same two controls, rendered by the other component when
-        // the reader opens a single article. They were 12px there and
-        // 16px here, which is the kind of difference nobody names and
-        // everybody feels. Note this does NOT put them on one line in
-        // this view: the chip row sits indented inside the article card
-        // and measures 269px, where even at `px-3` the pair needs 280.
-        // Wrapping here is the honest consequence of a narrower column,
-        // not a styling fault.
-        'inline-flex items-center gap-2 rounded-md px-3 sm:px-4 py-2 text-sm transition border',
+        // ONE LINE ON A PHONE, at last. The note that stood here said
+        // wrapping was "the honest consequence of a narrower column";
+        // it was not, it was 16px. Measured on an iPhone 12 (390px):
+        // the row inside the article card is 284px and the pair needed
+        // 300 — Versions 155, Comparer 137, 8 between them.
+        //
+        // Two shavings, both asked for on 18.12.2026 ("Pfeil weg und
+        // enger"): 10px of side padding instead of 12, 6px between the
+        // parts instead of 8, and no chevron. That is 242px, which
+        // fits a 375px phone too (269px of row) with room to spare.
+        // The type stays at 14px, which is the point of taking the
+        // ornament rather than the size.
+        //
+        // The chevron is no loss: it marked open/closed, and so does
+        // the pill itself — it turns navy with white type when its
+        // panel is open. `aria-expanded` carries the same fact to a
+        // screen reader and is untouched. A desk keeps the arrow.
+        'inline-flex items-center gap-1.5 sm:gap-2 rounded-md px-2.5 sm:px-4 py-2 text-sm transition border',
         disabled
           ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
@@ -669,7 +677,10 @@ function PillTrigger({
         </span>
       )}
       <ChevronRight
-        className={cn('w-3.5 h-3.5 transition-transform', open && 'rotate-90')}
+        className={cn(
+          'hidden sm:block w-3.5 h-3.5 transition-transform',
+          open && 'rotate-90',
+        )}
       />
     </button>
   )

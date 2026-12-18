@@ -1786,18 +1786,22 @@ function AccordionTrigger({
       disabled={disabled}
       aria-expanded={open}
       title={disabled ? disabledTitle : undefined}
-      // 6px, not a pill, and `px-3` on a phone. Three reasons, in
-      // order of weight. These are the same two controls the list view
+      // 6px, not a pill. These are the same two controls the list view
       // renders through ArticleAccordions' PillTrigger, which has been
       // 6px all along — one control wearing two shapes depending on how
-      // the reader reached the article. Second, 22 of the 28 buttons
-      // visible on this page measure 6px; the round ones are icon
-      // circles and floating actions, things with no word in them, so a
-      // pill carrying a label reads as a status badge rather than
-      // something to press. Third, it is what makes them fit: at `px-4`
-      // the pair measured 163 + 145 + 8 = 316 against a 311px row and
-      // wrapped onto two lines. At `px-3` that is 300.
-      className={`inline-flex items-center gap-2 rounded-md px-3 sm:px-4 py-2 text-sm transition border ${
+      // the reader reached the article. 22 of the 28 buttons visible on
+      // this page measure 6px; the round ones are icon circles and
+      // floating actions, things with no word in them, so a pill
+      // carrying a label reads as a status badge rather than something
+      // to press.
+      //
+      // And on a phone: 10px of side padding, 6px between the parts,
+      // no chevron. 18.12.2026, "Pfeil weg und enger" — at `px-3`
+      // with the arrow the pair measured 300px against a 284px row on
+      // an iPhone 12 and broke onto two lines; this is 242. The same
+      // change in the same words sits on PillTrigger, because these
+      // are one control in two components. A desk is untouched.
+      className={`inline-flex items-center gap-1.5 sm:gap-2 rounded-md px-2.5 sm:px-4 py-2 text-sm transition border ${
         disabled
           ? 'bg-muted text-slate-400 dark:text-slate-600 border-border cursor-not-allowed'
           : open
@@ -1825,7 +1829,7 @@ function AccordionTrigger({
         </span>
       )}
       <ChevronRight
-        className={`w-3.5 h-3.5 transition-transform ${
+        className={`hidden sm:block w-3.5 h-3.5 transition-transform ${
           open ? 'rotate-90' : ''
         }`}
       />
