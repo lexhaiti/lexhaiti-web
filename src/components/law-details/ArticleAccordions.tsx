@@ -54,7 +54,6 @@ import {
   Trash2,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { formatLongDate } from '@/lib/format/date'
 import { useToast } from '@/components/ui/toast-simple'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import {
@@ -101,16 +100,6 @@ interface Props {
    *  (typical for v1 of historically-imported texts where the date
    *  lives on the parent, not on the per-version row). */
   lawPublicationDate?: string | null
-  /** Current-version metadata for the inline "Modifié par X" line
-   *  shown alongside the pill row. All optional — when none of
-   *  them are set the line doesn't render. Sourced from the
-   *  article embed at the call site so we don't have to refetch
-   *  the version timeline just to label the action row. */
-  currentEffectiveFrom?: string | null
-  sourceAmendmentSlug?: string | null
-  sourceAmendmentTitleFr?: string | null
-  sourceAmendmentTitleHt?: string | null
-  sourceAmendmentArticleNumber?: string | null
   /** The current article's slug + number — passed through to the
    *  citation column so the resolver builds correct same-text deep
    *  links. ``lawSlug`` is needed for the version-row "Modifié par
@@ -140,11 +129,6 @@ export function ArticleAccordions({
   currentTitleFr,
   lawId,
   lawPublicationDate,
-  currentEffectiveFrom,
-  sourceAmendmentSlug,
-  sourceAmendmentTitleFr,
-  sourceAmendmentTitleHt,
-  sourceAmendmentArticleNumber,
   lawSlug,
   siblingArticles,
   isEditor = false,
@@ -464,28 +448,6 @@ export function ArticleAccordions({
             </span>
           </button>
         )}
-
-        {/* Inline "Modifié par X — version en vigueur depuis le Y"
-            line on the right of the pill row. Surfaces the current
-            version's amending-law context next to the Versions /
-            Comparer buttons — same pattern as Légifrance's per-
-            article action strip. Renders only when the article
-            embed carries source_amendment_title_fr; gracefully
-            absent on v1 articles with no amendment history. */}
-        {(sourceAmendmentTitleFr || sourceAmendmentTitleHt) && (
-          <ModifiedByLine
-            sourceAmendmentSlug={sourceAmendmentSlug ?? null}
-            sourceAmendmentTitleFr={sourceAmendmentTitleFr ?? null}
-            sourceAmendmentTitleHt={sourceAmendmentTitleHt ?? null}
-            sourceAmendmentArticleNumber={
-              sourceAmendmentArticleNumber ?? null
-            }
-            effectiveFrom={
-              currentEffectiveFrom ?? lawPublicationDate ?? null
-            }
-            lang={currentLang}
-          />
-        )}
       </div>
 
       <AnimatePresence initial={false}>
@@ -726,90 +688,3 @@ function PanelSpinner({ lang }: { lang: 'fr' | 'ht' }) {
   )
 }
 
-/** "Modifié par <law> art. N — version en vigueur depuis le <date>"
- *  line rendered on the right of the per-article action row. Pure
- *  presentation — the parent decides whether to render it based on
- *  whether the article actually has source-amendment metadata. */
-function ModifiedByLine({
-  sourceAmendmentSlug,
-  sourceAmendmentTitleFr,
-  sourceAmendmentTitleHt,
-  sourceAmendmentArticleNumber,
-  effectiveFrom,
-  lang,
-}: {
-  sourceAmendmentSlug: string | null
-  sourceAmendmentTitleFr: string | null
-  sourceAmendmentTitleHt: string | null
-  sourceAmendmentArticleNumber: string | null
-  effectiveFrom: string | null
-  lang: 'fr' | 'ht'
-}) {
-  const isFr = lang === 'fr'
-  const title =
-    (isFr
-      ? sourceAmendmentTitleFr
-      : sourceAmendmentTitleHt || sourceAmendmentTitleFr) ?? null
-  if (!title) return null
-
-  // "2012-06-19" → "19 juin 2012" / "19 jen 2012". The version before
-  // this one passed ``isFr ? 'fr-FR' : 'fr-FR'`` to Intl — both branches
-  // identical — so a Kreyòl reader was shown a French month name
-  // ("19 JUIN 2012") while the version pill one line above, which uses
-  // this same helper, correctly said "19 jen 2012". It also parsed with
-  // ``new Date()``, which reads a bare ISO date as UTC and prints it in
-  // the reader's zone: west of Greenwich that shows the day before, and
-  // server and client can disagree. ``formatLongDate`` reads the string
-  // itself, so neither happens, and it returns a non-ISO value unchanged
-  // exactly as the old catch-branch did.
-  const formattedDate = formatLongDate(effectiveFrom, lang) || null
-
-  const href = sourceAmendmentSlug
-    ? sourceAmendmentArticleNumber
-      ? `/loi/${sourceAmendmentSlug}?view=article&article=${encodeURIComponent(sourceAmendmentArticleNumber)}`
-      : `/loi/${sourceAmendmentSlug}`
-    : null
-
-  return (
-    // Full width below ``lg`` so the long "Modifié par …" text drops
-    // onto its OWN line beneath the Versions / Comparer pills instead
-    // of crowding them (the truncated text used to sit shrunk on the
-    // same flex line through tablet widths). Only at ``lg`` — where
-    // there's real room — does it go inline right via ``ml-auto``.
-    <div className="w-full lg:w-auto lg:ml-auto text-left lg:text-right lg:max-w-md min-w-0 flex flex-col items-start lg:items-end gap-1">
-      {formattedDate && (
-        // Status pill — mirrors the VersionsPanel green "Version en
-        // vigueur depuis le X" chip so the in-force date reads as a
-        // status, not a footnote.
-        <span className="inline-flex items-center rounded-md bg-lavender px-2.5 py-0.5 text-[0.75rem] font-bold uppercase tracking-wider text-lavender-foreground border border-primary/30">
-          {isFr
-            ? `En vigueur depuis le ${formattedDate}`
-            : `An vigè depi ${formattedDate}`}
-        </span>
-      )}
-      {/* 12px and no truncation. This is a sentence, and the thing it
-          names — the law that amended this article — is the single most
-          useful fact on the row for anyone checking which version applies.
-          At 11px with `truncate` it was set smaller than any other prose on
-          the page AND cut off mid-title. */}
-      <p className="text-[0.75rem] leading-5 text-muted-foreground max-w-full">
-        {isFr ? 'Modifié par' : 'Modifye pa'}{' '}
-        {href ? (
-          <a
-            href={href}
-            className="text-primary hover:underline font-medium"
-          >
-            {title}
-            {sourceAmendmentArticleNumber
-              ? isFr
-                ? ` — art. ${sourceAmendmentArticleNumber}`
-                : ` — atik ${sourceAmendmentArticleNumber}`
-              : ''}
-          </a>
-        ) : (
-          <span className="font-medium text-foreground-secondary">{title}</span>
-        )}
-      </p>
-    </div>
-  )
-}

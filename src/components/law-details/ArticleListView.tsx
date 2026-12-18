@@ -47,6 +47,7 @@ import { articleNumberEquals } from '@/lib/legal/articleNumber'
 import { CiteArticleButton } from './CiteArticleButton'
 import { PlainExplainerBox } from './PlainExplainerBox'
 import { ArticleAccordions } from './ArticleAccordions'
+import { ModifiedByLine } from './_panels/ModifiedByLine'
 import type { components } from '@/lib/api-types'
 
 type ArticleEmbed = components['schemas']['ArticleEmbed']
@@ -722,6 +723,16 @@ const ArticleCard = memo(function ArticleCard({
     (a as any).title_fr ??
     null
   const versionDate = (a as any).effective_from ?? null
+
+  /** The article embed carries the amending-law fields, but the
+   *  generated API type doesn't list them yet. One narrow cast here,
+   *  named, instead of a scattering of ``as any`` at the use site. */
+  const amendment = a as unknown as {
+    source_amendment_slug?: string | null
+    source_amendment_title_fr?: string | null
+    source_amendment_title_ht?: string | null
+    source_amendment_article_number?: string | null
+  }
   const articleUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/loi/${lawSlug}?view=article&article=${encodeURIComponent(numStr)}`
@@ -881,6 +892,30 @@ const ArticleCard = memo(function ArticleCard({
         </div>
       </header>
 
+      {/* In-force badge + "Modifié par …", on their own line between the
+          header and the text. They used to sit at the foot of the card,
+          inside the Versions / Comparer strip; the owner asked for them
+          higher up, and the real Légifrance (art. 1240 Code civil,
+          checked 18.12.2026) puts exactly this pair directly under the
+          article number, above the text, with the buttons last. */}
+      {(amendment.source_amendment_title_fr ||
+        amendment.source_amendment_title_ht) && (
+        <ModifiedByLine
+          sourceAmendmentSlug={amendment.source_amendment_slug ?? null}
+          sourceAmendmentTitleFr={
+            amendment.source_amendment_title_fr ?? null
+          }
+          sourceAmendmentTitleHt={
+            amendment.source_amendment_title_ht ?? null
+          }
+          sourceAmendmentArticleNumber={
+            amendment.source_amendment_article_number ?? null
+          }
+          effectiveFrom={versionDate ?? lawPublicationDate ?? null}
+          lang={lang}
+        />
+      )}
+
       {body ? (
         <div
           className="prose prose-slate dark:prose-invert max-w-none font-[family-name:var(--font-source-serif-4)] text-[1rem] leading-[1.7] prose-p:text-slate-800 dark:prose-p:text-slate-200 prose-strong:text-slate-900 dark:prose-strong:text-slate-100 article-html"
@@ -906,19 +941,6 @@ const ArticleCard = memo(function ArticleCard({
           currentTextFr={a.content_fr ?? null}
           currentTextHt={a.content_ht ?? null}
           currentTitleFr={(a as any).title_fr ?? null}
-          currentEffectiveFrom={versionDate}
-          sourceAmendmentSlug={
-            (a as any).source_amendment_slug ?? null
-          }
-          sourceAmendmentTitleFr={
-            (a as any).source_amendment_title_fr ?? null
-          }
-          sourceAmendmentTitleHt={
-            (a as any).source_amendment_title_ht ?? null
-          }
-          sourceAmendmentArticleNumber={
-            (a as any).source_amendment_article_number ?? null
-          }
           lawId={lawId}
           lawPublicationDate={lawPublicationDate}
           lawSlug={lawSlug}
