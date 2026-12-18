@@ -21,10 +21,15 @@ import {
 } from '@/components/ui/select'
 import type { BlockVersionRead } from '@/lib/api/endpoints'
 import { diffHtml, type DiffOp } from '@/lib/diff/word-diff'
+import { formatLongDate } from '@/lib/format/date'
 
 interface BlockComparePanelProps {
   versions: BlockVersionRead[]
   isFr: boolean
+  /** Fallback date for a version with no ``effective_from`` of its
+   *  own — the parent text's publication date. Same meaning as the
+   *  prop of the same name on ``VersionsPanel`` and ``ComparePanel``. */
+  defaultFromDate?: string | null
 }
 
 function renderSide(ops: DiffOp[], side: 'old' | 'new') {
@@ -60,7 +65,20 @@ function renderSide(ops: DiffOp[], side: 'old' | 'new') {
   return nodes
 }
 
-export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
+export function BlockComparePanel({
+  versions,
+  isFr,
+  defaultFromDate,
+}: BlockComparePanelProps) {
+  // Long-form date, as everywhere else on the page. This panel had
+  // the same raw-ISO label as ComparePanel and was fixed with it.
+  const label = (v: { version_number: number; effective_from?: string | null } | undefined) => {
+    if (!v) return ''
+    const iso = v.effective_from || defaultFromDate || null
+    const date = iso ? formatLongDate(iso, isFr ? 'fr' : 'ht', '') : ''
+    return `v${v.version_number}${date ? ` — ${date}` : ''}`
+  }
+
   // Default: compare the previous version against the latest. The
   // backend returns versions newest-first.
   const [fromId, setFromId] = useState<number>(
@@ -109,8 +127,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
           <SelectContent>
             {versions.map((v) => (
               <SelectItem key={v.id} value={String(v.id)}>
-                v{v.version_number}
-                {v.effective_from ? ` — ${v.effective_from}` : ''}
+                {label(v)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -134,8 +151,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
           <SelectContent>
             {versions.map((v) => (
               <SelectItem key={v.id} value={String(v.id)}>
-                v{v.version_number}
-                {v.effective_from ? ` — ${v.effective_from}` : ''}
+                {label(v)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -152,10 +168,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-lg border border-border p-4 bg-card">
             <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
-              v{fromVersion?.version_number}
-              {fromVersion?.effective_from
-                ? ` — ${fromVersion.effective_from}`
-                : ''}
+              {label(fromVersion)}
             </div>
             <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'old')}
@@ -163,10 +176,7 @@ export function BlockComparePanel({ versions, isFr }: BlockComparePanelProps) {
           </div>
           <div className="rounded-lg border border-border p-4 bg-card">
             <div className="text-[0.75rem] font-bold uppercase tracking-widest text-muted-foreground mb-2">
-              v{toVersion?.version_number}
-              {toVersion?.effective_from
-                ? ` — ${toVersion.effective_from}`
-                : ''}
+              {label(toVersion)}
             </div>
             <p className="text-sm text-foreground-secondary leading-relaxed whitespace-pre-wrap">
               {renderSide(ops, 'new')}

@@ -1578,7 +1578,11 @@ export default function ArticleViewer({
                   exit={{ opacity: 0, height: 0 }}
                   className="overflow-hidden"
                 >
-                  <ComparePanel versions={versions} currentLang={currentLang} />
+                  <ComparePanel
+                    versions={versions}
+                    currentLang={currentLang}
+                    defaultFromDate={lawPublicationDate ?? null}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>

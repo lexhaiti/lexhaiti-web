@@ -520,7 +520,11 @@ export function ArticleAccordions({
               {versionsLoading && !versionsLoaded ? (
                 <PanelSpinner lang={currentLang} />
               ) : versions.length >= 2 ? (
-                <ComparePanel versions={versions} currentLang={currentLang} />
+                <ComparePanel
+                  versions={versions}
+                  currentLang={currentLang}
+                  defaultFromDate={lawPublicationDate ?? null}
+                />
               ) : (
                 <p className="text-xs italic text-muted-foreground py-2">
                   {isFr
