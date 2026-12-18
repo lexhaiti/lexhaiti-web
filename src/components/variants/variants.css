@@ -2830,6 +2830,30 @@ body:has(.variant-root) footer > div.absolute.h-px {
   text-overflow: ellipsis;
 }
 
+/* … EXCEPT ON A DESK, where it stops cutting itself and reads
+   whole. 18.12.2026, the owner: "It should not stop at endroit, but
+   I want the whole article premier."
+
+   It cannot do that beside the four doors. The row is capped at
+   791px — measured, and the same at 1024 and at 1440, because the
+   column does not grow — while the two sentences want 1124px on one
+   line. So the citation takes a line of its own under the doors
+   (`flex-basis: 100%` in a wrapping row) and reads over two, which
+   is what 791px holds. The doors above it do not move.
+
+   `white-space: normal` is the undoing of the row's own `nowrap`;
+   without it the sentence would still be one line and still be cut. */
+@media (min-width: 64rem) {
+  [data-corpus] .corpus-pastille[data-role='citation'] {
+    flex: 0 0 100%;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    text-align: start;
+  }
+}
+
 /* TWO WORDINGS, ONE LINE. The quotation is in the markup twice — the
    whole sentence and a copy that stops after « égaux » — and this is
    what chooses between them. Hiding one with `display: none` hides it
@@ -2848,7 +2872,8 @@ body:has(.variant-root) footer > div.absolute.h-px {
    padding, and the sentence wants roughly 446px of it), so that is
    where the short one takes over. Every phone in use is under it;
    a tablet, which has the room, keeps the whole sentence. */
-.corpus-pastille-short {
+.corpus-pastille-short,
+.corpus-pastille-full {
   display: none;
 }
 
@@ -2858,6 +2883,23 @@ body:has(.variant-root) footer > div.absolute.h-px {
   }
 
   .corpus-pastille-short {
+    display: inline;
+  }
+}
+
+/* THREE WORDINGS NOW, and the third is the whole article. 18.12.2026.
+   A desk is the only width where the citation has a line to itself,
+   so it is the only width where both sentences fit; below 1024px the
+   single sentence above stays, and below 500px the eight words.
+   `display: none` on the other two takes them from a screen reader as
+   well, so exactly one is read out at any width — the rule the two
+   wordings were already written to. */
+@media (min-width: 64rem) {
+  .corpus-pastille-long {
+    display: none;
+  }
+
+  .corpus-pastille-full {
     display: inline;
   }
 }

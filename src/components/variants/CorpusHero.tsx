@@ -312,6 +312,18 @@ export default function CorpusHero() {
                           fallback: item.fallbackShort,
                         })}
                       </span>
+                      {/* And a third, for the desk: the whole article,
+                          both sentences. 18.12.2026 — "I want the whole
+                          article premier". It only fits where the
+                          citation has a line of its own, which is
+                          ≥1024px, so `variants.css` shows it there and
+                          hides the other two. One of the three is read
+                          out at any width, never two. */}
+                      <span className="corpus-pastille-full">
+                        {t(`home.hero.entries.${item.key}Entier`, {
+                          fallback: item.fallbackFull,
+                        })}
+                      </span>
                     </>
                   ) : (
                     t(`home.hero.entries.${item.key}`, {
