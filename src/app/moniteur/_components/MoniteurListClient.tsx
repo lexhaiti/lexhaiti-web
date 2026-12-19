@@ -528,11 +528,7 @@ export default function MoniteurListClient() {
                     href={href}
                     lang={lang}
                     sommaireLimit={4}
-                    className={
-                      isEditor && isDraft
-                        ? 'border-gold'
-                        : undefined
-                    }
+                    className={isEditor && isDraft ? 'border-gold' : undefined}
                   />
                   {/* Editor-only status pill, overlaid on top-right of the
                       card. Kept out of the shared component because only
@@ -564,7 +560,14 @@ export default function MoniteurListClient() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="p-12 rounded-[3rem] bg-muted border border-slate-100 dark:border-slate-800 text-center"
+            // Same cleanup the card pass of 16.12.2026 did everywhere
+            // else and Contact got on 19.12.2026: 6px instead of a 48px
+            // radius, and the border token instead of a hard-coded
+            // slate-100. This is the "Bientot disponible" panel, and it
+            // is on screen for every visitor as long as the Moniteur list
+            // is empty - so the 48px radius was live, not hidden behind a
+            // rare empty state.
+            className="p-12 rounded-lg bg-muted border border-border text-center"
           >
             <div className="w-20 h-20 bg-white dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-8 shadow-sm">
               <Newspaper className="w-10 h-10 text-slate-300 dark:text-slate-600" />

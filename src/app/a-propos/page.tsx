@@ -141,7 +141,13 @@ export default async function Page() {
               <h2 className="text-3xl font-black leading-tight text-foreground lg:text-4xl">
                 {section.title}
               </h2>
-              <div className="mt-6 space-y-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              {/* text-base on a phone, text-lg from lg. At 20px the heading
+              above it (28px until lg) was only 1.40 times its body; under
+              about 1.5 a size difference reads as a mistake rather than a
+              hierarchy. 16px also suits a 390px screen better than 20px.
+              From lg the heading is 40px, so the body goes back to 20 and
+              still sits at 2.0. */}
+              <div className="mt-6 space-y-5 text-base leading-relaxed text-slate-600 lg:text-lg dark:text-slate-400">
                 {section.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
@@ -153,7 +159,7 @@ export default async function Page() {
             <h2 className="text-3xl font-black leading-tight text-foreground lg:text-4xl">
               {isFr ? 'Contribuer à LexHaïti' : 'Kontribye nan LexHaïti'}
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="mt-6 text-base leading-relaxed text-slate-600 lg:text-lg dark:text-slate-400">
               {isFr
                 ? 'Pour transmettre un document, signaler une erreur ou proposer une collaboration, vous pouvez nous contacter à l’adresse suivante :'
                 : 'Pou voye yon dokiman, siyale yon erè oswa pwopoze yon kolaborasyon, ou ka kontakte nou nan adrès sa a :'}
