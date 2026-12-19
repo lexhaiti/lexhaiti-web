@@ -34,7 +34,14 @@ export const footerResources: NavItem[] = [
 
 export const footerAbout: NavItem[] = [
   { href: '/a-propos', labelKey: 'footer.links.about' },
-  { href: '/soutenir', labelKey: 'footer.links.donate' },
+  // The donate link sat here, between About and Contact, labelled
+  // `footer.links.donate` ("Soutenir" / "Sipote"). /soutenir went
+  // offline on 19.12.2026 at the owner's word — the page's copy is
+  // being rewritten — so the link would point at a 404. The page
+  // itself is parked at src/app/_soutenir/page.tsx; the leading
+  // underscore keeps it out of Next's routing. To bring it back:
+  // rename that folder to `soutenir`, restore this line, and restore
+  // the sitemap entry in src/app/sitemap.ts.
   { href: '/contact', labelKey: 'footer.links.contact' },
   { href: '/legal', labelKey: 'footer.links.legalNotice' },
   { href: '/privacy', labelKey: 'footer.links.privacy' },
