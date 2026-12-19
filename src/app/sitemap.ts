@@ -35,7 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: `${SITE}/a-propos`, changeFrequency: 'monthly', priority: 0.4 },
     { url: `${SITE}/contact`, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${SITE}/soutenir`, changeFrequency: 'monthly', priority: 0.4 },
+    // /soutenir is offline since 19.12.2026 (see nav.ts). Offering it
+    // here while it answers 404 would be a soft-404 in Search Console.
+    // Restore this line when the page returns.
     { url: `${SITE}/moniteur`, changeFrequency: 'weekly', priority: 0.7 },
   ]
 
