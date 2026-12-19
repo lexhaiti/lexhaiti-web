@@ -80,7 +80,7 @@ export default async function Page() {
             <div className="space-y-8">
               {contactInfo.map((info, idx) => (
                 <div key={idx} className="flex items-center gap-6 group">
-                  <div className="p-4 rounded-lg bg-primary/5 border border-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white group-hover:border-primary group-hover:shadow-md">
+                  <div className="p-4 rounded-lg bg-primary/5 border border-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white group-hover:border-primary">
                     <info.icon className="w-6 h-6" />
                   </div>
                   <div>
@@ -96,10 +96,16 @@ export default async function Page() {
             </div>
           </div>
 
-          {/* Contact Form */}
+          {/* Contact Form.
+              This panel carried the three things the card pass of
+              16.12.2026 took off every other surface — rounded-[3rem]
+              (48px against the house's 6px), a shadow-2xl over a
+              blur-3xl colour haze, and a hard-coded border-slate-100
+              instead of the border token. It was simply missed then.
+              Brought in line on 19.12.2026; the two-column layout, which
+              works, is untouched. */}
           <div className="relative animate-in fade-in slide-in-from-right-4 duration-500">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-red-500/5 blur-3xl rounded-[3rem]" />
-            <div className="relative bg-card border border-slate-100 dark:border-slate-800 shadow-2xl shadow-slate-200/50 dark:shadow-black/40 rounded-[3rem] p-8 lg:p-12">
+            <div className="relative bg-card border border-border rounded-lg p-8 lg:p-12">
               {/* TODO: Wire form to a backend endpoint (e.g. /api/contact).
                   Until then, inputs are disabled and the submit button
                   shows a "coming soon" label so visitors aren't misled. */}

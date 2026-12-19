@@ -66,20 +66,22 @@ export default async function Page() {
       />
 
       <div className="container py-16 lg:py-20">
-        <div className="space-y-10 lg:space-y-12">
+        {/* Same shape as /a-propos, 19.12.2026, at the owner's word:
+            "I want the pages, mention legale, politique de
+            confidentialite to be redesigned with the same style as a
+            propos". What stood here was a card per section with a
+            numbered plate and a gold 3x12px bar under each heading. The
+            gold is the reason this matters beyond taste: in this house
+            gold means status — a draft, unreviewed Kreyol, an editorial
+            notice. Spent as an ornament under a heading it dilutes the
+            one signal it is supposed to carry. */}
+        <div className="space-y-12 lg:space-y-14">
           {sections.map((section, idx) => (
-            <section
-              key={idx}
-              className="rounded-lg border border-border bg-card p-6 lg:p-8 animate-in fade-in slide-in-from-bottom-2 duration-500"
-            >
-              <h2 className="flex items-start gap-4 text-xl lg:text-2xl font-bold text-primary leading-tight mb-4">
-                <span className="flex-shrink-0 inline-flex h-9 w-9 lg:h-10 lg:w-10 items-center justify-center rounded-lg bg-primary/5 border border-primary/10 text-primary text-xs font-bold tabular-nums">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className="pt-1">{section.title}</span>
+            <section key={idx}>
+              <h2 className="text-3xl font-black leading-tight text-foreground lg:text-4xl">
+                {section.title}
               </h2>
-              <div className="h-[3px] w-12 bg-gold mb-5 ml-13 lg:ml-14" />
-              <p className="text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
                 {section.content}
               </p>
             </section>

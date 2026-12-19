@@ -81,11 +81,19 @@ export default async function Page() {
           bolted onto it. The eyebrow is not restyled, it is gone —
           the quality floor bans it outright, and the headline was
           always carrying the page on its own. */}
+      {/* No em dash in the title. The old one — "Le droit haitien,
+          libre — par votre soutien." — broke onto two lines and the
+          second line OPENED with the dash, which is where the owner
+          caught it on 19.12.2026 ("you should remove the M dashes and
+          think about another title"). A donation page needs a claim
+          rather than a label, so the ask moved into the subtitle below,
+          where it already stood, and the title states the thing being
+          paid for. Fits one line at 1280px. */}
       <StandardPageHeader
         title={
           isFr
-            ? 'Le droit haïtien, libre — par votre soutien.'
-            : 'Dwa ayisyen an, lib — gras ak sipò ou.'
+            ? 'Le droit haïtien doit rester libre.'
+            : 'Dwa ayisyen an dwe rete lib.'
         }
         subtitle={
           isFr

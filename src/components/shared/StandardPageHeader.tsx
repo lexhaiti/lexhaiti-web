@@ -25,10 +25,13 @@ interface StandardPageHeaderProps {
    */
   breadcrumbs?: BreadcrumbItem[]
   /**
-   * Lets the title and subtitle run the container's full width instead
-   * of the measure they are held to. /a-propos asks for it; every other
-   * page keeps the measure, which is why this is a prop and not a
-   * change to the component.
+   * Holds the title and subtitle to a measure instead of letting them
+   * run the container's full width. Full width is the default since
+   * 19.12.2026, at the owner's word — "make sure that the description
+   * is full width" — after she was shown what it costs: at 1600px the
+   * subtitle becomes a single line of about 155 characters. She chose
+   * it anyway, so the prop stayed, inverted, for any page that later
+   * wants the measure back. No page passes it today.
    */
   fullWidth?: boolean
   children?: React.ReactNode
@@ -53,7 +56,7 @@ export function StandardPageHeader({
   subtitle,
   breadcrumbs,
   eyebrow,
-  fullWidth = false,
+  fullWidth = true,
   children,
 }: StandardPageHeaderProps) {
   return (
@@ -78,15 +81,22 @@ export function StandardPageHeader({
           <div className="animate-in fade-in duration-500 mb-6">{eyebrow}</div>
         )}
 
-        {/* Held to a measure: a 60px headline running the full 1400px
-            container is unreadable as a line and would also collide with
-            the plate at wide viewports. */}
+        {/* Full width. The old measure (max-w-4xl, 896px) never bit:
+            the longest title in the house is 44 characters, every other
+            one at most 31, so none of them reached it. Lifting it is
+            therefore invisible today and only matters if a long title
+            ever appears — which should be shortened, not re-capped. */}
         <h1
           className={`animate-in fade-in slide-in-from-top-3 duration-500 delay-100 fill-mode-both ${fullWidth ? '' : 'max-w-4xl'} text-balance text-4xl lg:text-6xl font-black mb-6 leading-tight tracking-tight`}
         >
           {title}
         </h1>
 
+        {/* The subtitle runs full width too. This one is visible: on
+            Soutenir, Thematiques, Glossaire, Comprendre and FAQ it drops
+            a line, and at 1600px the remaining line runs to about 155
+            characters — long for comfortable reading. The owner was
+            shown the measurement and asked for full width regardless. */}
         {subtitle && (
           <p
             className={`animate-in fade-in duration-500 delay-200 fill-mode-both ${fullWidth ? '' : 'max-w-3xl'} text-slate-300 text-lg lg:text-xl leading-relaxed`}
