@@ -49,21 +49,23 @@ export default async function Page() {
       title: isFr ? 'Hébergement + bande passante' : 'Ebèjman + bann pasan',
       body: isFr
         ? 'Postgres, stockage des scans, CDN — l’accès gratuit à la base juridique ne tient que parce qu’une facture mensuelle est réglée quelque part.'
-        : "Postgres, depo eskan yo, CDN — aksè gratis ak baz jiridik la kenbe sèlman paske gen yon fakti chak mwa ki peye yon kote.",
+        : 'Postgres, depo eskan yo, CDN — aksè gratis ak baz jiridik la kenbe sèlman paske gen yon fakti chak mwa ki peye yon kote.',
     },
     {
       icon: BookOpen,
-      title: isFr ? 'Numérisation + structuration' : 'Nimerizasyon + estriktirasyon',
+      title: isFr
+        ? 'Numérisation + structuration'
+        : 'Nimerizasyon + estriktirasyon',
       body: isFr
-        ? "OCR, transcription, vérification éditoriale, mise en forme bilingue. Chaque texte ajouté demande des heures de travail humain avant d’être publiable."
-        : "OCR, transkripsyon, verifikasyon editoryal, fòma bileng. Chak tèks ki ajoute mande èdtan travay imen anvan yo ka pibliye l.",
+        ? 'OCR, transcription, vérification éditoriale, mise en forme bilingue. Chaque texte ajouté demande des heures de travail humain avant d’être publiable.'
+        : 'OCR, transkripsyon, verifikasyon editoryal, fòma bileng. Chak tèks ki ajoute mande èdtan travay imen anvan yo ka pibliye l.',
     },
     {
       icon: ShieldCheck,
       title: isFr ? 'Indépendance' : 'Endepandans',
       body: isFr
-        ? "Pas de publicité, pas de paywall, pas de revente de données. Les dons institutionnels et individuels gardent la plateforme alignée sur sa mission, pas sur un client commercial."
-        : "Pa gen piblisite, pa gen paywall, pa gen revann done. Don enstitisyonèl ak endividyèl kenbe platfòm nan aliyen ak misyon li, pa ak yon kliyan komèsyal.",
+        ? 'Pas de publicité, pas de paywall, pas de revente de données. Les dons institutionnels et individuels gardent la plateforme alignée sur sa mission, pas sur un client commercial.'
+        : 'Pa gen piblisite, pa gen paywall, pa gen revann done. Don enstitisyonèl ak endividyèl kenbe platfòm nan aliyen ak misyon li, pa ak yon kliyan komèsyal.',
     },
   ]
 
@@ -98,7 +100,7 @@ export default async function Page() {
         subtitle={
           isFr
             ? "LexHaïti reste gratuit, sans publicité et sans paywall, parce qu'une association à but non lucratif paie chaque mois la note. Votre don finance directement l'hébergement, la numérisation, et l'indépendance éditoriale."
-            : "LexHaïti rete gratis, san piblisite ak san paywall, paske yon asosiyasyon san bi likratif peye chak mwa fakti a. Don ou finanse dirèkteman ebèjman, nimerizasyon, ak endepandans editoryal."
+            : 'LexHaïti rete gratis, san piblisite ak san paywall, paske yon asosiyasyon san bi likratif peye chak mwa fakti a. Don ou finanse dirèkteman ebèjman, nimerizasyon, ak endepandans editoryal.'
         }
         breadcrumbs={[
           { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
@@ -110,9 +112,14 @@ export default async function Page() {
           virtue-signalling. */}
       <div className="container py-20 lg:py-24">
         <div className="mb-12 max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
-            {isFr ? 'Où va l’argent' : 'Kote lajan an ale'}
-          </p>
+          {/* No kicker over the heading. Three of them stood here —
+            "Ou va l'argent", "Comment donner", "Partenariats
+            institutionnels" — each above a heading that already said
+            the same thing in full. The quality floor bans the pattern
+            outright, and the same eyebrow was dropped from this page's
+            own header on 16.12.2026 for the same reason. Removed on
+            19.12.2026 at the owner's word; all three, because leaving
+            one or two would read worse than either end. */}
           <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight">
             {isFr
               ? 'Trois lignes de coût, rien d’autre.'
@@ -132,7 +139,9 @@ export default async function Page() {
               <h3 className="text-xl font-bold mb-3 text-foreground leading-tight">
                 {item.title}
               </h3>
-              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{item.body}</p>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                {item.body}
+              </p>
             </div>
           ))}
         </div>
@@ -145,9 +154,6 @@ export default async function Page() {
         <div className="container py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
-                {isFr ? 'Comment donner' : 'Kijan pou bay'}
-              </p>
               <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
                 {isFr
                   ? 'Deux canaux, l’un opérationnel, l’autre bientôt.'
@@ -155,8 +161,8 @@ export default async function Page() {
               </h2>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
                 {isFr
-                  ? "Les dons sont reçus par Ayiti Dijital e.V., l’association allemande sans but lucratif qui édite LexHaïti. Ayiti Dijital publie son rapport annuel sur demande — chaque euro alloué à la plateforme est traçable."
-                  : "Don yo resevwa pa Ayiti Dijital e.V., asosiyasyon alman san bi likratif ki edite LexHaïti. Ayiti Dijital pibliye rapò chak ane sou demand — chak ewo ki alwe nan platfòm nan ka swiv."}
+                  ? 'Les dons sont reçus par Ayiti Dijital e.V., l’association allemande sans but lucratif qui édite LexHaïti. Ayiti Dijital publie son rapport annuel sur demande — chaque euro alloué à la plateforme est traçable.'
+                  : 'Don yo resevwa pa Ayiti Dijital e.V., asosiyasyon alman san bi likratif ki edite LexHaïti. Ayiti Dijital pibliye rapò chak ane sou demand — chak ewo ki alwe nan platfòm nan ka swiv.'}
               </p>
             </div>
 
@@ -178,8 +184,8 @@ export default async function Page() {
                     </div>
                     <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
                       {isFr
-                        ? "Le canal historique : virement SEPA vers le compte de Ayiti Dijital e.V. Contactez-nous pour recevoir l’IBAN et le reçu fiscal."
-                        : "Kanal istorik la : vìreman SEPA nan kont Ayiti Dijital e.V. Kontakte nou pou resevwa IBAN ak resi taks la."}
+                        ? 'Le canal historique : virement SEPA vers le compte de Ayiti Dijital e.V. Contactez-nous pour recevoir l’IBAN et le reçu fiscal.'
+                        : 'Kanal istorik la : vìreman SEPA nan kont Ayiti Dijital e.V. Kontakte nou pou resevwa IBAN ak resi taks la.'}
                     </p>
                     <a
                       href="mailto:donate@lexhaiti.org?subject=Soutien%20LexHa%C3%AFti"
@@ -209,8 +215,8 @@ export default async function Page() {
                     </div>
                     <p className="text-sm text-slate-600 dark:text-slate-400">
                       {isFr
-                        ? "L’intégration Stripe est en cours. En attendant, le virement bancaire ci-dessus est le moyen le plus rapide."
-                        : "Entegrasyon Stripe ap fèt kounye a. Antretan, vìreman bankè anlè a se mwayen ki pi rapid."}
+                        ? 'L’intégration Stripe est en cours. En attendant, le virement bancaire ci-dessus est le moyen le plus rapide.'
+                        : 'Entegrasyon Stripe ap fèt kounye a. Antretan, vìreman bankè anlè a se mwayen ki pi rapid.'}
                     </p>
                   </div>
                 </div>
@@ -225,9 +231,6 @@ export default async function Page() {
           one-off donation. */}
       <div className="container py-20 lg:py-24">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
-            {isFr ? 'Partenariats institutionnels' : 'Patenarya enstitisyonèl'}
-          </p>
           <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
             {isFr
               ? 'Financer une vague de numérisation ?'
@@ -235,8 +238,8 @@ export default async function Page() {
           </h2>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed text-lg mb-4">
             {isFr
-              ? "Universités, fondations, ministères, ONG : Ayiti Dijital accepte des financements ciblés sur un axe spécifique — un Code en entier, un demi-siècle du Moniteur, la traduction kreyòl d’un corpus existant. Le livrable est défini en amont, l’avancement publié sur la plateforme."
-              : "Inivèsite, fondasyon, ministè, ONG : Ayiti Dijital aksepte finansman ki vize yon liy espesifik — yon Kòd antye, mwatye yon syèk Moniteur, tradiksyon kreyòl yon kòpis ki egziste. Liv ki gen pou bay defini davans, avansman an pibliye sou platfòm nan."}
+              ? 'Universités, fondations, ministères, ONG : Ayiti Dijital accepte des financements ciblés sur un axe spécifique — un Code en entier, un demi-siècle du Moniteur, la traduction kreyòl d’un corpus existant. Le livrable est défini en amont, l’avancement publié sur la plateforme.'
+              : 'Inivèsite, fondasyon, ministè, ONG : Ayiti Dijital aksepte finansman ki vize yon liy espesifik — yon Kòd antye, mwatye yon syèk Moniteur, tradiksyon kreyòl yon kòpis ki egziste. Liv ki gen pou bay defini davans, avansman an pibliye sou platfòm nan.'}
           </p>
           <a
             href="mailto:partnerships@lexhaiti.org?subject=Partenariat%20institutionnel"
@@ -256,7 +259,6 @@ export default async function Page() {
             same reason. `rounded-md` is the radius token; `[2rem]` was
             an arbitrary value nothing else on the site uses. */}
         <div className="relative overflow-hidden rounded-md bg-primary dark:bg-slate-900 text-white animate-in fade-in slide-in-from-bottom-4 duration-700 dark:ring-1 dark:ring-slate-800">
-
           <div className="relative z-10 px-8 py-16 lg:px-20 lg:py-20 text-center">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black leading-tight max-w-3xl mx-auto">
               {isFr
