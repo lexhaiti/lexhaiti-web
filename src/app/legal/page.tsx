@@ -25,26 +25,26 @@ export default async function Page() {
     {
       title: isFr ? 'Éditeur du site' : 'Editè sit la',
       content: isFr
-        ? "Le site LexHaïti est une initiative open-source dédiée à la diffusion du droit haïtien. Le portail est exploité par Ayiti Dijital e.V., association à but non lucratif de droit allemand, et publié comme un bien public numérique."
-        : "Sit LexHaïti se yon inisyativ open-source ki la pou gaye dwa ayisyen an. Pòtal la jere pa Ayiti Dijital e.V., yon asosyasyon ki pa fè benefis selon lwa alman, epi pibliye kòm yon byen piblik nimerik.",
+        ? 'Le site LexHaïti est une initiative open-source dédiée à la diffusion du droit haïtien. Le portail est exploité par Ayiti Dijital e.V., association à but non lucratif de droit allemand, et publié comme un bien public numérique.'
+        : 'Sit LexHaïti se yon inisyativ open-source ki la pou gaye dwa ayisyen an. Pòtal la jere pa Ayiti Dijital e.V., yon asosyasyon ki pa fè benefis selon lwa alman, epi pibliye kòm yon byen piblik nimerik.',
     },
     {
       title: isFr ? 'Hébergement' : 'Hebèjman',
       content: isFr
-        ? "Ce site est hébergé sur des serveurs sécurisés assurant une disponibilité continue et la conservation à long terme des contenus publiés."
-        : "Sit sa a hebèje sou sèvè ki an sekirite ki asire disponibilite kontinyèl ak konsèvasyon kontni ki pibliye yo sou tan long.",
+        ? 'Ce site est hébergé sur des serveurs sécurisés assurant une disponibilité continue et la conservation à long terme des contenus publiés.'
+        : 'Sit sa a hebèje sou sèvè ki an sekirite ki asire disponibilite kontinyèl ak konsèvasyon kontni ki pibliye yo sou tan long.',
     },
     {
       title: isFr ? 'Propriété intellectuelle' : 'Pwopriyete entèlektyèl',
       content: isFr
         ? "Les textes de loi et règlements appartiennent au domaine public. La structure de la base de données, les annotations éditoriales et l'interface utilisateur sont distribuées sous licence libre — la mention de la source est requise."
-        : "Tèks lwa ak règleman yo se pou domèn piblik la. Estrikti baz done a, anotasyon editoryal yo ak entèfas itilizatè a distribiye anba lisans lib — fò ou di sous la.",
+        : 'Tèks lwa ak règleman yo se pou domèn piblik la. Estrikti baz done a, anotasyon editoryal yo ak entèfas itilizatè a distribiye anba lisans lib — fò ou di sous la.',
     },
     {
       title: isFr ? 'Responsabilité' : 'Responsablite',
       content: isFr
         ? "LexHaïti met tout en œuvre pour garantir l'exactitude des contenus publiés. Cependant, aucune information disponible sur ce site ne saurait remplacer un avis juridique professionnel. Pour toute décision engageante, consulter un avocat ou une institution compétente."
-        : "LexHaïti fè tout sa li kapab pou kontni ki pibliye yo egzak. Sepandan, okenn enfòmasyon sou sit sa a pa ka ranplase yon konsèy jiridik pwofesyonèl. Pou nenpòt desizyon enpòtan, konsilte yon avoka oswa yon enstitisyon konpetan.",
+        : 'LexHaïti fè tout sa li kapab pou kontni ki pibliye yo egzak. Sepandan, okenn enfòmasyon sou sit sa a pa ka ranplase yon konsèy jiridik pwofesyonèl. Pou nenpòt desizyon enpòtan, konsilte yon avoka oswa yon enstitisyon konpetan.',
     },
   ]
 
@@ -81,7 +81,13 @@ export default async function Page() {
               <h2 className="text-3xl font-black leading-tight text-foreground lg:text-4xl">
                 {section.title}
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              {/* text-base on a phone, text-lg from lg. At 20px the heading
+              above it (28px until lg) was only 1.40 times its body; under
+              about 1.5 a size difference reads as a mistake rather than a
+              hierarchy. 16px also suits a 390px screen better than 20px.
+              From lg the heading is 40px, so the body goes back to 20 and
+              still sits at 2.0. */}
+              <p className="mt-6 text-base leading-relaxed text-slate-600 lg:text-lg dark:text-slate-400">
                 {section.content}
               </p>
             </section>
