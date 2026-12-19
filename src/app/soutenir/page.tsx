@@ -112,9 +112,14 @@ export default async function Page() {
           virtue-signalling. */}
       <div className="container py-20 lg:py-24">
         <div className="mb-12 max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
-            {isFr ? 'Où va l’argent' : 'Kote lajan an ale'}
-          </p>
+          {/* No kicker over the heading. Three of them stood here —
+            "Ou va l'argent", "Comment donner", "Partenariats
+            institutionnels" — each above a heading that already said
+            the same thing in full. The quality floor bans the pattern
+            outright, and the same eyebrow was dropped from this page's
+            own header on 16.12.2026 for the same reason. Removed on
+            19.12.2026 at the owner's word; all three, because leaving
+            one or two would read worse than either end. */}
           <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight">
             {isFr
               ? 'Trois lignes de coût, rien d’autre.'
@@ -149,9 +154,6 @@ export default async function Page() {
         <div className="container py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
-                {isFr ? 'Comment donner' : 'Kijan pou bay'}
-              </p>
               <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
                 {isFr
                   ? 'Deux canaux, l’un opérationnel, l’autre bientôt.'
@@ -229,9 +231,6 @@ export default async function Page() {
           one-off donation. */}
       <div className="container py-20 lg:py-24">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-primary/65 mb-3">
-            {isFr ? 'Partenariats institutionnels' : 'Patenarya enstitisyonèl'}
-          </p>
           <h2 className="text-3xl lg:text-4xl font-black text-foreground leading-tight mb-5">
             {isFr
               ? 'Financer une vague de numérisation ?'
