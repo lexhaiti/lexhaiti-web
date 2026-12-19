@@ -98,7 +98,6 @@ export default async function Page() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950">
       <StandardPageHeader
-        fullWidth
         breadcrumbs={[
           { label: isFr ? 'Accueil' : 'Akèy', href: '/' },
           { label: isFr ? 'À propos' : 'Konsènan' },
@@ -110,7 +109,14 @@ export default async function Page() {
             : 'LexHaïti se yon bibliyotèk jiridik nimerik ki konsakre ak dwa ayisyen. Pwojè a vize fasilite konsiltasyon tèks jiridik yo, prezève sous yo epi rann dokimantasyon jiridik la aksesib pou tout moun.'
         }
       >
-        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-6">
+        {/* The three seals read as a caption to the paragraph above
+            them, which is why they sit close under it and carry no rule.
+            A rule plus 56px of air made them a band of their own, and
+            the owner asked for the line to go on 19.12.2026. Not beside
+            the title: at 1024px the title is 553px and the seals 490px
+            in a 912px container, so that would need a second rule for
+            narrow screens and would reverse the reading order. */}
+        <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
           {badges.map((badge) => (
             <span
               key={badge.label}
