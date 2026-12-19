@@ -125,31 +125,37 @@ export async function advancedSearchTexts(payload: AdvancedSearchInput) {
 }
 
 /** Paginated list of legal texts with optional filters and free-text query. */
-export async function listTexts(params?: {
-  q?: string
-  /** Where to match `q` — defaults to 'all' (titles + descriptions + Moniteur ref). */
-  q_field?: LegalTextQField
-  /** How to match `q` — all words / exact / any / exclude. Defaults to 'all'. */
-  q_mode?: LegalTextQMode
-  category?: LegalCategory
-  code_subcategory?: CodeSubcategory
-  status?: LegalStatus
-  /** One or more theme tags. ANY-match — repeat for multi-theme. */
-  theme?: string[]
-  /** Inclusive year range applied against publication_date. */
-  year_from?: number
-  year_to?: number
-  sort?: LegalTextSort
-  /**
-   * When true and q is set with q_field=all, each item gets up to 2
-   * highlighted article snippets (`<mark>...</mark>`) showing where the
-   * query matched in the article body.
-   */
-  with_snippets?: boolean
-  limit?: number
-  offset?: number
-}) {
-  return apiGet<PaginatedListResponse>('/legal-texts', { params })
+export async function listTexts(
+  params?: {
+    q?: string
+    /** Where to match `q` — defaults to 'all' (titles + descriptions + Moniteur ref). */
+    q_field?: LegalTextQField
+    /** How to match `q` — all words / exact / any / exclude. Defaults to 'all'. */
+    q_mode?: LegalTextQMode
+    category?: LegalCategory
+    code_subcategory?: CodeSubcategory
+    status?: LegalStatus
+    /** One or more theme tags. ANY-match — repeat for multi-theme. */
+    theme?: string[]
+    /** Inclusive year range applied against publication_date. */
+    year_from?: number
+    year_to?: number
+    sort?: LegalTextSort
+    /**
+     * When true and q is set with q_field=all, each item gets up to 2
+     * highlighted article snippets (`<mark>...</mark>`) showing where the
+     * query matched in the article body.
+     */
+    with_snippets?: boolean
+    limit?: number
+    offset?: number
+  },
+  opts?: { signal?: AbortSignal },
+) {
+  return apiGet<PaginatedListResponse>('/legal-texts', {
+    params,
+    signal: opts?.signal,
+  })
 }
 
 /**
@@ -779,21 +785,24 @@ export type MoniteurIssueWithCandidates = MoniteurIssueRead & {
   candidates: MoniteurEntryRead[]
 }
 
-export async function listMoniteurIssues(params?: {
-  limit?: number
-  offset?: number
-  only_published?: boolean
-  /** Editor view: restrict to a single publication year. */
-  year?: number
-  /** Editor view: only issues assigned to the signed-in reviewer. */
-  mine?: boolean
-}) {
+export async function listMoniteurIssues(
+  params?: {
+    limit?: number
+    offset?: number
+    only_published?: boolean
+    /** Editor view: restrict to a single publication year. */
+    year?: number
+    /** Editor view: only issues assigned to the signed-in reviewer. */
+    mine?: boolean
+  },
+  opts?: { signal?: AbortSignal },
+) {
   return apiGet<{
     items: MoniteurIssueRead[]
     total: number
     page: number
     size: number
-  }>(`/moniteur/issues`, { params })
+  }>(`/moniteur/issues`, { params, signal: opts?.signal })
 }
 
 // Reviewer-assignment types defined standalone (the generated api-types
@@ -1527,19 +1536,25 @@ export type PaginatedDecisionsResponseRich = {
 }
 
 /** Paginated list of court decisions. */
-export async function listDecisions(params?: {
-  q?: string
-  court?: CourtType
-  /** ISO yyyy-mm-dd, inclusive lower bound for `decision_date`. */
-  from?: string
-  /** ISO yyyy-mm-dd, inclusive upper bound. */
-  to?: string
-  /** Subject filter — backend `DecisionSubjectTag.key`. */
-  subject?: string
-  limit?: number
-  offset?: number
-}) {
-  return apiGet<PaginatedDecisionsResponseRich>('/decisions', { params })
+export async function listDecisions(
+  params?: {
+    q?: string
+    court?: CourtType
+    /** ISO yyyy-mm-dd, inclusive lower bound for `decision_date`. */
+    from?: string
+    /** ISO yyyy-mm-dd, inclusive upper bound. */
+    to?: string
+    /** Subject filter — backend `DecisionSubjectTag.key`. */
+    subject?: string
+    limit?: number
+    offset?: number
+  },
+  opts?: { signal?: AbortSignal },
+) {
+  return apiGet<PaginatedDecisionsResponseRich>('/decisions', {
+    params,
+    signal: opts?.signal,
+  })
 }
 
 /** Single decision by slug. */

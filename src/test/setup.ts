@@ -41,6 +41,10 @@ if (typeof window !== 'undefined' && !window.localStorage) {
 }
 
 afterEach(() => {
+  // A test file can opt into the node environment (`@vitest-environment node`)
+  // when it exercises server-side code; there is no DOM to clean up there, and
+  // touching `document` would throw before the test's own assertions run.
+  if (typeof document === 'undefined') return
   cleanup()
   // Test isolation: clear persisted state so order can't leak between cases.
   // (e.g. the language switcher persists the choice in a cookie + localStorage;
